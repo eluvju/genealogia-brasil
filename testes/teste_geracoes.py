@@ -1,0 +1,70 @@
+import tempfile
+import unittest
+from argparse import Namespace
+from pathlib import Path
+from ferramentas import motor, geracoes
+
+
+class Geracoes(unittest.TestCase):
+    def setUp(self):
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.base = Path(pasta.name)
+        self.db = motor.abrir(self.base)
+        self.addCleanup(self.db.close)
+        self.incluir(1, "Titular fictício")
+
+    def incluir(self, pos, nome, obito=None):
+        a = Namespace(
+            chave="ramo",
+            pos=pos,
+            nome=nome,
+            fonte="relato",
+            detalhe="teste",
+            obito=obito,
+        )
+        with self.db:
+            geracoes.registrar(self.db, a, motor.planejar)
+
+    def test_sem_falecido(self):
+        self.incluir(2, "Pai <teste>")
+        self.incluir(5, "Avó fictícia")
+        self.incluir(11, "?")
+        self.assertEqual(motor.saldo(self.db), {"pendente": 7})
+        self.assertEqual(len(motor.fila(self.db)), 7)
+        motor.arvore(self.db, self.base)
+        pagina = (self.base / "arvore-investigacao.html").read_text()
+        self.assertIn("Pai &lt;teste&gt;", pagina)
+        self.assertIn("mãe · a identificar", pagina)
+        self.assertNotIn("óbito informado", pagina)
+
+    def test_expande_uma_vez(self):
+        self.incluir(2, "?")
+        for _ in range(2):
+            self.incluir(2, "Pai fictício", "Ficha fictícia")
+        self.assertEqual(sum(motor.saldo(self.db).values()), 167)
+        self.assertEqual(
+            self.db.execute("SELECT count(*) FROM tarefas WHERE ordem>1000").fetchone()[
+                0
+            ],
+            153,
+        )
+
+    def test_conflitos(self):
+        for args in [
+            (5, "Sem descendente"),
+            (1, "Outro"),
+            (2, "?", "óbito"),
+            (2, "Teste", " "),
+        ]:
+            with self.assertRaises(ValueError):
+                self.incluir(*args)
+        self.assertEqual(motor.saldo(self.db), {"pendente": 7})
+
+    def test_retomada(self):
+        for t in motor.fila(self.db):
+            motor.registrar(self.db, t["id"], "conferida", "local", "leitura")
+        self.incluir(1, "Titular fictício")
+        self.assertFalse(motor.fila(self.db))
+        self.incluir(2, "Pai fictício")
+        self.assertEqual(len(motor.fila(self.db)), 3)
