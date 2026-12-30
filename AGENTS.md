@@ -11,3 +11,7 @@ Vai abrir issue ou pull request aqui? Nunca só com o título. Escreva a descri�
 Está num fork? O que serve para qualquer família volta em pull request para `jotage0410/genealogia-brasil`, com o sim da pessoa. Veja "Esta cópia é um fork?" no CLAUDE.md.
 
 Não tem como lançar vários agentes? Faça os ramos do roteiro `times` um depois do outro.
+
+## Investigação com fila local
+
+Ao identificar um falecido pertinente, mesmo sem datas, antes de responder execute o fluxo de CLAUDE.md em “Fila de investigação”. Não pare na descrição de um catálogo.

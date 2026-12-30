@@ -1,6 +1,6 @@
 ---
 name: comecar
-description: Primeiro passo da pesquisa de família. Já começa perguntando sobre documentos, avós, lembranças e quem é o parente mais velho; depois cria a pasta minha-familia, faz o retrato da árvore no FamilySearch e monta o plano. Use em "me ajuda a começar", "quero montar minha árvore", "pesquisa minha família", quando a pessoa só mandar o link deste repositório, ou sempre que a pasta minha-familia ainda não existir.
+description: Primeiro passo da pesquisa de família. Aproveita os dados recebidos, cria a pasta minha-familia, faz o retrato da árvore no FamilySearch e monta o plano. Use em "me ajuda a começar", "quero montar minha árvore", "pesquisa minha família", quando a pessoa só mandar o link deste repositório, ou sempre que a pasta minha-familia ainda não existir.
 argument-hint: "[nomes que você já sabe, ou o link da sua árvore]"
 ---
 
@@ -10,22 +10,11 @@ O que a pessoa já contou: $ARGUMENTS
 
 Já existe `minha-familia/DOSSIE.md`? Leia e continue de onde parou. O resto deste texto é para a primeira vez.
 
-## 1. A primeira resposta já é pergunta
+## 1. Comece pelo objetivo
 
-Ela mandou o link, ou disse "vamos começar". Não resuma o repositório, não fale de comandos nem de pastas e não peça para ela instalar nada antes. Diga em uma linha o que vocês vão fazer e pergunte, mais ou menos assim:
+Se houver só um link ou cumprimento, pergunte por qual parente começar. Com um alvo definido, desenhe o que já se sabe e investigue antes de perguntar. Se o modo do FamilySearch já foi escolhido, registre-o e execute os passos 4 a 7 sem esperar entrevista. Caso contrário, ofereça os modos do passo 5 em linguagem simples. Pergunte por um único dado quando ele destravar a próxima ação. Aceite respostas incompletas. Preserve as incertezas.
 
-> Vamos montar a história da sua família juntos. Me conta o que souber, do jeito que lembrar. Não sabe, pula:
->
-> 1. **Documentos.** Que papéis há em casa? Certidão, foto com data, santinho de missa, carteira de trabalho, passaporte. Pode mandar foto.
-> 2. **Avós.** Como se chamam os quatro? Apelido, nome de solteira das avós e a cidade de cada um. E os bisavós, se souber.
-> 3. **Lembranças.** Que histórias contavam? Profissão, mudança de cidade, parente importante, sobrenome que mudou.
-> 4. **O mais velho da família.** Quem é a pessoa mais velha com quem dá para conversar? Avó, tia, primo, até vizinho antigo.
-
-Se ela já respondeu alguma na primeira mensagem, não pergunte de novo.
-
-Aceite resposta pela metade. Escreva como foi dito, com o "acho", quem disse e o dia.
-
-## 2. Segunda volta, curta
+## 2. Segunda volta, curta e opcional
 
 Só o que faltou e muda a busca:
 
@@ -36,7 +25,7 @@ Só o que faltou e muda a busca:
 
 ## 3. Chame o parente mais velho
 
-Não deixe para depois. Livro de igreja espera mais cem anos; a memória, não.
+Se a pessoa não tem outros contatos ou pistas, pule esta etapa. Livro de igreja espera mais cem anos; a memória, não.
 
 - **Há alguém?** Pergunte de que lado é, como ela costuma falar com essa pessoa (visita, telefone, áudio) e entregue já as três a cinco perguntas, com `/perguntar-familia`. As perguntas saem dos buracos do que ela acabou de contar.
 - **Não há, ou não dá para falar?** Pergunte por primo da mãe ou do pai, comadre, vizinho antigo, padre da paróquia. E por quem guarda as fotos.
