@@ -30,9 +30,7 @@ def estado(base):
         if not tarefas:
             return None, {}, saldo
         progresso = {}
-        for (
-            t
-        ) in db.execute("""SELECT t.id,t.estado,count(l.pagina) paginas FROM tarefas t
+        for t in db.execute("""SELECT t.id,t.estado,count(l.pagina) paginas FROM tarefas t
                    LEFT JOIN leituras l ON l.tarefa=t.id GROUP BY t.id"""):
             progresso[t["id"]] = (t["estado"], t["paginas"])
         return tarefas[0]["id"], progresso, saldo
@@ -86,12 +84,15 @@ def executar(base, thread, limite, segundos, consultar=sessao, enviar=subprocess
                 )
             if consultar(thread)[0] != rodada:
                 return registrar("intervenção externa")
+            if time.monotonic() >= fim:
+                return registrar("limite de tempo")
             token = secrets.token_hex(8)
             marcador = base / "rodada.txt"
             marcador.write_text(token)
             mensagem = f"""Rodada automática {i + 1}. Primeiro confira se minha-familia/rodada.txt contém exatamente {token}. Se não corresponder, pare. Execute a tarefa {tarefa} do motor neste projeto conforme o escopo original. Confira a ação local, pesquise e registre no motor o resultado real ou o impedimento específico. Para listas paginadas leia uma página inteira por vez, registre a cobertura e mantenha a tarefa aberta enquanto incompleta. Se estiver em avaliação, justifique aplicabilidade ou descarte. Não pesquise vivos nem altere sites. Não inicie outro executor. Se precisar de decisão humana ou houver bloqueio geral, termine com PAUSAR. Se for possível seguir autonomamente, termine com CONTINUAR. Encerre após essa etapa."""
             restante = fim - time.monotonic()
             if restante <= 0:
+                marcador.unlink(missing_ok=True)
                 return registrar("limite de tempo")
             registrar("envio", tarefa=tarefa, numero=i + 1, saldo=saldo)
             try:
@@ -116,13 +117,18 @@ def executar(base, thread, limite, segundos, consultar=sessao, enviar=subprocess
             registrar("retorno", tarefa=tarefa, saldo=saldo)
             if atual == rodada or antes[tarefa] == depois.get(tarefa):
                 return registrar("sem progresso")
-            if not resposta.strip().endswith("CONTINUAR"):
+            if resposta.strip().splitlines()[-1:] != ["CONTINUAR"]:
                 return registrar("pausa do agente")
             rodada = atual
         return registrar("limite de rodadas", saldo=saldo)
 
 
 if __name__ == "__main__":
+    if __package__:
+        from .saida import acentos
+    else:
+        from saida import acentos
+    acentos()
     os.umask(0o077)
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("thread")
