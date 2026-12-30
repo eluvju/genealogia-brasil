@@ -62,7 +62,7 @@ class Geracoes(unittest.TestCase):
         self.assertEqual(motor.saldo(self.db), {"pendente": 7})
 
     def test_retomada(self):
-        motor.caminhos.pagina(self.db,5,"Acervo",1,1,"Única entrada",1,1)
+        motor.caminhos.pagina(self.db, 5, "Acervo", 1, 1, "Única entrada", 1, 1)
         for t in motor.fila(self.db):
             motor.registrar(self.db, t["id"], "conferida", "local", "leitura")
         self.incluir(1, "Titular fictício")
@@ -71,8 +71,41 @@ class Geracoes(unittest.TestCase):
         self.assertEqual(len(motor.fila(self.db)), 3)
 
     def test_catalogo_parcial(self):
-        for numero in range(1,18):
+        for numero in range(1, 18):
             with self.assertRaises(ValueError):
-                motor.registrar(self.db,5,"conferida","Acervo","Parcial")
-            motor.caminhos.pagina(self.db,5,"Acervo",numero,1,"Unidade conferida",17,1)
-        motor.registrar(self.db,5,"conferida","Acervo","Todas as unidades")
+                motor.registrar(self.db, 5, "conferida", "Acervo", "Parcial")
+            motor.caminhos.pagina(
+                self.db, 5, "Acervo", numero, 1, "Unidade conferida", 17, 1
+            )
+        motor.registrar(self.db, 5, "conferida", "Acervo", "Todas as unidades")
+
+    def test_prioridade_obito(self):
+        self.incluir(2, "Pai fictício", "Relato de óbito")
+        self.assertEqual(motor.fila(self.db)[0]["nome"], "Pai fictício")
+
+    def test_homonimos(self):
+        self.incluir(2, "Pai fictício", "Relato de óbito")
+        for tipo, codigo, fonte in [
+            ("nome", "A", "livro"),
+            ("vinculo", "B", "jornal"),
+            ("contradicao", "B", "livro"),
+        ]:
+            geracoes.candidato(
+                self.db, "asc/ramo/2", codigo, fonte, "data fictícia", tipo, "<nota>"
+            )
+        linhas = list(geracoes.comparar(self.db))
+        self.assertIn("sem vínculo", linhas[0])
+        self.assertIn("conflito", linhas[2])
+        self.assertEqual(
+            self.db.execute("SELECT COUNT(*) FROM familiares").fetchone()[0], 2
+        )
+        motor.arvore(self.db, self.base)
+        self.assertIn(
+            "&lt;nota&gt;", (self.base / "arvore-investigacao.html").read_text()
+        )
+
+    def test_sem_falecido_nao_cria_candidato(self):
+        with self.assertRaises(ValueError):
+            geracoes.candidato(
+                self.db, "privado/ramo", "A", "fonte", "evento", "nome", "nota"
+            )
