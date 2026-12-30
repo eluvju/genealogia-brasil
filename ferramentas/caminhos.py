@@ -242,6 +242,9 @@ def verificar(db, tarefa, estado, unica, nota):
         raise ValueError(
             f"Leitura incompleta. Retome na página {abertas[0]['proxima']}."
         )
+    if r["ordem"] == -3 and estado not in ("bloqueada", "descartada"):
+        if not db.execute("SELECT 1 FROM leituras WHERE tarefa=?", (tarefa,)).fetchone():
+            raise ValueError("Registre a cobertura do catálogo por entrada antes de concluir.")
     if estado == "sem_resultado":
         if re.search(r"(?i)\b(primeira|1[ªa]?)\s+página\s+de\s+\d+", nota):
             raise ValueError("A nota indica leitura parcial. Registre as páginas.")

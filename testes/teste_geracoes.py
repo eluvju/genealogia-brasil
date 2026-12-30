@@ -62,9 +62,17 @@ class Geracoes(unittest.TestCase):
         self.assertEqual(motor.saldo(self.db), {"pendente": 7})
 
     def test_retomada(self):
+        motor.caminhos.pagina(self.db,5,"Acervo",1,1,"Única entrada",1,1)
         for t in motor.fila(self.db):
             motor.registrar(self.db, t["id"], "conferida", "local", "leitura")
         self.incluir(1, "Titular fictício")
         self.assertFalse(motor.fila(self.db))
         self.incluir(2, "Pai fictício")
         self.assertEqual(len(motor.fila(self.db)), 3)
+
+    def test_catalogo_parcial(self):
+        for numero in range(1,18):
+            with self.assertRaises(ValueError):
+                motor.registrar(self.db,5,"conferida","Acervo","Parcial")
+            motor.caminhos.pagina(self.db,5,"Acervo",numero,1,"Unidade conferida",17,1)
+        motor.registrar(self.db,5,"conferida","Acervo","Todas as unidades")
