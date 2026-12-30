@@ -12,12 +12,19 @@ ACOES = (
 
 
 def instalar(db):
+    db.execute("""CREATE TABLE IF NOT EXISTS candidatos(
+        pessoa INTEGER REFERENCES pessoas(id), codigo TEXT, fonte TEXT, evento TEXT,
+        confronto TEXT, nota TEXT, PRIMARY KEY(pessoa,codigo,fonte))""")
     db.execute("""CREATE TABLE IF NOT EXISTS familiares(
         raiz INTEGER REFERENCES pessoas(id), pos INTEGER, nome TEXT, fonte TEXT, detalhe TEXT,
         historico INTEGER REFERENCES pessoas(id), PRIMARY KEY(raiz,pos))""")
 
 
 def comandos(sub):
+    c = sub.add_parser("candidato")
+    for campo in ("chave", "codigo", "fonte", "evento", "confronto", "nota"):
+        c.add_argument(campo)
+    sub.add_parser("comparar")
     p = sub.add_parser("familia")
     p.add_argument("chave")
     p.add_argument("pos", type=int)
@@ -106,3 +113,40 @@ def arvore(db):
                 yield from ramo(filho, nivel + 1)
 
         yield from ramo(1, 0)
+
+
+def candidato(db, chave, codigo, fonte, evento, confronto, nota):
+    pessoa = db.execute(
+        "SELECT id FROM pessoas WHERE chave=? AND obito!=''", (chave,)
+    ).fetchone()
+    if not pessoa or not all(x.strip() for x in (codigo, fonte, evento, nota)):
+        raise ValueError(
+            "Exige falecido identificado, código, fonte, evento e justificativa."
+        )
+    if confronto not in ("nome", "contexto", "vinculo", "contradicao"):
+        raise ValueError("Tipo de confronto inválido.")
+    db.execute(
+        """INSERT INTO candidatos VALUES(?,?,?,?,?,?)
+        ON CONFLICT(pessoa,codigo,fonte) DO UPDATE SET evento=excluded.evento,
+        confronto=excluded.confronto,nota=excluded.nota""",
+        (pessoa[0], codigo.strip(), fonte.strip(), evento, confronto, nota),
+    )
+
+
+def comparar(db):
+    linhas = db.execute("""SELECT p.chave,c.codigo,c.fonte,c.evento,c.confronto,c.nota
+        FROM candidatos c JOIN pessoas p ON p.id=c.pessoa ORDER BY p.id,c.codigo,c.fonte""")
+    from itertools import groupby
+
+    for (chave, codigo), grupo in groupby(linhas, lambda r: (r[0], r[1])):
+        dados = list(grupo)
+        tipos = {r[4] for r in dados}
+        if "contradicao" in tipos:
+            estado = "conflito a resolver"
+        elif "vinculo" in tipos:
+            estado = "vínculo a conferir no original"
+        else:
+            estado = "sem vínculo familiar demonstrado"
+        yield f"{chave} · {codigo} · {estado}"
+        for r in dados:
+            yield f"  {r[3]} · {r[4]} · {r[5]} · {r[2]}"

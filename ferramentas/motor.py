@@ -88,7 +88,7 @@ def fila(db):
             f"{r['fonte']} → página {r['proxima']} ({r['lidos']}/{r['total'] if r['total'] is not None else '?'} lidos)")
     tarefas = db.execute("""SELECT t.id,p.nome,p.lugar,t.acao FROM tarefas t
       JOIN pessoas p ON p.id=t.pessoa WHERE estado='pendente' AND (p.obito!='' OR t.ordem<0)
-      ORDER BY ordem,t.id""").fetchall()
+      ORDER BY CASE WHEN ordem=0 THEN -8 ELSE ordem END,t.id""").fetchall()
     itens = [dict(t) for t in tarefas]
     for t in itens:
         if t['id'] in leituras:
@@ -107,6 +107,9 @@ def arvore(db, base):
               f'{total} tarefas · {len(pendentes)} pendentes',
               ' · '.join(f'{k}: {v}' for k,v in saldo(db).items()), '']
     linhas.extend(geracoes.arvore(db))
+    comparacao=list(geracoes.comparar(db))
+    if comparacao:
+        linhas.extend(['','Homônimos e hipóteses fora da árvore',*comparacao,''])
     def ramo(p, nivel):
         prefixo = '  '*nivel + ('└─ ' if nivel else '')
         linhas.append(prefixo + (p['vinculo']+'? ' if nivel else '') + p['nome'] +
@@ -165,7 +168,12 @@ def main():
             if a.op=='caminhos':
                 caminhos.listar(db,a.chave,a.grupo)
                 return
-            if a.op=='familia':
+            if a.op=='comparar':
+                print(*geracoes.comparar(db),sep='\n')
+                return
+            if a.op=='candidato':
+                geracoes.candidato(db,a.chave,a.codigo,a.fonte,a.evento,a.confronto,a.nota)
+            elif a.op=='familia':
                 geracoes.registrar(db,a,planejar)
             elif a.op=='pagina':
                 caminhos.pagina(db,a.id,a.fonte,a.numero,a.lidos,a.nota,a.total,a.tamanho,a.ultima)
