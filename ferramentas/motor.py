@@ -7,9 +7,9 @@ from contextlib import closing
 from pathlib import Path
 
 if __package__:
-    from . import caminhos
+    from . import caminhos, geracoes
 else:
-    import caminhos
+    import caminhos, geracoes
 
 BASE = Path(__file__).resolve().parents[1] / 'minha-familia'
 ACOES = (
@@ -41,6 +41,7 @@ def abrir(base):
       fonte TEXT, nota TEXT, momento TEXT DEFAULT CURRENT_TIMESTAMP);
     """)
     caminhos.instalar(db)
+    geracoes.instalar(db)
     return db
 
 
@@ -86,7 +87,7 @@ def fila(db):
         leituras.setdefault(r['tarefa'],[]).append(
             f"{r['fonte']} → página {r['proxima']} ({r['lidos']}/{r['total'] if r['total'] is not None else '?'} lidos)")
     tarefas = db.execute("""SELECT t.id,p.nome,p.lugar,t.acao FROM tarefas t
-      JOIN pessoas p ON p.id=t.pessoa WHERE estado='pendente' AND p.obito!=''
+      JOIN pessoas p ON p.id=t.pessoa WHERE estado='pendente' AND (p.obito!='' OR t.ordem<0)
       ORDER BY ordem,t.id""").fetchall()
     itens = [dict(t) for t in tarefas]
     for t in itens:
@@ -105,6 +106,7 @@ def arvore(db, base):
     linhas = ['Árvore de investigação — vínculos candidatos, sem confirmação automática',
               f'{total} tarefas · {len(pendentes)} pendentes',
               ' · '.join(f'{k}: {v}' for k,v in saldo(db).items()), '']
+    linhas.extend(geracoes.arvore(db))
     def ramo(p, nivel):
         prefixo = '  '*nivel + ('└─ ' if nivel else '')
         linhas.append(prefixo + (p['vinculo']+'? ' if nivel else '') + p['nome'] +
@@ -114,7 +116,7 @@ def arvore(db, base):
         for filho in db.execute('''SELECT p.* FROM pessoas p JOIN tarefas t ON t.id=p.origem
                                    WHERE t.pessoa=? ORDER BY p.id''',(p['id'],)):
             ramo(filho,nivel+1)
-    for p in db.execute('SELECT * FROM pessoas WHERE origem IS NULL'):
+    for p in db.execute('SELECT * FROM pessoas WHERE origem IS NULL AND id NOT IN (SELECT raiz FROM familiares)'):
         ramo(p,0)
     if pendentes:
         linhas.append('\nPróximas verificações')
@@ -147,6 +149,7 @@ def main():
     p.add_argument('fonte')
     p.add_argument('nota')
     caminhos.comandos(sub)
+    geracoes.comandos(sub)
     p.add_argument('--sem-paginacao',action='store_true')
     p.add_argument('--parente',nargs=3,action='append',default=[],metavar=('CHAVE','VINCULO','NOME'))
     for op in ['liberar','reabrir']:
@@ -162,7 +165,9 @@ def main():
             if a.op=='caminhos':
                 caminhos.listar(db,a.chave,a.grupo)
                 return
-            if a.op=='pagina':
+            if a.op=='familia':
+                geracoes.registrar(db,a,planejar)
+            elif a.op=='pagina':
                 caminhos.pagina(db,a.id,a.fonte,a.numero,a.lidos,a.nota,a.total,a.tamanho,a.ultima)
             elif a.op=='ativar':
                 caminhos.ativar(db,a.chave,a.grupo,a.motivo,a.autorizado)
@@ -173,7 +178,7 @@ def main():
             elif a.op=='registrar':
                 registrar(db,a.id,a.estado,a.fonte,a.nota,a.parente,a.sem_paginacao)
             elif a.op=='liberar':
-                p=db.execute("SELECT * FROM pessoas WHERE id=? AND obito=''",(a.id,)).fetchone()
+                p=db.execute("SELECT * FROM pessoas WHERE id=? AND obito='' AND id NOT IN (SELECT raiz FROM familiares)",(a.id,)).fetchone()
                 if not p or not a.motivo.strip():
                     ap.error('Informe ID de pessoa suspensa e referência do óbito.')
                 planejar(db,p['chave'],p['nome'],p['lugar'],a.motivo,p['origem'],p['vinculo'])
@@ -190,7 +195,7 @@ def main():
             for t in itens if a.op=='auditar' else itens[:1]:
                 print('Avaliar',*t,sep=' | ')
         if a.op=='auditar':
-            for r in db.execute("SELECT id,nome FROM pessoas WHERE obito=''"):
+            for r in db.execute("SELECT id,nome FROM pessoas WHERE obito='' AND id NOT IN (SELECT raiz FROM familiares)"):
                 print('Pessoa suspensa:',*r)
             for r in db.execute("SELECT tarefa,estado,fonte,nota FROM diario ORDER BY id"):
                 print(*r,sep=' | ')

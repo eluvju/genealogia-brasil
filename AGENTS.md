@@ -15,3 +15,5 @@ Não tem como lançar vários agentes? Faça os ramos do roteiro `times` um depo
 ## Investigação com fila local
 
 Ao identificar um falecido pertinente, mesmo sem datas, antes de responder execute o fluxo de CLAUDE.md em “Fila de investigação”. Não pare na descrição de um catálogo.
+
+Antes da primeira consulta, mesmo sem nenhum falecido, execute a etapa “Primeiras gerações privadas” de CLAUDE.md. Não entregue árvore vazia.
