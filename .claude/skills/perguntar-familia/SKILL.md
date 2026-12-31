@@ -18,7 +18,7 @@ Vale mais de um. Cada lado da família tem o seu, e às vezes quem lembra não �
 
 ## 2. Monte as perguntas
 
-Leia o dossiê e veja que nome destravaria mais gente. Escreva de três a cinco, prontas para mandar por mensagem ou áudio (`modelos/PERGUNTAS.md`).
+Leia o dossiê e veja que nome destravaria mais gente. Escreva de três a cinco, prontas para mandar por mensagem ou áudio (`modelos/PERGUNTAS.md`). `python3 ferramentas/perguntas.py --lado mae` já dá um rascunho, tirado do que falta na árvore.
 
 - **Aberta primeiro, sem dar a resposta.** "Como se chamavam os pais da sua mãe?" e não "o pai dela era o José?".
 - Irmãos e irmãs dos avós, e os filhos deles.

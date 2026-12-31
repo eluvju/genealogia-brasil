@@ -37,6 +37,19 @@ Exemplo inventado: o relatório mostra "Rita Curió, sítio Lagoa, herança, vol
 
 **Quando engana:** o relatório troca "compra" e "herança", erra nomes próprios e já pôs no lugar do declarante quem assinou por ele. Confira sempre na imagem. Em alguns escrivães o 7 e o 9 se parecem. Quem não registrou a terra não aparece.
 
+### Busca por nome, sem baixar os livros
+Serve para saber se um lugar está nos cadastros de terra e quem era o dono, antes de baixar um PDF pesado. Ajuda quando o papel só diz "lavrador no lugar tal". As bases na tela são de 1697, 1723 a 1760, 1762, 1798 a 1823, 1854, 1898 e 1920. Grátis, sem cadastro.
+
+1. Abra a [Consulta de Registros](https://biblioteca.interpi.pi.gov.br/Terras-war/pesquisar-geral.xhtml).
+2. Preencha "Nome do Imóvel" e "Município" e clique em "Realizar Busca". Use o município da época. Um pedaço do nome já serve.
+3. A lista mostra imóvel, município e base, mas não o dono. Clique em "Ver Detalhes".
+4. A ficha abriu vazia? Repita a busca com um sobrenome em "Nome Completo". Se o imóvel continua na lista, o dono tem aquele nome.
+5. Confira no livro em imagem do mesmo ano, pelo caminho de cima.
+
+Exemplo inventado: procuro "Lagoa" em Oeiras. Com "Jatobá" em "Nome Completo", o imóvel continua na lista; com "Curió", some. O dono tem Jatobá no nome.
+
+*Engana* porque a grafia conta: Sousa e Souza dão listas diferentes. É só índice, e nome igual pode ser outra pessoa. Na base de 1898, o campo do imóvel às vezes traz nome de gente. Testado em 30/12/2026, em um imóvel de 1920: a ficha abriu vazia nas duas vezes, e o filtro deu nome e sobrenome do dono. Falta conferir na imagem. Dica de [felipealveslopes8-bot](https://github.com/felipealveslopes8-bot), na issue [926](https://github.com/jotage0410/genealogia-brasil/issues/926).
+
 ### Herdeiros em sequência no relatório de 1898
 No relatório digitado, registros **em número seguido, na mesma data, por herança**, ajudam a achar quem pode ter herdado na mesma partilha. O relatório não diz de quem é a herança: abra as folhas no livro em imagem.
 

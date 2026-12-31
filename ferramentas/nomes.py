@@ -24,6 +24,7 @@ O que o script acha é pista: abra a imagem antes de dizer que é a pessoa.
 import argparse
 import csv
 import datetime
+import functools
 import json
 import os
 import re
@@ -34,7 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from buscar_texto import ler_texto, paginas  # noqa: E402
-from grafias import curingas, expressao, variantes  # noqa: E402
+from grafias import VOGAIS, curingas, expressao, pedacos, variantes  # noqa: E402
 import tabela_csv  # noqa: E402
 
 LISTA = Path(__file__).resolve().parent.parent / "minha-familia" / "nomes.csv"
@@ -258,6 +259,17 @@ def abrevia(escrito, sobrenome):
     return all(letra in comeco for letra in m.group(1))
 
 
+def iniciais(palavra):
+    """As letras com que pode começar o que grafias.expressao aceita: "elena" começa com e, i ou h."""
+    p = pedacos(palavra)
+    letras = {"h"} if p and p[0][0] in VOGAIS else set()
+    for atual, trocas in p:
+        letras.update(x[0] for x in (atual, *trocas) if x)
+        if "" not in trocas:  # só o h pode cair, e aí quem abre a palavra é o pedaço seguinte
+            break
+    return letras
+
+
 class Leitor:
     """Diz que palavras do texto podem ser cada palavra da lista."""
 
@@ -265,8 +277,9 @@ class Leitor:
         self.vocabulario = vocabulario
         self.abreviadas = [v for v in vocabulario if ABREVIADO.fullmatch(v)]
         self.memoria = {}
-        self.por_corte = {}
+        self.por_inicial, self.por_corte = {}, {}
         for v in vocabulario:
+            self.por_inicial.setdefault(v[:1], []).append(v)
             if len(v) >= 7 and v.isalpha():
                 for c in cortes(v):
                     self.por_corte.setdefault(c, []).append(v)
@@ -282,7 +295,9 @@ class Leitor:
                         achadas[v] = 2
             if len(palavra) > 3 and palavra.isalpha():
                 rx = re.compile(expressao(palavra))
-                achadas.update((v, 1) for v in self.vocabulario if rx.fullmatch(v))
+                # em livro grande, só as palavras que começam com uma letra possível
+                letras = iniciais(palavra) if len(self.vocabulario) > 256 else self.por_inicial
+                achadas.update((v, 1) for x in letras for v in self.por_inicial.get(x, ()) if rx.fullmatch(v))
             if not prenome and len(palavra) > 3:
                 for v in self.abreviadas:
                     if abrevia(v, palavra):
@@ -998,6 +1013,61 @@ def cmd_quem(args):
         print("Ninguém parecido na lista. É padrinho, vizinho ou testemunha? Anote como ligado: pode ser parente por casamento.")
 
 
+def repetidas(lista):
+    """[(uma, outra, [o que combina])] das linhas que podem ser a mesma pessoa com outra grafia. Lista vazia: nada contra, e nada a favor."""
+    import comparar  # noqa: PLC0415  só aqui: ele já importa este arquivo
+
+    @functools.lru_cache(maxsize=None)
+    def bate(x, y):
+        return comparar.bate(x, y)
+
+    def chaves_de(*escritos):
+        return tuple(comparar.chave(n) for n in escritos if palavras(n))
+
+    gente, por_sobrenome, r = [], {}, []
+    for x in lista:
+        if x["tipo"] == "não é" or pode_estar_viva(x["nasceu"], x["morreu"]):
+            continue
+        chaves = chaves_de(x["nome"], *partes(x["outras_formas"]))
+        anos = [ano_de(re.sub(r"^c(?=[0-9])", "", x[c])) for c in ("nasceu", "morreu")]  # c1882 é "por volta de 1882"
+        for s in {s for _, sobrenomes in chaves for s in sobrenomes}:
+            por_sobrenome.setdefault(s, []).append(len(gente))
+        gente.append((x, chaves, anos, [chaves_de(*partes(x[c])) for c in ("pais", "conjuge")]))
+
+    for i, j in sorted({(i, j) for ids in por_sobrenome.values() for n, i in enumerate(ids) for j in ids[n + 1:]}):
+        (a, ca, anos_a, par_a), (b, cb, anos_b, par_b) = gente[i], gente[j]
+        if any(x and y and abs(x - y) > 5 for x, y in zip(anos_a, anos_b)) or bate(ca, cb) < 3 or a["sexo"] and b["sexo"] and a["sexo"] != b["sexo"] or "posição" in a["onde"] and "posição" in b["onde"]:
+            continue
+        combina, separa = [t for t, x, y in zip(("nascimento", "morte"), anos_a, anos_b) if x and y], False
+        for titulo, pa, pb in zip(("pais", "cônjuge"), par_a, par_b):
+            if pa and pb:
+                batem = bate(pa, pb) > 1
+                combina += [titulo] if batem else []
+                separa = separa or not batem and titulo == "pais"  # cônjuge diferente pode ser segundo casamento
+        if not separa and (combina or not all(s in COMUNS for s in palavras(a["nome"])[1:])):
+            r.append((a, b, combina))
+    return sorted(r, key=lambda x: -len(x[2]))
+
+
+def cmd_repetidos(args):
+    achados = repetidas(abrir_lista(args))
+    if not achados:
+        print("Nenhuma linha parece repetida.")
+        return
+
+    def diz(x):
+        datas = [f"nasceu {x['nasceu']}" if x["nasceu"] else "", f"morreu {x['morreu']}" if x["morreu"] else "", f"pais: {' e '.join(partes(x['pais']))}" if x["pais"] else ""]
+        return x["nome"] + (f" ({'; '.join(d for d in datas if d)})" if any(datas) else "")
+
+    print(f"PODEM SER A MESMA PESSOA: {len(achados)}")
+    for a, b, combina in achados[:args.max]:
+        print(f"  {diz(a)}\n  {diz(b)}\n      {'combina: ' + ', '.join(combina) if combina else 'só o nome combina. Falta data ou parente para dizer'}")
+    if len(achados) > args.max:
+        print(f"  e mais {len(achados) - args.max}. Para ver: --max {len(achados)}")
+    print("\nNome igual não prova: avô e neto, e dois primos, costumam ter o mesmo. Abra os papéis dos dois.")
+    print("É a mesma? Junte à mão em uma linha só, e ponha a outra grafia em outras_formas. É outra? Anote os pais nas duas, e elas saem daqui.")
+
+
 def abreviacoes(prenome):
     return [x for x in PRENOMES[GRUPO[prenome]] if x != prenome] if prenome in GRUPO else []
 
@@ -1071,6 +1141,10 @@ def main():
     s.add_argument("nome")
     s.add_argument("--ano", type=int)
     s.set_defaults(func=cmd_quem)
+
+    s = sub.add_parser("repetidos", parents=[comum], help="linhas que podem ser a mesma pessoa com outra grafia")
+    s.add_argument("--max", type=int, default=20, help="quantos pares mostrar (20)")
+    s.set_defaults(func=cmd_repetidos)
 
     s = sub.add_parser("formas", parents=[comum], help="como procurar cada pessoa")
     s.add_argument("nome", nargs="*", help="vazio = toda a família")

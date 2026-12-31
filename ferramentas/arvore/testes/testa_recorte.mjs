@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const fonte = fs.readFileSync(new URL('../js/1-base.js', import.meta.url), 'utf8');
-const { recorta, doIrmao } = new Function(fonte.slice(fonte.indexOf('function recorta'), fonte.indexOf('const D = RECORTE')) + '; return { recorta, doIrmao };')();
+const { recorta, doIrmao, endereco } = new Function(fonte.slice(fonte.indexOf('function recorta'), fonte.indexOf('const D = RECORTE')) + '; return { recorta, doIrmao, endereco };')();
 
 /* Família inventada. Rita (1) é filha de Bento Jatobá (2) e Joana Imbuia (3). */
 const dados = () => ({
@@ -56,7 +56,9 @@ test('os filhos: os dela, com quem teve cada um', () => {
   assert.deepEqual(f.map(x => [x.nome, x.par]), [['Rita Imbuia Jatobá', 'Bento Jatobá'], ['Caio Imbuia Jatobá', 'Bento Jatobá'], ['Davi Imbuia Cedro', 'Hugo Cedro']]);
   const p = recorta(dados(), 2).pessoas[0];
   assert.deepEqual(p.filhos.map(x => [x.nome, x.par]), [['Rita Imbuia Jatobá', 'Joana Imbuia'], ['Caio Imbuia Jatobá', 'Joana Imbuia'], ['Lia Peroba Jatobá', 'Dora Peroba']]);
-  assert.equal(p.pares, undefined);
+  // o outro pai ou a outra mãe entra como par, depois dos que já estavam, e cada filho aponta para o seu
+  assert.deepEqual(p.pares.map(x => x.nome), ['Dora Peroba', 'Joana Imbuia']);
+  assert.deepEqual(p.filhos.map(x => x.par_id), ['1:p1', '1:p1', undefined]);
 });
 
 test('papéis: só os do lado, com as posições novas, mais os que as histórias citam', () => {
@@ -115,4 +117,108 @@ test('família de um meio-irmão: os irmãos dele, e nada do lado que não é de
 test('família de um meio-irmão: o pai dele não aparece duas vezes, e o outro casamento da mãe vira par', () => {
   const r = doIrmao(dados(), 2);
   assert.deepEqual(r.pessoas.find(p => p.pos === 3).pares.map(x => x.nome), ['Bento Jatobá']);
+});
+
+/* Quem não é antepassado tem endereço ("4:0" é o primeiro irmão da posição 4), e ele muda junto com a posição */
+const comParentes = () => {
+  const d = dados(), p = n => d.pessoas.find(x => x.pos === n);
+  Object.assign(p(1), { pares: [{ nome: 'Ivo Umburana', sexo: 'M' }], filhos: [{ nome: 'Nina Umburana', sexo: 'F', par_id: '1:p0' }] });
+  p(2).casamento = { ano: 1970, texto: 'Casa com Joana Imbuia.' }; p(2).pares[0].casamento = { ano: 1990, texto: 'Casa com Dora Peroba.' }; p(3).pares[0].casamento = { ano: 1985, texto: 'Casa com Hugo Cedro.' };
+  p(1).irmaos[1].par_id = '2:p0'; p(1).irmaos[2].par_id = '3:p0';
+  p(6).irmaos = [{ nome: 'Rosa Imbuia', sexo: 'F', pares: [{ nome: 'Lauro Buriti', sexo: 'M' }], filhos: [{ nome: 'Célia Buriti', sexo: 'F', par_id: '6:0/p0' }] }];
+  p(4).irmaos = [{ nome: 'Otília Jatobá', sexo: 'F' }];
+  d.parentes = [
+    { id: 's:neta', nome: 'Neta', filho_de: ['1:f0'] }, { id: 's:genro', nome: 'Genro', casou_com: [{ com: '1:f0', ano: 2001 }] }, { id: 's:sogra', nome: 'Sogra', filho_de: [] }, { id: '1:p0+', nome: 'Ivo Umburana', mesmo_que: '1:p0', filho_de: ['s:sogra'] },
+    { id: 's:prima', nome: 'Prima', filho_de: ['6:0', '6:0/p0'] }, { id: 's:da-prima', nome: 'Da prima', filho_de: ['s:prima'] }, { id: '6:e2', nome: 'Tio-avô', irmao_de: 'p6' },
+    { id: 's:do-pai', nome: 'Do pai', filho_de: ['4:0'] }, { id: 's:filha-do-pai', nome: 'Filha do do pai', filho_de: ['s:do-pai'] }, { id: 's:cunhado', nome: 'Irmão do pai', irmao_de: 'p2' }, { id: 's:caçula', nome: 'Caçula', filho_de: ['p2', 'p3'] }, { id: 's:de-hugo', nome: 'De Hugo', filho_de: ['p3', '3:p0'] }];
+  return d;
+};
+const porId = r => Object.fromEntries(r.parentes.map(x => [x.id, x]));
+
+test('parentes de lado: os endereços mudam junto, e quem só se liga ao outro lado sai', () => {
+  const r = recorta(comParentes(), 3), p = porId(r);
+  assert.deepEqual(Object.keys(p), ['s:neta', 's:genro', 's:sogra', '1:f0/p0+', 's:prima', 's:da-prima', '2:e2', 's:caçula', 's:de-hugo']);
+  assert.deepEqual(p['s:neta'].filho_de, ['1:f0/0']); assert.deepEqual(p['s:genro'].casou_com, [{ com: '1:f0/0', ano: 2001 }]);
+  assert.equal(p['1:f0/p0+'].mesmo_que, '1:f0/p0'); assert.deepEqual(p['s:prima'].filho_de, ['2:0', '2:0/p0']); assert.equal(p['2:e2'].irmao_de, 'p2');
+  assert.deepEqual(p['s:caçula'].filho_de, ['1:p1', 'p1']); assert.deepEqual(p['s:de-hugo'].filho_de, ['p1', '1:p0']);
+  const raiz = r.pessoas[0]; assert.deepEqual(raiz.pares.map(x => [x.nome, x.casamento.ano]), [['Hugo Cedro', 1985], ['Bento Jatobá', 1970]]);
+  assert.deepEqual(raiz.filhos.map(x => [x.nome, x.par_id]), [['Rita Imbuia Jatobá', '1:p1'], ['Caio Imbuia Jatobá', '1:p1'], ['Davi Imbuia Cedro', '1:p0']]);
+  assert.deepEqual(raiz.filhos[0].filhos, [{ nome: 'Nina Umburana', sexo: 'F', par_id: '1:f0/p0' }]);
+  assert.equal(r.pessoas.find(x => x.pos === 2).irmaos[0].filhos[0].par_id, '2:0/p0');
+});
+
+test('família de um meio-irmão: os endereços e os dois casamentos do pai ou da mãe em comum', () => {
+  const r = doIrmao(comParentes(), 2), p = porId(r), mae = r.pessoas.find(x => x.pos === 3);
+  assert.equal(mae.casamento.ano, 1985); assert.deepEqual(mae.pares.map(x => [x.nome, x.casamento.ano]), [['Bento Jatobá', 1970]]);
+  assert.deepEqual(r.pessoas[0].irmaos.map(x => x.par_id), ['3:p0', '3:p0']); assert.equal(r.pessoas[0].irmaos[0].filhos[0].par_id, '1:0/p0');
+  assert.deepEqual(p['s:neta'].filho_de, ['1:0/0']); assert.deepEqual(p['s:prima'].filho_de, ['6:0', '6:0/p0']); assert.deepEqual(p['s:de-hugo'].filho_de, ['p3', 'p2']); assert.deepEqual(p['s:caçula'].filho_de, ['3:p0', 'p3']);
+  for (const k of ['s:do-pai', 's:filha-do-pai', 's:cunhado']) assert.equal(p[k], undefined, k);
+});
+
+test('ninguém aponta para um endereço que não existe', () => {
+  for (const r of [recorta(comParentes(), 2), recorta(comParentes(), 3), doIrmao(comParentes(), 2)]) {
+    const tem = new Set(), dentro = (id, i) => /^p\d+$/.test(id) ? `${id.slice(1)}:${i}` : `${id}/${i}`, refs = [];
+    const anda = (id, x) => { tem.add(id); if (x.par_id) refs.push(x.par_id); const pos = /^p\d+$/.test(id); for (const [k, t] of [['pares', 'p'], ['filhos', pos ? 'f' : ''], ['irmaos', pos ? '' : 'i']]) (x[k] || []).forEach((y, i) => anda(dentro(id, t + i), y)); };
+    for (const x of r.pessoas) anda('p' + x.pos, x); for (const x of r.parentes) { anda(x.id, x); refs.push(...(x.filho_de || []), ...(x.casou_com || []).map(u => u.com), ...[x.irmao_de, x.mesmo_que].filter(Boolean)); }
+    assert.ok(refs.length > 5); for (const q of refs) assert.ok(tem.has(q), `${r.familia.titulo}: ${q}`);
+  }
+});
+
+test('a mesma pessoa nos dois lados: se a ficha principal ficou de fora, ela vem para este lado com quem está acima', () => {
+  const d = dados(), p = n => d.pessoas.find(x => x.pos === n);
+  d.pessoas.push({ pos: 8, nome: 'Tomé Curió', sexo: 'M', passo: { filho_pos: 4, por_que: 'de Zeca' } }, { pos: 16, nome: 'Avô de Tomé', sexo: 'M', passo: { filho_pos: 8 } }); d.familia.fora = [13, 17]; Object.assign(p(28), { mesmo_que: 8, passo: { filho_pos: 14, por_que: 'de Sebastião' } });
+  d.documentos.push({ slug: 'batismo-tome', papeis: [{ pos: 8, papel: 'batizado' }] });
+  const r = recorta(d, 3), t = r.pessoas.find(x => x.pos === 12);
+  assert.equal(t.mesmo_que, undefined); assert.deepEqual(t.passo, { filho_pos: 6, por_que: 'de Sebastião' }); assert.equal(nomes(r)[24], 'Avô de Tomé'); assert.deepEqual(r.familia.fora, [5, 25]);
+  assert.deepEqual(r.documentos.find(x => x.slug === 'batismo-tome').papeis, [{ pos: 12, papel: 'batizado' }]);
+  assert.equal(new Set(r.pessoas.map(x => x.pos)).size, r.pessoas.length);
+  assert.equal(recorta(d, 2).pessoas.find(x => x.pos === 4).nome, 'Tomé Curió'); // do outro lado nada muda
+});
+
+test('o papel de alguém vivo que saiu da lista continua marcado, para a foto sumir com os vivos escondidos', () => {
+  const d = dados(); d.documentos.push({ slug: 'certidao-rita', papeis: [{ pos: 1, papel: 'registrada' }, { pos: 3, papel: 'mãe' }] });
+  const r = recorta(d, 3).documentos; assert.equal(r.find(x => x.slug === 'certidao-rita').cita_vivo, true); assert.equal(r.find(x => x.slug === 'batismo-serafina').cita_vivo, undefined);
+});
+
+/* Quem foi escrito em `irmaos` como primo não vira filho do pai nem irmão do meio-irmão: continua primo, junto da ficha de quem era a posição 1. */
+test('o primo que está em irmaos continua primo de quem era a posição 1', () => {
+  const d = dados(), um = d.pessoas[0], i = um.irmaos.length, primo = o => ({ nome: 'Nilo Umbu', sexo: 'M', rel: 'primo', ...o });
+  um.irmaos.splice(1, 0, primo({ filhos: [{ nome: 'Ivo Umbu', sexo: 'M' }] }), primo({ nome: 'Dita Umbu', sexo: 'F', rel: 'parente a confirmar', lado: 'mae' })); um.irmaos.push({ nome: 'Zita Imbuia Jatobá', sexo: 'F', rel: 'caçula' });
+  d.parentes = [{ id: 's:eva', nome: 'Eva Umbu', filho_de: ['1:1/0'] }];
+  const pai = recorta(d, 2), mae = recorta(d, 3), f = r => r.pessoas[0].filhos.map(x => x.nome), eu = r => r.pessoas[0].filhos[0];
+  assert.deepEqual(f(pai), ['Rita Imbuia Jatobá', 'Caio Imbuia Jatobá', 'Lia Peroba Jatobá', 'Zita Imbuia Jatobá']); assert.deepEqual(f(mae), ['Rita Imbuia Jatobá', 'Caio Imbuia Jatobá', 'Davi Imbuia Cedro', 'Zita Imbuia Jatobá']);
+  assert.deepEqual(eu(pai).irmaos.map(x => [x.nome, x.rel, x.par]), [['Nilo Umbu', 'primo', undefined]]); assert.deepEqual(eu(mae).irmaos.map(x => [x.nome, x.lado]), [['Nilo Umbu', undefined], ['Dita Umbu', undefined]]);
+  assert.deepEqual(pai.parentes[0].filho_de, ['1:f0/i0/0']); assert.deepEqual(mae.parentes[0].filho_de, ['1:f0/i0/0']);
+  const r = doIrmao(d, i + 1), z = r.pessoas.find(x => x.pos === 1); // Davi, o meio-irmão por parte de mãe
+  assert.equal(z.nome, 'Davi Imbuia Cedro'); assert.deepEqual(z.irmaos.map(x => x.nome), ['Rita Imbuia Jatobá', 'Caio Imbuia Jatobá', 'Zita Imbuia Jatobá']);
+  assert.deepEqual(z.irmaos[0].irmaos.map(x => x.nome), ['Nilo Umbu', 'Dita Umbu']); assert.deepEqual(r.parentes[0].filho_de, ['1:0/i0/0']);
+  assert.equal(recorta(dados(), 2).pessoas[0].filhos[0].irmaos, undefined); // sem primo, nada muda
+});
+
+test('o papel de onde sai um retrato fica no lado em que a pessoa está, e o retrato do meio-irmão vai junto', () => {
+  const d = dados(), um = d.pessoas[0], r1 = { foto: 'retrato-1' }, r2 = { docs: ['casal'], corte: [.1, .1, .4] };
+  d.pessoas.find(x => x.pos === 4).retrato = r2; Object.assign(um.irmaos[2], { vivo: false, anos: '1950 a 1990', retrato: r1 }); d.documentos.push({ slug: 'casal', papeis: [] });
+  const tem = r => r.documentos.some(x => x.slug === 'casal'); assert.ok(tem(recorta(d, 2))); assert.ok(!tem(recorta(d, 3))); // é o retrato do pai do pai
+  const z = doIrmao(d, 2).pessoas.find(x => x.pos === 1); assert.deepEqual([z.nome, z.retrato], ['Davi Imbuia Cedro', r1]);
+});
+test('o retrato só aparece quando a foto pode aparecer, e nunca o de quem está vivo', () => {
+  const js = fs.readFileSync(new URL('../js/5a-retratos.js', import.meta.url), 'utf8'), pode = new Set(['casal', 'festa']), fichas = { morto: { retrato: { docs: ['casal'], corte: [0, 0, .5] } }, dois: { retrato: { docs: ['casal', 'festa'] } }, so: { retrato: { foto: 'retrato-1', por: 'A avó disse.' } }, viva: { retrato: { foto: 'retrato-1' } }, nada: {}, some: { retrato: { docs: ['outro'] } } };
+  const retratoDe = new Function('noDe', 'fichaDe', 'DOCS', 'D', 'foto', js + '; return retratoDe;')(id => ({ id, vivo: id === 'viva' }), id => fichas[id], new Map([['casal', { slug: 'casal' }], ['festa', { slug: 'festa' }]]), { fotos: { 'retrato-1': 'data:so' } }, d => d && pode.has(d.slug) ? 'data:' + d.slug : null);
+  const ve = () => Object.keys(fichas).filter(id => retratoDe(id)); assert.deepEqual(ve(), ['morto', 'dois', 'so']); assert.deepEqual([retratoDe('morto').src, retratoDe('morto').doc.slug, retratoDe('so').src, retratoDe('so').por], ['data:casal', 'casal', 'data:so', 'A avó disse.']);
+  pode.delete('festa'); assert.deepEqual(ve(), ['morto', 'so']); pode.delete('casal'); assert.deepEqual(ve(), ['so']); // com os vivos escondidos, a foto que cita um deles sai, e o retrato sai junto
+});
+
+/* Em JavaScript, >> e << contam com sinal e só vão até 2^31. Na 32ª geração a posição passa disso. */
+test('na 32ª geração, o lado, o ramo e o caminho continuam certos', () => {
+  const linha = nome => fonte.split('\n').find(l => l.startsWith(`const ${nome} = `));
+  const { lado, ramo, caminho } = new Function(['ger', 'ramo', 'lado', 'caminho'].map(linha).join('\n') + '; return { lado, ramo, caminho };')();
+  const doPai = 2 ** 31, daMae = 2 ** 32 - 1;
+  assert.equal(lado(doPai), 'pelo lado do pai'); assert.equal(lado(daMae), 'pelo lado da mãe');
+  assert.equal(ramo(doPai), 4); assert.equal(ramo(daMae), 7);
+  assert.equal(caminho(doPai).length, 31); assert.equal(caminho(doPai).at(-1), 2);
+});
+test('o recorte leva quem está na 32ª geração para o lugar certo', () => {
+  const d = dados(); d.pessoas.push({ pos: 2 ** 31, nome: 'Tomás Jatobá', sexo: 'M', passo: { filho_pos: 2 ** 30 } }, { pos: 2 ** 32 - 1, nome: 'Zita Angico', sexo: 'F', passo: { filho_pos: 2 ** 31 - 1 } });
+  assert.equal(recorta(d, 2).pessoas.find(p => p.nome === 'Tomás Jatobá')?.pos, 2 ** 30);
+  assert.equal(recorta(d, 3).pessoas.find(p => p.nome === 'Zita Angico')?.pos, 2 ** 31 - 1);
 });

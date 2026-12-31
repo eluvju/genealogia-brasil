@@ -7,12 +7,14 @@ partida no fim da linha e mostra a página do PDF e o trecho.
 Uso:
   python3 buscar_texto.py livro.txt Jatobá "Bento Curió"
   python3 buscar_texto.py livros/*.txt --lista sobrenomes.txt --grafias
+  python3 buscar_texto.py minha-familia/livros/ Jatobá       todos os .txt da pasta e das de dentro
   python3 buscar_texto.py livro.txt --regex 'curi[oó].{0,40}jatob'
 
 O texto vem de pdf_texto.py, que separa as páginas. Achou? Abra a imagem da
 página antes de usar: a leitura automática troca letra e data.
 """
 import argparse
+import glob
 import re
 import sys
 import unicodedata
@@ -20,6 +22,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grafias import expressao  # noqa: E402
+
+
+EXTENSOES = (".txt", ".md", ".tsv", ".csv")
 
 
 def ler_texto(caminho):
@@ -40,7 +45,8 @@ def limpar(texto):
     texto = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", texto)  # palavra partida
     # letras separadas por um espaço só; dois espaços continuam separando palavras
     texto = re.sub(r"(?<!\w)(?:\w ){3,}\w(?!\w)", lambda m: m.group().replace(" ", ""), texto)
-    texto = "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
+    if not texto.isascii():
+        texto = "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
     return re.sub(r"\s+", " ", texto).lower()
 
 
@@ -78,27 +84,42 @@ def procurar(texto, padroes, antes=80, depois=130):
     return achados
 
 
+def da_pasta(pedido):
+    """Os textos de uma pasta ("livros/") ou de um padrão ("livros/*.txt"), que o Windows entrega sem abrir. None se não é nenhum dos dois."""
+    tem_barra = "/" in pedido or "\\" in pedido or pedido in (".", "..")
+    if tem_barra and Path(pedido).is_dir():
+        return sorted(str(p) for p in Path(pedido).rglob("*") if p.suffix.lower() == ".txt" and p.is_file())
+    if re.search(r"[*?]", pedido) and pedido.lower().endswith(EXTENSOES) and not Path(pedido).is_file():
+        return sorted(p for p in glob.glob(pedido, recursive=True) if Path(p).is_file())
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("arquivos_e_nomes", nargs="+", help="arquivos .txt e nomes a procurar")
+    ap.add_argument("arquivos_e_nomes", nargs="+", help="arquivos .txt, ou uma pasta com barra no fim, e nomes a procurar")
     ap.add_argument("--lista", help="arquivo com um nome por linha")
     ap.add_argument("--grafias", action="store_true", help="aceita as grafias antigas de cada nome")
     ap.add_argument("--regex", action="append", default=[], help="expressão regular, sem acento")
     ap.add_argument("--max", type=int, default=8, help="trechos por nome e arquivo (padrão: 8)")
     args = ap.parse_args()
 
-    extensoes = (".txt", ".md", ".tsv", ".csv")
     arquivos, nomes = [], []
     for a in args.arquivos_e_nomes:
-        if a.lower().endswith(extensoes):
+        varios = da_pasta(a)
+        if varios is not None:
+            if not varios:
+                ap.error(f"não há texto em {a}. PDF e foto precisam virar texto antes: veja pdf_texto.py")
+            arquivos += varios
+        elif a.lower().endswith(EXTENSOES):
             if not Path(a).is_file():
                 ap.error(f"não achei o arquivo: {a}")
             arquivos.append(a)
         else:
             nomes.append(a)
     if args.lista:
-        arquivos = [a for a in arquivos if a != args.lista]
+        arquivos = [a for a in arquivos if Path(a).resolve() != Path(args.lista).resolve()]
         nomes += [x.strip() for x in ler_texto(args.lista).split("\n") if x.strip() and not x.startswith("#")]
+    arquivos = list({Path(a).resolve(): a for a in reversed(arquivos)}.values())[::-1]  # o mesmo livro, pedido de dois jeitos, conta uma vez
     if not arquivos or not (nomes or args.regex):
         ap.error("diga ao menos um arquivo de texto (.txt, .md, .tsv ou .csv) e um nome")
 

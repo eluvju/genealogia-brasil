@@ -52,6 +52,29 @@ Mais coisas vistas nos testes:
 
 **Quando engana:** a pessoa parece não existir quando só faltou escrever o nome desde o início. E o zero de uma cidade pequena parece prova de que não houve óbito, e não é. Dica de [araujogbs](https://github.com/araujogbs), no [PR 245](https://github.com/jotage0410/genealogia-brasil/pull/245).
 
+### Base de Dados de Pessoas Falecidas: o óbito recente, com cartório, livro e folha
+Serve para achar o dia da morte de quem morreu há pouco tempo e pedir a segunda via sem saber o cartório. Serve também para achar os irmãos pelo nome da mãe. É uma [coleção do FamilySearch](https://www.familysearch.org/pt/search/collection/5000754), grátis, com conta. O título diz 1800 a 2026, mas o que achei é de 1999 em diante.
+
+1. Busque o nome completo do falecido.
+2. Abra a ficha e copie da anotação o cartório, o livro, a folha e o termo.
+3. Busque só o sobrenome da família, com o primeiro nome da mãe. Podem aparecer os irmãos.
+4. Confira a data com outro papel.
+
+**Exemplo inventado:** sobrenome "Jatobá", mãe "Benta". Aparecem três irmãos, cada um com o seu cartório.
+
+**Quando engana:** não tem imagem, o pai quase nunca aparece e o nome da mãe vem com erro. Às vezes falta o dia da morte, ou o sexo vem trocado. Muita gente não está nela. A ficha pode citar gente viva: use só para quem já morreu. Testado em 30/12/2026, com cinco pessoas: uma data bateu com outro papel oficial, e outra ficou dois dias antes.
+
+### Diário de Justiça Eletrônico Nacional: o falecido que foi servidor ou parte em processo
+As publicações dos tribunais do país têm busca pelo nome da parte, no [site do CNJ](https://comunica.pje.jus.br). Ação coletiva de servidores lista os autores pelo nome completo, e o texto costuma dizer o cargo e a época. Também aparecem inventário e habilitação de herdeiros.
+
+1. Busque o nome completo do falecido. O site também responde por endereço: `https://comunicaapi.pje.jus.br/api/v1/comunicacao?nomeParte=NOME&itensPorPagina=50&pagina=1`.
+2. Anote o número do processo e leia o texto da decisão.
+3. A mesma decisão se repete? Filtre pela data ou pelo processo.
+
+**Exemplo inventado:** Bento Jatobá, que foi técnico de um ministério, aparece como autor numa ação dos anos 1990. A decisão diz o cargo dos autores.
+
+**Quando engana:** há homônimo, e o diário não diz se a pessoa morreu. A lista traz muita gente viva: não anote os outros nomes. Na busca que fiz, a publicação mais antiga era de 2025, mas de processos bem mais velhos. Testado em 30/12/2026 pelo segundo endereço, sem login. A página, não testei.
+
 ## Arquivos e bibliotecas
 
 | Fonte | Para quê | Situação |
@@ -295,8 +318,24 @@ Vale ler mesmo, porque a máquina erra bastante. Peguei uma página de cada volu
 
 Testado em 29/12/2026. Dica de [t1zzo](https://github.com/t1zzo), no [PR 450](https://github.com/jotage0410/genealogia-brasil/pull/450).
 
+## Conferir uma parcela rural no SIGEF e no SNCR
+Serve para ligar a fazenda de uma escritura antiga ao imóvel de hoje, e saber em que cartório e matrícula começar a voltar no tempo. É cadastro de agora: o dono atual está vivo, então não anote o nome dele nem pesquise a pessoa.
+
+O [manual do SIGEF](https://sigef.incra.gov.br/documentos/manual/) descreve o código do imóvel que liga uma parcela certificada ao cadastro do SNCR. Confira município, cartório e matrícula na [camada do SIGEF](https://geoportal.incra.gov.br/datasets/geonode%3Asigef_geo/metadata_detail). Compare os 13 algarismos de `codigo_imovel` com o campo Código do imóvel da [tabela municipal do SNCR](https://sncr.serpro.gov.br/sncr-web/consultaPublica.jsf), preservando zeros iniciais. Volte ao SIGEF e confira quantas parcelas usam a mesma chave. Mantenha dados pessoais e identificadores em privado.
+
+Uma parcela fictícia de 4 hectares pode ter o mesmo código de um cadastro de 20 hectares. Uma parcela pode ser só parte do imóvel cadastrado. Para investigar a propriedade no passado, consulte o registro anterior no cartório.
+
+**Consulta de 30/12/2026.** Conferi nos dois sentidos uma chave comum a áreas diferentes. A consulta foi gratuita e o SNCR pediu um código de verificação, que é a pessoa quem digita, e não o Claude.
+
 ## Sites pagos
 MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Olhe o catálogo do Brasil antes de pagar: boa parte é cópia do índice de outro site. Trate como pista.
+
+**Óbito no Ancestry: quem morreu pode ser o "Child".** O Ancestry tem coleções do Brasil copiadas do índice do FamilySearch, como "Rio de Janeiro, Brazil, Civil Registration, 1870-2012". Num óbito dela, a mãe do morto veio como pessoa principal, o pai como *Spouse* e o morto como *Child*. Quem lê só o índice acha que foi a mãe quem morreu.
+1. Abra a imagem, no botão com o nome da coleção, e leia quem morreu.
+2. Procure o mesmo registro no FamilySearch, que é grátis. No teste, lá o morto era o principal.
+3. A imagem não bate? Ande uma ou duas para cada lado: o filme é o mesmo, mas a conta pode mudar.
+
+Exemplo inventado: o Ancestry mostra "Rita Curió, Spouse: Bento Jatobá, Child: João Jatobá", sem data de morte. A imagem é o óbito de João, de 1940. Rita não morreu em 1940. *Engana* achar que é sempre assim: foi testado um registro só, dos anos 1940, em 30/12/2026, e não se sabe se vale para a coleção toda. Dica de [rafaelperoco](https://github.com/rafaelperoco), na issue [787](https://github.com/jotage0410/genealogia-brasil/issues/787).
 
 **Geni e MyHeritage: quem abre é a pessoa, não o Claude.** Os [termos do Geni](https://www.geni.com/company/terms_of_use) proíbem agente de IA de acessar o site e proíbem dar a ele acesso à conta (seção de restrições a IA, letras B e C). Os do [MyHeritage](https://www.myheritage.com/terms-and-conditions) limitam a licença a uso pessoal, não comercial e humano (5.1). Para não pôr a conta em risco:
 1. Se o Claude achar um link desses, passe o endereço para a pessoa e diga o que olhar.

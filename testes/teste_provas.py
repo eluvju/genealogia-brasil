@@ -289,6 +289,13 @@ class GenteViva(Base):
                         papel("Nascimento de Davi Curió", "nascimento", {"o registrado": "Davi Curió", **avos}, ano=1915)])
         self.assertEqual({x["titulo"] for x in p.passo(8)["papeis"]}, {"Nascimento de Noel (1920)", "Batismo de uma pessoa viva (1960)", "Bodas de uma pessoa viva (1980)", "Nascimento de uma pessoa viva (1925)", "Nascimento de Davi Curió (1915)"})
 
+    def test_parente_vivo_de_outro_arquivo(self):
+        for arquivo, nome in (("parentes", "Ivo Peroba"), ("anotados-tia", "Lia Mangaba")):
+            (self.pasta / f"{arquivo}.json").write_text(json.dumps({"parentes": [{"nome": nome, "vivo": True, "filho_de": ["p4", "?"]}]}), "utf-8")
+        p = self.grava([{**x, "irmaos": [{"nome": "Noel Jatobá", "anos": "1880 a 1950", "lado": "pai", "outro_lado": [{"pos": 3, "nome": "Rute Cedro", "vivo": True}]}]} if x["pos"] == 4 else x for x in FAMILIA])
+        self.assertNotRegex(p.esconde.texto("Quem contou foram Ivo Peroba, Lia Mangaba e Rute Cedro."), "Ivo|Lia|Rute")
+        self.assertIn("Noel Jatobá", p.esconde.texto("Quem contou foi Noel Jatobá."))
+
     def test_neto_vivo_com_o_nome_do_avo(self):
         p = self.grava([*FAMILIA[:1], gente(2, "Bento Jatobá", "1950", vivo=True), *FAMILIA[2:]], [papel("Batismo de Bento Jatobá", "batismo", {"o batizado": 4, "pai": 8})])
         self.assertEqual(p.passo(8)["papeis"][0]["titulo"], "Batismo de Bento Jatobá (1880)")
@@ -308,7 +315,7 @@ class NoExemplo(unittest.TestCase):
         r = json.loads(self.roda("--json"))
         s = {x["nome"]: x["situacao"] for x in r["passos"]}
         self.assertEqual({k for k, v in s.items() if v == "sobe"}, {"Evaristo Sabiá", "Olívia Imbuia"})
-        self.assertEqual({k for k, v in s.items() if v == "confere"}, {"Lucas Aroeira", "Ofélia Araucária"})
+        self.assertEqual({k for k, v in s.items() if v == "confere"}, {"Lucas Aroeira", "Ofélia Araucária", "Gema Ginestra"})
         self.assertEqual({k for k, v in s.items() if v == "um"}, {"Joaquim Jequitibá", "Benedita Jatobá", "Gaspar Jatobá", "Inácio Jequitibá"})
         self.assertEqual((r["fora_da_arvore"], [x for x in r["passos"] if x["discorda"]]), ([], []))
         self.roda()

@@ -8,6 +8,11 @@ buscar_texto.py. Use --duas para combinar duas trocas no mesmo nome.
 Uso:
     python3 grafias.py Menezes
     python3 grafias.py Moraes --duas
+    python3 grafias.py Menezes --ou --com Bento      uma linha só, pronta para colar
+
+Com --ou sai "Bento Menezes" OR "Bento Meneses" OR ..., para buscador que aceita
+aspas e OR. Vão as 8 mais comuns: linha comprida demais, muito site corta ou
+recusa. Mude com --max.
 """
 
 from __future__ import annotations
@@ -205,6 +210,21 @@ def expressao(nome: str) -> str:
     )
 
 
+def linha_ou(nome: str, com: str = "", duas: bool = False, quantas: int = 8) -> str:
+    """Junta o nome e as grafias mais comuns em uma busca só, com aspas e OR.
+
+    Args:
+        nome: Nome ou sobrenome a pesquisar, que abre a linha como foi escrito.
+        com: Prenome que vai antes, dentro das aspas.
+        duas: Inclui combinações de duas trocas.
+        quantas: Quantas formas pôr na linha, contando o próprio nome.
+    """
+    formas = [nome, *(x.capitalize() for x in variantes(nome, duas))]
+    return " OR ".join(
+        f'"{" ".join(f"{com} {x}".split())}"' for x in formas[: max(quantas, 1)]
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("nome", nargs="+", help="um ou mais nomes ou sobrenomes")
@@ -214,10 +234,27 @@ def main() -> None:
     ap.add_argument(
         "--max",
         type=int,
-        default=40,
-        help="quantas grafias mostrar (padrão: 40)",
+        help="quantas grafias mostrar (padrão: 40, ou 8 com --ou)",
+    )
+    ap.add_argument(
+        "--ou",
+        action="store_true",
+        help='só a linha pronta: "Menezes" OR "Meneses" OR ...',
+    )
+    ap.add_argument(
+        "--com",
+        default="",
+        metavar="PRENOME",
+        help="com --ou, o prenome que vai antes, dentro das aspas",
     )
     args = ap.parse_args()
+    if args.com and not args.ou:
+        ap.error("--com só vale junto com --ou")
+    if args.ou:
+        for nome in args.nome:
+            print(linha_ou(nome, args.com, args.duas, args.max or 8))
+        return
+    args.max = 40 if args.max is None else args.max
     for nome in args.nome:
         v = variantes(nome, args.duas)
         print(f"\n{nome}")

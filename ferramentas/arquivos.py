@@ -11,12 +11,14 @@ Uso:
       --tipo casamento --de "Bento Jatobá" --de "Rita Curió" --lido imagem \\
       --resumo "Casamento na Vila do Ipê. Diz os pais dos dois."
   python3 arquivos.py achar "Bento Jatobá"
+  python3 arquivos.py achar --lugar "Vila do Ipê" --anos 1880-1900 --tipo batismo      sem o nome, ou junto com ele
 
 O nome fica ANO_tipo_de-quem.jpg. O índice é minha-familia/arquivos.csv e abre
 no Excel. O script nunca apaga e nunca escreve por cima. Arquivo de fora da
 pasta da família é copiado: o original fica onde estava.
 """
 import argparse
+import collections
 import csv
 import datetime
 import hashlib
@@ -100,7 +102,8 @@ def cmd_ver(args):
         return p.relative_to(casa).as_posix()
 
     # O .txt com o mesmo nome é a transcrição, não um papel a mais
-    papeis = [p for p in arquivos if not (p.suffix.lower() in (".txt", ".md") and any(q.stem == p.stem and q != p for q in arquivos if q.parent == p.parent))]
+    com_este_nome = collections.Counter((p.parent, p.stem) for p in arquivos)
+    papeis = [p for p in arquivos if not (p.suffix.lower() in (".txt", ".md") and com_este_nome[p.parent, p.stem] > 1)]
     listas = [
         ("NA ENTRADA, ESPERANDO: leia, dê nome e guarde", [nome(p) for p in entrada + soltos]),
         ("REPETIDOS: o conteúdo é igual. Pergunte antes de apagar", ["  =  ".join(nome(p) for p in g) for g in iguais(arquivos + entrada + soltos)]),
@@ -175,21 +178,52 @@ def cmd_guardar(args):
         print(f"Falta o texto. Transcreva em {novo.with_suffix('.txt').relative_to(casa)}, para a busca de nomes enxergar.")
 
 
+def anos_do_papel(texto):
+    """"1871", "c1870", ou "1880-1885" de um livro inteiro: (primeiro, último). None em "sem-ano"."""
+    anos = [int(a) for a in re.findall(r"(?<![0-9])[0-9]{4}(?![0-9])", texto)]
+    return (min(anos), max(anos)) if anos else None
+
+
+def filtra(linhas, args):
+    """As linhas do lugar, do tipo e dos anos pedidos. Diz também quantas ficaram de fora por não ter ano."""
+    lugar, tipo, sem_ano = limpo(args.lugar).split(), limpo(args.tipo), 0
+    periodo = anos_do_papel(args.anos)
+    if args.anos and not periodo:
+        sys.exit("Escreva os anos com quatro números, como 1880-1900.")
+    r = []
+    for x in linhas:
+        if not set(lugar) <= set(re.findall(r"\w+", limpo(x["lugar"]))) or tipo not in limpo(x["tipo"]):
+            continue
+        dele = anos_do_papel(x["ano"])
+        if periodo and not dele:
+            sem_ano += 1
+        elif not periodo or periodo[0] <= dele[1] and dele[0] <= periodo[1]:
+            r.append(x)
+    return r, sem_ano
+
+
 def cmd_achar(args):
     casa = Path(args.casa)
-    linhas, alvo = ler(casa), palavras(args.nome)
-    if not alvo:
-        sys.exit("Diga um nome.")
+    alvo, filtros = palavras(args.nome), [f for f in (args.tipo, args.lugar, args.anos) if f]
+    if not alvo and (args.nome or not filtros):
+        sys.exit("Diga um nome, ou use --lugar, --anos ou --tipo.")
+    linhas, sem_ano = filtra(ler(casa), args)
+    pedido = ", ".join([*([args.nome] if alvo else []), *filtros])
     achou = 0
     for x in sorted(linhas, key=lambda x: re.sub(r"\D", "", x["ano"]) or "9999"):
-        for nome in partes(x["pessoas"]) + [x["resumo"]]:
+        for nome in partes(x["pessoas"]) + [x["resumo"]] if alvo else [""]:
             p = palavras(nome) if nome != x["resumo"] else [w for w in re.findall(r"\w+", limpo(nome))]
             leitor = Leitor(set(p))
             if all(leitor.formas(w, prenome=i == 0) for i, w in enumerate(alvo)):
                 achou += 1
                 print(f"{x['ano']}  {x['tipo']}: {x['resumo'] or 'sem resumo'}\n      {x['arquivo']}" + (f"  lido: {x['lido']}" if x["lido"] else "") + (f"\n      {x['link']}" if x["link"] else ""))
                 break
-    print(f"\n{achou} papel(is) de {args.nome}." if achou else f"Nenhum papel de {args.nome} no índice. Procure também nos textos: nomes.py texto minha-familia --so \"{args.nome}\"")
+    if achou:
+        print(f"\n{achou} papel(is) de {pedido}." if alvo else f"\n{achou} papel(is): {pedido}.")
+    else:
+        print(f"Nenhum papel de {pedido} no índice." + (f" Procure também nos textos: nomes.py texto minha-familia --so \"{args.nome}\"" if alvo else ""))
+    if sem_ano:
+        print(f"Fora da conta: {sem_ano} sem ano no índice. Rode sem --anos para ver.")
 
 
 def main():
@@ -216,7 +250,10 @@ def main():
     s.set_defaults(func=cmd_guardar)
 
     s = sub.add_parser("achar", parents=[comum], help="os papéis de uma pessoa")
-    s.add_argument("nome")
+    s.add_argument("nome", nargs="?", default="")
+    s.add_argument("--lugar", default="", help="só os papéis deste lugar")
+    s.add_argument("--anos", default="", help="só os deste ano ou período: 1880-1900")
+    s.add_argument("--tipo", default="", help="só os deste tipo: batismo, casamento, óbito...")
     s.set_defaults(func=cmd_achar)
 
     args = ap.parse_args()

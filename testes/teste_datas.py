@@ -82,6 +82,14 @@ class PorExtenso(unittest.TestCase):
             arquivo.write_text("\ufeffAos vinte e tres de 8bro de 1872", "utf-8")
             self.assertEqual(roda("ler", str(arquivo)), '23/10/1872, quarta-feira\n    "vinte e tres de 8bro de 1872"\n')
 
+    def test_arquivo_salvo_no_windows(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "papel.txt"
+            for formato in ("utf-8", "cp1252", "utf-16"):
+                with self.subTest(formato=formato):
+                    arquivo.write_bytes("Aos vinte e três de março de 1880\r\nbaptizei a Bento".encode(formato))
+                    self.assertEqual(roda("ler", str(arquivo)), '23/03/1880, terça-feira\n    "vinte e três de março de 1880"\n')
+
     def test_sem_data(self):
         with self.assertRaisesRegex(SystemExit, "Não achei data"):
             roda("ler", "Bento Jatobá e Rita Curió")
@@ -111,6 +119,17 @@ class PelaDataDoPapel(unittest.TestCase):
                 x = self.segunda(resto)
                 self.assertEqual((x["de"], x["ate"], x["como"]), (dia(de), dia(ate), "nascimento, pela idade"))
 
+    def test_dia_do_mez_nao_e_idade(self):
+        for resto, quer in (("nascido aos cinco dias do corrente mez", "05/05/1880"), ("nascido aos cinco dias do dito mez e anno", "05/05/1880"), ("que nasceo aos dous dias deste mez", "02/05/1880"),
+                            ("nascida aos vinte dias do mez proximo passado", "20/04/1880")):
+            with self.subTest(resto=resto):
+                x = self.segunda(resto)
+                self.assertEqual((x["de"], x["ate"], x["como"]), (dia(quer), dia(quer), "pela data do papel"))
+        for resto in ("com oito dias, do sexo masculino", "nascido ha oito dias"):  # estas são idade
+            with self.subTest(resto=resto):
+                x = self.segunda(resto)
+                self.assertEqual((x["de"], x["ate"], x["como"]), (dia("12/05/1880"), dia("13/05/1880"), "nascimento, pela idade"))
+
     def test_obito_de_hontem(self):
         achadas = datas.ler("Aos 02/03/1880 compareceu Tomé Jatobá e declarou que hontem falleceu Rita Curió, com sessenta annos de idade")
         self.assertEqual([datas.mostra(x) for x in achadas], ["02/03/1880, terça-feira", "01/03/1880, segunda-feira (pela data do papel)", "entre 03/03/1819 e 02/03/1820 (nascimento, pela idade)"])
@@ -120,6 +139,16 @@ class PelaDataDoPapel(unittest.TestCase):
         self.assertEqual(len(datas.ler("Aos vinte de maio de 1880, na villa que hoje se diz cidade, casados ha dez annos, os cinco filhos do dito casal")), 1)
         # o escrivão às vezes escreve "de 1872 annos", e isto é o ano
         self.assertEqual([x["como"] for x in datas.ler("Aos vinte de maio de 1880, e mais o assento de 1872 annos")], [""])
+
+    def test_do_anno_passado(self):
+        for resto, quer in (("nascido a vinte e cinco de abril do anno proximo passado", "25/04/1879"), ("nascido aos dez de março do anno findo", "10/03/1879"), ("nascida a dous de abril do proximo passado anno", "02/04/1879"),
+                            ("nascido a vinte e oito de dezembro do anno passado", "28/12/1879")):
+            with self.subTest(resto=resto):
+                x = self.segunda(resto)
+                self.assertEqual((x["de"], x["como"]), (dia(quer), "o ano é o anterior ao do papel"))
+        self.assertEqual(self.segunda("nascido a dez de abril proximo passado")["de"], dia("10/04/1880"))  # aqui o passado é o mês
+        self.assertEqual(self.segunda("nascido a dez de abril do anno proximo passado", "Aos 20/05/1880 baptizei a Bento, ")["de"], dia("10/04/1879"))
+        self.assertEqual(datas.mostra(datas.ler("a dez de abril do anno proximo passado")[0]), "10 de abril, sem o ano")
 
     def test_papel_que_so_diz_do_dito_anno(self):
         self.assertIn("05/05/1880", roda("ler", "Aos cinco de maio do dito anno baptizei", "--do-papel", "20/05/1880"))
@@ -161,6 +190,30 @@ class PelaIdade(unittest.TestCase):
             with self.subTest(pedido=pedido), self.assertRaisesRegex(SystemExit, "Não entendi"):
                 roda("idade", pedido)
 
+    def test_quanto_tempo_entre_duas_datas(self):
+        for a, b, certo in (("12/05/1880", "03/08/1950", "70 anos, 2 meses e 22 dias"), ("12/05/1880", "11/05/1950", "69 anos, 11 meses e 29 dias"), ("12/05/1880", "12/05/1950", "70 anos"),
+                            ("29/02/1880", "28/02/1881", "1 ano"), ("31/01/1880", "29/02/1880", "1 mês"), ("31/01/1880", "01/03/1880", "1 mês e 1 dia"), ("12/05/1880", "13/05/1880", "1 dia"), ("12/05/1880", "12/05/1880", "o mesmo dia")):
+            self.assertTrue(roda("quanto", a, b).endswith(f": {certo}.\n"), roda("quanto", a, b))
+
+    def test_quanto_com_data_por_extenso_ou_so_o_ano(self):
+        self.assertIn("70 anos, 2 meses e 22 dias", roda("quanto", "doze de maio de mil oitocentos e oitenta", "03/08/1950"))
+        self.assertIn("entre 69 e 70 anos", roda("quanto", "1880", "1950"))
+        self.assertIn("entre 0 e 1 ano.", roda("quanto", "1880", "1881"))
+        self.assertIn(" 70 anos.", roda("quanto", "maio de 1880", "20/08/1950"))
+
+    def test_quanto_recusa_ordem_trocada_e_data_que_nao_existe(self):
+        for a, b in (("03/08/1950", "12/05/1880"), ("30/02/1880", "1950"), ("ontem", "1950")):
+            with self.assertRaises(SystemExit):
+                roda("quanto", a, b)
+
+    def test_intervalo_nao_erra_em_nenhum_dia(self):
+        a = datetime.date(1880, 1, 31)
+        for n in range(1500):
+            b = a + datetime.timedelta(n)
+            anos, meses, dias = datas.intervalo(a, b)
+            self.assertTrue(0 <= meses < 12 and 0 <= dias < 31, (b, anos, meses, dias))
+            self.assertEqual(datas.recua(a, -anos, -meses) + datetime.timedelta(dias), b)
+
 
 class DiaDaSemana(unittest.TestCase):
     def test_o_exemplo_do_guia(self):
@@ -178,6 +231,13 @@ class DiaDaSemana(unittest.TestCase):
             self.assertEqual(datas.ler(certo)[0]["como"], "")
         self.assertEqual(datas.ler("Domingos Jatobá, aos doze de fevereiro de 1789")[0]["como"], "")  # Domingos é nome
         self.assertEqual(datas.ler("a segunda filha, aos doze de fevereiro de 1789")[0]["como"], "")
+
+    def test_dia_da_semana_abreviado(self):
+        for escrito in ("2.ª feira", "2ª feira", "segunda fr.ª", "2.ª fr.ª"):
+            with self.subTest(escrito=escrito):
+                self.assertIn("mas o papel diz segunda-feira", datas.ler(f"{escrito}, doze de fevereiro de 1789")[0]["como"])
+                self.assertIn("1781, 1787, 1798", roda("semana", escrito, "12/02", "--de", "1780", "--ate", "1800"))
+        self.assertEqual(datas.ler("a 2.ª filha, aos doze de fevereiro de 1789")[0]["como"], "")
 
     def test_calendario_antigo(self):
         self.assertEqual(datas.juliano(4, 10, 1582), dia("14/10/1582"))

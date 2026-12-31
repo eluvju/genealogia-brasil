@@ -6,6 +6,7 @@ no município de Sorocaba, e é lá que o papel está. Procurar pelo nome de hoj
 
   python3 ferramentas/lugar.py "Votorantim, SP" --ano 1930    de quem era naquele ano, e onde procurar
   python3 ferramentas/lugar.py "Votorantim, SP"               a história inteira do lugar
+  python3 ferramentas/lugar.py "Votorantim, SP" --perto 25    os municípios em volta, até 25 km, do mais perto ao mais longe
   python3 ferramentas/lugar.py "Villa Platina, MG"            nome antigo: diz que cidade é hoje
 
 Sem internet, responde com a tabela do IBGE que está em ferramentas/lugares/, que vai de 1872 a 2010. Com
@@ -20,6 +21,7 @@ import difflib
 import functools
 import gzip
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -48,6 +50,7 @@ MESES = {m: i for i, m in enumerate("janeiro fevereiro março abril maio junho j
 
 # ---------- nomes ----------
 
+@functools.lru_cache(maxsize=8192)  # a tabela repete o nome do município a cada censo
 def chave(nome):
     """O nome sem o que mudou com o tempo: Villa Platina = Vila Platina, Manhuassú = Manhuaçu, Nictheroy = Niterói."""
     s = unicodedata.normalize("NFC", str(nome or "").lower()).replace("ç", "s")  # antes de tirar os acentos, senão o cedilha some junto
@@ -344,6 +347,10 @@ def eventos(linhas, hoje):
         for m in re.finditer(r"distrito de " + NOME + r",? (?:já denominado .+? )?(?i:figura|permanece|aparece|é transferido|foi transferido|deixa de pertencer|passou a pertencer|é desmembrado)(?:.{0,90}?(?:para o|para ser anexado ao|e anexado ao|ao|no)) (?:novo )?" + LUGAR + NOME + FIM, l):
             if chave(limpa(m[1])) in meus and limpa(m[2]):
                 r.append({"ano": min(anos(l)), "tipo": "figura", "nome": limpa(m[1]), "mae": limpa(m[2]), "frase": l})
+        # "transfere o distrito de X do município de Ubá para o de Viçosa"
+        m = re.search(r"transfer\w+ o distrito (?:de |já denominado )" + NOME + r" do munic[ií]pio de " + NOME + r" para o (?:munic[ií]pio )?de " + NOME + FIM, l)
+        if m and chave(limpa(m[1])) in meus:
+            r.append({"ano": ano, "tipo": "figura", "nome": limpa(m[1]), "mae": limpa(m[3]), "frase": l})
         r += [{"ano": ano, "tipo": "nome", "nome": b, "de_que": q, "mae": "", "frase": l} for frase, q, a, b in trocas if frase is l and chave(a) in meus and chave(b) in meus]
     ordem = {"nome": 1, "figura": 2}
     return [e for _, e in sorted(enumerate(r), key=lambda x: (x[1]["ano"], ordem.get(x[1]["tipo"], 0), x[0]))]
@@ -378,6 +385,13 @@ def pelo_texto(evs, ano, hoje):
     est["depois"] = next((e for e in evs if e["ano"] > ano and e["tipo"] in ("município", "nome")), None)
     est["no_ano"] = [e for e in evs if e["ano"] == ano and e["tipo"] != "figura"]
     return est
+
+
+def volta_sem_queda(evs, ano):
+    """O IBGE às vezes conta só a volta: o lugar já era município e é "elevado" outra vez, "desmembrado de" outro.
+    Entre as duas leis ele foi distrito, sem a palavra "extinto". Devolve o fato da volta, se for o próximo."""
+    prox = next((e for e in evs if e["ano"] > ano and e["tipo"] in ("município", "extinto")), None)
+    return prox if prox and prox["tipo"] == "município" and prox["mae"] and re.search(r"(?i)desmembrad", prox["frase"]) else None
 
 
 def do_distrito(linhas, nome, municipio):
@@ -434,6 +448,10 @@ def estado(codigo, ano, textos, vila=""):
         if sabe and (tab["nivel"] == "município") != (r["nivel"] == "município") and abs((r["desde"] or r["antes_de"] or 0) - ano) > 2:
             de = f"parte de {' e '.join(tab['maes'])}" if tab["maes"] else "parte de outro"
             r["aviso"] = f"o texto do IBGE diz {'município' if r['nivel'] == 'município' else 'distrito'}, e a tabela dos censos diz {'município' if tab['nivel'] == 'município' else de}: procure dos dois jeitos"
+        volta = volta_sem_queda(evs, ano) if tab["nivel"] == "?" and r["nivel"] == "município" else None
+        if volta:
+            r["aviso"] = f"em {volta['ano']} o lugar saiu de {volta['mae']}, então antes disso tinha deixado de ser município, e não achei no texto do IBGE em que ano. Procure também em {volta['mae']}"
+            r["frases"] = [*(r["frases"] or []), volta]
         if tab["nivel"] == "município" and r["nivel"] == "município" and chave(x["nome"]) not in (chave(tab["nome"]), chave(tab.get("outro"))):
             r["nomes"] = [tab["nome"], tab.get("outro") or "", x["nome"] if nome_certo else ""]  # o nome que o censo usava vem primeiro
     else:
@@ -587,6 +605,37 @@ def escolhe(achados):
     return (unicos, []) if len(unicos) <= 3 and not hoje else ([], unicos)
 
 
+def distancia(a, b):
+    """Quilômetros em linha reta entre dois pontos (lat, lon). A estrada e o rio são sempre mais compridos."""
+    (la, lo), (lb, lp) = [tuple(math.radians(float(x)) for x in p) for p in (a, b)]
+    h = math.sin((lb - la) / 2) ** 2 + math.cos(la) * math.cos(lb) * math.sin((lp - lo) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(min(h, 1)))
+
+
+def vizinhos(x, km):
+    """[(quilômetros, município)] em volta do lugar, contados da sede de um à sede do outro."""
+    m = tabela()[x["codigo"]]
+    aqui = (x["lat"], x["lon"]) if x["como"] == "vila" else (m["lat"], m["lon"])
+    if not all(aqui):
+        return []
+    r = [(distancia(aqui, (v["lat"], v["lon"])), v) for v in tabela().values() if v["existe"] and v["lon"] and (x["como"] == "vila" or v is not m)]
+    return sorted((y for y in r if y[0] <= km), key=lambda y: (y[0], y[1]["nome"]))
+
+
+def conta_perto(x, km, ano=None):
+    achados = vizinhos(x, km)
+    if not achados:
+        return [f"Nenhum município com a sede a até {km} km de {apresenta(x)}. Tente um número maior."]
+    r = [f"Em volta de {apresenta(x)}, até {km} km em linha reta: {len(achados)}"]
+    for d, m in achados:
+        antes = ""
+        if ano:
+            e = pela_tabela(m, ano)
+            antes = f", em {ano} era parte de {e_lista(e['maes'])}" if e["nivel"] == "parte" and e["maes"] else f", pode ainda não ser município em {ano}" if e["nivel"] in ("?", "") else ""
+        r.append(f"  {d:4.0f} km  {m['nome']} ({m['uf']}){antes}")
+    return [*r, "Batismo e casamento às vezes estão na paróquia vizinha. Comece pelas de cima."]
+
+
 def sem_achar(nome, uf):
     nome, uf = separa(nome, uf)
     estado_nome = UFS.get(uf, "")
@@ -603,6 +652,7 @@ def main(argv=None):
     a.add_argument("lugar", help='cidade, vila ou nome antigo, de preferência com o estado: "Votorantim, SP"')
     a.add_argument("--uf", default="", help="sigla ou nome do estado")
     a.add_argument("--ano", type=int, nargs="+", help="ano do papel, ou mais de um")
+    a.add_argument("--perto", type=int, nargs="?", const=30, metavar="KM", help="os municípios em volta, até tantos quilômetros (30)")
     a.add_argument("--so-tabela", action="store_true", help="não acessa a internet")
     a.add_argument("--texto", action="store_true", help="mostra o texto do IBGE inteiro")
     o = a.parse_args(argv)
@@ -610,6 +660,8 @@ def main(argv=None):
         a.error(f"estado desconhecido: {o.uf}. Use a sigla (como SP ou MG) ou o nome do estado")
     if o.ano and not all(1500 <= x <= HOJE for x in o.ano):
         a.error(f"o ano tem que estar entre 1500 e {HOJE}")
+    if o.perto is not None and not 1 <= o.perto <= 500:
+        a.error("--perto vai de 1 a 500 km")
     achados = acha(o.lugar, o.uf)
     if not achados:
         sys.exit("\n".join(sem_achar(o.lugar, o.uf)))
@@ -627,6 +679,11 @@ def main(argv=None):
             falhou.append(codigo)
         return tuple(paragrafos(d)) if d else ()
 
+    if o.perto:
+        for x in mostra:
+            print("\n".join([*conta_perto(x, o.perto, min(o.ano) if o.ano else None), f"Fonte: tabela do IBGE em ferramentas/lugares/. {link(tabela()[x['codigo']])}", ""]))
+        mostra, falou = [], bool(mostra)
+        resto = [] if falou else resto
     for x in mostra:
         m = tabela()[x["codigo"]]
         if x["como"] == "antigo":

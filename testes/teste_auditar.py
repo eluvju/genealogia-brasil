@@ -21,6 +21,18 @@ class Auditar(unittest.TestCase):
         for nome, conteudo in arquivos.items():
             (self.dados / f"{nome}.json").write_text(json.dumps(conteudo, ensure_ascii=False), "utf-8")
 
+    def test_pendurados_atravessam_ficha_que_falta_e_nao_contam_pista(self):
+        self.grava(pessoas={"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 2, "nome": "Bento Jatobá", "nivel": "provavel"},
+            {"pos": 3, "nome": "Rita Curió", "nivel": "familia"},
+            {"pos": 4, "nome": "Bento Sabiá", "nivel": "pista"},
+            {"pos": 8, "nome": "Tomé Jatobá", "nivel": "familia"},
+            {"pos": 10, "nome": "Davi Sabiá", "nivel": "familia"},  # falta a ficha 5
+        ]})
+        passos = auditar.auditar(self.dados, hoje=2026)["passos_fracos"]
+        self.assertEqual([(p["pos"], p["pendurados"]) for p in passos], [(2, 2), (4, 1), (3, 0), (8, 0), (10, 0)])
+
     def test_exemplo_sem_erros_e_com_passos_fracos(self):
         r = auditar.auditar(EXEMPLO, hoje=2026)
         self.assertEqual(r["erros"], [])
@@ -193,6 +205,24 @@ class Auditar(unittest.TestCase):
         erros = "\n".join(r["erros"])
         self.assertIn("pos 4 (Tomé Jatobá): morte (1870) antes do nascimento (1880)", erros)
         self.assertIn("pos 5 (Ana Ipê, mãe de Bento Jatobá): morreu em 1880, antes do nascimento do filho (1890)", erros)
+
+    def sexos(self, *pessoas):
+        self.grava(pessoas={"pessoas": [{"pos": 1, "nome": "Zelda Ximbica", "vivo": True}, *pessoas]})
+        return [x for x in auditar.auditar(self.dados, hoje=2026)["avisos"] if "sexo" in x]
+
+    def test_sexo_que_nao_combina_com_a_posicao(self):
+        self.assertEqual(self.sexos({"pos": 4, "nome": "Bento Jatobá", "sexo": "M", "anos": "1880 a 1950"}, {"pos": 5, "nome": "Rita Curió", "sexo": "F", "anos": "1885 a 1960"}), [])
+        r = self.sexos({"pos": 4, "nome": "Rita Curió", "sexo": "F", "anos": "1885 a 1960"}, {"pos": 5, "nome": "Bento Jatobá", "sexo": "M", "anos": "1880 a 1950"})
+        self.assertEqual(len(r), 1, "o casal trocado é um aviso só")
+        self.assertIn("pos 4 (Rita Curió): está na posição do pai, com sexo F; parece trocada com a posição 5 (Bento Jatobá)", r[0])
+        r = self.sexos({"pos": 5, "nome": "Irineu Ipê", "sexo": "M", "anos": "1880 a 1950"})
+        self.assertIn("está na posição da mãe, com sexo M; confira", r[0])
+
+    def test_sexo_em_branco_e_gente_viva_ficam_de_fora(self):
+        self.assertEqual(self.sexos({"pos": 2, "nome": "Zilá Ximbica", "sexo": "F", "vivo": True}, {"pos": 4, "nome": "Bento Jatobá", "anos": "1880 a 1950"}, {"pos": 5, "nome": "Rita Curió", "sexo": None, "anos": "1885 a 1960"}), [])
+        r = self.sexos({"pos": 2, "nome": "Zilá Ximbica", "sexo": "F", "vivo": True}, {"pos": 3, "nome": "Tomé Ipê", "sexo": "M", "anos": "1935 a 1990"})
+        self.assertEqual(len(r), 1)
+        self.assertNotIn("Ximbica", r[0])
 
 
 if __name__ == "__main__":

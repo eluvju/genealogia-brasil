@@ -9,7 +9,11 @@ recusa robô ou pede verificação humana (403, 429, WAF) ou está instável
 Uso:
   python3 ferramentas/verificar_links.py
   python3 ferramentas/verificar_links.py fontes/bahia.md fontes/parana.md
+  python3 ferramentas/verificar_links.py --mudados
   python3 ferramentas/verificar_links.py --markdown --saida relatorio-links.md
+
+Vai abrir um PR? --mudados testa só os guias que você mudou em relação ao
+main do GitHub, com o que ainda não tem commit. São segundos em vez de minutos.
 
 Acrescente --falhar-se-quebrado para sinalizar links quebrados na saída
 do programa com um código de erro.
@@ -24,6 +28,7 @@ import json
 import re
 import socket
 import ssl
+import subprocess
 import sys
 import threading
 import time
@@ -256,6 +261,48 @@ def arquivos_padrao(raiz: str | Path = RAIZ) -> list[Path]:
     return lista
 
 
+def mudados(raiz: str | Path = RAIZ) -> list[Path]:
+    """Lista os .md que mudaram desde o main, com ou sem commit.
+
+    Args:
+        raiz: Diretório do repositório.
+
+    Raises:
+        ValueError: Se não há git, repositório ou main para comparar.
+    """
+
+    def git(*args: str) -> str:
+        r = subprocess.run(
+            ["git", "-c", "core.quotepath=off", *args],
+            cwd=raiz,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if r.returncode:
+            raise ValueError(r.stderr.strip().split("\n")[0])
+        return r.stdout
+
+    try:
+        remotos = git("for-each-ref", "--format=%(refname:short)", "refs")
+        nomes = set(remotos.split())
+        # quem fez fork costuma chamar o original de upstream
+        opcoes = ("upstream/main", "origin/main", "main")
+        base = next((b for b in opcoes if b in nomes), None)
+        if not base:
+            raise ValueError("não achei o main para comparar")
+        inicio = git("merge-base", base, "HEAD").strip()
+        lista = git("diff", "--name-only", "--diff-filter=d", "-z", inicio)
+        lista += git("ls-files", "--others", "--exclude-standard", "-z")
+    except OSError as e:
+        raise ValueError("o git não está instalado") from e
+    return [
+        Path(raiz) / nome
+        for nome in sorted(set(lista.split("\0")))
+        if nome.endswith(".md") and (Path(raiz) / nome).is_file()
+    ]
+
+
 def verificar(
     arquivos: Iterable[str | Path],
     timeout: float = 12,
@@ -413,13 +460,29 @@ def main(argv: Sequence[str] | None = None) -> None:
         action="store_true",
         help="sai com código 1 se houver link quebrado",
     )
+    ap.add_argument(
+        "--mudados",
+        action="store_true",
+        help="só os arquivos .md que você mudou em relação ao main",
+    )
     args = ap.parse_args(argv)
 
-    alvos = (
-        [Path(a) for a in args.arquivos]
-        if args.arquivos
-        else arquivos_padrao(RAIZ)
-    )
+    if args.mudados:
+        if args.arquivos:
+            ap.error("use --mudados ou a lista de arquivos, não os dois")
+        try:
+            alvos = mudados(RAIZ)
+        except ValueError as e:
+            sys.exit(f"Não deu para ver o que mudou: {e}")
+        if not alvos:
+            print("Nenhum arquivo .md mudou em relação ao main.")
+            return
+    else:
+        alvos = (
+            [Path(a) for a in args.arquivos]
+            if args.arquivos
+            else arquivos_padrao(RAIZ)
+        )
     saida = Path(args.saida) if args.saida else None
 
     def formatar(res: Sequence[Resultado]) -> str:

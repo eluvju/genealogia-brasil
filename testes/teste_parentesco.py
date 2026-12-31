@@ -238,6 +238,17 @@ class Entre(ComArvore):
         saida = roda("entre", "eu", "Simão Jatobá", "--dados", OsCasais.dados(self))
         self.assertEqual(saida.splitlines(), ["Simão Jatobá é seu bisavô.", "  você > Bento Jatobá > Manoel Jatobá > Simão Jatobá", "  você > Rita Curió > Anna Jatobá > Simão Jatobá", "", "São parentes por 2 lados."])
 
+    def test_antepassado_comum_muito_longe(self):
+        """Bento está 8 gerações abaixo de Simão, e Rita é neta dele."""
+        gente = "\n".join(["S|Simão /Sabiá/|M||", "A0|Bento /Jatobá/|M||", "B0|Rita /Curió/|F||", "B1|Tomé /Curió/|M||", *(f"A{n}|Avelino /Ipê/|M||" for n in range(1, 8))])
+        familias = "\n".join([*(f"A{n + 1}+>A{n}" for n in range(7)), "S+>A7 B1", "B1+>B0"])
+        linhas = self.entre("Bento Jatobá", "Rita Curió", self.ged(familias, gente)).splitlines()
+        self.assertEqual(linhas[0], "Bento Jatobá e Rita Curió: um é primo-irmão de um antepassado do outro, 6 gerações acima, por Simão Sabiá.")
+        self.assertEqual(linhas[-1], "  Na conta da Igreja até 1983: oitavo grau atingente ao segundo. Na da lei: 10º grau.")
+        for graus, frase in (((7, 7), "os dois são tetranetos de primos-irmãos"), ((8, 8), "os dois são descendentes, 6 gerações abaixo, de primos-irmãos"),
+                             ((9, 3), "um é descendente, 7 gerações abaixo, e o outro é filho de primos-irmãos"), ((7, 2), "um é primo-irmão do tataravô ou da tataravó do outro")):
+            self.assertEqual(parentesco.hoje_se_diz(*graus), frase)
+
     def test_dois_com_o_mesmo_nome(self):
         dados = self.ged("A+B>K\nC+D>A", GENTE + "K|Bento /Jatobá/|M|1880|1950")
         with self.assertRaisesRegex(SystemExit, r"Há 2 pessoas com esse nome: Bento Jatobá \(1850 a 1910\); Bento Jatobá \(1880 a 1950\)"):

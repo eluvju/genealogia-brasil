@@ -79,6 +79,14 @@ Dois homens com o mesmo nome no mesmo lugar? Faça uma linha para cada registro 
 
 O contrário também: dois casamentos com os mesmos pais mostram que é um homem só, casado duas vezes.
 
+O script faz a linha dos dois e diz o que bate, o que pesa contra e que papel resolve:
+
+```bash
+python3 ferramentas/mesma.py "Bento Jatobá; casou 1875 com Joana Sabiá; pai Simão Jatobá" "Bento Jathobá; casou 1892 com Clara Ipê; pai Simão Jatobá"
+```
+
+Um dos dois já está na sua árvore? Basta o nome dele. *Engana* quando o papel está errado: a conta usa só o que você escreveu.
+
 ### Um casal ou dois? Ponha os filhos em fila
 Cada batismo dá um nome diferente ao pai. É um homem só, escrito de vários jeitos, ou são dois casais? A fila dos nascimentos ajuda a responder.
 

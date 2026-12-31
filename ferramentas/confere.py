@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".tsv", ".csv", ""}
+TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".ps1", ".tsv", ".csv", ""}
 # Só capturas de tela e os dois papéis desenhados da família inventada. Imagem nova entra aqui pelo nome, uma a uma.
 IMAGEM_OK = ("docs/",)
 IMAGENS_OK = {"exemplo/arvore/fotos/1868_batismo_manuel-jequitiba.png", "exemplo/arvore/fotos/1934_jornal_oficina-jequitiba.png"}
@@ -59,21 +59,23 @@ def cpf_valido(numero):
 def dados_pessoais(linha, codigo=True):
     """Lista o que parece dado pessoal em uma linha."""
     fora = []
-    for m in re.finditer(r"(?<![\d.])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d.])", linha):
+    # Cada formato tem um sinal que não pode faltar. Sem ele na linha, nem procura: é o que deixa a conferência rápida
+    numero, traco = re.search(r"\d", linha), "-" in linha
+    for m in re.finditer(r"(?<![\d.])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d.])", linha) if numero else ():
         if cpf_valido(m.group()):
             fora.append("CPF")
-    if re.search(r"(?<!\d)\(?\d{2}\)?\s?(?:9\s?)?\d{4}-\d{4}(?!\d)", linha):
+    if numero and traco and re.search(r"(?<!\d)\(?\d{2}\)?\s?(?:9\s?)?\d{4}-\d{4}(?!\d)", linha):
         fora.append("telefone")
-    for m in re.finditer(r"(?<![a-z0-9])[a-z0-9][\w.+-]*@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![a-z0-9])", linha, re.I):
+    for m in re.finditer(r"(?<![a-z0-9])[a-z0-9][\w.+-]*@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![a-z0-9])", linha, re.I) if "@" in linha else ():
         if not EMAIL_OK.search(m.group()):
             fora.append("e-mail")
-    for m in re.finditer(r"(?<!\d)\d{6}[ .]?\d{2}[ .]?55[ .]?\d{4}[ .]?[1-7][ .]?\d{5}[ .]?\d{3}[ .]?\d{7}[ .]?\d{2}(?!\d)", linha):
+    for m in re.finditer(r"(?<!\d)\d{6}[ .]?\d{2}[ .]?55[ .]?\d{4}[ .]?[1-7][ .]?\d{5}[ .]?\d{3}[ .]?\d{7}[ .]?\d{2}(?!\d)", linha) if "55" in linha else ():
         if not m.group().startswith("000000"):
             fora.append("matrícula de certidão")
     if codigo:
         if re.search(r"ark:/61903/[13]:1:\w", linha):
             fora.append("link de registro do FamilySearch")
-        for m in re.finditer(r"(?<![\w-])[A-Z0-9]{4}-[A-Z0-9]{3,4}(?![\w-])", linha):
+        for m in re.finditer(r"(?<![\w-])[A-Z0-9]{4}-[A-Z0-9]{3,4}(?![\w-])", linha) if numero and traco else ():
             if re.search(r"\d", m.group()) and re.search(r"[A-Z]", m.group()):
                 fora.append("código de ficha do FamilySearch")
     return fora
@@ -97,8 +99,8 @@ SEM_ORDEM = ("ferramentas/confere.py",)
 def recado_escondido(nome, texto):
     """Lista (linha, tipo) do que pode ser recado plantado para IA."""
     fora = []
-    if nome.endswith(".csv"):
-        texto = texto.removeprefix("\ufeff")  # o Excel precisa dessa marca no começo
+    if nome.endswith((".csv", ".ps1")):
+        texto = texto.removeprefix("\ufeff")  # o Excel e o PowerShell do Windows precisam dessa marca no começo
     for i, linha in enumerate(texto.split("\n"), 1):
         if INVISIVEL.search(linha):
             fora.append((i, "letra invisível"))

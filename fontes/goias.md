@@ -36,6 +36,26 @@ Exemplo inventado: "Jatobá, Bento" está no texto perto da página 100. Abra `/
 
 *Engana* porque o número da página pode ter saído errado no texto. Olhe também as páginas vizinhas. Testado em 29/12/2026: a conta do "n" bateu nas páginas 17, 19, 29, 31 e 138, e o endereço com o número impresso abriu a 138. Dica de [JvChaveiro](https://github.com/JvChaveiro), no [PR 446](https://github.com/jotage0410/genealogia-brasil/pull/446).
 
+## Desde que ano cada cartório tem registro
+Serve para não pedir a um cartório que ainda não existia, e para escolher o próximo quando o primeiro não acha.
+
+A [lista de vacância do Tribunal de Justiça](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf), de julho de 2026, traz a data de criação, ou do primeiro ato, de cartórios das cidades e dos distritos de Goiás. São 56 páginas, grátis e sem login.
+
+1. Abra o PDF e procure a cidade ou o distrito com Ctrl+F. O distrito aparece como "Distrito Judiciário de...", ao lado da comarca.
+2. Na coluna **Unidade**, fique com a linha que diz "Registro Civil das Pessoas Naturais". As de imóveis, notas e pessoas jurídicas não servem.
+3. Leia a **Data de criação**, não a "Data da Vacância", que é quando o cargo ficou vago. O mesmo cartório pode aparecer em várias páginas.
+4. O nascimento, casamento ou óbito é de antes? Pergunte no cartório da cidade de onde aquele lugar saiu. Para saber qual é, veja o histórico do município no [IBGE](https://cidades.ibge.gov.br).
+
+Exemplo inventado: Bento Jatobá morreu em 1909 no distrito do Cedro. Na lista, o registro civil do Cedro começa em 1912. O óbito se pede na sede do município.
+
+*Engana* de quatro jeitos:
+- **Um cartório com várias funções tem uma data só**, que pode ser a das notas ou dos imóveis. Em São Domingos ela é de 1854, antes de haver [registro civil no país](../metodos/07-certidoes.md).
+- **Data tarde não prova que não havia registro antes.** Ipameri é município desde 1858, e a linha só do registro civil é de 1919. Pergunte ao cartório quem ficou com os livros anteriores.
+- **Data cedo pode ser de outro lugar.** A 2ª Circunscrição de Goiânia aparece com 1877, e a cidade só virou município em 1935.
+- A lista não diz se algum livro se perdeu. E o texto copiado do PDF mistura as linhas: confira na página.
+
+Testado em 30/12/2026, lendo a página do PDF: Rio Verde, 29/04/1875; Catalão, 01/01/1877; Formosa, 30/11/1878; Posse, 18/01/1889; Mineiros, 14/09/1899; Porangatu, 02/01/1907. Não fizemos pedido a esses cartórios.
+
 ## Anápolis: em qual cartório pedir
 A 1ª Zona do registro civil começou em [01/10/1883](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf). A 2ª, segundo a issue, abriu em 07/05/1974. Então quem nasceu, casou ou morreu na sede **antes de maio de 1974** está na 1ª Zona.
 
@@ -47,6 +67,27 @@ Na [lista do Tribunal](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_V
 Até 31/12/1943 a cidade se chamava **Santa Luzia** ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/goias/luziania.pdf)). Exemplo inventado: Rita Curió morreu em Luziânia em 1985, e o pai dela nasceu ali em 1920. O nascimento dele pode estar no índice como Santa Luzia.
 
 *Engana* porque quem mora perto do Distrito Federal pode ter morrido em hospital de lá, e o óbito fica lá. Há outras cidades chamadas Santa Luzia. Visto em 29/12/2026, sem fazer pedido. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR), na issue [342](https://github.com/jotage0410/genealogia-brasil/issues/342).
+
+## Goiânia: em qual cartório pedir, pelo ano
+Serve para não pedir certidão a um cartório que ainda não existia. As datas são as da [lista do Tribunal](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf) de julho de 2026.
+
+| Registro civil | Data de criação |
+|---|---|
+| [2ª Circunscrição](https://cartorioantoniodoprado.com.br), de Campinas | 03/02/1877 |
+| [1ª Circunscrição](https://cartoriosilvagoiania.com.br) | 20/12/1935 |
+| 4ª Circunscrição | 21/11/1968 |
+| 3ª Circunscrição | 22/05/1970 |
+| 5º ao 12º | criados por lei em 26/11/2024, ainda à espera de instalação |
+
+A 2ª é mais velha que a cidade porque Goiânia foi feita em terras do antigo município de Campinas, hoje bairro ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/goias/goiania.pdf)).
+
+1. Até 1935: pergunte na 2ª.
+2. De 1936 a novembro de 1968: na 1ª e na 2ª.
+3. Depois: some a 4ª e, de maio de 1970 em diante, a 3ª.
+
+Exemplo inventado: Bento Jatobá nasceu em Goiânia em 1950. Pergunte na 1ª e na 2ª. A 3ª e a 4ª ainda não existiam.
+
+*Engana* porque nascimento registrado com anos de atraso pode estar em cartório mais novo, e os distritos têm cartório próprio. Não achamos a divisa das circunscrições em cada época. Datas lidas na página do PDF em 30/12/2026. O site da 1ª diz que o primeiro nascimento de lá é de 10/01/1936. Nenhum pedido foi feito.
 
 ## Pirenópolis e Corumbá: onde estão os livros de igreja
 Serve para saber a quem pedir. Em 28/12/2026, a busca por lugar em Imagens do FamilySearch deu zero livros para Pirenópolis, Meia Ponte e Corumbá de Goiás. **Pirenópolis se chamava Meia Ponte.**
@@ -74,6 +115,20 @@ Exemplo inventado: Rita Curió foi batizada em Meia Ponte em 1840. O livro é o 
 **Inventários.** Um estudo dos [anais da ANPUH de 1977](https://anpuh.org.br/uploads/anais-simposios/pdf/2018-12/1545757827_5d11c7ebf6c6db5f3ee571e2eb16d192.pdf) conta 386 inventários, em 31 maços, no Cartório de Órfãos de Pirenópolis. Só lemos o resumo que o buscador mostra, porque o PDF não abriu para nós. O estudo é antigo: pergunte ao cartório se os maços ainda estão lá.
 
 Para Corumbá, o arquivo histórico do Tribunal de Justiça tem a série [Comarca de Corumbá de Goiás](https://atom.tjgo.jus.br/index.php/comarca-de-corumb-de-goi-s), de 1739 a 1937, com inventários, testamentos e partilhas. Quem guarda é o Centro de Memória e Cultura do Poder Judiciário. Em 29/12/2026 só três processos dela estavam no catálogo da internet: não achar o nome ali não quer dizer que o processo não existe. Pergunte ao Centro de Memória. Não achamos série de Pirenópolis. O site às vezes sai do ar; tente de novo mais tarde.
+
+## Sul de Goiás: de que cidade de Minas a família pode ter vindo
+Serve quando a família para no sul de Goiás no século 19, ou por volta de 1900, e ninguém sabe em que cidade de Minas continuar.
+
+Hamilton Afonso de Oliveira juntou inventários, testamentos, processos e casamentos e viu de onde eram os primeiros moradores, de 1800 a 1850. A lista de cidades está na página 168 de [*A marcha das migrações: a ocupação e colonização da região sul de Goiás*](https://revistas.ufg.br/historia/article/view/5421) (História Revista, UFG, v. 13, n. 1, 2008, p. 157 a 176). Entre elas: **Sacramento, Piumhi, Araxá, Formiga, Passos, Campanha, Varginha, Pitangui e São João del-Rei**.
+
+1. Abra o artigo e baixe o PDF, grátis e sem login. Vá à página 168.
+2. Comece pelas cidades da lista que ficam mais perto da divisa. Veja quais têm livro de igreja aberto no FamilySearch.
+3. Procure ali o **casamento dos pais**, e não o batismo do filho: o casal pode ter casado em Minas e batizado em Goiás.
+4. Achou o sobrenome? Compare cônjuge, padrinhos e data antes de ligar.
+
+Exemplo inventado: Bento Jatobá nasceu por volta de 1890 em Morrinhos, e o óbito dá os pais, Elpidio Jatobá e Rita Curió. Nada em Goiás. O casamento dos dois se procura em Sacramento, Araxá e Piumhi, de 1870 a 1890.
+
+*Engana* porque fala da região, não da sua família: é pista de onde procurar, não prova. O estudo vai até 1850, e quem chegou depois pode ter vindo de outro lugar. O PDF é imagem: Ctrl+F não acha palavra dentro dele. Lido em 30/12/2026, por reconhecimento de texto. Dica de [rckmath](https://github.com/rckmath).
 
 ## Goiás colônia: papéis de Lisboa e sesmarias
 **Projeto Resgate.** O [catálogo dos avulsos de Goiás](https://www.gov.br/bn/pt-br/central-de-conteudos/projeto-resgate/novos-instrumentos-de-pesquisa/catalogo-de-verbetes-dos-documentos-manuscritos-avulsos-da-capitania-de-goias-existentes-no-arquivo-historico-ultramarino), da Biblioteca Nacional, resume papéis de 1731 a 1822 guardados em Lisboa, como cartas, pedidos e sesmarias. É grátis e sem login.

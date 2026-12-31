@@ -83,6 +83,8 @@ def genealogia(texto):
                     todos[codigo[1]] = (nome, atual := [])
                     topo = sobra = None
                     continue
+                if atual is None:
+                    raise ValueError(f"fato antes do primeiro código de município: {s}")
                 periodo = re.match(r"(\d{4})(?:\s*(?:a|e)\s*(\d{4}))?\s+(.+)", s)
                 if periodo:
                     atual.append([int(periodo[1]), int(periodo[2] or periodo[1]), periodo[3]])

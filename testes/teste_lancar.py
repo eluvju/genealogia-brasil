@@ -72,7 +72,7 @@ class Datas(unittest.TestCase):
 class NaFila(Base):
     def test_exemplo(self):
         f = lancar.Fila(EXEMPLO, hoje=2026)
-        self.assertEqual((len(f.pessoas), len(f.a.vivas), f.pistas), (19, 3, 1))
+        self.assertEqual((len(f.pessoas), len(f.a.vivas), f.pistas), (20, 3, 1))
         tudo = json.dumps(f.pessoas, ensure_ascii=False)
         for p in json.loads((EXEMPLO / "pessoas.json").read_text("utf-8"))["pessoas"]:
             if p.get("vivo") is True:
@@ -106,6 +106,21 @@ class NaFila(Base):
         self.assertNotIn("Endereço", dict(fontes[0]["campos"]))
         self.assertIn("gente viva", fontes[0]["dica"])
         self.assertEqual(f.escondidos, 1)
+
+    def test_parente_vivo_de_qualquer_arquivo_nao_aparece(self):
+        """O primo de parentes.json, quem foi anotado na página, o outro pai de um meio-irmão, e os apelidos deles."""
+        clara = {**CLARA, "irmaos": [{"nome": "Davi Jatobá", "vivo": True, "lado": "mae", "outros_nomes": ["Vivi Jatobá"], "outro_lado": [{"pos": 2, "nome": "Hugo Cedro", "vivo": True}, {"pos": 4, "nome": "Abel Cedro", "anos": "1825 a 1890"}]}]}
+        for arquivo, l in (("parentes", [{"slug": "ivo", "nome": "Ivo Peroba", "vivo": True, "outros_nomes": ["Vovô Pitanga"], "filho_de": ["p2", "?"]}, {"slug": "elza", "nome": "Elza Umbu", "anos": "1820 a 1890", "casou_com": ["p2"]}]),
+                           ("anotados-tia", [{"slug": "lia", "nome": "Lia Mangaba", "vivo": True, "casou_com": ["ivo"]}])):
+            (self.dados / f"{arquivo}.json").write_text(json.dumps({"parentes": l}, ensure_ascii=False), "utf-8")
+        nomes = ("Davi Jatobá", "Vivi Jatobá", "Hugo Cedro", "Ivo Peroba", "Vovô Pitanga", "Lia Mangaba")
+        fila = self.fila(clara, {**BENTO, "historia": [f"Bento ensinou {n} a ler." for n in (*nomes, "Abel Cedro", "Elza Umbu")]})
+        tudo = json.dumps(fila.pessoas, ensure_ascii=False, default=str)
+        for n in nomes:
+            self.assertNotIn(n, tudo)
+            self.assertNotIn(n, fila.esconde.texto(f"Bento ensinou {n} a ler."))
+        for n in ("Abel Cedro", "Elza Umbu"):  # já morreram: o nome fica
+            self.assertIn(n, fila.esconde.texto(f"Bento ensinou {n} a ler."))
 
     def test_quem_so_aparece_num_papel_recente_tambem_pode_estar_vivo(self):
         def fontes(ano, *outros):
@@ -274,6 +289,18 @@ class NoDiario(Base):
         self.assertEqual([x.split("|")[1].strip() for x in self.linhas()], ["1", "2", "3", "4", "5"])
         self.assertIn("0 pessoas têm novidade", self.roda())
 
+    def test_comentario_no_nome_faz_parte_dele(self):
+        for nome in ("Rita Curió (a viúva)", "Rita Curió, a viúva"):
+            with self.subTest(nome=nome):
+                self.diario.unlink(missing_ok=True)
+                viuva = ficha(3, nome, {"ano": 1880, "texto": "12/05/1880"}, {"ano": 1950}, anos="1880 a 1950")
+                xara = ficha(5, "Rita Curió", {"ano": 1850, "texto": "1850"}, {"ano": 1910}, anos="1850 a 1910")
+                self.grava(CLARA, BENTO, viuva, xara)
+                self.roda("feito", nome, "P", "D1", "--codigo", CODIGO)
+                f = lancar.Fila(self.dados, self.diario.read_text("utf-8"), hoje=2026)
+                self.assertEqual([i["codigo"] for i in f.pessoas[3] if i["feito"]], ["P", "D1"])
+                self.assertEqual((f.codigo(3), f.codigo(5)), (CODIGO, ""))  # a linha da viúva não é da outra Rita
+
     def test_ficha_que_outro_parente_ja_tinha_feito(self):
         self.grava(CLARA, BENTO)
         self.roda("feito", "Bento", "P", "--ja-estava", "--codigo", CODIGO)
@@ -352,7 +379,7 @@ class Pagina(Base):
 
     def test_so_o_que_esta_na_fila(self):
         d = self.dados_da(lancar.Fila(EXEMPLO, hoje=2026))
-        self.assertEqual(len(d["pessoas"]), 19)
+        self.assertEqual(len(d["pessoas"]), 20)
         for p in json.loads((EXEMPLO / "pessoas.json").read_text("utf-8"))["pessoas"]:
             if p.get("vivo") is True:
                 self.assertNotIn(p["nome"], json.dumps(d, ensure_ascii=False))

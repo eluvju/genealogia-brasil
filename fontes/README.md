@@ -2,6 +2,9 @@
 
 - [nacional.md](nacional.md): fontes que valem para o país todo.
 - [lista.md](lista.md): **tudo o que usamos**, um por um: arquivos, índices, livros, teses, almanaques e jornais. É aqui que entra o que você descobrir.
+- [brasilisgen.md](brasilisgen.md): o que há, por estado e cidade, no acervo aberto do BrasilisGen: índices, inventários, terras, livros de igreja e de cartório.
+- [europa.md](europa.md): arquivos, índices e jornais de 30 países da Europa, para quem descobriu de onde a família veio. Lista de [israelkitz](https://github.com/israelkitz).
+- [internacionais/](internacionais/README.md): endereços no resto do mundo, em 20 guias por país, comunidade e rota: América Latina, Oriente Médio, Ásia, África, Estados Unidos, comunidades judaicas e outros. Lista de [carloshbcabral](https://github.com/carloshbcabral).
 - [estados.md](estados.md): arquivo público de cada estado, com o que já foi conferido.
 - [acre.md](acre.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). Fichas de seringueiros da Revolução Acreana, que dizem de que cidade do Nordeste cada um saiu.
 - [alagoas.md](alagoas.md): guia curto. Livros de igreja de Viçosa e de Capela e cartórios de Viçosa, de Quebrangulo e de Limoeiro de Anadia, com o que abre, o que está fechado e o que falta. Ensina também a pedir documento ao Arquivo Público.
@@ -9,7 +12,7 @@
 - [bahia.md](bahia.md): o guia mais completo, porque foi onde este método nasceu. Serve de exemplo para os outros.
 - [ceara.md](ceara.md): guia curto, montado pelo Claude. Mostra que dá para começar com pouco.
 - [distrito-federal.md](distrito-federal.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). Quem morava ali antes de Brasília: a que município de Goiás cada fazenda pertencia, e onde estão os livros de igreja desde 1749.
-- [espirito-santo.md](espirito-santo.md): guia curto. Donos de terra de Cachoeiro do Itapemirim em 1920, com o passo a passo para ler o PDF.
+- [espirito-santo.md](espirito-santo.md): guia curto. Donos de terra de Cachoeiro do Itapemirim em 1920, com o passo a passo para ler o PDF, e o catálogo dos livros de cartório do Arquivo Público.
 - [goias.md](goias.md) e [sergipe.md](sergipe.md): guias curtos, de issues de [heitordelima](https://github.com/heitordelima). Jornais, donos de terra, inventários dos Tribunais de Justiça, qual cartório procurar em Anápolis e em Aracaju, e os batismos de Riachão do Dantas.
 - [mato-grosso-do-sul.md](mato-grosso-do-sul.md): guia curto. Jornais do Instituto Histórico, com proclamas e pedidos de terra, a página de cada município no livro dos donos de terra de 1920 e os livros da diocese de Três Lagoas.
 - [maranhao.md](maranhao.md): guia curto, começado por Viana. Registro civil, inventários e testamentos no FamilySearch, com os anos que há e os que faltam.

@@ -8,6 +8,10 @@ confere os dois dígitos verificadores no fim.
 Uso:
   python3 matricula.py "000000 01 55 1935 1 00012 034 0000567 17"
 
+Tem o livro, a folha e o termo, e falta a matrícula? Monta os 32 números, com os
+dois dígitos do fim (cartório, ano, tipo, livro, folha, termo):
+  python3 matricula.py --montar 000000 1935 nascimento 12 34 567
+
 Matrícula de pessoa viva é dado pessoal: não publique.
 """
 import datetime
@@ -23,6 +27,9 @@ TIPOS = {
     "6": "proclamas (livro D)",
     "7": "outros atos (livro E)",
 }
+
+NOMES = {"nascimento": "1", "casamento": "2", "religioso": "3", "obito": "4", "óbito": "4", "natimorto": "5", "proclamas": "6", "outros": "7"}
+CAMPOS = (("cartório", 6), ("acervo", 2), ("ano", 4), ("tipo", 1), ("livro", 5), ("folha", 3), ("termo", 7))
 
 # Consulta pública do CNJ: endereço, telefone, data de criação e que cartório fechado ele recolheu.
 FICHA = "https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/"
@@ -48,6 +55,23 @@ def conferir(matricula):
         raise ValueError(f"a matrícula tem 32 números; aqui há {len(n)}")
     esperado = digito(n[:30])
     return n[30:] == esperado, esperado
+
+
+def montar(cartorio, ano, tipo, livro, folha, termo, acervo="01"):
+    """Os 32 números, separados como na certidão. Tipo é o número do livro ou o nome: nascimento, casamento, óbito..."""
+    tipo = NOMES.get(str(tipo).strip().lower(), str(tipo).strip())
+    if tipo not in TIPOS:
+        raise ValueError(f"tipo desconhecido: {tipo}. Use {', '.join(n for n in NOMES if n != 'obito')}, ou o número de 1 a 7")
+    partes = []
+    for (campo, casas), valor in zip(CAMPOS, (cartorio, acervo, ano, tipo, livro, folha, termo)):
+        valor = str(valor).strip()
+        if not re.fullmatch(r"[0-9]+", valor):
+            raise ValueError(f"{campo}: escreva só números, sem letra nem ponto. Aqui há \"{valor}\"")
+        if len(valor) > casas or campo in ("cartório", "ano") and len(valor) != casas:
+            raise ValueError(f"{campo}: {'são' if campo in ('cartório', 'ano') else 'cabem até'} {casas} números; aqui há {len(valor)}")
+        partes.append(valor.zfill(casas))
+    partes.insert(2, "55")
+    return " ".join([*partes, digito("".join(partes))])
 
 
 def ler(matricula):
@@ -82,6 +106,12 @@ if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         sys.exit(__doc__)
     try:
+        if sys.argv[1] == "--montar":
+            if len(sys.argv) not in (8, 9):
+                sys.exit("São seis campos: cartório (6 números), ano, tipo, livro, folha e termo. O sétimo, opcional, é o acervo (01 é o do próprio cartório).")
+            print(montar(*sys.argv[2:]))
+            print("Os dois últimos números são conta. Eles não provam que o registro existe: quem confirma é o cartório.")
+            sys.exit()
         for campo, valor in ler(" ".join(sys.argv[1:])).items():
             print(f"{campo}: {valor}")
     except ValueError as erro:

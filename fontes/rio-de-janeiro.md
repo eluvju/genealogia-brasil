@@ -114,6 +114,35 @@ Exemplo inventado: Rita, filha de Bento e Eulália Jatobá, está no índice com
 
 *Engana* de três jeitos. O texto completo não cobria esse filme: até "Maria" deu zero. O índice erra muito sobrenome estrangeiro. E 13 das 123 folhas que vimos não têm índice: essas, só na imagem. O papel está manchado em vários pontos. Testado em 29/12/2026: três batismos achados e lidos na imagem, todos com o sobrenome errado no índice. Dica de [rarf](https://github.com/rarf), no [PR 482](https://github.com/jotage0410/genealogia-brasil/pull/482).
 
+### Teresópolis: os índices do cartório, dentro da pasta da cidade
+Serve para achar um nascimento, casamento ou óbito quando a busca por nome dá zero. São cadernos à mão com o nome, a folha e, em alguns, o pai. O site não busca dentro deles: avisa "Não há indexação disponível".
+
+| Índice | Anos, pelo título dos livros |
+|---|---|
+| Nascimentos | 1892 a 1917 e 1918 a 1933, mais cadernos menores de 1903 a 1929 |
+| Casamentos | 1889 a novembro de 1936 |
+| Óbitos | 1889 a 1902, 1915 a 1922 e 1928 a 1935 |
+
+1. Abra a [coleção do registro civil do Rio, por cidade](https://www.familysearch.org/pt/search/image/index?owc=https://www.familysearch.org/service/cds/recapi/collections/1582573/waypoints&cc=1582573), com conta grátis. Escolha Teresópolis e, de novo, Teresópolis.
+2. Abra o item que começa por "Índice de" e cobre o ano. Em nascimentos de 1918 em diante, comece pelo "1918-1933": tem letra fácil e traz nome, pai, termo e folha.
+3. Vá à letra do **primeiro nome** e procure pelo pai. Muita criança está sem sobrenome.
+4. Anote livro, termo e folha. Abra o livro dos mesmos anos nessa folha.
+
+**Exemplo inventado:** Rita Curió dá zero na busca. No índice, letra R, está "Rita, pai Bento Curió, termo 40, folha 21".
+
+*Engana* de quatro jeitos. O índice é cópia e pode trocar a letra final do nome. O número do termo recomeça todo ano, então confira pela folha. A pasta mistura distritos sem avisar: o "Índice de Matrimônios 1929, Maio-1936, Nov" é de Sebastiana, o 3º, e o livro "Matrimônios 1925, Set-1936, Out" é do 2º; o termo de abertura diz qual é. E o índice pode abrir com o livro fechado: "Nascimentos 1918, Jan-1920, Fev" e "Matrimônios 1929, Maio-1931, Jan" estavam com imagem restrita. Testado em 30/12/2026 no índice de nascimentos 1918-1933, em uma letra: três irmãos achados pelo nome do pai. Os outros índices, só vi os títulos e a primeira folha de dois. Dica de [yagov93](https://github.com/yagov93).
+### Niterói: óbito que aparece como "Canoas, Rio Grande do Sul"
+Serve quando o óbito de Niterói some ao filtrar por Rio de Janeiro. No texto completo do FamilySearch, ao menos um livro de óbitos da cidade, de 1980 e 1981, está com o lugar "Niterói, Canoas, Rio Grande do Sul".
+
+1. Abra a [busca de texto completo](https://www.familysearch.org/pt/search/full-text), com conta grátis.
+2. Escreva o nome inteiro entre aspas, com o sinal de mais: `+"Bento Jatobá"`. Tente também o nome da mãe.
+3. Não filtre por Rio de Janeiro. Veio gente demais? Filtre só por Brasil.
+4. Abra também o que vier como "Niterói, Canoas", e decida a cidade pelo papel: rua, bairro e cartório.
+
+Exemplo inventado: `+"Bento Jatobá"` com filtro no Rio de Janeiro dá zero. Sem o filtro, vem um óbito de "Niterói, Canoas", e o papel diz que ele morava em Icaraí. O livro é de Niterói, RJ.
+
+*Engana* porque também pode haver livro que seja mesmo de Canoas. Não se sabe quantos têm o erro, e o site pode corrigir. Testado em 30/12/2026, em um caso só: a busca pelo nome da mãe trouxe um óbito de 1981 que já se sabia ser de Niterói. Dica de [mariaeduardarangel-code](https://github.com/mariaeduardarangel-code), na issue [877](https://github.com/jotage0410/genealogia-brasil/issues/877).
+
 ### Paracambi: livros de dois municípios na mesma pasta
 Paracambi virou município em 1960, juntando o 7º distrito de Vassouras (Tairetá) e o 3º de Itaguaí ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/paracambi.pdf)). A pasta da cidade no FamilySearch guarda livros dos dois lados, sem avisar: nascimentos até agosto de 1932, óbitos até agosto de 1933 e casamentos de 1929 a 1936.
 
@@ -176,6 +205,12 @@ O pedido ao arquivo da Cúria do Rio é só pelo formulário de [catedral.com.br
 - **Corte/Distrito Federal/Guanabara vs. Província/Estado do Rio:** de 1834 a 1975 a cidade do Rio e o estado do Rio tiveram governos separados (Município Neutro, depois Distrito Federal, depois Estado da Guanabara até 1975). Um processo da capital raramente está no APERJ; procure no Arquivo Nacional, no AGCRJ ou no TJRJ.
 - **Cartões de imigração do Rio (1900 a 1980) no FamilySearch** estão com restrição de imagem e resultados ocultos (veja [imigrantes](../metodos/11-imigrantes.md)). Não confie em zero ali; vá pelas listas de passageiros no SIAN. A relação de vapores, citada em imigrantes, abria vazia em 27 e 28/12/2026.
 - **Circunscrições de cartório na capital:** registros civis da cidade do Rio eram divididos em pretorias/circunscrições que mudaram de número e limites ao longo do século 20. Um nascimento "no Rio de Janeiro" pode estar em qualquer uma delas; o endereço no óbito ou no almanaque ajuda a descobrir qual circunscrição atendia aquela rua.
+- **No índice de casamentos, "solteiro" pode virar sobrenome da mãe.** Vale para a coleção "Brasil, Rio de Janeiro, Registro Civil, 1804-2013". O termo diz "filho legitimo de Fulano e de D. Fulana de Tal, solteiro", e o índice cola a última palavra no nome dela.
+  1. O sobrenome da mãe acaba numa palavra que não aparece em nenhum outro papel? Clique em **Ver o documento original** e leia a frase até o ponto.
+  2. Busque de novo pelo cônjuge ou pelos pais. O mesmo casamento pode ter **dois índices, com dias diferentes**.
+  3. Use o nome e a data da imagem, e anote que foi lido nela.
+
+  Exemplo inventado: o índice dá "Rosa Jatobá Altero". A imagem diz "de D. Rosa Jatobá, solteiro". Um índice põe o casamento em 14 de agosto e o outro em 24; a imagem diz "vinte quatro". *Engana* porque existe sobrenome raro que parece palavra comum: só tire quando a imagem mostrar a palavra solta. Testado em 30/12/2026 em um casamento só, de 1935, lido na imagem. Dica de [FarmaciaAnalitica](https://github.com/FarmaciaAnalitica), na issue [831](https://github.com/jotage0410/genealogia-brasil/issues/831).
 - **Vale do Paraíba e Baixada:** muitos municípios antigos do café (Vassouras, Valença, Barra Mansa, Paraíba do Sul, Campos, Cantagalo, Nova Friburgo) tiveram intensa imigração suíça, alemã, portuguesa e italiana, além de grande população escravizada nos inventários locais.
 - **Recenseamento de 1920:** só mostra quem era dono naquele dia. Quem vendeu antes, comprou depois, arrendava ou era empregado não aparece. Não traz pais nem idade. Confira de que município o distrito era em 1920 e leia também os vizinhos.
 - **Bom Jesus do Itabapoana não está no FamilySearch** (catálogo e imagens vistos em 27/12/2026). O lugar foi distrito de Itaperuna até [dezembro de 1938](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/bomjesusdoitabapoana.pdf), mas os 161 livros de cartório de [Itaperuna](https://www.familysearch.org/pt/search/catalog/963252), de 1889 a 2000, são da sede, de Penha, Itajara e Boaventura. O zero na busca não quer dizer que a pessoa não nasceu ali. Procure o óbito e o casamento dos filhos nas cidades para onde a família foi, que dizem os pais, e depois peça a certidão ao cartório de Bom Jesus.

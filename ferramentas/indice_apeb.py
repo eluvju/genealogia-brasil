@@ -21,6 +21,11 @@ Uso:
   python3 -I indice_apeb.py ENTRADA.txt SAIDA.tsv
   python3 -I indice_apeb.py ENTRADA.txt --busca 'SOBRENOME' 'LUGAR'
   python3 -I indice_apeb.py ENTRADA.txt --busca 'NOME' --sem 'OUTRO LUGAR'
+  python3 -I indice_apeb.py ENTRADA.txt --busca 'SOBRENOME' --anos 1850-1870
+
+--anos mostra o processo que cita algum ano do período. Ele também vale sozinho,
+sem --busca. Processo sem ano legível aparece no fim, à parte: a leitura do PDF
+às vezes perde a data, e ele pode ser o que você procura.
 
 Todos os termos de --busca precisam aparecer no mesmo processo. Cada termo é
 uma expressão regular: 'S[OU]U[SZ]A' cobre quatro grafias de uma vez.
@@ -89,12 +94,25 @@ def montar(texto):
     ]
 
 
+def periodo(texto):
+    m = re.fullmatch(r"([0-9]{4})(?:\s*-\s*([0-9]{4}))?", texto.strip())
+    if not m or int(m[2] or m[1]) < int(m[1]):
+        raise argparse.ArgumentTypeError(f"escreva os anos assim: 1850-1870, ou só 1850. Aqui há {texto!r}")
+    return int(m[1]), int(m[2] or m[1])
+
+
+def anos(processo):
+    """Os anos citados. O primeiro número é o do processo e não conta: o 1850 da lista não é de 1850."""
+    return [int(a) for a in re.findall(r"(?<![0-9])(?:1[5-9][0-9][0-9]|20[0-2][0-9])(?![0-9])", re.sub(r"^[0-9]+", "", processo))]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("entrada", help="texto extraído do PDF do índice")
     ap.add_argument("saida", nargs="?", help="arquivo TSV (página, processo)")
     ap.add_argument("--busca", nargs="+", default=[], metavar="REGEX")
     ap.add_argument("--sem", nargs="+", default=[], metavar="REGEX")
+    ap.add_argument("--anos", type=periodo, metavar="1850-1870", help="só os processos que citam algum ano do período")
     args = ap.parse_args()
 
     with open(args.entrada, encoding="utf-8", errors="replace") as f:
@@ -110,13 +128,21 @@ def main():
         with open(args.saida, "w", encoding="utf-8") as f:
             f.writelines(f"{pagina}\t{p}\n" for pagina, p in processos)
 
-    if args.busca:
+    if args.busca or args.anos:
+        sem_ano = []
         for pagina, p in processos:
             alvo = sem_acento(p)
             if all(re.search(t, alvo) for t in args.busca) and not any(
                 re.search(t, alvo) for t in args.sem
             ):
-                print(f"p{pagina}\t{p}")
+                citados = anos(p) if args.anos else []
+                if args.anos and not citados:
+                    sem_ano.append(f"p{pagina}\t{p}")
+                elif not args.anos or any(args.anos[0] <= a <= args.anos[1] for a in citados):
+                    print(f"p{pagina}\t{p}")
+        if sem_ano:
+            print(f"\nSEM ANO LEGÍVEL, confira no PDF: {len(sem_ano)}")
+            print("\n".join(sem_ano))
 
 
 if __name__ == "__main__":

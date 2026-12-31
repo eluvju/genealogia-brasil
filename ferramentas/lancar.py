@@ -106,8 +106,9 @@ class Fila:
                 vivos[str(x["nome"])] = x.get("sexo")
             else:
                 mortos.add(str(x["nome"]))
-            for y in [*monta.lista(x.get("filhos")), *monta.lista(x.get("irmaos"))]:
-                anota(y)
+            for k in monta.DENTRO:
+                for y in monta.lista(x.get(k)):
+                    anota(y)
 
         for p in monta.fichas(monta.le(Path(pasta), "pessoas.json", "pessoas", []), "pessoas", "pessoas.json", []):
             pos = p.get("pos")
@@ -118,10 +119,12 @@ class Fila:
                 vivos.update(dict.fromkeys(dela, p.get("sexo")))
             else:
                 mortos.update(dela)
-            for campo in ("irmaos", "pares", "irmaos_e_filhos", *monta.DESCENDENTES):
-                for x in monta.lista(p.get(campo)):
-                    if isinstance(x, dict) and x.get("nome"):
-                        anota(monta.parente(x, monta.ger(pos), self.hoje, []))
+            for campo in monta.DE_LADO:  # vale também o ramo que a família deixou de fora
+                for x in monta.fichas_de(p, campo):
+                    anota(monta.parente(x, monta.ger(pos), self.hoje, [], vivos))
+        de_lado, falecidos = monta.quem_vive(pasta, self.hoje)  # e os de parentes.json e anotados.json
+        vivos = {**de_lado, **vivos}
+        mortos |= falecidos
         return monta.Esconde(vivos, mortos, {str(x[k]) for x in a.lugares.values() for k in ("nome", "regiao") if x.get(k)})
 
     def _solto(self, d, x):
@@ -215,12 +218,16 @@ class Fila:
         return self._na_arvore(pos) or next((m.group() for m in do_diario if m), "")
 
     def _e_dela(self, celula, pos):
-        """A linha do diário é desta pessoa? Vale o código. Sem ele, o nome, e também os anos quando há xará."""
+        """A linha do diário é desta pessoa? Vale o código. Sem ele, o nome, e também os anos quando há xará.
+        O comentário escrito na árvore faz parte do nome: "Rita Curió (a viúva), 1850 a 1910 (sem código)"."""
         if self._na_arvore(pos) and self._na_arvore(pos) in celula.upper():
             return True
-        nome, _, anos = celula.partition(" (")[0].partition(",")
-        dela = nomes.limpo(self.a.nome(pos))
-        return nomes.limpo(nome) == dela and (self.xaras.count(dela) == 1 or bool(anos.strip()) and nomes.limpo(anos) == nomes.limpo(str(self.a.p[pos].get("anos") or "")))
+        dela, cortes = nomes.limpo(self.a.nome(pos)), [m.start() for m in re.finditer(r",| \(|$", celula)]
+        fim = next((c for c in cortes if nomes.limpo(celula[:c]) == dela), None)
+        if fim is None or any(nomes.limpo(celula[:c]) in self.xaras for c in cortes if c > fim):  # a linha é de quem tem o nome mais comprido
+            return False
+        anos = celula[fim:].partition(" (")[0].strip(" ,")
+        return self.xaras.count(dela) == 1 or bool(anos) and nomes.limpo(anos) == nomes.limpo(str(self.a.p[pos].get("anos") or ""))
 
     def _entrou(self, pos):
         """A linha do diário que diz como a ficha entrou: criada agora, ou achada pronta. Aí a ligação ainda pode faltar, mesmo já havendo código."""

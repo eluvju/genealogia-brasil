@@ -22,7 +22,7 @@ Se a pessoa liberou de forma permanente fontes, eventos e histórias em fichas q
 
 ## 2. Antes de criar alguém
 
-Procure se já existe (`/ja-existe`). Sempre.
+Procure se já existe (`/ja-existe`). Sempre. `python3 ferramentas/verificar.py` diz quem já passou por essa procura e pela segunda leitura do papel.
 
 ## 3. Lance
 

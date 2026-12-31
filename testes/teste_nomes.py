@@ -44,7 +44,7 @@ class Lista(Base):
     def test_montar_nao_poe_vivo_nem_repete(self):
         self.nomes("montar", DADOS)
         antes = self.lista.read_text("utf-8-sig")
-        for vivo in ("Clara", "Renato", "Lúcia"):
+        for vivo in ("Marina", "Renato", "Lúcia"):
             self.assertNotIn(vivo, antes)
         self.assertIn("Olívia Embuia", antes)
         self.assertIn("Sílvia Andiroba", antes, "sobrinha falecida em irmaos[].filhos deve entrar")
@@ -234,6 +234,49 @@ class Lista(Base):
         }.items():
             self.assertEqual(nomes.anos_do_resumo(texto), esperado, texto)
 
+    def pares(self, *linhas):
+        return [(a["nome"], b["nome"], c) for a, b, c in nomes.repetidas([nomes.linha(n, **x) for n, x in linhas])]
+
+    def test_repetidos_acha_outra_grafia_e_diz_o_que_combina(self):
+        r = self.pares(("Manoel Jathobá", {"nasceu": "1880", "pais": "Simão Jatobá|Ana Ipê"}), ("Manuel Jatobá", {"nasceu": "c1882", "pais": "Simam Jatobá"}), ("Rita Curió", {"nasceu": "1880"}))
+        self.assertEqual(r, [("Manoel Jathobá", "Manuel Jatobá", ["nascimento", "pais"])])
+
+    def test_repetidos_separa_quem_nao_pode_ser(self):
+        bento = ("Bento Jatobá", {"nasceu": "1880", "pais": "Simão Jatobá", "sexo": "M"})
+        for outro in ({"nasceu": "1910"}, {"nasceu": "1881", "pais": "Tomé Curió"}, {"nasceu": "1880", "tipo": "não é"}, {"nasceu": "1880", "sexo": "F"}):
+            self.assertEqual(self.pares(bento, ("Bento Jatobá", outro)), [], outro)
+        self.assertEqual(self.pares(("Bento Jatobá", {"nasceu": "1880", "onde": "posição 4"}), ("Bento Jatobá", {"nasceu": "1881", "onde": "posição 12"})), [])
+        self.assertEqual(self.pares(("Maria da Silva", {}), ("Maria Silva", {})), [], "nome que meio Brasil tem, sem data")
+        self.assertEqual(self.pares(("Bento Jatobá", {}), ("Bento Jathobá", {})), [("Bento Jatobá", "Bento Jathobá", [])])
+
+    def test_repetidos_nao_mostra_quem_pode_estar_vivo(self):
+        self.assertEqual(self.pares(("Bento Jatobá", {"nasceu": "1990"}), ("Bento Jathobá", {"nasceu": "1990"})), [])
+
+    def test_repetidos_na_linha_de_comando(self):
+        nomes.gravar([nomes.linha("Bento Jatobá", nasceu="1880"), nomes.linha("Bento Jathobá", nasceu="1881"), nomes.linha("Rita Curió")], self.lista)
+        antes = self.lista.read_bytes()
+        s = self.nomes("repetidos")
+        self.assertIn("PODEM SER A MESMA PESSOA: 1", s)
+        self.assertIn("combina: nascimento", s)
+        self.assertEqual(self.lista.read_bytes(), antes, "só mostra, não muda a lista")
+
+
+class LivroGrande(unittest.TestCase):
+    """Com muitas palavras, o Leitor só compara as que começam com uma letra possível: nenhuma grafia pode se perder."""
+
+    def test_a_primeira_letra_cobre_toda_grafia(self):
+        todos = {p for g in nomes.PRENOMES for p in g if p.isalpha()} | nomes.COMUNS | {"elena", "helena", "hyacintha", "queiroz", "zuniga", "wanderley", "yates"}
+        for nome in sorted(todos):
+            fora = {v for v in nomes.variantes(nome, duas=True) if v[0] not in nomes.iniciais(nome)}
+            self.assertEqual(fora, set(), nome)
+
+    def test_grafia_que_troca_a_primeira_letra(self):
+        leitor = nomes.Leitor({"elena", "helena", "pharia", "faria", "guerino", "xaria", "xequitiba"} | {f"termo{i}" for i in range(300)})
+        for nome, grafia in (("elena", "helena"), ("helena", "elena"), ("faria", "pharia"), ("querino", "guerino")):
+            self.assertEqual(leitor.formas(nome).get(grafia), 1, nome)
+        self.assertNotIn("xaria", leitor.formas("faria"))
+        self.assertEqual(leitor.formas("jequitiba"), {"xequitiba": 2}, "letra trocada no começo continua sendo pista")
+
 
 class Aparece(Base):
     def setUp(self):
@@ -415,6 +458,22 @@ class Arquivos(Base):
     def test_ano_errado(self):
         self.assertIn("quatro números", self.guarda(self.foto, "71"))
         self.assertTrue(self.foto.exists())
+
+    def test_achar_por_lugar_anos_e_tipo(self):
+        arquivos.gravar(self.casa, [{"arquivo": f"evidencias/{i}.jpg", "ano": ano, "tipo": tipo, "pessoas": quem, "lugar": lugar} for i, (ano, tipo, quem, lugar) in enumerate((
+            ("1871", "casamento", "Bento Jatobá|Rita Curió", "Vila do Ipê, BA"), ("c1885", "batismo", "Simão Jatobá", "Cedro"), ("sem-ano", "Batismo", "Ana Ipê", "Vila do Ipê"), ("1880-1890", "livro", "", "Vila do Ipê")))])
+        self.assertIn("3 papel(is): vila do ipe.", self.arquivos("achar", "--lugar", "vila do ipe"))
+        s = self.arquivos("achar", "--anos", "1884-1886")
+        self.assertIn("2 papel(is): 1884-1886.", s)
+        self.assertIn("Fora da conta: 1 sem ano", s)
+        self.assertIn("2 papel(is): batismo.", self.arquivos("achar", "--tipo", "batismo"))
+        s = self.arquivos("achar", "Bento Jathobá", "--anos", "1871")
+        self.assertIn("1 papel(is) de Bento Jathobá, 1871.", s)
+        self.assertIn("Nenhum papel de Bento Jatobá, 1900 no índice. Procure também", self.arquivos("achar", "Bento Jatobá", "--anos", "1900"))
+
+    def test_achar_sem_pedir_nada_ou_com_ano_errado(self):
+        self.assertIn("Diga um nome", self.arquivos("achar"))
+        self.assertIn("quatro números", self.arquivos("achar", "--anos", "71"))
 
 
 if __name__ == "__main__":

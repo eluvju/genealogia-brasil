@@ -34,7 +34,7 @@ A árvore do parente veio em arquivo `.ged`? `python3 ferramentas/comparar.py AR
 
 Abra o histórico de alterações da outra. Ele mostra a conta, o dia e quem mais ela criou junto. O campo "Motivo" às vezes guarda o documento que o parente tinha na mão.
 
-**Só é a mesma pessoa com dois dados raros que combinem**: nome raro e o mesmo cônjuge, ou os mesmos pais e a data. Nome igual sozinho não vale. Escreva o que pesa contra.
+**Só é a mesma pessoa com dois dados raros que combinem**: nome raro e o mesmo cônjuge, ou os mesmos pais e a data. Nome igual sozinho não vale. Escreva o que pesa contra. `python3 ferramentas/mesma.py "NOME" "NOME; nasceu ANO; casou ANO com NOME; pai NOME"` faz essa conta com os dados da outra ficha.
 
 ## 3. Proponha
 

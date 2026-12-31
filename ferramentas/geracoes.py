@@ -1,152 +1,107 @@
-"""Primeiras gerações privadas, separadas do índice de falecidos."""
+#!/usr/bin/env python3
+"""Quanto da árvore já se sabe, geração por geração, e onde cada linha para.
 
-ACOES = (
-    "Conferir documentos locais, evidências e relatos. Separar residência de naturalidade.",
-    "Conferir fichas do ramo autorizado na árvore privada, fontes e lista de pessoas.",
-    "Examinar histórico de vínculos, notas e recordações acessíveis desse ramo.",
-    "Comparar a árvore com os relatos. Preparar vínculos ausentes sem editar o site.",
-    "Localizar catálogos e cobertura por cidade e período, sem nomes nem datas pessoais nas consultas públicas.",
-    "Identificar o registro que resolve cada lacuna. Conferir o procedimento oficial e preparar pedido privado sem enviar.",
-    "Revisar indícios de falecimento. Sem prova, manter a busca nominal suspensa e registrar a lacuna.",
-)
+  python3 ferramentas/geracoes.py                 o placar e as linhas que param mais perto de você
+  python3 ferramentas/geracoes.py --quantos 30    mais linhas
 
+Todo mundo tem 2 pais, 4 avós, 8 bisavós, 16 trisavós. O script conta quantos já têm nome e quantos têm o passo provado ou
+certo (metodos/02-prova.md), e mostra em quem cada linha parou. Quem a família pediu para não pesquisar não conta como falta.
+Lê minha-familia/arvore/dados/. Não muda nenhum arquivo e não acessa a internet. Gente viva entra só na conta, sem nome.
+"""
+import argparse
+import datetime
+import sys
+from pathlib import Path
 
-def instalar(db):
-    db.execute("""CREATE TABLE IF NOT EXISTS candidatos(
-        pessoa INTEGER REFERENCES pessoas(id), codigo TEXT, fonte TEXT, evento TEXT,
-        confronto TEXT, nota TEXT, PRIMARY KEY(pessoa,codigo,fonte))""")
-    db.execute("""CREATE TABLE IF NOT EXISTS familiares(
-        raiz INTEGER REFERENCES pessoas(id), pos INTEGER, nome TEXT, fonte TEXT, detalhe TEXT,
-        historico INTEGER REFERENCES pessoas(id), PRIMARY KEY(raiz,pos))""")
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+sys.path.insert(0, str(AQUI / "arvore"))
+import faltam  # noqa: E402
 
-
-def comandos(sub):
-    c = sub.add_parser("candidato")
-    for campo in ("chave", "codigo", "fonte", "evento", "confronto", "nota"):
-        c.add_argument(campo)
-    sub.add_parser("comparar")
-    p = sub.add_parser("familia")
-    p.add_argument("chave")
-    p.add_argument("pos", type=int)
-    p.add_argument("nome")
-    p.add_argument("fonte")
-    p.add_argument("detalhe")
-    p.add_argument("--obito")
+CASA = AQUI.parent / "minha-familia"
+NOMES = ["você", "pais", "avós", "bisavós", "trisavós", "tetravós"]
+FIRME = {"provado", "certo"}
 
 
-def registrar(db, a, planejar):
-    if (
-        not all(x.strip() for x in (a.chave, a.nome, a.fonte, a.detalhe))
-        or not 1 <= a.pos <= 1023
-    ):
-        raise ValueError("Informe chave, posição, nome ou ?, fonte e detalhe.")
-    if a.obito is not None and (not a.obito.strip() or a.nome.strip() == "?"):
-        raise ValueError("Exige pessoa identificada e fonte de falecimento.")
-    chave = "privado/" + a.chave
-    raiz = planejar(db, chave, "Família privada", "", "")
-    if (
-        a.pos > 1
-        and not db.execute(
-            "SELECT 1 FROM familiares WHERE raiz=? AND pos=?", (raiz, a.pos // 2)
-        ).fetchone()
-    ):
-        raise ValueError("Registre primeiro o descendente.")
-    anterior = db.execute(
-        "SELECT * FROM familiares WHERE raiz=? AND pos=?", (raiz, a.pos)
-    ).fetchone()
-    if anterior and anterior["nome"] not in ("?", a.nome):
-        raise ValueError("Conflito de nomes na mesma posição. Confira a fonte.")
-    historico = anterior["historico"] if anterior else None
-    if a.obito:
-        historico = planejar(db, f"asc/{a.chave}/{a.pos}", a.nome, "", a.obito)
-    db.execute(
-        """INSERT INTO familiares VALUES(?,?,?,?,?,?)
-        ON CONFLICT(raiz,pos) DO UPDATE SET nome=excluded.nome,fonte=excluded.fonte,
-        detalhe=excluded.detalhe,historico=excluded.historico""",
-        (raiz, a.pos, a.nome, a.fonte, a.detalhe, historico),
-    )
-    db.executemany(
-        "INSERT OR IGNORE INTO tarefas(pessoa,ordem,acao) VALUES(?,?,?)",
-        [(raiz, i - len(ACOES), f"{a.chave} · {acao}") for i, acao in enumerate(ACOES)],
-    )
-    if not anterior or tuple(anterior)[2:] != (a.nome, a.fonte, a.detalhe, historico):
-        tarefa = db.execute(
-            "SELECT id FROM tarefas WHERE pessoa=? AND ordem=-1", (raiz,)
-        ).fetchone()[0]
-        db.execute(
-            "INSERT INTO diario(tarefa,estado,fonte,nota) VALUES(?,?,?,?)",
-            (tarefa, "relato privado", a.fonte, f"{a.pos} · {a.nome} · {a.detalhe}"),
-        )
-        db.execute(
-            "UPDATE tarefas SET estado='pendente' WHERE pessoa=? AND ordem IN (-4,-2,-1)",
-            (raiz,),
-        )
+def geracao(n):
+    """Da sexta geração em diante cada família chama de um jeito: aqui vale o número."""
+    return NOMES[n] if n < len(NOMES) else f"{n}ª geração"
 
 
-def arvore(db):
-    for chave, raiz in db.execute(
-        "SELECT chave,id FROM pessoas WHERE id IN (SELECT raiz FROM familiares)"
-    ):
-        yield f"Ramo privado · {chave[8:]}"
-        membros = {
-            r["pos"]: r
-            for r in db.execute("SELECT * FROM familiares WHERE raiz=?", (raiz,))
-        }
-
-        def ramo(pos, nivel):
-            if pos not in membros:
-                return
-            r = membros[pos]
-            label = "" if pos == 1 else ("mãe" if pos % 2 else "pai") + " · "
-            nome = "a identificar" if r["nome"] == "?" else r["nome"]
-            yield (
-                "  " * nivel
-                + label
-                + nome
-                + " · "
-                + r["detalhe"]
-                + " ["
-                + r["fonte"]
-                + "]"
-            )
-            for filho in (2 * pos, 2 * pos + 1):
-                yield from ramo(filho, nivel + 1)
-
-        yield from ramo(1, 0)
+def placar(a):
+    """[{geracao, nomes, firmes, total}], até a última geração com alguém. Implexo conta nas duas posições, porque preenche as duas."""
+    r, conhecidas = [], [q for q in a.p if a.p[q].get("nome")]
+    acima = {q: a.dono(q) for q in conhecidas}
+    fundo = max((q.bit_length() for q in conhecidas), default=1)
+    # quem aparece em dois ramos tem os pais em uma posição só: eles valem para as duas
+    ha = set(conhecidas)
+    for g in range(1, fundo):
+        ha |= {q for f in range(2 ** (g - 1), 2 ** g) if f in ha for q in (2 * f, 2 * f + 1) if a.dono(q) in acima} if g < 16 else set()
+    for g in range(1, fundo):
+        nesta = [q for q in ha if q.bit_length() == g + 1 and not a.e_fora(q)]
+        fora = sum(2 ** (g + 1 - f.bit_length()) for f in a.fora if f.bit_length() <= g + 1 and not any(a.e_fora(f >> i) for i in range(1, f.bit_length())))
+        firmes = sum(a.dono(q) in a.p and (a.dono(q) in a.vivas or a.p[a.dono(q)].get("nivel") in FIRME) for q in nesta)
+        r.append({"geracao": g, "nomes": len(nesta), "firmes": firmes, "total": 2 ** g - fora, "fora": fora})
+    return r
 
 
-def candidato(db, chave, codigo, fonte, evento, confronto, nota):
-    pessoa = db.execute(
-        "SELECT id FROM pessoas WHERE chave=? AND obito!=''", (chave,)
-    ).fetchone()
-    if not pessoa or not all(x.strip() for x in (codigo, fonte, evento, nota)):
-        raise ValueError(
-            "Exige falecido identificado, código, fonte, evento e justificativa."
-        )
-    if confronto not in ("nome", "contexto", "vinculo", "contradicao"):
-        raise ValueError("Tipo de confronto inválido.")
-    db.execute(
-        """INSERT INTO candidatos VALUES(?,?,?,?,?,?)
-        ON CONFLICT(pessoa,codigo,fonte) DO UPDATE SET evento=excluded.evento,
-        confronto=excluded.confronto,nota=excluded.nota""",
-        (pessoa[0], codigo.strip(), fonte.strip(), evento, confronto, nota),
-    )
+def paradas(a):
+    """[(posição, [quem falta])] de quem está na árvore sem pai, sem mãe ou sem os dois, do mais perto para o mais longe."""
+    r = []
+    for q in sorted(a.p):
+        if a.dono(q) != q or not a.p[q].get("nome"):
+            continue
+        falta = [t for t, x in (("o pai", 2 * q), ("a mãe", 2 * q + 1)) if not a.e_fora(x) and not (a.p.get(a.dono(x)) or {}).get("nome")]
+        if falta:
+            r.append((q, falta))
+    return sorted(r, key=lambda x: (x[0].bit_length(), -len(x[1]), x[0]))
 
 
-def comparar(db):
-    linhas = db.execute("""SELECT p.chave,c.codigo,c.fonte,c.evento,c.confronto,c.nota
-        FROM candidatos c JOIN pessoas p ON p.id=c.pessoa ORDER BY p.id,c.codigo,c.fonte""")
-    from itertools import groupby
+def barra(parte, total, largura=20):
+    cheio = parte * largura // total if total else 0
+    return "#" * max(cheio, bool(parte)) + "." * (largura - max(cheio, bool(parte)))
 
-    for (chave, codigo), grupo in groupby(linhas, lambda r: (r[0], r[1])):
-        dados = list(grupo)
-        tipos = {r[4] for r in dados}
-        if "contradicao" in tipos:
-            estado = "conflito a resolver"
-        elif "vinculo" in tipos:
-            estado = "vínculo a conferir no original"
-        else:
-            estado = "sem vínculo familiar demonstrado"
-        yield f"{chave} · {codigo} · {estado}"
-        for r in dados:
-            yield f"  {r[3]} · {r[4]} · {r[5]} · {r[2]}"
+
+def lado(q):
+    return "" if q < 4 else "lado do pai" if bin(q)[3] == "0" else "lado da mãe"
+
+
+def mostra(a, quantos):
+    p = placar(a)
+    if not p:
+        return [f"{a.titulo}: só há a primeira pessoa. Comece pelos pais e pelos avós."]
+    r = [f"{a.titulo}: quanto já se sabe", ""]
+    for x in p:
+        fora = f", e {x['fora']} que a família pediu para não pesquisar" if x["fora"] else ""
+        if x["total"]:
+            r.append(f"  {geracao(x['geracao']):<12} {barra(x['nomes'], x['total'])} {x['nomes']} de {x['total']} com nome, {x['firmes']} com o passo firme{fora}")
+    cheias = next((x["geracao"] - 1 for x in p if x["nomes"] < x["total"]), p[-1]["geracao"])
+    if cheias:
+        r += ["", f"Completa até {'os' if cheias < len(NOMES) else 'a'} {geracao(cheias)}."]
+    linhas = paradas(a)
+    if linhas:
+        r += ["", f"ONDE AS LINHAS PARAM: {len(linhas)}"]
+        for q, falta in linhas[:quantos]:
+            g = q.bit_length() - 1
+            nome = "uma pessoa viva: pergunte a ela" if q in a.vivas else a.nome(q)
+            r.append(f"  {' e '.join(falta)} de {nome} ({', '.join(x for x in (geracao(g), lado(q)) if x)})")
+        if len(linhas) > quantos:
+            r.append(f"  e mais {len(linhas) - quantos}. Para ver: --quantos {len(linhas)}")
+        r += ["", "As de cima são as mais perto de você, e destravam mais gente. O papel de cada uma: python3 ferramentas/faltam.py --pessoa \"NOME\""]
+    return r
+
+
+def main(argv=None, hoje=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
+    ap.add_argument("--quantos", type=int, default=10, help="quantas linhas paradas mostrar (10)")
+    o = ap.parse_args(argv)
+    if not (o.dados / "pessoas.json").is_file():
+        sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Este script lê a árvore: veja ferramentas/arvore/README.md")
+    print("\n".join(mostra(faltam.Arvore(o.dados, hoje or datetime.date.today().year), max(o.quantos, 1))))
+
+
+if __name__ == "__main__":
+    from saida import acentos
+    acentos()
+    main()
