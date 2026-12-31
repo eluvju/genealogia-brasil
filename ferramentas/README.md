@@ -50,3 +50,11 @@ python3 ferramentas/buscar_texto.py minha-familia/livros/livro.txt "Vila do Ipê
 O `--ocr` usa o leitor do próprio Mac (precisa das ferramentas de desenvolvedor da Apple). Com `--rapido` sai em segundos, mas erra mais; com `--sem-cortar` não divide páginas deitadas ao meio. Em outros sistemas, instale o [OCRmyPDF](https://ocrmypdf.readthedocs.io) (para PDF) ou o `tesseract` (para fotos avulsas) com o idioma português. Para PDFs grandes, use `--de` e `--ate` para ler só o trecho que interessa.
 
 Achou? Abra a imagem da página. A leitura automática troca letra e data.
+
+## Executor de investigação no T3
+
+O supervisor local requer Linux, Python, a CLI t3 conectada e uma sessão dedicada ao projeto, com fila já inicializada e primeira resposta concluída. Funciona enquanto o computador e o T3 estiverem ligados. Cada rodada consome uso do modelo. Nunca o inicie dentro da própria sessão supervisionada.
+
+No diretório do projeto, o operador inicia o processo separado com `python3 ferramentas/executor.py ID_DA_SESSAO --rodadas 3 --segundos 480`. O limite vale para o ciclo inteiro. O programa consulta a fila SQLite e envia uma etapa de cada vez à mesma sessão. O agente continua responsável por conferir as fontes. Uma página registrada conta como avanço, mesmo se a tarefa ficar pendente. O histórico de execução fica em minha-familia/executor.jsonl.
+
+Use uma sessão ociosa e exclusiva para evitar interferência. Um arquivo minha-familia/PAUSAR interrompe novos envios entre rodadas. O supervisor também para se a sessão exigir interação, não avançar, não sinalizar continuidade ou atingir o limite. Uma rodada já enviada pode terminar depois do limite. Antes de reiniciar, confira a sessão e o último evento. A retomada usa a posição salva no banco. Não há serviço permanente, nem agendamento ou envio de mensagens para terceiros.

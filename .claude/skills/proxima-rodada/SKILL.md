@@ -8,6 +8,8 @@ argument-hint: "[ramo, ou vazio para a árvore toda]"
 
 Escopo: $ARGUMENTS
 
+Retome a última lacuna no dossiê. Aplique “Antes de concluir cada rodada” de CLAUDE.md. Uma pendência de escrita não bloqueia consultas independentes. Se não houve novidade, não reapresente os mesmos dados como descoberta.
+
 Antes de mexer em qualquer coisa, `python3 ferramentas/copia.py guardar`. Se nada mudou, ele não faz outra. O pendrive não está ligado há mais de um mês? Peça, em uma linha.
 
 1. Leia `DOSSIE.md`, as propostas, `CONFERIDOS.md`, `PENDENTE-DE-OK.md`, `LANCAMENTOS.md`, `FONTES-NOVAS.md` e `ACHADOS-DE-PASSAGEM.md` em `minha-familia/`. Rode `python3 ferramentas/arquivos.py ver`: há papel na entrada que ninguém leu? E `python3 ferramentas/buscas.py faltando`: que livro ficou pela metade?
