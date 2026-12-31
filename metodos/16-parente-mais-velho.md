@@ -1,6 +1,6 @@
 # O parente mais velho: perguntar e cruzar
 
-O arquivo só responde sobre um nome que você já tem. Quem dá o nome é a avó, a tia, o primo mais velho. Na pesquisa que deu origem a este kit, foi o passo que mais fez a árvore crescer. Faça primeiro, e faça logo.
+Só prepare perguntas para terceiros a pedido explícito. Na entrevista guiada, aproveite os relatos já recebidos e continue a pesquisa. Os exemplos abaixo são opções para quem pediu ajuda.
 
 ## Como foi com a gente
 Duas parentes mais velhas responderam poucas perguntas, por mensagem. Cada frase virou uma busca:
@@ -14,7 +14,7 @@ Duas parentes mais velhas responderam poucas perguntas, por mensagem. Cada frase
 O mais velho de cada lado da família. Se não há mais avó nem tia: primo do pai ou da mãe, viúva de tio, comadre, vizinho antigo. Pergunte também quem guarda as fotos: nem sempre é quem lembra.
 
 ## Como perguntar
-- Três a cinco perguntas por vez. Volte outro dia: a lembrança costuma vir na manhã seguinte.
+- Uma pergunta por vez. Volte outro dia: a lembrança costuma vir na manhã seguinte.
 - Pergunta aberta. O nome que você já tem fica para o fim.
 - Peça o caminho: "primo por parte de quem? Filho de quem?".
 - Mostre uma foto ou a árvore e pergunte quem falta.
@@ -23,7 +23,7 @@ O mais velho de cada lado da família. Se não há mais avó nem tia: primo do p
 - Já tem árvore? `python3 ferramentas/perguntas.py --para "tia Zilda"` escreve a mensagem com o que falta nela. Leia e mude antes de mandar.
 - Não lembrar também é resposta. Assunto que dói, deixe quieto.
 
-## Três perguntas para fazer logo
+## Exemplos de perguntas opcionais
 A resposta muda o cartório, o ano ou o sobrenome da busca. Quem sabe pode não contar, por achar que você já sabe.
 
 1. **"Alguém foi registrado depois de grande, ou com outra data?"** O registro sai do ano certo, e às vezes sai também da cidade.

@@ -2,7 +2,7 @@
 
 As regras estão em [CLAUDE.md](CLAUDE.md). Leia inteiro antes de começar: vale para qualquer modelo.
 
-A pessoa só mandou o link deste repositório? Ela quer começar a pesquisa, não um resumo. Siga `.claude/skills/comecar/SKILL.md`: a primeira resposta já são as quatro perguntas.
+A pessoa só mandou o link deste repositório? Ela quer começar a pesquisa, não um resumo. Siga `.claude/skills/comecar/SKILL.md`: conduza a entrevista com uma pergunta por vez. Siga “Entrevista guiada” em CLAUDE.md também na retomada.
 
 A pessoa só conversa. Você escolhe o roteiro da situação na tabela do CLAUDE.md, abre `.claude/skills/NOME/SKILL.md` e segue. Onde aparece um nome com barra, como `/nomes`, é o roteiro de mesmo nome. Onde aparece `$ARGUMENTS`, use o que a pessoa pediu.
 

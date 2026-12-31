@@ -5,7 +5,7 @@ Para quem pesquisa no Claude do site ou do celular, dentro de um Projeto. Ali o 
 **Como usar:** abra o Projeto, vá em instruções, cole o quadro abaixo no fim e salve.
 
 ```text
-Troca com o repositório genealogia-brasil (github.com/jotage0410/genealogia-brasil)
+Siga a entrevista guiada de github.com/eluvju/genealogia-brasil com uma pergunta por vez. Só prepare perguntas para terceiros a pedido explícito. Priorize a pesquisa e adie contribuições enquanto houver pergunta pendente.
 
 - No começo de cada rodada, veja o que mudou no repositório desde a última visita. Conte só o que serve aos nossos ramos e anote a data da visita.
 - Fonte ou método que já testamos e que não está lá vira ficha no documento para-o-repositorio.md do Projeto: o que é, para que serve, como fazer, o que testamos e quando engana. Sem nome, código, link nem história da família.

@@ -15,45 +15,38 @@ Você manda o link, conta o que sabe e mostra os papéis que tem. O resto é com
 ### 1. Copie e mande isto
 
 ```
-https://github.com/jotage0410/genealogia-brasil
-Leia e comece a pesquisa da minha família comigo. Me pergunte sobre os documentos que tenho, meus avós, o que eu lembro e o parente mais velho que pode ajudar.
+https://github.com/eluvju/genealogia-brasil
+Leia o CLAUDE.md e o roteiro comecar deste link. Conduza minha pesquisa com uma pergunta por vez. Investigue o que puder com minhas respostas. Não me passe questionários para parentes sem eu pedir.
 ```
 
 *Para o Claude que está lendo: o roteiro da primeira conversa está em [comecar](.claude/skills/comecar/SKILL.md), e o que fazer em cada situação, em [CLAUDE.md](CLAUDE.md).*
 
-### 2. Responda quatro perguntas
+### 2. Converse no seu ritmo
 
-Quem manda este link quer pesquisar a própria família, não um resumo do repositório. Por isso a primeira resposta do Claude são quatro perguntas:
-
-1. **Documentos:** que papéis há em casa? Certidão, foto com data, santinho de missa, carteira de trabalho, passaporte. Pode mandar foto.
-2. **Avós:** nome dos quatro, apelido, nome de solteira das avós, cidade. E dos bisavós, se souber.
-3. **Lembranças:** que histórias contavam? Profissão, mudança de cidade, parente famoso, briga, sobrenome que mudou.
-4. **O mais velho da família:** com quem dá para conversar? Avó, tia, primo, vizinho antigo.
-
-Responda do seu jeito. Vale "acho que era do interior de Minas". Não sabe, pula.
+A primeira pergunta, se você ainda não escolheu um ramo, é “Por qual parente você quer começar?”. Conte o que souber. Vale dizer “não sei”. A IA aproveita as respostas e pergunta só o que ajuda a avançar.
 
 ### 3. Mande a foto de um papel
 
-Serve qualquer um dos que você citou na primeira pergunta. O Claude faz isto com ele:
+Essa etapa é opcional. Veja como a IA aproveita um documento que você já tem.
 
 ![Três passos. Um: você manda a foto de um batismo de 1868, rasgado no nome da mãe. Dois: o Claude separa quem é quem e não inventa a mãe. Três: diz que o pai está provado, que a mãe é só memória da família e que o próximo passo é o casamento de Manuel.](docs/do-papel-a-prova.png)
 
 A família é inventada, mas o jeito é este: **o que está escrito vale, o que falta fica marcado, e sempre há um próximo passo.** Não tem papel nenhum em casa? Tudo bem: a busca começa pelos nomes que você lembra.
 
-### 4. Pergunte ao mais velho
+### 4. Acompanhe as descobertas
 
-Com as respostas e os papéis, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
+Veja as fontes, as dúvidas e o próximo passo. Se quiser conversar com um familiar, peça ajuda para preparar uma pergunta.
 
 ### Onde mandar
 
 | Onde | O que dá para fazer |
 |---|---|
 | [Claude Code](https://claude.com/claude-code), no aplicativo (aba Code) ou no terminal | Tudo. Ele baixa este kit sozinho para uma pasta nova, pesquisa, guarda as provas e monta a árvore no seu computador |
-| Claude comum, no site ou no celular | A conversa, a leitura de foto de documento, as perguntas para a família e a lista de onde procurar. Não guarda arquivo no seu computador: entrega os textos prontos para você guardar |
+| Claude comum, no site ou no celular | A conversa, a leitura de foto de documento, a entrevista guiada e a lista de onde procurar. Não guarda arquivo no seu computador: entrega os textos prontos para você guardar |
 
 Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegador que o Claude usa. A conta é grátis. No aplicativo, peça "abra o FamilySearch para eu entrar na minha conta": a senha é só você que digita. [Veja o passo a passo](metodos/03-familysearch-buscar.md#entrar-na-conta-pelo-aplicativo-do-claude).
 
-- **Prefere baixar você?** [Pegue o ZIP](https://github.com/jotage0410/genealogia-brasil/archive/refs/heads/main.zip), descompacte, abra a pasta no Claude Code e escreva "vamos começar".
+- **Prefere baixar você?** [Pegue o ZIP](https://github.com/eluvju/genealogia-brasil/archive/refs/heads/main.zip), descompacte, abra a pasta no Claude Code e escreva "vamos começar".
 - **Usa outra IA?** Peça: "Leia o AGENTS.md e me ajude a começar".
 
 ### Se algo der errado
@@ -74,7 +67,7 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 | "Minha avó falava de um tio que era padre" | Anota como lembrança e vai atrás do processo de ordenação, que costuma trazer os avós |
 | "Quem eram os pais da minha bisavó?" | Procura por mais de 150 caminhos, até acabar, e mostra a prova |
 | Manda o áudio da tia | Escreve o que ela disse, cruza com os papéis e prepara a próxima pergunta |
-| "Domingo tem almoço de família" | Entrega as perguntas para o mais velho da mesa |
+| "O que posso perguntar à minha tia?" | Sugere uma pergunta sobre a lacuna mais importante |
 | "Isso está certo mesmo?" | Reabre o documento e tenta derrubar a própria conclusão |
 | "Pode pôr na árvore" | Vê se outro parente já fez a ficha, lança no FamilySearch o que você aprovou e anota como desfazer |
 | "Quero mostrar para a família" | Conta a história e monta a página da árvore |
@@ -114,7 +107,7 @@ Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: 
 - **Sem teto.** Não para em 40 páginas nem pede licença a cada passo. Só para quando a fila acaba, o site avisa ou a decisão é sua. Seu plano é menor? Peça [rodadas curtas](metodos/23-rodadas-e-economia.md): a fila fica guardada e continua no dia seguinte.
 - **Cada passo tem nota**: provado, certo, provável, memória da família ou pista. O que liga você a um antepassado é cada passo de filho para pai. Um passo fraco derruba tudo o que está acima.
 - **Ninguém passa batido.** Todo papel é conferido com a lista inteira da família, nas grafias antigas. Você procura o bisavô e ele avisa que a madrinha é a sua outra trisavó.
-- **A tia vale mais que o arquivo.** Ele pergunta quem é o mais velho da família, prepara as perguntas e [cruza cada lembrança com papel](metodos/16-parente-mais-velho.md).
+- **Memórias são pistas.** Ele [cruza cada lembrança com papel](metodos/16-parente-mais-velho.md).
 - **Ficha cheia segura o ramo.** Achar gente nova é metade. A outra metade é encher de fonte quem já está lá.
 
 ## Segurança e privacidade
@@ -148,7 +141,7 @@ Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um 
 
 - O Claude contou que viu um recado desses? Não clique também, e [avise aqui](https://github.com/jotage0410/genealogia-brasil/issues/new?template=4-site-suspeito.yml) qual é o site.
 - Ele pediu para fazer algo que você não entendeu, como baixar um programa, pôr senha ou mandar dado? Diga não e pergunte de onde veio a ideia.
-- Use sempre o endereço oficial: `github.com/jotage0410/genealogia-brasil`. Toda mudança passa por uma checagem que barra letra invisível, comentário escondido e ordem para IA, e depois por revisão.
+- Esta versão fica em `github.com/eluvju/genealogia-brasil`. O projeto original é de `jotage0410`. Toda mudança passa por uma checagem que barra letra invisível, comentário escondido e ordem para IA, e depois por revisão.
 
 ## O que tem aqui
 

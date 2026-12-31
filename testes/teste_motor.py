@@ -67,13 +67,24 @@ class Motor(unittest.TestCase):
     def test_migracao_153(self):
         with self.db:
             self.db.execute("DELETE FROM tarefas WHERE ordem > 1153")
-            self.db.execute("UPDATE versoes SET nome='roteiro153'")
+            self.db.execute("UPDATE versoes SET nome='roteiro153' WHERE nome='roteiro168'")
             motor.caminhos.pagina(self.db,4,'A',1,20,'Primeira',992,20)
         for _ in range(2):
             db = motor.abrir(self.base)
             self.addCleanup(db.close)
             self.assertEqual(sum(motor.saldo(db).values()), 176)
             self.assertIn('página 2 (20/992', motor.fila(db)[0]['acao'])
+
+    def test_entrevista_opcional(self):
+        self.assertIn("C004", motor.caminhos.triagem(self.db)[-1]["acao"])
+        with self.assertRaises(ValueError):
+            motor.caminhos.ativar(self.db, "a", "entrevista", "Avós vivos")
+        motor.caminhos.ativar(self.db, "a", "entrevista", "Pedido expresso", True)
+        with self.db:
+            self.db.execute("DELETE FROM versoes WHERE nome='entrevista-guiada'")
+            self.db.execute("UPDATE tarefas SET acao='Texto antigo' WHERE ordem=1004")
+        motor.caminhos.instalar(self.db)
+        self.assertIn("pedido explícito", motor.caminhos.triagem(self.db)[-1]["acao"])
 
     def test_opcional(self):
         with self.assertRaises(ValueError):

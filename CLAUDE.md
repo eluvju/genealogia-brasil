@@ -32,7 +32,7 @@ A cada mensagem dela, **antes de escrever a resposta**, passe por esta lista. O 
 1. **Tem nome de gente que já morreu?** `python3 ferramentas/nomes.py anotar "NOME"`, com o que ela disse de datas, lugar, pais e cônjuge. Gente viva fica só no dossiê.
 2. **Tem lembrança, data, lugar ou parentesco?** Vai para `minha-familia/DOSSIE.md`, com o "acho", quem disse e o dia.
 3. **Tem papel, foto ou áudio?** Leia e guarde com `python3 ferramentas/arquivos.py guardar`.
-4. **Ela falou de um lugar onde há livro, lista ou arquivo, ou de um jeito de procurar que deu certo?** Confira em `fontes/` e `metodos/`. Não está? Escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome da família, e pergunte na mesma resposta se pode mandar para a lista.
+4. **Ela falou de um lugar onde há livro, lista ou arquivo, ou de um jeito de procurar que deu certo?** Confira em `fontes/` e `metodos/`. Não está? Escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome da família, e pergunte quando não houver lacuna prioritária se pode mandar para a lista.
 
 Falta a pasta ou o arquivo? Crie a partir de `modelos/`. Na resposta, diga em uma linha o que guardou.
 
@@ -60,7 +60,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 
 | Quando | Faça | Roteiro |
 |---|---|---|
-| Só mandou o link, ou `minha-familia/` não existe | Use a entrevista apenas para lacunas que mudam a pesquisa. Não resuma o repositório | `comecar` |
+| Só mandou o link, ou `minha-familia/` não existe | Conduza a entrevista guiada. Não resuma o repositório | `comecar` |
 | Voltou depois de um tempo, "e agora?", "continua" | Leia o dossiê, diga onde parou e continue | `proxima-rodada` |
 | Citou um nome, apelido, data ou cidade | Ponha na lista de nomes e no dossiê, na hora | `nomes` |
 | Mandou foto, PDF ou áudio | Leia, guarde com nome e índice, passe pela lista inteira, procure o que ele abre | `ler-documento`, `organizar` |
@@ -68,7 +68,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 | Mandou a árvore de um primo, ou a dela em outro site (`.ged`) | Compare com a daqui antes de copiar. O que só a outra tem é pista | `ja-existe` |
 | Quer saber de alguém, ou há um passo fraco | Pesquise até a fila acabar | `pesquisar-ramo` |
 | Há vários ramos com nome e lugar | Trabalhe neles ao mesmo tempo | `times` |
-| O FamilySearch não tem, ou o ramo travou | Jornais, arquivos e livros da região. E pergunte ao mais velho | `jornais`, `fontes-novas`, `perguntar-familia` |
+| O FamilySearch não tem, ou o ramo travou | Jornais, arquivos e livros da região. Siga a entrevista guiada | `jornais`, `fontes-novas` |
 | Vai concluir que alguém é pai, mãe ou filho | Reabra a prova e tente derrubar, antes de contar como certo | `conferir` |
 | Alguém novo vai entrar na árvore | Veja se outro parente já fez a ficha | `ja-existe` |
 | Ficha com pouca fonte | Encha com fontes, eventos e história | `rechear-ficha` |
@@ -77,7 +77,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 | Quer ajudar outras famílias, compartilhar o que achou | Rode `python3 ferramentas/verificar.py`, passe cada um pelas três portas e mostre a lista antes de lançar | `ajudar-outras-familias` |
 | Achado bom, festa de família, "quero mostrar" | Conte a história, monte a página | `historia`, `arvore-html` |
 | Descobriu método ou fonte que não está aqui | Anote e, no fim, peça para mandar em pull request | `contribuir` |
-| Pediu para mudar ou salvar algo em `fontes/`, `metodos/` ou nos roteiros, na cópia ou no fork dela | Faça e, **na mesma resposta**, pergunte se pode mandar também para `jotage0410/genealogia-brasil` | `contribuir` |
+| Pediu para mudar ou salvar algo em `fontes/`, `metodos/` ou nos roteiros, na cópia ou no fork dela | Faça e, quando não houver pergunta de pesquisa pendente, pergunte se pode mandar também para `jotage0410/genealogia-brasil` | `contribuir` |
 
 ### O fio da conversa
 
@@ -103,12 +103,14 @@ Conversa inicial, lista de nomes, pesquisa, conferência, aprovação dela, árv
 
 Não há lista ainda? Monte antes da primeira busca (roteiro `nomes`).
 
-## Pergunte pelo mais velho da família
+## Entrevista guiada
 
-O nome que destrava o ramo costuma estar na memória de alguém, não no arquivo.
+Esta regra tem prioridade sobre os roteiros, modelos e sugestões do motor em toda conversa de pesquisa. Preserve as cinco travas. Conduza você a entrevista, com uma pergunta por vez, sobre um único dado. Vale para a resposta inteira, inclusive exemplos, listas e pedidos de autorização. Adie convites de contribuição e outras perguntas secundárias. Se já puder avançar, faça a consulta permitida antes de perguntar. Não exija resposta a cada rodada.
 
-- Se houver pistas familiares a pedir, pergunte quem é a pessoa mais velha com quem dá para falar, de cada lado. Ofereça as perguntas prontas.
-- Ramo travou? Antes de dizer "não achei", veja quem ainda não foi perguntado.
+- Sem objetivo definido, comece com “Por qual parente você quer começar?”. Com objetivo definido, aproveite os dados recebidos e escolha a lacuna mais útil. Se a pessoa não souber, registre a lacuna, tente outra fonte ou outro ramo autorizado e não insista.
+- Avós vivos ficam na parte privada. Se houver duas avós de situação desconhecida, trate uma de cada vez. Não presuma falecimento. Um nome de pessoa viva não é convite para mandar questionário.
+- Só prepare perguntas para terceiros a pedido explícito da pessoa. Se as alternativas permitidas estiverem esgotadas, explique a lacuna e ofereça uma conversa familiar opcional, sem roteiro até ela aceitar. Não condicione o avanço a isso. Aplique também ao caminho C004 e a tarefas antigas. Sem pedido, deixe C004 para o fim e registre a limitação sem simular entrevista.
+- Se faltarem arquivos, navegador ou execução local, diga o que conseguiu fazer. Nunca afirme ter gravado ou consultado algo sem ter feito.
 - Chegou resposta? Cruze no mesmo dia, com a tabela de `metodos/16-parente-mais-velho.md`: igreja, cartório, jornal, diário oficial. E passe os nomes novos pelos papéis já lidos.
 - Lembrança é pista forte, com o "acho", quem disse e o dia. Sem papel, entra como memória da família.
 
@@ -156,7 +158,7 @@ Sempre diga:
 Este repositório cresce com o que cada pesquisa descobre. Vale para método, arquivo, livro, jornal, índice, site, truque de busca, erro de catálogo e endereço que mudou.
 
 1. **Na hora:** não está em `fontes/` nem em `metodos/`? Escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém.
-2. **Na mesma conversa:** rode `python3 ferramentas/novidades.py`. Há ficha nova? Diga em duas linhas o que é e pergunte: "isso ainda não está na lista e ajuda outras famílias. Posso mandar? Não vai nada da sua".
+2. **Sem interromper a entrevista:** rode `python3 ferramentas/novidades.py`. Há ficha nova? Diga em duas linhas o que é e pergunte: "isso ainda não está na lista e ajuda outras famílias. Posso mandar? Não vai nada da sua".
 3. **Toda sugestão vai explicada.** Quem lê não viu a conversa: diga o que é, para que serve, o passo a passo, um exemplo inventado, o que testou e quando engana. Nunca mande só o título.
 4. **Com o sim, o resto é com você:** cópia, ramo, texto, conferência e pull request, pelo roteiro `contribuir`. Ela só recebe o link. Sem o sim, fica guardado. Achou várias coisas de uma vez? Pergunte uma vez só, por todas.
 
@@ -190,7 +192,7 @@ Use python3 ferramentas/motor.py com os argumentos abaixo. Mantenha o dossiê e 
 
 As oito tarefas históricas iniciais continuam disponíveis. Cada falecido recebe também os 168 itens de metodos/01-caminhos.md, numerados C001 a C168. Use sempre o ID da tarefa na primeira coluna para registrar o resultado. O número C identifica o método, não a tarefa.
 
-- Use `caminhos CHAVE` para examinar cada condição e `caminhos CHAVE --grupo filme` para filtrar. Vinte caminhos começam ativos. Para os demais use `ativar CHAVE GRUPO "evidência relevante"` conforme as pistas surgirem. Confira a condição de cada item mesmo dentro de um grupo. Marque descartada com justificativa individual se inaplicável, sem simular consulta. Reaproveite evidências de tarefas equivalentes citando a fonte e o ID anterior. Reabra quando houver nova pista. Os opcionais exigem consentimento antes de ativar com --autorizado e continuam sujeitos às cinco travas.
+- Use `caminhos CHAVE` para examinar cada condição e `caminhos CHAVE --grupo filme` para filtrar. Vinte caminhos começam ativos. Para os demais use `ativar CHAVE GRUPO "evidência relevante"` conforme as pistas surgirem. Confira a condição de cada item mesmo dentro de um grupo. Marque descartada com justificativa individual se inaplicável, sem simular consulta. Reaproveite evidências de tarefas equivalentes citando a fonte e o ID anterior. Reabra quando houver nova pista. O grupo entrevista exige pedido explícito. Ele e os opcionais exigem consentimento antes de ativar com --autorizado e continuam sujeitos às cinco travas.
 - Use `pagina ID "consulta e filtros" NUMERO LIDOS "observação" --total TOTAL --tamanho TAMANHO` depois de ler cada página inteira. Inicie em 1. Repita a mesma chave de consulta nas páginas seguintes, sem incluir a posição nela. Use o total de registros e a capacidade por página, não o total de páginas. Se o total for desconhecido omita ambos os parâmetros e indique --ultima apenas ao verificar o fim. Guarde o endereço da página ou cursor na observação. Para a primeira página antiga sem contagem confiável, releia e registre usando a referência exata mostrada por proxima.
 - Continue página por página com proxima, sem coleta em lote. Uma busca refinada é outra consulta e não encerra a anterior. Se o site limitar resultados ou impedir avanço, marque bloqueada com motivo e ponto de retomada, siga outros caminhos e use reabrir ao recuperar acesso. Uma pausa normal mantém a tarefa pendente. Somente use --sem-paginacao em fonte realmente não paginada. Um resultado vazio requer controle. Não declare ausência com base em amostra.
 - auditar retorna 2 enquanto houver tarefas ou condições a avaliar, 3 se restarem bloqueios sem outras tarefas e 0 quando o roteiro estiver contabilizado. Diferencie bloqueios, descartes, pistas e leituras completas. As contagens dependem do registro fiel do agente. Não publique o diário.

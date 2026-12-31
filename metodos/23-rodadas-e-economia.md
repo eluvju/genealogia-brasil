@@ -53,7 +53,7 @@ Com teto, a ordem da fila decide o que a rodada rende. Em 25 e 26/12/2026 contam
 | Buscador comum, jornal e revista da região | 7 | 0 |
 
 Monte a fila nesta ordem:
-1. Papel de casa que ninguém releu, e pergunta a parente.
+1. Papel de casa que ninguém releu e relatos já recebidos.
 2. Ficha do índice que já apareceu e cuja imagem ninguém abriu.
 3. Busca pelos pais, com o nome do filho em branco.
 4. Busca dentro do livro certo.
@@ -69,7 +69,7 @@ O gasto maior não está na busca, está em reler. Três hábitos cortam a conta
 
 **Não reabra o que já foi lido.** Se um livro ou uma lista já passou pela conferência de nomes, o resultado está anotado. Voltar nele só com motivo novo, por exemplo um sobrenome que entrou na lista depois.
 
-**Mire antes de varrer.** Nome comum sem data nem cidade é o jeito mais caro de procurar. Uma certidão em casa, um ano aproximado ou a cidade certa transformam uma varredura de centenas de páginas em uma busca de minutos. Quando faltar mira, a rodada certa é a de mapear onde procurar e preparar as perguntas para o parente mais velho, não a de sair buscando nome.
+**Mire antes de varrer.** Nome comum sem data nem cidade é o jeito mais caro de procurar. Uma certidão em casa, um ano aproximado ou a cidade certa transformam uma varredura de centenas de páginas em uma busca de minutos. Quando faltar mira, mapeie onde procurar e faça uma pergunta por vez ao aluno, se necessário.
 
 **Guarde o zero.** "Não achei" com o caminho anotado vale tanto quanto um achado, porque ninguém paga para descobrir o mesmo vazio duas vezes. Isso vale para busca na internet, livro folheado e cartório que respondeu que não tem.
 
@@ -77,7 +77,7 @@ O gasto maior não está na busca, está em reler. Três hábitos cortam a conta
 
 Bento Jatobá sabe o nome dos quatro avós e a cidade de cada um, mas não tem data nenhuma. No modo sem teto, a primeira sessão tentaria os quatro ramos de uma vez e morreria no limite com tudo pela metade.
 
-Em rodadas: a primeira só mapeia cartórios e paróquias das quatro cidades e deixa as perguntas prontas para a tia mais velha. Bento volta com dois anos de falecimento que a tia lembrava. A segunda rodada mira as certidões de óbito desses dois avós, que costumam trazer a filiação. A terceira segue o ramo que abriu. Em três rodadas curtas, a árvore subiu um degrau com prova, e nenhuma sessão bateu no teto.
+Em rodadas: a primeira só mapeia cartórios e paróquias das quatro cidades. Bento já conhece dois anos de falecimento que a tia lembrava. A segunda rodada mira as certidões de óbito desses dois avós, que costumam trazer a filiação. A terceira segue o ramo que abriu. Em três rodadas curtas, a árvore subiu um degrau com prova, e nenhuma sessão bateu no teto.
 
 ## Quando não usar
 

@@ -129,6 +129,11 @@ def instalar(db):
     CREATE TABLE IF NOT EXISTS versoes(nome TEXT PRIMARY KEY);
     """)
     with db:
+        # Filas anteriores ofereciam contato familiar sem solicitação do aluno.
+        if db.execute("INSERT OR IGNORE INTO versoes VALUES('entrevista-guiada')").rowcount:
+            db.execute("""UPDATE tarefas SET acao=?, estado='avaliar'
+                          WHERE ordem=? AND estado IN ('avaliar','pendente')""",
+                       (f"C004 [entrevista] {CAMINHOS[4]}", OFFSET + 4))
         versao = f"roteiro{len(CAMINHOS)}"
         if not db.execute(
             "INSERT OR IGNORE INTO versoes VALUES(?)", (versao,)
@@ -163,7 +168,7 @@ def instalar(db):
 def ativar(db, chave, grupo, motivo, autorizado=False):
     if grupo not in GRUPOS or not motivo.strip():
         raise ValueError("Grupo e justificativa são obrigatórios.")
-    if grupo in ("opcional", "revisar") and not autorizado:
+    if grupo in ("opcional", "revisar", "entrevista") and not autorizado:
         raise ValueError("Caminhos opcionais exigem autorização.")
     p = db.execute(
         "SELECT id FROM pessoas WHERE chave=? AND obito!=''", (chave,)
@@ -315,14 +320,14 @@ def cobertura(db):
 
 def triagem(db):
     return db.execute("""SELECT t.id,p.chave,t.acao FROM tarefas t JOIN pessoas p ON p.id=t.pessoa
-        WHERE estado='avaliar' AND p.obito!='' ORDER BY t.ordem,t.id""").fetchall()
+        WHERE estado='avaliar' AND p.obito!='' ORDER BY t.ordem=1004,t.ordem,t.id""").fetchall()
 
 
 def reabrir(db, tarefa, motivo):
     r = db.execute("SELECT ordem,estado FROM tarefas WHERE id=?", (tarefa,)).fetchone()
     if not motivo.strip() or not r or r["estado"] in ("pendente", "avaliar"):
         raise ValueError("Informe tarefa encerrada e motivo.")
-    estado = "avaliar" if GRUPO.get(r["ordem"] - OFFSET) in ("opcional", "revisar") else "pendente"
+    estado = "avaliar" if GRUPO.get(r["ordem"] - OFFSET) in ("opcional", "revisar", "entrevista") else "pendente"
     db.execute("UPDATE tarefas SET estado=? WHERE id=?", (estado, tarefa))
     db.execute(
         "INSERT INTO diario(tarefa,estado,fonte,nota) VALUES(?,?,'reabertura',?)",

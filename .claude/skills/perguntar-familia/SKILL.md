@@ -1,6 +1,6 @@
 ---
 name: perguntar-familia
-description: Prepara perguntas curtas para o parente mais velho, tias, avós e primos, a partir dos buracos da árvore, e cruza cada resposta com igreja, cartório e jornal. Use quando um ramo travar, antes de festa de família, quando chegar resposta ou áudio de parente, ou em "o que eu pergunto para minha tia?".
+description: Analisa relatos recebidos. Só prepare perguntas para terceiros a pedido explícito da pessoa.
 argument-hint: "[quem vai responder e de que lado da família]"
 ---
 
@@ -8,17 +8,15 @@ argument-hint: "[quem vai responder e de que lado da família]"
 
 Para quem: $ARGUMENTS
 
-O arquivo só responde sobre um nome que você já tem. Quem dá o nome é a memória dos mais velhos. Leia `metodos/16-parente-mais-velho.md`.
+Aplique “Entrevista guiada” de CLAUDE.md. Se recebeu relato ou áudio, vá direto às etapas 3 e 4. Sem pedido de roteiro, continue a pesquisa sem sugerir tarefas familiares.
 
-## 1. Ache quem perguntar
+## 1. Confirme o destinatário apenas se necessário
 
-Ninguém foi citado ainda? Pergunte à pessoa: **quem é o mais velho da família com quem dá para conversar?** De que lado é? Mora perto? Prefere visita, telefone ou áudio?
-
-Vale mais de um. Cada lado da família tem o seu, e às vezes quem lembra não é parente: comadre, vizinho, padre.
+Se a pessoa pediu ajuda para conversar com alguém, use o que ela já informou. Se faltar algo essencial, faça uma pergunta por vez.
 
 ## 2. Monte as perguntas
 
-Leia o dossiê e veja que nome destravaria mais gente. Escreva de três a cinco, prontas para mandar por mensagem ou áudio (`modelos/PERGUNTAS.md`). `python3 ferramentas/perguntas.py --lado mae` já dá um rascunho, tirado do que falta na árvore.
+Leia o dossiê e veja que nome destravaria mais gente. Entregue uma pergunta aberta, ou uma lista somente se solicitada (`modelos/PERGUNTAS.md`). `python3 ferramentas/perguntas.py --lado mae` já dá um rascunho, tirado do que falta na árvore.
 
 - **Aberta primeiro, sem dar a resposta.** "Como se chamavam os pais da sua mãe?" e não "o pai dela era o José?".
 - Irmãos e irmãs dos avós, e os filhos deles.
@@ -47,4 +45,4 @@ Sugira mostrar a árvore ou uma foto e perguntar quem falta. Um nome puxa outro.
 
 ## 5. Volte com novidade
 
-Conte ao parente o que apareceu, com a história e a foto do documento, e faça as próximas duas perguntas. Achado puxa lembrança. Quem escreve é a pessoa, ou você com o sim dela para o texto.
+Conte à pessoa o que foi possível conferir. Quem escreve é a pessoa, ou você com o sim dela para o texto.
