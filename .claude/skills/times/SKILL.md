@@ -52,7 +52,7 @@ e quais não se aplicam. No fim, uma seção "Dicas" sem nome de ninguém.
 
 ## 3. Enquanto eles trabalham
 
-Não refaça o que delegou. Responda à pessoa, consolidando os ramos em uma pergunta por vez conforme a entrevista guiada.
+Não refaça o que delegou. Responda à pessoa, consolidando achados dos ramos. Somente em impedimento geral, faça uma pergunta por vez.
 
 ## 4. Quando voltarem
 

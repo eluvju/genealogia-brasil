@@ -12,11 +12,11 @@ Já existe `minha-familia/DOSSIE.md`? Leia e continue de onde parou. O resto des
 
 ## 1. Comece pelo objetivo
 
-Aplique “Entrevista guiada” de CLAUDE.md desde o primeiro contato. Faça uma pergunta por vez. Sem alvo, pergunte “Por qual parente você quer começar?”. Se já houver alvo, registre o que sabe, avance nas fontes disponíveis e pergunte apenas o que destrava o próximo passo. Os passos abaixo orientam o agente e não são uma lista para o aluno.
+Presuma que a pessoa já esgotou os recursos pessoais. Pesquise sem entrevista por padrão. Não peça documentos, fotos, buscas em casa ou contato com familiares. Aproveite o que vier espontaneamente. Só prepare pedidos de certidão, indique gastos ou sugira contato com cartórios se a pessoa solicitar. Registre essas alternativas internamente. Se houver outra ação permitida, execute-a sem perguntar. Se o objetivo estiver ausente ou todas as alternativas dependerem de uma informação, permissão ou acesso indispensável, faça uma pergunta por vez sobre o impedimento específico. Não repita o que já foi respondido. Se não houver intervenção útil, encerre com o limite e as evidências, sem pergunta. Sem alvo, pergunte “Por qual parente você quer começar?”.
 
-Se a pessoa disser que já entrou no FamilySearch, confira em modo leitura se a árvore abre no navegador disponível. Se aparecer “Entrar”, explique que a sessão precisa estar nesse navegador. Nunca peça senha. Sem acesso, continue pelas fontes públicas de falecidos. Se só a pessoa puder abrir o site, ofereça o link da busca e peça apenas o trecho relevante do resultado, sem dados de vivos. Diga claramente o que conseguiu consultar.
+Se a pessoa disser que já entrou no FamilySearch, confira em modo leitura se a árvore abre no navegador disponível. Se aparecer “Entrar”, explique que a sessão precisa estar nesse navegador. Nunca peça senha. Sem acesso, continue pelas fontes públicas de falecidos. Só ofereça links para pesquisa manual se solicitado. Diga claramente o que conseguiu consultar.
 
-## 2. Segunda volta, curta e opcional
+## 2. Apenas se a pessoa pedir uma entrevista
 
 Só o que faltou e muda a busca:
 
@@ -41,13 +41,13 @@ Não consegue gravar? Trabalhe na conversa. No fim de cada parte, entregue o dos
 
 A pessoa tem fotos de documento, certidões ou áudios? Ela pode mandar na conversa ou soltar tudo em `minha-familia/entrada/`. Separar, dar nome e guardar é com você (roteiro `organizar`).
 
-Ela já tem a árvore em outro site ou programa? Peça o arquivo GEDCOM (termina em `.ged`), guarde em `minha-familia/entrada/` e rode `python3 ferramentas/gedcom.py importar ARQUIVO --para-nomes minha-familia/nomes.csv`. Se ela quiser a árvore em HTML, acrescente `--para-arvore minha-familia/arvore/dados --raiz CODIGO`, com o código dela no arquivo. O que veio do GEDCOM é memória da família, não prova: falta achar o documento de cada passo. Já existe uma árvore aqui? Então não importe por cima: `python3 ferramentas/comparar.py ARQUIVO` mostra o que só a outra tem e onde as duas discordam.
+Ela já tem a árvore em outro site ou programa? Se ela enviar um GEDCOM (termina em `.ged`), guarde em `minha-familia/entrada/` e rode `python3 ferramentas/gedcom.py importar ARQUIVO --para-nomes minha-familia/nomes.csv`. Se ela quiser a árvore em HTML, acrescente `--para-arvore minha-familia/arvore/dados --raiz CODIGO`, com o código dela no arquivo. O que veio do GEDCOM é memória da família, não prova: falta achar o documento de cada passo. Já existe uma árvore aqui? Então não importe por cima: `python3 ferramentas/comparar.py ARQUIVO` mostra o que só a outra tem e onde as duas discordam.
 
 Ela tem a família em uma planilha, ou prefere preencher uma? `python3 ferramentas/planilha.py modelo minha-familia/familia.xlsx` cria o modelo, `ver` confere e `montar` faz a árvore. Vale também a planilha que já existe.
 
 ## 5. Combine como vai ser no FamilySearch
 
-Quando o acesso ajudar, confira os recursos disponíveis. Se houver navegador e a sessão estiver fechada, oriente a pessoa a entrar nele por conta própria. Confirme o acesso antes de afirmar que entrou. Respeite o modo já escolhido. Explique apenas as opções viáveis, sem interromper buscas independentes.
+Quando o acesso ajudar, confira os recursos disponíveis. Se a sessão estiver fechada, continue por outras fontes. Oriente o login apenas quando indispensável ou solicitado. Confirme o acesso antes de afirmar que entrou. Respeite o modo já escolhido. Explique apenas as opções viáveis, sem interromper buscas independentes.
 
 - **Modo navegador.** Você usa o navegador dela, com a conta dela aberta, lê uma página por vez e trabalha sozinho. Foi assim que este kit nasceu. O aviso: os termos do FamilySearch proíbem usar programa para baixar em lote ou coletar conteúdo sem autorização, e o `robots.txt` do site pede que robôs não abram registros e fichas. Os termos não falam de assistente de IA. O risco, se houver, é da conta dela.
 - **Modo links.** Se escolhido, ofereça um link por vez, só para dados de falecidos. `python3 ferramentas/links.py --nome "NOME" --nasceu ANO --lugar "CIDADE, ESTADO"` dá as buscas com o endereço já preenchido. Com a árvore montada, `--pagina` faz uma página com um botão para cada uma. Ela abre, salva a imagem em `minha-familia/evidencias/` e você lê.

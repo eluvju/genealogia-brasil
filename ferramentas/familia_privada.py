@@ -1,12 +1,12 @@
 """Primeiras gerações privadas, separadas do índice de falecidos."""
 
 ACOES = (
-    "Conferir documentos locais, evidências e relatos. Separar residência de naturalidade.",
+    "Conferir apenas material já disponível, sem pedir documentos. Separar residência de naturalidade.",
     "Conferir fichas do ramo autorizado na árvore privada, fontes e lista de pessoas.",
     "Examinar histórico de vínculos, notas e recordações acessíveis desse ramo.",
     "Comparar a árvore com os relatos. Preparar vínculos ausentes sem editar o site.",
     "Localizar catálogos e cobertura por cidade e período, sem nomes nem datas pessoais nas consultas públicas.",
-    "Identificar o registro que resolve cada lacuna. Conferir o procedimento oficial e preparar pedido privado sem enviar.",
+    "Registrar lacunas internamente e conferir alternativas gratuitas sem solicitar documentos.",
     "Revisar indícios de falecimento. Sem prova, manter a busca nominal suspensa e registrar a lacuna.",
 )
 
@@ -22,6 +22,15 @@ def instalar(db):
 
     if "prioridade" not in {r[1] for r in db.execute("PRAGMA table_info(familiares)")}:
         db.execute("ALTER TABLE familiares ADD COLUMN prioridade INTEGER")
+
+
+    # Atualiza instruções antigas sem reabrir tarefas ou alterar o diário.
+    with db:
+        if db.execute("INSERT OR IGNORE INTO versoes VALUES('pesquisa-autonoma')").rowcount:
+            for ordem in (-7, -2):
+                db.execute("""UPDATE tarefas SET acao=substr(acao,1,instr(acao,' · ')+2) || ?
+                              WHERE ordem=? AND instr(acao,' · ')>0 AND estado='pendente'""",
+                           (ACOES[ordem], ordem))
 
 
 def comandos(sub):
@@ -193,7 +202,7 @@ def painel(db, base, chave):
                                          "--dados", dados, "--json", "--posicoes"])
     prioridades = {}
     for sugestao in json.loads(resultado):
-        print(sugestao["faca"], sugestao["porque"], sep=" — ")
+        print("Prioridade interna do agente, sem delegar ao usuário", sugestao["faca"], sugestao["porque"], sep=" — ")
         for pos in sugestao["posicoes"]:
             prioridades.setdefault(pos, len(prioridades) + 1)
     db.executemany("UPDATE familiares SET prioridade=? WHERE raiz=? AND pos=?",

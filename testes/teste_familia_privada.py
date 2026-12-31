@@ -85,6 +85,19 @@ class Geracoes(unittest.TestCase):
             )
         motor.registrar(self.db, 5, "conferida", "Acervo", "Todas as unidades")
 
+    def test_retomada_sem_pedido(self):
+        self.incluir(2, "Pai fictício", "Relato")
+        with self.db:
+            self.db.execute("DELETE FROM versoes WHERE nome='pesquisa-autonoma'")
+            self.db.execute("UPDATE tarefas SET acao='ramo · preparar pedido privado' WHERE ordem=-2")
+        antes = motor.saldo(self.db)
+        db = motor.abrir(self.base)
+        self.addCleanup(db.close)
+        self.assertEqual(antes, motor.saldo(db))
+        fila = motor.fila(db)
+        self.assertEqual(fila[-1]["acao"], "ramo · " + geracoes.ACOES[-2])
+        self.assertFalse(any("preparar pedido" in t["acao"] for t in fila))
+
     def test_prioridade_obito(self):
         self.incluir(2, "Pai fictício", "Relato de óbito")
         self.assertEqual(motor.fila(self.db)[0]["nome"], "Pai fictício")

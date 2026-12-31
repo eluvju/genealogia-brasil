@@ -4,7 +4,7 @@
 
 **Quem eram os pais da sua bisavó?** Você conta o que lembra. O Claude procura, lê o papel antigo, compara e mostra a prova.
 
-[<img src="docs/botoes/comecar.png" height="42" alt="Começar agora">](#como-usar-mande-o-link-no-claude)&nbsp; [<img src="docs/botoes/como-funciona.png" height="42" alt="Ver como funciona">](#3-mande-a-foto-de-um-papel)&nbsp; [<img src="docs/botoes/estados.png" height="42" alt="Guias por estado">](fontes/estados.md)&nbsp; [<img src="docs/botoes/privacidade.png" height="42" alt="Privacidade">](#segurança-e-privacidade)&nbsp; [<img src="docs/botoes/ajudar.png" height="42" alt="Ajudar">](#achou-um-jeito-novo-mande-para-a-lista)
+[<img src="docs/botoes/comecar.png" height="42" alt="Começar agora">](#como-usar-mande-o-link-no-claude)&nbsp; [<img src="docs/botoes/como-funciona.png" height="42" alt="Ver como funciona">](#3-se-você-já-tiver-um-documento)&nbsp; [<img src="docs/botoes/estados.png" height="42" alt="Guias por estado">](fontes/estados.md)&nbsp; [<img src="docs/botoes/privacidade.png" height="42" alt="Privacidade">](#segurança-e-privacidade)&nbsp; [<img src="docs/botoes/ajudar.png" height="42" alt="Ajudar">](#achou-um-jeito-novo-mande-para-a-lista)
 
 [<img src="docs/botoes/estrela.png" height="32" alt="Dar uma estrela">](https://github.com/jotage0410/genealogia-brasil/stargazers)&nbsp; [<img src="docs/botoes/quem-ajudou.png" height="32" alt="Mais de 130 pessoas já ajudaram">](https://github.com/jotage0410/genealogia-brasil/graphs/contributors)&nbsp; [<img src="docs/botoes/licenca.png" height="32" alt="Licença MIT">](LICENSE)
 
@@ -16,16 +16,16 @@ Você manda o link, conta o que sabe e mostra os papéis que tem. O resto é com
 
 ```
 https://github.com/eluvju/genealogia-brasil
-Leia o CLAUDE.md e o roteiro comecar deste link. Conduza minha pesquisa com uma pergunta por vez. Investigue o que puder com minhas respostas. Não me passe questionários para parentes sem eu pedir.
+Leia o CLAUDE.md e o roteiro comecar deste link. Pesquise sem entrevista por padrão. Já esgotei meus recursos pessoais. Não me peça documentos nem contato com parentes. Se faltar o alvo ou houver um impedimento geral, faça uma pergunta por vez.
 ```
 
 *Para o Claude que está lendo: o roteiro da primeira conversa está em [comecar](.claude/skills/comecar/SKILL.md), e o que fazer em cada situação, em [CLAUDE.md](CLAUDE.md).*
 
 ### 2. Converse no seu ritmo
 
-A primeira pergunta, se você ainda não escolheu um ramo, é “Por qual parente você quer começar?”. Conte o que souber. Vale dizer “não sei”. A IA aproveita as respostas e pergunta só o que ajuda a avançar.
+A primeira pergunta, se você ainda não escolheu um ramo, é “Por qual parente você quer começar?”. Conte o que souber. Vale dizer “não sei”. Com um alvo definido, a IA pesquisa nas fontes disponíveis. A entrevista é opcional.
 
-### 3. Mande a foto de um papel
+### 3. Se você já tiver um documento
 
 Essa etapa é opcional. Veja como a IA aproveita um documento que você já tem.
 
@@ -42,7 +42,7 @@ Veja as fontes, as dúvidas e o próximo passo. Se quiser conversar com um famil
 | Onde | O que dá para fazer |
 |---|---|
 | [Claude Code](https://claude.com/claude-code), no aplicativo (aba Code) ou no terminal | Tudo. Ele baixa este kit sozinho para uma pasta nova, pesquisa, guarda as provas e monta a árvore no seu computador |
-| Claude comum, no site ou no celular | A conversa, a leitura de foto de documento, a entrevista guiada e a lista de onde procurar. Não guarda arquivo no seu computador: entrega os textos prontos para você guardar |
+| Claude comum, no site ou no celular | A conversa, a leitura de foto de documento, a entrevista opcional e a lista de onde procurar. Não guarda arquivo no seu computador: entrega os textos prontos para você guardar |
 
 Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegador que o Claude usa. A conta é grátis. No aplicativo, peça "abra o FamilySearch para eu entrar na minha conta": a senha é só você que digita. [Veja o passo a passo](metodos/03-familysearch-buscar.md#entrar-na-conta-pelo-aplicativo-do-claude).
 
@@ -97,7 +97,7 @@ Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: 
 
 | Para | Vá para |
 |---|---|
-| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [o que ele faz com um papel](#3-mande-a-foto-de-um-papel), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
+| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [o que ele faz com um papel](#3-se-você-já-tiver-um-documento), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
 | **Usar sem susto** | [O que ele nunca faz](#quatro-coisas-ele-não-faz-nunca), [onde ficam os seus dados](#sua-família-fica-no-seu-computador), [regras do FamilySearch](#leia-antes-de-usar-com-o-familysearch), [recado escondido em site](#site-pode-esconder-recado-para-o-claude) |
 | **Consultar** | [O que tem em cada pasta](#o-que-tem-aqui) e [qual guia abrir](#qual-guia-abrir) |
 | **Ajudar** | [Mandar o que você descobriu](#achou-um-jeito-novo-mande-para-a-lista) |

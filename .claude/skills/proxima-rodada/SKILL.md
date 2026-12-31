@@ -8,7 +8,9 @@ argument-hint: "[ramo, ou vazio para a árvore toda]"
 
 Escopo: $ARGUMENTS
 
-Aplique “Entrevista guiada” de CLAUDE.md com uma pergunta por vez. Retome a última lacuna no dossiê. Aplique “Antes de concluir cada rodada” de CLAUDE.md. Uma pendência de escrita não bloqueia consultas independentes. Se não houve novidade, não reapresente os mesmos dados como descoberta.
+Presuma que a pessoa já esgotou os recursos pessoais. Pesquise sem entrevista por padrão. Não peça documentos, fotos, buscas em casa ou contato com familiares. Aproveite o que vier espontaneamente. Só prepare pedidos de certidão, indique gastos ou sugira contato com cartórios se a pessoa solicitar. Registre essas alternativas internamente. Se houver outra ação permitida, execute-a sem perguntar. Se o objetivo estiver ausente ou todas as alternativas dependerem de uma informação, permissão ou acesso indispensável, faça uma pergunta por vez sobre o impedimento específico. Não repita o que já foi respondido. Se não houver intervenção útil, encerre com o limite e as evidências, sem pergunta.
+
+Retome a última lacuna no dossiê. Aplique “Antes de concluir cada rodada” de CLAUDE.md. Uma pendência de escrita não bloqueia consultas independentes. Se não houve novidade, não reapresente os mesmos dados como descoberta.
 
 Antes de mexer em qualquer coisa, `python3 ferramentas/copia.py guardar`. Se nada mudou, ele não faz outra.
 
@@ -18,5 +20,5 @@ Antes de mexer em qualquer coisa, `python3 ferramentas/copia.py guardar`. Se nad
 4. Passe os nomes novos pelos papéis antigos: `python3 ferramentas/nomes.py texto minha-familia --so "NOME"`. Achado de passagem que está em "ver" é trabalho quase pronto.
 5. Veja que linhas de `metodos/01-caminhos.md` ainda não foram feitas em cada ramo. Com dez buscas ou mais no diário, `python3 ferramentas/buscas.py placar` mostra que caminho está rendendo nesta família. `python3 ferramentas/geracoes.py` mostra em quem cada linha parou.
 
-Execute a próxima verificação permitida. Resuma achados e fontes. Se uma ação depender da pessoa, explique apenas a mais importante, sem repetir pedidos. Só prepare perguntas para terceiros a pedido explícito. Mantenha compras, edições e envios pendentes até aprovação. O que mudou depois de lançado vem primeiro.
+Execute a próxima verificação permitida. Resuma achados e fontes. Registre bloqueios parciais internamente e avance nos demais caminhos. Só prepare perguntas para terceiros a pedido explícito. Mantenha compras, edições e envios pendentes até aprovação. O que mudou depois de lançado vem primeiro.
 Deixe contribuições para quando não houver pergunta de pesquisa pendente.
