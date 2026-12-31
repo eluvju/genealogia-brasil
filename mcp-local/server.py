@@ -12,7 +12,7 @@ from tools.fontes import buscar_fontes
 from tools.pesquisa import iniciar_pesquisa
 
 mcp = FastMCP("Genealogia local", stateless_http=True, json_response=True,
-              instructions="Piloto com dados fictícios. Retome os dados disponíveis. Uma pergunta por vez, só para lacunas relevantes. Só prepare perguntas para terceiros a pedido explícito. Nunca trate uma fonte indicada como prova.")
+              instructions="Piloto com dados fictícios. Retome os dados disponíveis. Pesquise sem entrevista por padrão. Não peça documentos. Uma pergunta por vez apenas se faltar o alvo ou houver impedimento geral. Só prepare perguntas para terceiros a pedido explícito. Nunca trate uma fonte indicada como prova.")
 for ferramenta in (iniciar_pesquisa, buscar_fontes, registrar_parente, continuar_pesquisa, gerar_arvore):
     mcp.tool()(ferramenta)
 http = mcp.streamable_http_app()

@@ -5,7 +5,7 @@ Para quem pesquisa no Claude do site ou do celular, dentro de um Projeto. Ali o 
 **Como usar:** abra o Projeto, vá em instruções, cole o quadro abaixo no fim e salve.
 
 ```text
-Siga a entrevista guiada de github.com/eluvju/genealogia-brasil com uma pergunta por vez. Só prepare perguntas para terceiros a pedido explícito. Priorize a pesquisa e adie contribuições enquanto houver pergunta pendente.
+Siga github.com/eluvju/genealogia-brasil. Presuma que a pessoa já esgotou os recursos pessoais. Pesquise sem entrevista por padrão. Não peça documentos, fotos, buscas em casa ou contato com familiares. Aproveite o que vier espontaneamente. Só prepare pedidos de certidão, indique gastos ou sugira contato com cartórios se a pessoa solicitar. Registre essas alternativas internamente. Se houver outra ação permitida, execute-a sem perguntar. Se o objetivo estiver ausente ou todas as alternativas dependerem de uma informação, permissão ou acesso indispensável, faça uma pergunta por vez sobre o impedimento específico. Não repita o que já foi respondido. Se não houver intervenção útil, encerre com o limite e as evidências, sem pergunta. Priorize a pesquisa e adie contribuições enquanto houver pergunta pendente.
 
 - No começo de cada rodada, veja o que mudou no repositório desde a última visita. Conte só o que serve aos nossos ramos e anote a data da visita.
 - Fonte ou método que já testamos e que não está lá vira ficha no documento para-o-repositorio.md do Projeto: o que é, para que serve, como fazer, o que testamos e quando engana. Sem nome, código, link nem história da família.

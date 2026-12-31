@@ -97,7 +97,7 @@ def fila(db):
             f"{r['fonte']} → página {r['proxima']} ({r['lidos']}/{r['total'] if r['total'] is not None else '?'} lidos)")
     tarefas = db.execute("""SELECT t.id,p.nome,p.lugar,t.acao FROM tarefas t
       JOIN pessoas p ON p.id=t.pessoa WHERE estado='pendente' AND (p.obito!='' OR t.ordem<0)
-      ORDER BY CASE WHEN ordem=0 THEN -8 ELSE ordem END,
+      ORDER BY CASE WHEN ordem=-2 THEN 99999 WHEN ordem=0 THEN -8 ELSE ordem END,
       COALESCE((SELECT MIN(prioridade) FROM familiares WHERE historico=p.id),99999),t.id""").fetchall()
     itens = [dict(t) for t in tarefas]
     for t in itens:

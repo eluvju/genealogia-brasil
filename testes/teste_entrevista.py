@@ -15,6 +15,16 @@ class Entrevista(unittest.TestCase):
                 self.assertIn("uma pergunta por vez", texto)
                 self.assertNotRegex(texto, r"quatro perguntas|ofereça as perguntas prontas|entregue já as três|você pergunta\*\*|perguntas para as tias|chame o parente mais velho")
 
+    def test_autonomia(self):
+        arquivos = ["CLAUDE.md", "README.md", "modelos/INSTRUCOES-DE-PROJETO.md",
+                    "mcp-local/server.py", *[f".claude/skills/{nome}/SKILL.md" for nome in
+                    ("comecar", "pesquisar-ramo", "proxima-rodada")]]
+        for arquivo in arquivos:
+            with self.subTest(arquivo=arquivo):
+                texto = (RAIZ / arquivo).read_text(encoding="utf8").lower()
+                self.assertIn("sem entrevista por padrão", texto)
+                self.assertNotRegex(texto, "prepare o texto de pedido|apresente na conversa o documento prioritário")
+
     def test_destino_do_aluno(self):
         texto = (RAIZ / "README.md").read_text(encoding="utf8")
         fork = "https://github.com/eluvju/genealogia-brasil"

@@ -21,6 +21,7 @@ class Executor(unittest.TestCase):
 
     def rodar(self, acao, limite=3):
         def enviar(*args, **kwargs):
+            self.assertIn("Não peça documentos nem contato com parentes", kwargs["input"])
             self.n += 1
             acao()
             return SimpleNamespace(returncode=0)

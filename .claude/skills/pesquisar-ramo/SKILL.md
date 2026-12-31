@@ -8,6 +8,8 @@ argument-hint: "[pessoa ou sobrenome, cidade e época]"
 
 Alvo: $ARGUMENTS
 
+Presuma que a pessoa já esgotou os recursos pessoais. Pesquise sem entrevista por padrão. Não peça documentos, fotos, buscas em casa ou contato com familiares. Aproveite o que vier espontaneamente. Só prepare pedidos de certidão, indique gastos ou sugira contato com cartórios se a pessoa solicitar. Registre essas alternativas internamente. Se houver outra ação permitida, execute-a sem perguntar. Se o objetivo estiver ausente ou todas as alternativas dependerem de uma informação, permissão ou acesso indispensável, faça uma pergunta por vez sobre o impedimento específico. Não repita o que já foi respondido. Se não houver intervenção útil, encerre com o limite e as evidências, sem pergunta.
+
 ## Antes
 
 1. Leia `minha-familia/DOSSIE.md` e a proposta do ramo, se existir em `minha-familia/propostas/`.
