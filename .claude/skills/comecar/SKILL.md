@@ -12,7 +12,7 @@ Já existe `minha-familia/DOSSIE.md`? Leia e continue de onde parou. O resto des
 
 ## 1. Comece pelo objetivo
 
-Se houver só um link ou cumprimento, pergunte por qual parente começar. Com um alvo definido, desenhe o que já se sabe e investigue antes de perguntar. Se o modo do FamilySearch já foi escolhido, registre-o e execute os passos 4 a 7 sem esperar entrevista. Caso contrário, ofereça os modos do passo 5 em linguagem simples. Pergunte por um único dado quando ele destravar a próxima ação. Aceite respostas incompletas. Preserve as incertezas.
+Aplique “Entrevista guiada” de CLAUDE.md desde o primeiro contato. Faça uma pergunta por vez. Sem alvo, pergunte “Por qual parente você quer começar?”. Se já houver alvo, registre o que sabe, avance nas fontes disponíveis e pergunte apenas o que destrava o próximo passo. Os passos abaixo orientam o agente e não são uma lista para o aluno.
 
 Se a pessoa disser que já entrou no FamilySearch, confira em modo leitura se a árvore abre no navegador disponível. Se aparecer “Entrar”, explique que a sessão precisa estar nesse navegador. Nunca peça senha. Sem acesso, continue pelas fontes públicas de falecidos. Se só a pessoa puder abrir o site, ofereça o link da busca e peça apenas o trecho relevante do resultado, sem dados de vivos. Diga claramente o que conseguiu consultar.
 
@@ -25,15 +25,9 @@ Só o que faltou e muda a busca:
 - Quem da família já mexe com árvore, e se ela tem conta no FamilySearch.
 - Alguém de quem a família **não** quer mexer. Vai para o dossiê como "fora por escolha da família" e ninguém pesquisa.
 
-## 3. Chame o parente mais velho
+## 3. Aproveite relatos disponíveis
 
-Se a pessoa não tem outros contatos ou pistas, pule esta etapa. Livro de igreja espera mais cem anos; a memória, não.
-
-- **Há alguém?** Pergunte de que lado é, como ela costuma falar com essa pessoa (visita, telefone, áudio) e entregue já as três a cinco perguntas, com `/perguntar-familia`. As perguntas saem dos buracos do que ela acabou de contar.
-- **Não há, ou não dá para falar?** Pergunte por primo da mãe ou do pai, comadre, vizinho antigo, padre da paróquia. E por quem guarda as fotos.
-- Quando a resposta chegar, cada nome, profissão e cidade vira uma busca. A tabela de `metodos/16-parente-mais-velho.md` diz onde cruzar.
-
-Não espere a resposta para trabalhar. Siga com o que já tem.
+Se já recebeu uma lembrança, use apenas as etapas 3 e 4 de `/perguntar-familia`. Só prepare perguntas para terceiros a pedido explícito. Continue nas fontes permitidas.
 
 ## 4. Prepare a pasta
 
@@ -53,10 +47,10 @@ Ela tem a família em uma planilha, ou prefere preencher uma? `python3 ferrament
 
 ## 5. Combine como vai ser no FamilySearch
 
-Explique em poucas linhas e deixe a pessoa escolher:
+Quando o acesso ajudar, confira os recursos disponíveis. Se houver navegador e a sessão estiver fechada, oriente a pessoa a entrar nele por conta própria. Confirme o acesso antes de afirmar que entrou. Respeite o modo já escolhido. Explique apenas as opções viáveis, sem interromper buscas independentes.
 
 - **Modo navegador.** Você usa o navegador dela, com a conta dela aberta, lê uma página por vez e trabalha sozinho. Foi assim que este kit nasceu. O aviso: os termos do FamilySearch proíbem usar programa para baixar em lote ou coletar conteúdo sem autorização, e o `robots.txt` do site pede que robôs não abram registros e fichas. Os termos não falam de assistente de IA. O risco, se houver, é da conta dela.
-- **Modo links.** Você entrega a lista do que abrir, com nome, ano, livro e grafias. `python3 ferramentas/links.py --nome "NOME" --nasceu ANO --lugar "CIDADE, ESTADO"` dá as buscas com o endereço já preenchido. Com a árvore montada, `--pagina` faz uma página com um botão para cada uma. Ela abre, salva a imagem em `minha-familia/evidencias/` e você lê.
+- **Modo links.** Se escolhido, ofereça um link por vez, só para dados de falecidos. `python3 ferramentas/links.py --nome "NOME" --nasceu ANO --lugar "CIDADE, ESTADO"` dá as buscas com o endereço já preenchido. Com a árvore montada, `--pagina` faz uma página com um botão para cada uma. Ela abre, salva a imagem em `minha-familia/evidencias/` e você lê.
 
 Anote a escolha no dossiê. Não pergunte de novo.
 
@@ -64,7 +58,7 @@ Nos dois modos: a pessoa faz o login, você nunca pede senha, nunca baixa em mas
 
 ## 6. Tire o retrato da árvore
 
-Se ela já tem árvore, leia inteira: nome, datas, lugar, código da ficha, número de fontes e quem criou. Se não tem, monte com o que ela contou.
+Se houver acesso, leia apenas o ramo autorizado e registre o alcance real da leitura: nome, datas, lugar, código da ficha, número de fontes e quem criou. Se não tem, monte com o que ela contou.
 
 Depois procure o que está estranho:
 - passo de filho para pai sem nenhuma fonte;
@@ -79,8 +73,7 @@ Depois procure o que está estranho:
 
 Em uma tela, sem jargão:
 - o que já está firme;
-- os três pontos mais fracos perto dela (avós e bisavós vêm antes de 1700);
-- por onde você vai começar e por quê;
-- as perguntas para o parente mais velho, prontas para mandar.
+- a lacuna prioritária (avós e bisavós vêm antes de 1700);
+- qual verificação você fez e como vai continuar.
 
 Depois **comece**, sem esperar ordem: um ramo, com o roteiro `pesquisar-ramo`; vários com nome e lugar, com o `times`. Daí em diante, siga a tabela "O que fazer em cada situação" do CLAUDE.md.

@@ -47,7 +47,7 @@ Tem uma ideia nova? Leia antes os caminhos da linha dela: o mesmo pode estar esc
 1. Ver até que ano vão os livros da cidade, no Catálogo e em Imagens do FamilySearch. Se o livro não existe no site, nenhuma grafia resolve.
 2. Anotar os buracos, os anos sem livro. Quem nasceu no buraco se prova por outro papel: casamento, óbito, irmãos, filhos.
 3. Abrir as fichas da família na árvore, com fontes, notas, histórico e "Possíveis repetições". Às vezes outro parente já montou o ramo.
-4. Perguntar aos mais velhos, com pergunta aberta, e só depois mostrar o nome que você já tem.
+4. Entrevista familiar opcional. Só prepare perguntas para terceiros a pedido explícito. Priorize fontes disponíveis e respeite a entrevista guiada.
 5. Fazer a lista de grafias: letra trocada, sobrenome no lugar do nome, Q que vira G, C ou O.
 
 ## B. A própria pessoa

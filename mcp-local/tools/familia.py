@@ -60,4 +60,4 @@ def continuar_pesquisa() -> dict:
             "SELECT id,nome,filho,vinculo,origem,referencia FROM pessoas WHERE cliente=? ORDER BY rowid",
             (cliente.get(),))]
     return dict(pessoas=pessoas, aviso="Documentos informados ainda não foram verificados.",
-                pergunta="Qual documento podemos conferir?" if pessoas else "Por qual antepassado começamos?")
+                pergunta=None if pessoas else "Por qual parente você quer começar?")

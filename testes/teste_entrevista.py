@@ -1,0 +1,22 @@
+from pathlib import Path
+import unittest
+
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+class Entrevista(unittest.TestCase):
+    def test_entrada_e_retomada(self):
+        for arquivo in ["README.md", "CLAUDE.md", "AGENTS.md", "modelos/INSTRUCOES-DE-PROJETO.md",
+                        *[f".claude/skills/{nome}/SKILL.md" for nome in
+                          ("comecar", "proxima-rodada", "times", "perguntar-familia")]]:
+            with self.subTest(arquivo=arquivo):
+                texto = (RAIZ / arquivo).read_text(encoding="utf8").lower()
+                self.assertIn("uma pergunta por vez", texto)
+                self.assertNotRegex(texto, r"quatro perguntas|ofereça as perguntas prontas|entregue já as três|você pergunta\*\*|perguntas para as tias|chame o parente mais velho")
+
+    def test_destino_do_aluno(self):
+        texto = (RAIZ / "README.md").read_text(encoding="utf8")
+        fork = "https://github.com/eluvju/genealogia-brasil"
+        self.assertEqual(texto.split("```")[1].strip().splitlines()[0], fork)
+        self.assertIn(fork + "/archive/refs/heads/main.zip", texto)
