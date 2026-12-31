@@ -20,6 +20,7 @@ Alvo: $ARGUMENTS
 
 1. **Já existe?** Procure na árvore coletiva se outro parente montou esse pedaço (`/ja-existe`).
 2. **De que cidade era?** `python3 ferramentas/lugar.py "CIDADE, UF" --ano AAAA` diz de que município o lugar era naquele ano e com que nome. Muita cidade de hoje era distrito de outra, e o livro ficou lá. Pesquise pelos dois nomes.
+   A família mudou de cidade ou veio de fora? `python3 ferramentas/mudancas.py` diz entre que anos, pelo que já está na árvore.
 3. **O livro existe?** Veja no catálogo e em Imagens que livros daquela cidade há, e de que ano a que ano. Anote os buracos.
 4. **Do mais novo para o mais velho.** Certidão e registro civil primeiro. Nascimento civil traz os quatro avós.
 5. **A pessoa**: batismo, casamento, óbito, na igreja e no cartório. Casou com parente? `python3 ferramentas/parentesco.py casais` mostra quem, e o processo de dispensa costuma trazer a árvore dos noivos.
@@ -32,15 +33,19 @@ Passe por todas as linhas de `metodos/01-caminhos.md` e marque na proposta: feit
 ## Como buscar sem se enganar
 
 - `python3 ferramentas/nomes.py formas "NOME"` dá grafias, abreviações, nome de casada e curinga (`?` uma letra, `*` várias). Só o sobrenome: `ferramentas/grafias.py`.
+- Tem uma tabela de batismos com os pais? `python3 ferramentas/familias.py TABELA.csv` junta por casal e mostra os irmãos.
 - `python3 ferramentas/links.py --pessoa "NOME"` dá o endereço de cada busca que falta, já preenchido do jeito dos guias. Abra um por vez.
 - **Todo papel aberto passa pela lista inteira**, não só pelo nome deste ramo.
 - Busque pelos pais, sem o nome do filho.
+- Que irmão falta achar, e de que ano? `python3 ferramentas/filhos.py` mostra os buracos entre os filhos de cada casal.
 - Antes de aceitar zero, busque algo que você sabe que existe naquele livro. Se também der zero, a busca não valeu.
 - Erro do site não é "não achei". Anote separado e tente depois.
 - Abra a imagem de tudo o que sustenta uma conclusão.
 
 - Antes de abrir um livro, `python3 ferramentas/buscas.py ver`. Depois de ler, `anotar`, com a parte lida e a que faltou. Diga "não está no livro" só se leu tudo.
+- Livro sem índice, só em imagem? `python3 ferramentas/pagina.py DIA IMAGEM=DATA IMAGEM=DATA` diz qual imagem abrir agora.
 - A data não bate? Até uns 5 anos não descarta. Veja `metodos/02-prova.md`.
+- Não tem data nenhuma? `python3 ferramentas/janela.py --pessoa "NOME"` cruza idade escrita, filhos, pais e padrinhos e diz em que anos procurar. É período de busca, e não vai para a ficha.
 
 ## A cada achado
 

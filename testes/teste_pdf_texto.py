@@ -52,6 +52,39 @@ class PdfTexto(unittest.TestCase):
         self.assertIn("-l", chamado[0])
         self.assertIn("por", chamado[0])
 
+    def no_windows(self, args, instalados=("powershell",)):
+        chamado = []
+
+        def fake_rodar(cmd, timeout=None):
+            chamado.append(cmd)
+            self.saida.write_text("Certidão de Bento Jatobá", "utf-8")
+
+        with mock.patch.object(pdf_texto.sys, "platform", "win32"), \
+             mock.patch.object(pdf_texto.shutil, "which", side_effect=lambda x: f"C:/{x}.exe" if x in instalados else None), \
+             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar), \
+             contextlib.redirect_stdout(io.StringIO()):
+            pdf_texto.main([str(a) for a in args])
+        return chamado[0]
+
+    def test_windows_usa_o_leitor_do_sistema(self):
+        cmd = self.no_windows([self.img, self.saida, "--sem-cortar"])
+        self.assertEqual(cmd[0], "C:/powershell.exe")
+        self.assertTrue(cmd[cmd.index("-File") + 1].endswith("ocr_windows.ps1"))
+        self.assertIn("-SemCortar", cmd)
+        cmd = self.no_windows([self.pdf, self.saida, "--ocr", "--de", "2", "--ate", "5"])
+        self.assertEqual(cmd[-4:], ["-De", "2", "-Ate", "5"])
+
+    def test_windows_com_tesseract_continua_com_ele(self):
+        self.assertEqual(self.no_windows([self.img, self.saida], ("powershell", "tesseract"))[0], "tesseract")
+
+    def test_windows_sem_pdftotext_diz_a_saida(self):
+        with self.assertRaisesRegex(SystemExit, "--ocr"):
+            self.no_windows([self.pdf, self.saida])
+
+    def test_script_do_windows_tem_marca_de_utf8(self):
+        # sem ela, o Windows PowerShell lê os acentos do script errado
+        self.assertTrue((RAIZ / "ferramentas" / "ocr_windows.ps1").read_bytes().startswith(b"\xef\xbb\xbf"))
+
     def test_ocr_mac_passa_flags_de_faixa_e_sem_cortar(self):
         chamado = []
 

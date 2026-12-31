@@ -13,6 +13,24 @@ memoria.bn.gov.br/DocReader/docmulti.aspx?bib=%5Bcache%5Dhem06_NNNNNNNNNN.DocLst
 
 O `bib=[cache]...DocLstX` é **o conjunto de jornais que você montou**, não a frase buscada. Então, para procurar o nome seguinte no mesmo acervo inteiro, troque só o que vem depois de `pesq=`, com as aspas escritas como `%22`. Nada de widget. O cache vale enquanto a sessão durar; se der erro, refaça a busca uma vez pelo formulário e pegue o `bib` novo. A lista vem ordenada pela contagem, da maior para a menor, 50 por página: se as 50 primeiras linhas estiverem todas em zero, o total é zero.
 
+**Trocou a palavra pela caixa do alto? Confira se a contagem mudou.** Na lista de jornais, a caixa de busca no alto parece fazer o mesmo que trocar o `pesq=`. Mas, ao trocar uma palavra por outra ali, a coluna "Ocorrências" e o total podem continuar com os números da busca anterior. Aí você gasta um código de verificação numa página que não tem o nome.
+1. Anote o total de ocorrências do alto antes de trocar a palavra.
+2. Trocou, e o total e os números por jornal ficaram idênticos? Desconfie.
+3. Prefira trocar o `pesq=` no endereço, como acima, ou recarregue a página.
+4. Antes de dizer que o nome está num jornal, abra o jornal e repita a palavra na caixa de busca dele. Se não houver, aparece "Sem ocorrências".
+
+**Exemplo inventado:** "Jatobá" deu 61 ocorrências no estado, uma delas na *Gazeta de Curió*. Você troca a caixa do alto para "Sabiá", e a tela segue com 61 e com a *Gazeta* marcando 1. Dentro da *Gazeta*, "Sabiá" responde "Sem ocorrências": o 1 era do Jatobá.
+
+**O que foi testado** (30/12/2026): dois sobrenomes seguidos, trocados pela caixa do alto, numa lista filtrada pelo nome de uma cidade. O total ficou igual nos dois, e o mesmo jornal marcou 1 para os dois. Dentro do jornal, o primeiro sobrenome estava na página e o segundo deu "Sem ocorrências". **Quando engana:** duas palavras podem ter mesmo a mesma contagem, por acaso. Por isso a conferência vale é dentro do jornal.
+**Erro do leitor? Veja se é a sua cache ou o site inteiro.** Em vez dos resultados, o DocReader às vezes responde "Server Error in '/DocReader' Application. Runtime Error". Pode ser só a cache da sua sessão, que expirou, e aí basta refazer a busca pelo formulário e pegar o `bib` novo. Mas pode ser a aplicação inteira fora do ar, e nesse caso a tarde está perdida e nenhum zero daquele dia vale.
+
+Para separar as duas coisas, abra **um jornal pelo código fixo dele, sem busca nenhuma**: `memoria.bn.gov.br/DocReader/docreader.aspx?bib=030015`. Escolha um título grande e antigo, que você sabe que está digitalizado.
+
+- Abriu o jornal? O site está bom, e o erro era da sua cache. Refaça a busca.
+- Deu o mesmo erro? É a aplicação. Pare, não anote zero nenhum e volte noutro dia.
+
+Testado em 30/12/2026: uma busca montada sobre 2.738 jornais de um estado respondeu erro 500; o mesmo com um jornal pelo código e uma frase; e o mesmo, por fim, com o jornal sozinho, sem frase. O endereço `docreader.aspx` redireciona sempre para `docmulti.aspx`, e é este que responde o erro. *Engana:* o título escolhido para o teste pode estar fora do ar sozinho, por isso teste dois se puder. E o teste tem de ser feito no navegador: o site responde 403 a programa que não seja navegador.
+
 **Meça a cobertura antes de acreditar num zero.** No mesmo acervo, procure o nome do **município** onde a pessoa viveu, na mesma época, e confira se as ocorrências falam daquele lugar. Muitas ocorrências dizem que o acervo cobre a região, e aí o zero do nome pesa mais. Mesmo assim ele pode esconder uma edição que falta ou um nome mal lido pela máquina. Pouco ou nada quer dizer que o zero do nome pesa bem pouco.
 
 **Teste a grafia de época do nome da pessoa, não só a do lugar.** Jornal do século XIX e começo do XX escrevia Ignacio, Jeronymo, Anna, Luiz, Thereza. A troca muda o resultado de verdade: numa varredura de 29/12/2026, um nome de batismo com *I* voltou 2 ocorrências, e o mesmo nome com *Ig*, no mesmo acervo e na mesma hora, voltou 7.
@@ -132,7 +150,7 @@ Exemplo inventado: o convite para a missa de Bento Jatobá é assinado pela viú
 ## Lista de votantes: a idade e o pai, nos anos 1870
 Serve para achar o pai de um homem adulto e para ver se havia outro com o mesmo nome na paróquia. A [lei de 20 de outubro de 1875](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2675-20-outubro-1875-549763-publicacaooriginal-65281-pl.html) mandava pôr na lista idade, estado civil, profissão, se sabia ler, **filiação**, domicílio e renda, e publicar no jornal, se houvesse no município.
 
-1. Descubra a paróquia da família naquele ano. Ela pode ter mudado de nome.
+1. Descubra a paróquia da família naquele ano. Ela pode ter mudado de nome. Já tem árvore? `python3 ferramentas/naquele_ano.py 1876` diz quem estava vivo, com que idade e onde.
 2. Na Hemeroteca, abra a busca por local, escolha o estado e a década de 1870 e procure `"qualificados votantes"`. Tente também `"lista geral"` e o nome da paróquia, na grafia da época: `parochia`.
 3. A lista vem por quarteirão, um pedaço da paróquia, em ordem do primeiro nome. A ordem recomeça em cada um: olhe todos.
 4. Leia **até o fim**. "Continúa" quer dizer que o resto está em outra edição.

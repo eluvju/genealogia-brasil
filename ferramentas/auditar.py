@@ -6,7 +6,7 @@ Lê pessoas.json, documentos.json, lugares.json e familia.json e procura:
     morte antes do nascimento, fato antes de nascer);
   - alertas que pedem conferência (mãe com mais de 55 anos, irmãos nascidos
     com menos de 8 meses de diferença, data na ficha que diverge mais de 5 anos
-    da data no documento);
+    da data no documento, sexo que não combina com a posição de pai ou de mãe);
   - problemas de implexo (mesmo_que apontando para posição inválida ou ciclo);
   - passos fracos ordenados por quantos antepassados dependem deles.
 
@@ -167,6 +167,18 @@ def auditar(pasta_dados, hoje=None):
         if p.get("sexo") and alvo.get("sexo") and p["sexo"] != alvo["sexo"]:
             erros.append(f"pos {pos} ({p.get('nome', '?')}): sexo diferente da posição canônica {mq}")
 
+    # 1b. Posição par é o pai e ímpar é a mãe: o sexo anotado do outro jeito costuma ser casal trocado na hora de digitar
+    for pos, p in sorted(pessoas.items()):
+        esperado = "F" if pos % 2 else "M"
+        if pos == 1 or p.get("vivo") is True or (resolve(pos) or {}).get("vivo") is True or p.get("sexo") not in ("M", "F") or p["sexo"] == esperado:
+            continue
+        par = pessoas.get(pos ^ 1, {})
+        trocados = par.get("sexo") == esperado and par.get("vivo") is not True
+        if trocados and pos % 2:
+            continue  # já saiu com o pai
+        conserto = f"parece trocada com a posição {pos ^ 1} ({par.get('nome', '?')})" if trocados else "confira o sexo e a posição"
+        avisos.append(f"pos {pos} ({p.get('nome', '?')}): está na posição {'da mãe' if pos % 2 else 'do pai'}, com sexo {p['sexo']}; {conserto}")
+
     ponteiros = {
         pos: p["mesmo_que"]
         for pos, p in pessoas.items()
@@ -318,12 +330,14 @@ def auditar(pasta_dados, hoje=None):
             avisos.append(f"pos {pos} ({p.get('nome', '?')}): nível {p['nivel']}, mas o passo se apoia só em documento lido de resumo ou índice ({', '.join(d['slug'] for d in citados)}); leia na imagem ou rebaixe para provável")
 
     # 5. Passos fracos ordenados por quantos antepassados dependem deles
-    def pendurados(alvo):
-        g_alvo = monta.ger(alvo)
-        return sum(
-            1 for q, qp in pessoas.items()
-            if q > alvo and qp.get("nivel") != "pista" and (q >> (monta.ger(q) - g_alvo)) == alvo
-        )
+    pendurados = dict.fromkeys(pessoas, 0)
+    for pos, p in pessoas.items():
+        if p.get("nivel") != "pista":
+            passo = pos >> 1
+            while passo:  # desce até a raiz e conta um em cada passo do caminho, mesmo com ficha faltando no meio
+                if passo in pendurados:
+                    pendurados[passo] += 1
+                passo >>= 1
 
     passos_fracos = []
     for pos, p in sorted(pessoas.items()):
@@ -335,7 +349,7 @@ def auditar(pasta_dados, hoje=None):
                 "pos": pos,
                 "nome": p.get("nome", ""),
                 "nivel": nv,
-                "pendurados": pendurados(pos),
+                "pendurados": pendurados[pos],
             })
     passos_fracos.sort(key=lambda x: (-x["pendurados"], monta.ger(x["pos"]), x["pos"]))
 

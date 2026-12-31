@@ -1,27 +1,16 @@
 # Genealogia Brasil
 
-**Métodos, listas de arquivos e ajuda para pesquisar a história da sua família no Brasil, com o Claude fazendo o trabalho pesado.**
+![Genealogia Brasil. Sua família deixou rastro nos papéis. Mande um link no Claude e vá atrás dela. Ao lado, um mapa liga Manaus, Ouro Preto, Curitiba, Caxias do Sul e o outro lado do mar até você: são os lugares de uma família inventada.](docs/capa.png)
 
-**Quer começar?** [Mande este link no Claude](#como-usar-mande-o-link-no-claude): ele já responde perguntando sobre os seus avós.
+**Quem eram os pais da sua bisavó?** Você conta o que lembra. O Claude procura, lê o papel antigo, compara e mostra a prova.
 
-Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: onde procurar, como ler o papel antigo e como saber se aquela pessoa é mesmo da sua família.
+[<img src="docs/botoes/comecar.png" height="42" alt="Começar agora">](#como-usar-mande-o-link-no-claude)&nbsp; [<img src="docs/botoes/como-funciona.png" height="42" alt="Ver como funciona">](#3-mande-a-foto-de-um-papel)&nbsp; [<img src="docs/botoes/estados.png" height="42" alt="Guias por estado">](fontes/estados.md)&nbsp; [<img src="docs/botoes/privacidade.png" height="42" alt="Privacidade">](#segurança-e-privacidade)&nbsp; [<img src="docs/botoes/ajudar.png" height="42" alt="Ajudar">](#achou-um-jeito-novo-mande-para-a-lista)
 
-- **Métodos.** [Mais de 130 caminhos](metodos/01-caminhos.md) para achar alguém e sair do lugar quando trava, com guias de [prova](metodos/02-prova.md), [letra antiga](metodos/06-leitura-de-documentos.md), [inventário](metodos/08-inventarios-e-escrituras.md) e [jornal](metodos/09-jornais.md).
-- **Listas.** [Arquivos, livros, almanaques e jornais](fontes/lista.md), e o que dá para achar em cada um. E guias [por estado](fontes/estados.md).
-- **Ajuda.** Você conversa, e o Claude procura, lê, compara e mostra a prova e o que pesa contra. Com o seu sim, põe na árvore do FamilySearch.
-
-**O repositório cresce com quem usa.** Toda pesquisa descobre um arquivo, um livro ou um jeito novo de procurar. Quando isso volta para cá, os métodos melhoram e a próxima família já começa mais na frente. O [guia do Paraná](fontes/parana.md) e o [do Pará](fontes/para.md) nasceram assim, com gente que mandou o que sabia. Usou e descobriu alguma coisa? [Mande também](#achou-um-jeito-novo-mande-para-a-lista). O Claude prepara tudo, e nada da sua família vai junto.
-
-## Nesta página
-
-| Para | Vá para |
-|---|---|
-| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
-| **Usar sem susto** | [O que ele nunca faz](#quatro-coisas-ele-não-faz-nunca), [onde ficam os seus dados](#sua-família-fica-no-seu-computador), [regras do FamilySearch](#leia-antes-de-usar-com-o-familysearch), [recado escondido em site](#site-pode-esconder-recado-para-o-claude) |
-| **Consultar** | [O que tem em cada pasta](#o-que-tem-aqui) e [qual guia abrir](#qual-guia-abrir) |
-| **Ajudar** | [Mandar o que você descobriu](#achou-um-jeito-novo-mande-para-a-lista) |
+[<img src="docs/botoes/estrela.png" height="32" alt="Dar uma estrela">](https://github.com/jotage0410/genealogia-brasil/stargazers)&nbsp; [<img src="docs/botoes/quem-ajudou.png" height="32" alt="Mais de 130 pessoas já ajudaram">](https://github.com/jotage0410/genealogia-brasil/graphs/contributors)&nbsp; [<img src="docs/botoes/licenca.png" height="32" alt="Licença MIT">](LICENSE)
 
 ## Como usar: mande o link no Claude
+
+Você manda o link, conta o que sabe e mostra os papéis que tem. O resto é com ele.
 
 ### 1. Copie e mande isto
 
@@ -43,9 +32,17 @@ Quem manda este link quer pesquisar a própria família, não um resumo do repos
 
 Responda do seu jeito. Vale "acho que era do interior de Minas". Não sabe, pula.
 
-### 3. Pergunte ao mais velho
+### 3. Mande a foto de um papel
 
-Com as respostas, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
+Serve qualquer um dos que você citou na primeira pergunta. O Claude faz isto com ele:
+
+![Três passos. Um: você manda a foto de um batismo de 1868, rasgado no nome da mãe. Dois: o Claude separa quem é quem e não inventa a mãe. Três: diz que o pai está provado, que a mãe é só memória da família e que o próximo passo é o casamento de Manuel.](docs/do-papel-a-prova.png)
+
+A família é inventada, mas o jeito é este: **o que está escrito vale, o que falta fica marcado, e sempre há um próximo passo.** Não tem papel nenhum em casa? Tudo bem: a busca começa pelos nomes que você lembra.
+
+### 4. Pergunte ao mais velho
+
+Com as respostas e os papéis, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
 
 ### Onde mandar
 
@@ -75,7 +72,7 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 |---|---|
 | Manda foto de uma certidão | Lê, guarda com nome e data, põe todo mundo na lista e procura os pais que aparecem ali |
 | "Minha avó falava de um tio que era padre" | Anota como lembrança e vai atrás do processo de ordenação, que costuma trazer os avós |
-| "Quem eram os pais da minha bisavó?" | Procura por mais de 130 caminhos já testados, até acabar, e mostra a prova |
+| "Quem eram os pais da minha bisavó?" | Procura por mais de 150 caminhos, até acabar, e mostra a prova |
 | Manda o áudio da tia | Escreve o que ela disse, cruza com os papéis e prepara a próxima pergunta |
 | "Domingo tem almoço de família" | Entrega as perguntas para o mais velho da mesa |
 | "Isso está certo mesmo?" | Reabre o documento e tenta derrubar a própria conclusão |
@@ -83,9 +80,34 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 | "Quero mostrar para a família" | Conta a história e monta a página da árvore |
 | Some por um mês e volta com "e aí?" | Lembra onde parou e continua |
 
-E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem internet. Esta é de uma família inventada:
+### No fim, a árvore da família
 
-![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e o tom mostra se o parentesco está provado, é provável ou é só pista.](docs/arvore.png)
+Sai em um arquivo que abre sem internet, para mostrar no almoço de domingo. A cor é o ramo, e a bolinha diz o que está provado: cheia tem papel, pela metade é provável, vazia é só memória da família. A bandeira é de onde a pessoa veio. Esta é de uma família inventada:
+
+![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e a bolinha ao lado do nome mostra se o parentesco está provado, é provável ou é só memória. As bandeiras dizem de que estado ou país cada um veio. Onde falta alguém, aparece a pergunta: quem eram os pais?](docs/arvore.png)
+
+## Por que é diferente
+
+Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: onde procurar, como ler o papel antigo e como saber se aquela pessoa é mesmo da sua família.
+
+| Você encontra | Para quê |
+|---|---|
+| **Mais de 150 caminhos** | [Jeitos de achar alguém](metodos/01-caminhos.md) e de sair do lugar quando trava |
+| **24 estados e o Distrito Federal** | [Onde ficam os papéis](fontes/estados.md) em cada um, e a [lista de arquivos, livros e jornais](fontes/lista.md) |
+| **Cada passo com nota** | [Provado, provável ou só pista](metodos/02-prova.md). Ele mostra também o que pesa contra |
+| **Letra antiga, inventário e jornal** | Guias para [ler](metodos/06-leitura-de-documentos.md), [achar bens](metodos/08-inventarios-e-escrituras.md) e [achar notícias](metodos/09-jornais.md) |
+| **Mais de 100 pessoas ajudaram** | Cada família que descobre algo deixa a próxima mais na frente |
+
+**O repositório cresce com quem usa.** O [guia do Paraná](fontes/parana.md) e o [do Pará](fontes/para.md) nasceram assim, com gente que mandou o que sabia. Usou e descobriu alguma coisa? [Mande também](#achou-um-jeito-novo-mande-para-a-lista). O Claude prepara tudo, e nada da sua família vai junto.
+
+## Nesta página
+
+| Para | Vá para |
+|---|---|
+| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [o que ele faz com um papel](#3-mande-a-foto-de-um-papel), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
+| **Usar sem susto** | [O que ele nunca faz](#quatro-coisas-ele-não-faz-nunca), [onde ficam os seus dados](#sua-família-fica-no-seu-computador), [regras do FamilySearch](#leia-antes-de-usar-com-o-familysearch), [recado escondido em site](#site-pode-esconder-recado-para-o-claude) |
+| **Consultar** | [O que tem em cada pasta](#o-que-tem-aqui) e [qual guia abrir](#qual-guia-abrir) |
+| **Ajudar** | [Mandar o que você descobriu](#achou-um-jeito-novo-mande-para-a-lista) |
 
 ## Como ele trabalha
 
@@ -132,7 +154,7 @@ Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um 
 
 | Pasta | Conteúdo |
 |---|---|
-| [`metodos/`](metodos/) | Como pesquisar: 22 guias. [Veja qual abrir](#qual-guia-abrir) |
+| [`metodos/`](metodos/) | Como pesquisar: 24 guias. [Veja qual abrir](#qual-guia-abrir) |
 | [`fontes/`](fontes/) | Onde procurar, [no país](fontes/nacional.md) e [por estado](fontes/estados.md). O da [Bahia](fontes/bahia.md) é o mais completo. E a [lista de tudo o que usamos](fontes/lista.md): arquivos, livros, almanaques e jornais |
 | [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
 | [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula com dígito verificador, GEDCOM, auditoria de datas e árvore em HTML |
@@ -144,16 +166,17 @@ Dá para usar sem IA: os guias são para gente.
 
 | Você quer | Abra |
 |---|---|
-| Sair do lugar quando a busca travou | [O roteiro, com mais de 130 caminhos](metodos/01-caminhos.md), e [andar para os lados](metodos/22-pessoa-travou-lados.md): irmãos, tios e primos |
+| Sair do lugar quando a busca travou | [O roteiro, com mais de 150 caminhos](metodos/01-caminhos.md), e [andar para os lados](metodos/22-pessoa-travou-lados.md): irmãos, tios e primos |
 | Saber se aquela pessoa é mesmo da família | [Prova](metodos/02-prova.md) |
 | Usar o FamilySearch | [Buscar](metodos/03-familysearch-buscar.md), [lançar com prova](metodos/04-familysearch-lancar.md) e [juntar ficha repetida](metodos/05-fichas-repetidas.md) |
 | Ler um papel antigo | [Letra antiga](metodos/06-leitura-de-documentos.md) |
 | Pedir ou entender uma certidão | [Certidões](metodos/07-certidoes.md) |
 | Achar quem deixou bens ou terra | [Inventários](metodos/08-inventarios-e-escrituras.md) |
 | Achar alguém no jornal | [Jornais](metodos/09-jornais.md) |
-| Seguir militar, padre, professor ou funcionário | [Gente com cargo](metodos/12-gente-com-cargo.md) |
+| Seguir militar, padre, professor ou funcionário | [Gente com cargo](metodos/12-gente-com-cargo.md). Para o Exército no século 20, [militar pelos jornais](metodos/25-militar-cabotagem-naturalizacao.md) |
 | Pesquisar pessoas escravizadas, povos indígenas ou cristãos-novos | [Escravidão](metodos/10-escravidao.md), [povos indígenas](metodos/20-povos-indigenas.md) e [Inquisição](metodos/18-inquisicao.md) |
 | Saber de onde veio quem chegou de fora | [Imigrantes](metodos/11-imigrantes.md) |
+| Juntar a linha da família para um pedido de cidadania | [Cidadania](metodos/24-cidadania.md) |
 | Entender por que o registro está em outra cidade | [Toponímia e desmembramentos](metodos/19-toponimia-e-desmembramentos.md) |
 | Ouvir a família e juntar fotos | [O parente mais velho](metodos/16-parente-mais-velho.md) e [fotos](metodos/17-fotos.md) |
 | Manter tudo em ordem | [Lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md), [vários ramos ao mesmo tempo](metodos/14-times.md) e [rodadas curtas](metodos/23-rodadas-e-economia.md) |

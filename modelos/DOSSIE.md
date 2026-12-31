@@ -22,6 +22,12 @@ Posição 1 é quem pesquisa. O pai de N é 2N, a mãe é 2N+1.
 | Pos. | Nome | Datas e lugar | Código | Fontes | Nível do passo |
 |---|---|---|---|---|---|
 
+## Família de criação
+Padrasto, madrasta, avó ou madrinha que criou. Fica aqui, separada dos pais de sangue.
+
+| Quem criou | Quem foi criado | Parentesco (padrasto, avó...) | Como se sabe | Vivo? |
+|---|---|---|---|---|
+
 ## Suspeitas
 | Passo | O que está estranho | O que resolve |
 |---|---|---|

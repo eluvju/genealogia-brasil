@@ -5,6 +5,7 @@
   python3 ferramentas/datas.py ler minha-familia/evidencias/1872_batismo_bento.txt      todas as datas do texto
   python3 ferramentas/datas.py ler "nascido a cinco do corrente" --do-papel 20/05/1880
   python3 ferramentas/datas.py idade 12/05/1870:45 1882:60            quando nasceu quem tinha 45 anos num papel e 60 no outro
+  python3 ferramentas/datas.py quanto 12/05/1880 03/08/1950         quantos anos, meses e dias entre os dois: a idade exata
   python3 ferramentas/datas.py semana 12/02/1787                    em que dia da semana caiu
   python3 ferramentas/datas.py semana segunda 12/02 --de 1780 --ate 1795      em que anos o dia 12/02 foi segunda
   python3 ferramentas/datas.py festa 1850                           Cinzas, Ramos, Páscoa, Corpus Christi e as outras daquele ano
@@ -26,6 +27,9 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from buscar_texto import ler_texto  # noqa: E402
 
 SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -69,8 +73,8 @@ class Texto:
         soltas = []
         for m in re.finditer(r"[a-z0-9]+(?:[.:][a-z0-9]{1,4}(?![a-z0-9]))?", liso):
             junto = re.sub(r"[.:]", "", m.group())
-            # "8.bro" e "1:872" são uma palavra só; "dias.de" são duas
-            inteira = junto == m.group() or junto in MES or som(junto) in NUM or re.fullmatch(r"1\d{3}", junto)
+            # "8.bro", "1:872", "2.ª" e "fr.ª" (feira) são uma palavra só; "dias.de" são duas
+            inteira = junto == m.group() or junto in MES or som(junto) in NUM or re.fullmatch(r"1\d{3}|[2-6]a|fra", junto)
             soltas += [(junto, m.start(), m.end())] if inteira else [(p.group(), m.start() + p.start(), m.start() + p.end()) for p in re.finditer(r"[a-z0-9]+", m.group())]
         self.p, i = [], 0
         while i < len(soltas):
@@ -259,6 +263,17 @@ def nasceu(de, ate, anos=0, meses=0, dias=0):
     return recua(de, anos, meses + 1) + um if meses else recua(de, anos + 1) + um, recua(ate, anos, meses)
 
 
+def dia_do_mez(p, i):
+    """"Cinco dias do corrente mez" é o dia 5, e não uma idade de cinco dias. `i` é o lugar do número."""
+    k, ditas = i + 2, set()
+    if p[i + 1][0] not in ("dia", "dias") or k >= len(p) or p[k][0] not in ("do", "deste", "d"):
+        return False
+    while k < len(p) and p[k][0] in MEIO | MESMO | PASSADO:
+        ditas.add(p[k][0])
+        k += 1
+    return bool(ditas & {"mez", "mes", "corrente", "proximo", "passado", "findo", "preterito"})
+
+
 def pelo_papel(t, base, usadas):
     """As datas que só se resolvem com a data do papel. `usadas` são as palavras que já entraram em uma data completa."""
     p, r = t.p, []
@@ -279,7 +294,7 @@ def pelo_papel(t, base, usadas):
                 antes = x.startswith("ante") or i > 0 and p[i - 1][0] == "ante"
                 d = base - datetime.timedelta(0 if x == "hoje" else 2 if antes else 1)
                 poe(i, i, d, d, "pela data do papel")
-        elif isinstance(x, int) and j < len(p) and p[j][0] in UNIDADES:
+        elif isinstance(x, int) and j < len(p) and p[j][0] in UNIDADES and not dia_do_mez(p, i):
             idade, k = [0, 0, 0, 0], i  # anos, meses, semanas, dias
             while k + 1 < len(p) and isinstance(p[k][0], int) and p[k + 1][0] in UNIDADES:
                 idade[UNIDADES[p[k + 1][0]]] += p[k][0]
@@ -305,6 +320,15 @@ def pelo_papel(t, base, usadas):
     return r
 
 
+def anno_passado(p, i):
+    """Onde termina "do anno proximo passado" ou "do proximo passado anno", que começa na palavra i. 0 se não for isso."""
+    k = i + 1
+    while k < len(p) and p[k][0] in PASSADO | {"anno", "ano"}:
+        k += 1
+    ditas = {x[0] for x in p[i + 1:k]}
+    return k - 1 if ditas & {"anno", "ano"} and ditas & {"proximo", "passado", "findo", "preterito"} and p[i][0] == "do" else 0
+
+
 def ler(texto, do_papel=None):
     """[{trecho, de, ate, como}] de cada data do texto, na ordem em que aparecem. `do_papel` é a data dele, se o texto não disser."""
     t, r, usadas = Texto(texto), [], set()
@@ -327,7 +351,8 @@ def ler(texto, do_papel=None):
         while k < len(p) - 1 and p[k][0] in ANO and k - i < 14:
             k += 1
         ano = p[k][0] if k < len(p) and isinstance(p[k][0], int) and 1400 <= p[k][0] <= 2100 else None
-        antes = next((q for q in range(j - 1, max(j - 14, -1), -1) if q not in usadas and isinstance(p[q][0], int) and 1400 <= p[q][0] <= 2100), None) if ano is None and dia else None
+        passou = anno_passado(p, i + 1) if dia else 0  # "de abril do anno proximo passado"
+        antes = next((q for q in range(j - 1, max(j - 14, -1), -1) if q not in usadas and isinstance(p[q][0], int) and 1400 <= p[q][0] <= 2100), None) if ano is None and dia and not passou else None
         if antes is not None:  # "No anno de mil oitocentos e setenta, aos vinte de março"
             ano, inicio, fim = p[antes][0], antes, i
         else:
@@ -345,7 +370,8 @@ def ler(texto, do_papel=None):
         elif dia:
             while k < len(p) and k - i < 9 and p[k][0] in ANO | MESMO:  # "de abril do mesmo anno"
                 fim, k = (k if p[k][0] in ("anno", "ano") else fim), k + 1
-            r.append({"trecho": t.trecho(inicio, fim), "de": None, "ate": None, "como": f"{dia} de {MESES[mes - 1]}, sem o ano", "onde": onde, "dia": dia, "mes": mes})
+            fim = passou or fim
+            r.append({"trecho": t.trecho(inicio, fim), "de": None, "ate": None, "como": f"{dia} de {MESES[mes - 1]}, sem o ano", "onde": onde, "dia": dia, "mes": mes, "passou": bool(passou)})
         if dia or ano:
             usadas |= set(range(inicio, fim + 1))
     r.sort(key=lambda x: x["onde"])
@@ -354,8 +380,8 @@ def ler(texto, do_papel=None):
         for x in r:
             if "mes" in x:  # o nascimento vem antes do batismo: dezembro, em papel de janeiro, é do ano anterior
                 depois = (x["mes"], x["dia"]) > (base.month, base.day)
-                x["de"] = x["ate"] = valida(x["dia"], x["mes"], base.year - depois)
-                x["como"] = ("o ano é o anterior ao do papel, por dedução" if depois else "o ano é o do papel") if x["de"] else x["como"]
+                x["de"] = x["ate"] = valida(x["dia"], x["mes"], base.year - (x["passou"] or depois))
+                x["como"] = ("o ano é o anterior ao do papel" if x["passou"] else "o ano é o anterior ao do papel, por dedução" if depois else "o ano é o do papel") if x["de"] else x["como"]
         r = sorted(r + pelo_papel(t, base, usadas), key=lambda x: x["onde"])
     return [{k: x[k] for k in ("trecho", "de", "ate", "como", "dia", "mes") if k in x} for x in r]
 
@@ -372,7 +398,7 @@ def mostra(x):
 
 def cmd_ler(o):
     arquivo = Path(o.texto) if len(o.texto) < 260 and "\n" not in o.texto else None
-    texto = arquivo.read_text("utf-8-sig", errors="replace") if arquivo and arquivo.is_file() else o.texto
+    texto = ler_texto(arquivo) if arquivo and arquivo.is_file() else o.texto
     papel = ler(o.do_papel)[:1] if o.do_papel else []
     if o.do_papel and not (papel and papel[0]["de"] and papel[0]["de"] == papel[0]["ate"]):
         sys.exit(f"Não entendi \"{o.do_papel}\". Escreva a data do papel assim: 20/05/1880")
@@ -418,6 +444,35 @@ def cmd_idade(o):
     crianca = [x for x in contas if x["anos"] < 15]
     base, folga = (crianca, 1) if crianca else (contas, 5)
     print(f"Para procurar o batismo: de {min(x['de'] for x in base).year - folga} a {max(x['ate'] for x in base).year + folga}.")
+
+
+def intervalo(a, b):
+    """(anos, meses, dias) de a até b. Quem nasceu dia 31 completa o mês no último dia dos meses curtos."""
+    meses = (b.year - a.year) * 12 + b.month - a.month
+    if recua(a, meses=-meses) > b:
+        meses -= 1
+    return meses // 12, meses % 12, (b - recua(a, meses=-meses)).days
+
+
+def cmd_quanto(o):
+    datas = []
+    for pedido in (o.primeira, o.segunda):
+        so_ano = re.fullmatch(r"1[4-9][0-9][0-9]|20[0-9][0-9]", pedido.strip())
+        achada = {"de": datetime.date(int(pedido), 1, 1), "ate": datetime.date(int(pedido), 12, 31)} if so_ano else next((x for x in ler("em " + pedido) if x["de"]), None)
+        if not achada:
+            sys.exit(f"Não entendi \"{pedido}\". Escreva 12/05/1880, \"maio de 1880\" ou só 1880.")
+        datas.append(achada)
+    a, b = datas
+    if a["ate"] > b["ate"] or a["de"] > b["de"]:
+        sys.exit("A segunda data vem antes da primeira. Confira os papéis, ou troque a ordem.")
+    if a["de"] == a["ate"] and b["de"] == b["ate"]:
+        anos, meses, dias = intervalo(a["de"], b["de"])
+        partes = [f"{n} {um if n == 1 else mais}" for n, um, mais in ((anos, "ano", "anos"), (meses, "mês", "meses"), (dias, "dia", "dias")) if n]
+        print(f"{a['de']:%d/%m/%Y} a {b['de']:%d/%m/%Y}: {' e '.join([', '.join(partes[:-1]), partes[-1]] if len(partes) > 1 else partes) or 'o mesmo dia'}.")
+        return
+    menos = intervalo(a["ate"], b["de"])[0] if a["ate"] <= b["de"] else 0
+    mais = intervalo(a["de"], b["ate"])[0]
+    print(f"{o.primeira} a {o.segunda}: {f'entre {menos} e {mais}' if menos != mais else mais} {'ano' if mais == 1 else 'anos'}. Sem o dia certo dos dois, só dá para dizer isso.")
 
 
 def cmd_semana(o):
@@ -496,6 +551,10 @@ def main(argv=None):
     p = sub.add_parser("idade", help="entre que dias nasceu quem tinha tal idade em tal papel")
     p.add_argument("papeis", nargs="+", help="DATA:IDADE, um para cada papel. Exemplos: 12/05/1870:45  1882:60  \"20/05/1880:2 meses\"")
     p.set_defaults(faz=cmd_idade)
+    p = sub.add_parser("quanto", help="quanto tempo passou entre duas datas: a idade exata")
+    p.add_argument("primeira", help="12/05/1880, \"maio de 1880\" ou só 1880")
+    p.add_argument("segunda", help="a data que veio depois")
+    p.set_defaults(faz=cmd_quanto)
     p = sub.add_parser("semana", help="em que dia da semana caiu, ou em que anos ele cai naquele dia")
     p.add_argument("quando", nargs="+", help="12/02/1787, ou segunda 12/02")
     p.add_argument("--de", type=int, default=1700, help="primeiro ano (1700)")

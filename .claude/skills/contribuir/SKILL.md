@@ -13,6 +13,7 @@ A lista cresce com o que cada família descobre. O que sai daqui é o **caminho*
 ## 1. Junte
 1. Leia `minha-familia/PARA-O-REPOSITORIO.md` e `minha-familia/FONTES-NOVAS.md`, a parte "Dicas" das propostas e o que foi feito nesta conversa.
 2. Fonte, livro, jornal, índice ou método que serviu e não está em `fontes/` nem em `metodos/` ganha ficha em `PARA-O-REPOSITORIO.md`. Entra também o que **não** serviu, com o motivo, e endereço que mudou.
+   Antes de dizer que não está, procure pela ideia, e não só pela frase: `python3 ferramentas/caminhos.py "óbito sem data"`. Abra os primeiros e leia.
 3. Rode:
 
 ```bash

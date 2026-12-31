@@ -1,322 +1,206 @@
-"""Catálogo do roteiro original e controle local de leitura por consulta."""
+#!/usr/bin/env python3
+"""Acha nos guias o caminho para o seu problema, com as suas palavras.
 
+São mais de 150 caminhos e dezenas de guias. O mesmo truque pode estar escrito com outras palavras: quem procura "morte"
+precisa achar "óbito". O script lê metodos/ e fontes/ e mostra o que mais combina, com o arquivo e a linha.
+
+  python3 ferramentas/caminhos.py "óbito sem data"
+  python3 ferramentas/caminhos.py "viúvo casou de novo e não diz os pais"
+  python3 ferramentas/caminhos.py "registro de terras" --em minas-gerais   só os arquivos com este nome
+
+Serve também antes de mandar uma ideia nova: se ela já está aqui, aparece. Não acessa a internet e não muda nada.
+"""
+import argparse
+import functools
+import math
 import re
+import sys
 from pathlib import Path
 
-ROTEIRO = Path(__file__).resolve().parents[1] / "metodos/01-caminhos.md"
-OFFSET = 1000  # preserva as sete tarefas e os IDs usados nas referências de parentes
-GRUPOS = {
-    "base": (
-        1,
-        2,
-        3,
-        5,
-        6,
-        19,
-        21,
-        23,
-        26,
-        29,
-        31,
-        32,
-        39,
-        48,
-        54,
-        59,
-        61,
-        71,
-        83,
-        101,
-    ),
-    "entrevista": (4,),
-    "casamento": (7, 36, 56, 113, 141, 143, 149),
-    "parentes": (8, 10, 11, 12, 13, 14, 42, 43, 45, 60, 84, 86, 88, 131, 139, 140, 147),
-    "mulher": (9,),
-    "filme": (
-        15,
-        16,
-        17,
-        74,
-        81,
-        82,
-        111,
-        119,
-        122,
-        126,
-        128,
-        129,
-        130,
-        133,
-        144,
-        150,
-        153,
-    ),
-    "localidade": (18, 80, 100, 107, 132, 136, 142),
-    "documento": (20, 30, 34, 35, 38, 40, 41, 58, 85, 91, 104, 114, 115, 118, 146, 148),
-    "arquivo": (22, 24, 25, 33, 37, 55, 65, 69, 79, 90, 99, 138),
-    "clero": (
-        27,
-        73,
-    ),
-    "assinatura": (28,),
-    "obito": (46, 47, 57, 76, 93, 112, 120),
-    "jornais": (49, 50, 110, 127),
-    "historico": (51, 52, 68, 89, 94, 102, 108, 109, 125, 145),
-    "imigracao": (53, 116, 117, 137, 152),
-    "livro": (62, 63, 64, 66, 67, 135),
-    "arvore": (70, 77, 78, 134),
-    "impasse": (
-        44,
-        72,
-        75,
-        87,
-    ),
-    "opcional": (92, 124),
-    "sao-paulo": (95, 103),
-    "portugal": (96, 97, 98, 105),
-    "espanha": (106, 123),
-    "italia": (121, 151),
-}
-GRUPO = {n: g for g, nums in GRUPOS.items() for n in nums}
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+from nomes import limpo  # noqa: E402
+
+RAIZ = AQUI.parent
+PASTAS = ("metodos", "fontes")
+# Palavras que não dizem o assunto
+VAZIAS = set("""a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para pra com sem e ou que se eu ele ela eles elas meu minha
+seu sua dele dela isso este esta esse essa aquele aquela como qual quais quando onde quem foi era ser sao esta estao tem ter ha nao mais mas ja so ao aos
+muito muita tambem ainda ate depois antes entre sobre quero preciso procurar procuro procurando buscar busca achar acho achei sei saber dizer diz fala fazer
+posso pode vou the""".split())
+# Jeitos diferentes de dizer a mesma coisa, pelo começo da palavra
+SINONIMOS = [re.compile(rf"(?:{x})") for x in (
+    r"obit|morte$|mortes$|morto|morta|morr|falec|defunt|sepult|enterr|cemiter", r"nasc|batis|batiz|baptis", r"casam|casou|casar|casad|casal|matrimon|noiv|nupci|conjug|espos|marid|mulher",
+    r"pais$|pai$|mae$|maes$|filiac|genitor", r"avo$|avos$|neto|neta", r"viuv", r"padrinh|madrinh|compadr|testemunh", r"padrast|madrast|enteado|enteada|meio-?irm|meioirm",
+    r"irma|irmao", r"tio|tia", r"imigr|navio|vapor$|vapores|desembarq|embarq|hospedar|passageir", r"escrav|libert|alforri|cativ", r"indigen|indio|india$|aldeament",
+    r"jorna|hemerotec|gazeta|noticia", r"invent[ao]ri|heranc|herdeir|partilh|espolio", r"terra|sitio|fazend|sesmari|imovel|imoveis", r"foto|imagem|imagens|digitaliz",
+    r"fechad|cadead|trancad|restric|restrit|bloque", r"cartori|registro civil|certid", r"igrej|paroqui|freguesi|vigari|diocese|curia", r"sobrenom|apelido|grafia",
+    r"homonim|mesmo nome", r"acident|desastr|afogad|soterrad|violen|assassin|crime|crimin|inquerit", r"indice|indexa", r"margem|averbac", r"adotiv|adoc|adotad",
+    r"militar|soldad|reservist|alistament|quartel", r"cidade|municipi|vila$|povoad|distrit", r"idade|anos de|velho", r"zero|nada$|nenhum|vazi")]
+FRASE = re.compile(r"(?<=[.?!:]) +")
+TITULO, ITEM, MARCA = re.compile(r"^#{1,6} +(.+)"), re.compile(r"^(\d+)\. +(.+)"), re.compile(r"\[([^\]]*)\]\([^)]*\)|[*`_]{1,2}")
 
 
-def catalogo():
-    linhas = re.findall(r"^(\d+)\. (.+)$", ROTEIRO.read_text(encoding="utf8"), re.M)
-    ids = [int(n) for n, _ in linhas]
-    if (
-        ids != list(range(1, 154))
-        or set(ids) != GRUPO.keys()
-        or sum(map(len, GRUPOS.values())) != len(ids)
-    ):
-        raise ValueError("Confira a numeração e os grupos de metodos/01-caminhos.md.")
-    return {int(n): texto for n, texto in linhas}
+@functools.lru_cache(maxsize=None)
+def raiz(palavra):
+    """"viúvos" e "viúva" são a mesma palavra para a busca."""
+    p = palavra[:-1] if len(palavra) > 3 and palavra.endswith("s") else palavra
+    return p[:-1] if len(p) > 4 and p[-1] in "aeo" else p
 
 
-CAMINHOS = catalogo()
+def palavras(texto):
+    return [x for x in re.findall(r"[a-z0-9]+", limpo(texto)) if x not in VAZIAS and (len(x) > 1 or x.isdigit())]
 
 
-def expandir(db, pid):
-    db.executemany(
-        """INSERT OR IGNORE INTO tarefas(pessoa,ordem,acao,estado)
-        VALUES (?,?,?,?)""",
-        [
-            (
-                pid,
-                OFFSET + n,
-                f"C{n:03} [{GRUPO[n]}] {texto}",
-                "pendente" if GRUPO[n] == "base" else "avaliar",
-            )
-            for n, texto in CAMINHOS.items()
-        ],
-    )
+@functools.lru_cache(maxsize=None)
+def ideia(palavra):
+    """O número do grupo de sinônimos da palavra, ou None."""
+    return next((n for n, rx in enumerate(SINONIMOS) if rx.match(palavra)), None)
 
 
-def instalar(db):
-    db.executescript("""
-    CREATE TABLE IF NOT EXISTS leituras(
-      tarefa INTEGER REFERENCES tarefas(id), fonte TEXT NOT NULL,
-      pagina INTEGER NOT NULL, lidos INTEGER NOT NULL, total INTEGER,
-      tamanho INTEGER, ultima INTEGER NOT NULL, nota TEXT NOT NULL,
-      momento TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(tarefa,fonte,pagina));
-    CREATE TABLE IF NOT EXISTS revisoes(
-      tarefa INTEGER REFERENCES tarefas(id), fonte TEXT, total INTEGER,
-      PRIMARY KEY(tarefa,fonte));
-    CREATE TABLE IF NOT EXISTS versoes(nome TEXT PRIMARY KEY);
-    """)
-    with db:
-        if not db.execute(
-            "INSERT OR IGNORE INTO versoes VALUES('roteiro153')"
-        ).rowcount:
-            return
-        for p in db.execute("SELECT id FROM pessoas WHERE obito!=''").fetchall():
-            expandir(db, p[0])
-        # O legado não guardava contadores estruturados nem uma página final.
-        for r in db.execute(
-            "SELECT id FROM tarefas WHERE estado='sem_resultado'"
-        ).fetchall():
-            for fonte, nota in db.execute(
-                "SELECT fonte,nota FROM diario WHERE tarefa=? AND estado='sem_resultado'",
-                (r[0],),
-            ):
-                m = re.search(r"(?i)primeira página de ([0-9.]+) resultados", nota)
-                if m:
-                    db.execute(
-                        "INSERT OR IGNORE INTO revisoes VALUES(?,?,?)",
-                        (r[0], fonte, int(m[1].replace(".", ""))),
-                    )
-            db.execute("UPDATE tarefas SET estado='pendente' WHERE id=?", (r[0],))
-            db.execute(
-                """INSERT INTO diario(tarefa,estado,fonte,nota)
-                VALUES(?,'pendente','revisão de cobertura','Rever busca antiga sem paginação comprovada')""",
-                (r[0],),
-            )
+class Trecho:
+    """Um caminho numerado, uma seção de guia ou uma linha de tabela."""
+
+    def __init__(self, arquivo, linha, titulo, texto="", secao=""):
+        self.arquivo, self.linha, self.titulo, self.partes, self.secao = arquivo, linha, titulo, [texto], secao
+
+    def fecha(self):
+        self.texto = " ".join(x for x in self.partes if x)
+        self.corrido = " ".join(re.findall(r"[a-z0-9]+", limpo(self.titulo + " " + self.texto)))
+        self.no_titulo = {raiz(x) for x in palavras(self.titulo)}
+        self.ideias_titulo = {ideia(x) for x in palavras(self.titulo)} - {None}
+        frases = [palavras(x) for x in FRASE.split(self.texto)]
+        self.janelas = []  # três frases por vez: numa seção comprida, as palavras precisam estar perto umas das outras
+        for k in range(max(len(frases) - 2, 1)):
+            perto = [x for frase in frases[k:k + 3] for x in frase]
+            self.janelas.append(({raiz(x) for x in perto} | self.no_titulo, {ideia(x) for x in perto} - {None} | self.ideias_titulo))
+        self.raizes, self.ideias = (set().union(*(j[n] for j in self.janelas)) for n in (0, 1))
+        return self
 
 
-def ativar(db, chave, grupo, motivo, autorizado=False):
-    if grupo not in GRUPOS or not motivo.strip():
-        raise ValueError("Grupo e justificativa são obrigatórios.")
-    if grupo == "opcional" and not autorizado:
-        raise ValueError("Caminhos opcionais exigem autorização.")
-    p = db.execute(
-        "SELECT id FROM pessoas WHERE chave=? AND obito!=''", (chave,)
-    ).fetchone()
-    if not p:
-        raise ValueError("Ficha inexistente ou suspensa.")
-    for n in GRUPOS[grupo]:
-        r = db.execute(
-            """UPDATE tarefas SET estado='pendente'
-            WHERE pessoa=? AND ordem=? AND estado='avaliar' RETURNING id""",
-            (p[0], OFFSET + n),
-        ).fetchone()
-        if r:
-            db.execute(
-                "INSERT INTO diario(tarefa,estado,fonte,nota) VALUES(?,'pendente',?,?)",
-                (r[0], grupo, motivo),
-            )
+def limpa(texto):
+    return re.sub(r"\s+", " ", MARCA.sub(lambda m: m[1] or "", texto)).strip()
 
 
-def pagina(
-    db, tarefa, fonte, numero, lidos, nota, total=None, tamanho=None, ultima=False
-):
-    fonte = fonte.strip()
-    if not fonte or not nota.strip() or numero < 1 or lidos < 0:
-        raise ValueError("Preencha consulta, página, quantidade lida e nota.")
-    if not db.execute(
-        "SELECT 1 FROM tarefas WHERE id=? AND estado='pendente'", (tarefa,)
-    ).fetchone():
-        raise ValueError("Ative ou reabra a tarefa antes de registrar páginas.")
-    legado = db.execute(
-        "SELECT total FROM revisoes WHERE tarefa=? AND fonte=?", (tarefa, fonte)
-    ).fetchone()
-    if numero == 1 and legado and total != legado[0]:
-        raise ValueError(
-            "Confirme o total original. Caso tenha mudado, registre outra consulta e sinalize o bloqueio da anterior."
-        )
-    anterior = db.execute(
-        """SELECT * FROM leituras WHERE tarefa=? AND fonte=?
-        ORDER BY pagina DESC LIMIT 1""",
-        (tarefa, fonte),
-    ).fetchone()
-    if anterior:
-        if anterior["ultima"] or numero != anterior["pagina"] + 1:
-            raise ValueError("Consulta encerrada ou página fora de sequência.")
-        if total is None and tamanho is None:
-            total, tamanho = anterior["total"], anterior["tamanho"]
-        if (total, tamanho) != (anterior["total"], anterior["tamanho"]):
-            raise ValueError(
-                "Mudou a consulta. Use uma nova referência para os novos filtros."
-            )
-    elif numero != 1:
-        raise ValueError("A primeira página precisa ser registrada.")
-    if total is not None or tamanho is not None:
-        if total is None or total < 0 or not tamanho or tamanho < 1:
-            raise ValueError("Informe total e tamanho da página juntos.")
-        restantes = total - (numero - 1) * tamanho
-        if lidos != min(tamanho, restantes) or (ultima and restantes > tamanho):
-            raise ValueError("Página incompleta ou fim incompatível com o total.")
-        ultima = restantes <= tamanho
-    elif lidos == 0 and not ultima:
-        raise ValueError("Falha de carregamento não é página lida.")
-    db.execute(
-        """INSERT INTO leituras(tarefa,fonte,pagina,lidos,total,tamanho,ultima,nota)
-                  VALUES(?,?,?,?,?,?,?,?)""",
-        (tarefa, fonte, numero, lidos, total, tamanho, int(ultima), nota),
-    )
+def trechos(texto, arquivo):
+    """Corta um guia em pedaços que se leem sozinhos. Exemplo de comando e cabeçalho de tabela ficam de fora."""
+    r, atual, bloco, linhas = [], None, False, texto.split("\n")
+    numerados = "caminhos" in Path(arquivo).name
+    secao = Path(arquivo).stem
+    for n, linha in enumerate(linhas, 1):
+        if linha.startswith("```"):
+            bloco = not bloco
+        if bloco or re.match(r"^\s*(```|\|[\s:|-]+\|?$)", linha):
+            continue
+        titulo, item = TITULO.match(linha), numerados and ITEM.match(linha)
+        if titulo:
+            secao = limpa(titulo[1])
+            atual = Trecho(arquivo, n, secao)
+            r.append(atual)
+        elif item:
+            r.append(Trecho(arquivo, n, f"Caminho {item[1]}", limpa(item[2])))
+            atual = None
+        elif linha.startswith("|"):
+            if n < len(linhas) and re.match(r"^\|[\s:|-]+\|?$", linhas[n]):  # os nomes das colunas
+                continue
+            celulas = [limpa(x) for x in linha.strip().strip("|").split("|")]
+            if len(celulas) > 1 and any(celulas[1:]):
+                r.append(Trecho(arquivo, n, celulas[0] or secao, ". ".join(x for x in celulas[1:] if x), secao))
+        elif atual:
+            atual.partes.append(limpa(linha))
+    return [x for x in (t.fecha() for t in r) if x.texto]
 
 
-def retomadas(db):
-    return db.execute("""SELECT tarefa,fonte,1 AS proxima,0 AS lidos,total FROM revisoes r
-        WHERE NOT EXISTS(SELECT 1 FROM leituras l WHERE l.tarefa=r.tarefa AND l.fonte=r.fonte)
-        UNION ALL SELECT tarefa,fonte,max(pagina)+1 AS proxima,sum(lidos) AS lidos,total
-        FROM leituras GROUP BY tarefa,fonte HAVING max(ultima)=0 ORDER BY tarefa,fonte""").fetchall()
+def le_guias(base=RAIZ, em=""):
+    r = []
+    for f in sorted(f for p in PASTAS for f in (Path(base) / p).glob("*.md")):
+        if limpo(em) in limpo(f.stem) or limpo(em).replace(" ", "") in limpo(f.stem).replace(" ", "").replace("-", ""):
+            r += trechos(f.read_text("utf-8"), f.relative_to(base).as_posix())
+    return r
 
 
-def verificar(db, tarefa, estado, unica, nota):
-    r = db.execute("SELECT estado,ordem FROM tarefas WHERE id=?", (tarefa,)).fetchone()
-    if not r or r["estado"] not in ("pendente", "avaliar"):
-        raise ValueError("Tarefa inexistente ou já encerrada.")
-    if r["estado"] == "avaliar" and estado != "descartada":
-        raise ValueError("Ative o grupo antes de pesquisar.")
-    abertas = [x for x in retomadas(db) if x["tarefa"] == tarefa]
-    if abertas and estado != "bloqueada":
-        raise ValueError(
-            f"Leitura incompleta. Retome na página {abertas[0]['proxima']}."
-        )
-    if r["ordem"] == -3 and estado not in ("bloqueada", "descartada"):
-        if not db.execute("SELECT 1 FROM leituras WHERE tarefa=?", (tarefa,)).fetchone():
-            raise ValueError("Registre a cobertura do catálogo por entrada antes de concluir.")
-    if estado == "sem_resultado":
-        if re.search(r"(?i)\b(primeira|1[ªa]?)\s+página\s+de\s+\d+", nota):
-            raise ValueError("A nota indica leitura parcial. Registre as páginas.")
-        if (
-            unica
-            and db.execute(
-                """SELECT 1 FROM diario WHERE tarefa=? AND
-               (lower(nota) LIKE '%primeira página de %' OR lower(nota) LIKE '%página 1 de %')""",
-                (tarefa,),
-            ).fetchone()
-        ):
-            raise ValueError(
-                "O histórico contém uma busca paginada. Registre as páginas."
-            )
-        existe = db.execute(
-            "SELECT 1 FROM leituras WHERE tarefa=?", (tarefa,)
-        ).fetchone()
-        if not existe and not unica:
-            raise ValueError("Registre as páginas ou declare uma fonte sem paginação.")
+def procura(pergunta, guias):
+    """[(nota, trecho)], do que mais combina para o que menos combina, e as palavras que não estão em guia nenhum."""
+    termos = {raiz(x): ideia(x) for x in palavras(pergunta)}
+    if not termos:
+        return [], []
+    n = max(len(guias), 1)
+
+    def raro(quantos):
+        return math.log(1 + n / (1 + quantos))
+    peso = {t: raro(sum(t in g.raizes for g in guias)) for t in termos}
+    peso_ideia = {i: raro(sum(i in g.ideias for g in guias)) for i in termos.values() if i is not None}
+    faltam = [t for t, i in termos.items() if i is None and not any(t in g.raizes for g in guias)]
+    total = sum(peso[t] if i is None else peso_ideia[i] for t, i in termos.items())
+    ditas = re.findall(r"[a-z0-9]+", limpo(pergunta))
+    pares = [f"{a} {b}" for a, b in zip(ditas, ditas[1:]) if a not in VAZIAS or b not in VAZIAS]  # "sem data" vale mais que "data"
+    achados = []
+    for g in guias:
+        melhor = 0
+        for k, (raizes, ideias) in enumerate(g.janelas) if termos.keys() & g.raizes or set(termos.values()) & g.ideias else ():
+            soma, bateu = 0, 0
+            for t, i in termos.items():
+                vale = peso[t] if i is None else peso_ideia[i]
+                parte = 1 if t in raizes else 0.8 if i is not None and i in ideias else 0
+                bateu += vale * parte
+                soma += vale * parte * (1.4 if t in g.no_titulo or i in g.ideias_titulo else 1)
+            if bateu >= total / 2:  # metade da pergunta, pesando mais a palavra rara
+                melhor = max(melhor, soma * bateu / total * (1 if k else 1.2))  # o começo é onde o guia diz para que serve
+        if melhor and pares:
+            melhor *= 1 + 0.4 * sum(x in g.corrido for x in pares) / len(pares)
+        if melhor:  # primeiro o jeito de procurar, que serve para todo mundo, e depois a fonte de um lugar
+            achados.append((melhor * (1.3 if g.titulo.startswith("Caminho ") else 1 if g.arquivo.startswith("metodos") else 0.7), g))
+    achados.sort(key=lambda x: (-x[0], x[1].arquivo, x[1].linha))
+    vistas, um_por_tabela = set(), []
+    for nota, g in achados:  # dez linhas iguais da mesma tabela tomariam o lugar das outras respostas
+        if not g.secao or (g.arquivo, g.secao) not in vistas:
+            um_por_tabela.append((nota, g))
+        if g.secao:
+            vistas.add((g.arquivo, g.secao))
+    achados = um_por_tabela
+    return achados, faltam
 
 
-def comandos(sub):
-    p = sub.add_parser("pagina")
-    p.add_argument("id", type=int)
-    p.add_argument("fonte")
-    p.add_argument("numero", type=int)
-    p.add_argument("lidos", type=int)
-    p.add_argument("nota")
-    p.add_argument("--total", type=int)
-    p.add_argument("--tamanho", type=int)
-    p.add_argument("--ultima", action="store_true")
-    p = sub.add_parser("ativar")
-    p.add_argument("chave")
-    p.add_argument("grupo", choices=GRUPOS)
-    p.add_argument("motivo")
-    p.add_argument("--autorizado", action="store_true")
-    p = sub.add_parser("caminhos")
-    p.add_argument("chave")
-    p.add_argument("--grupo", choices=GRUPOS)
+def recorte(g, pergunta, largura=260):
+    """O pedaço do texto em que a pergunta mais aparece."""
+    termos = {raiz(x) for x in palavras(pergunta)}
+    ideias = {ideia(x) for x in palavras(pergunta)} - {None}
+    if len(g.texto) <= largura:
+        return g.texto
+    frases = FRASE.split(g.texto)
+
+    def nota(frase):
+        p = palavras(frase)
+        return len({raiz(x) for x in p} & termos) * 2 + len({ideia(x) for x in p} & ideias)
+    melhor = max(range(len(frases)), key=lambda k: (nota(frases[k]), -k))
+    texto = " ".join(frases[0 if g.titulo.startswith("Caminho") and melhor < 2 else melhor:])
+    return texto if len(texto) <= largura else texto[:largura].rsplit(" ", 1)[0] + "..."
 
 
-def listar(db, chave, grupo):
-    for r in db.execute(
-        """SELECT t.id,t.ordem,t.estado,t.acao FROM tarefas t
-            JOIN pessoas p ON t.pessoa=p.id WHERE p.chave=? AND t.ordem>? ORDER BY t.ordem""",
-        (chave, OFFSET),
-    ):
-        if not grupo or GRUPO[r["ordem"] - OFFSET] == grupo:
-            print(r["id"], r["estado"], r["acao"], sep=" | ")
+def main(argv=None, base=RAIZ):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("pergunta", nargs="+", help="o que você procura, com as suas palavras")
+    ap.add_argument("--em", default="", help="só nos guias com este nome: bahia, imigrantes, caminhos")
+    ap.add_argument("--quantos", type=int, default=6, help="quantos mostrar (6)")
+    o = ap.parse_args(argv)
+    pergunta, guias = " ".join(o.pergunta), le_guias(base, o.em)
+    if not guias:
+        sys.exit(f"Nenhum guia com \"{o.em}\" no nome. Veja as pastas metodos/ e fontes/.")
+    if not palavras(pergunta):
+        sys.exit("Diga o assunto: \"óbito sem data\", \"padrinho\", \"livro fechado\".")
+    achados, faltam = procura(pergunta, guias)
+    if not achados:
+        print(f"Nada parecido com \"{pergunta}\". Tente com menos palavras. Continuou assim? Pode ser novo: veja CONTRIBUTING.md.")
+        return
+    for k, (_, g) in enumerate(achados[:max(o.quantos, 1)], 1):
+        print(f"{k}. {g.titulo}{f' ({g.secao})' if g.secao and g.secao != g.titulo else ''}\n   {recorte(g, pergunta)}\n   {g.arquivo}:{g.linha}\n")
+    if faltam:
+        print(f"Não está em guia nenhum: {', '.join(x for x in dict.fromkeys(palavras(pergunta)) if raiz(x) in faltam)}.")
+    if len(achados) > o.quantos:
+        print(f"Há mais {len(achados) - o.quantos}, cada vez menos parecidos. Veja com --quantos.")
 
 
-def cobertura(db):
-    for r in db.execute("""SELECT tarefa,fonte,max(pagina),sum(lidos),total,max(ultima)
-                           FROM leituras GROUP BY tarefa,fonte"""):
-        t, f, pag, lidos, total, fim = r
-        yield f"{t} · {f} · {lidos}/{total if total is not None else '?'} · " + (
-            "fim" if fim else f"retomar página {pag + 1}"
-        )
-
-
-def triagem(db):
-    return db.execute("""SELECT t.id,p.chave,t.acao FROM tarefas t JOIN pessoas p ON p.id=t.pessoa
-        WHERE estado='avaliar' AND p.obito!='' ORDER BY t.ordem,t.id""").fetchall()
-
-
-def reabrir(db, tarefa, motivo):
-    r = db.execute("SELECT ordem,estado FROM tarefas WHERE id=?", (tarefa,)).fetchone()
-    if not motivo.strip() or not r or r["estado"] in ("pendente", "avaliar"):
-        raise ValueError("Informe tarefa encerrada e motivo.")
-    estado = "avaliar" if GRUPO.get(r["ordem"] - OFFSET) == "opcional" else "pendente"
-    db.execute("UPDATE tarefas SET estado=? WHERE id=?", (estado, tarefa))
-    db.execute(
-        "INSERT INTO diario(tarefa,estado,fonte,nota) VALUES(?,?,'reabertura',?)",
-        (tarefa, estado, motivo),
-    )
+if __name__ == "__main__":
+    from saida import acentos
+    acentos()
+    main()

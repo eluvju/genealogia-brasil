@@ -130,13 +130,23 @@ def servem(x):
     return [(m - k, k) for k in range(m // 2, 0, -1)] if x["civil"] else [(m, n), (m, m), (n, n)] if x["dois"] else [(m, n)]
 
 
+def abaixo(k, s=""):
+    """Quem está k gerações abaixo. Depois de tetraneto não há nome de uso: diz quantas são."""
+    return DESCE[k] + s if k < len(DESCE) else f"descendente{s}, {k} gerações abaixo,"
+
+
+def acima_do_outro(k):
+    """De quem está k gerações acima do outro: "do avô ou da avó do outro"."""
+    return f"do {SOBE[k].replace(' ou ', ' ou da ')} do outro" if k < len(SOBE) else f"de um antepassado do outro, {k} gerações acima"
+
+
 def hoje_se_diz(m, n):
     """O parentesco em palavras de hoje. "Primo de segundo grau" fica de fora: cada família usa para uma coisa, e no papel antigo segundo grau é primo-irmão."""
     if n == 1:
-        return "irmãos" if m == 1 else "tio e sobrinha, ou tia e sobrinho" if m == 2 else f"um é irmão ou irmã do {SOBE[m - 1].replace(' ou ', ' ou da ')} do outro"
+        return "irmãos" if m == 1 else "tio e sobrinha, ou tia e sobrinho" if m == 2 else f"um é irmão ou irmã {acima_do_outro(m - 1)}"
     if n == 2:
-        return "primos-irmãos" if m == 2 else f"um é primo-irmão do {SOBE[m - 2].replace(' ou ', ' ou da ')} do outro"
-    return f"os dois são {DESCE[m - 2]}s de primos-irmãos" if m == n else f"um é {DESCE[m - 2]} e o outro é {DESCE[n - 2]} de primos-irmãos"
+        return "primos-irmãos" if m == 2 else f"um é primo-irmão {acima_do_outro(m - 2)}"
+    return f"os dois são {abaixo(m - 2, 's')} de primos-irmãos" if m == n else f"um é {abaixo(m - 2)} e o outro é {abaixo(n - 2)} de primos-irmãos"
 
 
 def explica(x):

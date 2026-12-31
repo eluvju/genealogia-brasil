@@ -74,6 +74,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 | Ficha com pouca fonte | Encha com fontes, eventos e história | `rechear-ficha` |
 | "O que falta pôr no FamilySearch?", ou apareceu coisa nova de quem já está lá | Rode `python3 ferramentas/lancar.py`, mostre o que falta levar e pergunte se pode | `lancar` |
 | "Pode pôr", "aprovado" | Lance só o que ela aprovou, com diário | `lancar` |
+| Quer ajudar outras famílias, compartilhar o que achou | Rode `python3 ferramentas/verificar.py`, passe cada um pelas três portas e mostre a lista antes de lançar | `ajudar-outras-familias` |
 | Achado bom, festa de família, "quero mostrar" | Conte a história, monte a página | `historia`, `arvore-html` |
 | Descobriu método ou fonte que não está aqui | Anote e, no fim, peça para mandar em pull request | `contribuir` |
 | Pediu para mudar ou salvar algo em `fontes/`, `metodos/` ou nos roteiros, na cópia ou no fork dela | Faça e, **na mesma resposta**, pergunte se pode mandar também para `jotage0410/genealogia-brasil` | `contribuir` |
@@ -187,7 +188,7 @@ Use python3 ferramentas/motor.py com os argumentos abaixo. Mantenha o dossiê e 
 
 ### Cobertura do roteiro e das páginas
 
-As oito tarefas históricas iniciais continuam disponíveis. Cada falecido recebe também os 153 itens de metodos/01-caminhos.md, numerados C001 a C153. Use sempre o ID da tarefa na primeira coluna para registrar o resultado. O número C identifica o método, não a tarefa.
+As oito tarefas históricas iniciais continuam disponíveis. Cada falecido recebe também os 168 itens de metodos/01-caminhos.md, numerados C001 a C168. Use sempre o ID da tarefa na primeira coluna para registrar o resultado. O número C identifica o método, não a tarefa.
 
 - Use `caminhos CHAVE` para examinar cada condição e `caminhos CHAVE --grupo filme` para filtrar. Vinte caminhos começam ativos. Para os demais use `ativar CHAVE GRUPO "evidência relevante"` conforme as pistas surgirem. Confira a condição de cada item mesmo dentro de um grupo. Marque descartada com justificativa individual se inaplicável, sem simular consulta. Reaproveite evidências de tarefas equivalentes citando a fonte e o ID anterior. Reabra quando houver nova pista. Os opcionais exigem consentimento antes de ativar com --autorizado e continuam sujeitos às cinco travas.
 - Use `pagina ID "consulta e filtros" NUMERO LIDOS "observação" --total TOTAL --tamanho TAMANHO` depois de ler cada página inteira. Inicie em 1. Repita a mesma chave de consulta nas páginas seguintes, sem incluir a posição nela. Use o total de registros e a capacidade por página, não o total de páginas. Se o total for desconhecido omita ambos os parâmetros e indique --ultima apenas ao verificar o fim. Guarde o endereço da página ou cursor na observação. Para a primeira página antiga sem contagem confiável, releia e registre usando a referência exata mostrada por proxima.
@@ -199,7 +200,7 @@ As oito tarefas históricas iniciais continuam disponíveis. Cada falecido receb
 Em investigação familiar, comece com o dossiê privado local mesmo sem falecidos. A estrutura privada do dossiê inclui a tabela familiares e a árvore HTML local, nunca o índice público nem nomes.csv de falecidos. Mantenha os dados de vivos somente em minha-familia. Não use dados identificáveis de vivos em buscas externas.
 
 - Execute python3 ferramentas/motor.py familia CHAVE POS "Nome ou ?" "fonte" "detalhes" para cada posição do ramo solicitado. Use a mesma CHAVE para o ramo inteiro. Comece pelo titular na posição 1, pai de N em 2*N, mãe de N em 2*N+1. Inclua lacunas relevantes com "?" e distinga relato, árvore e documento. Preserve dúvidas. Não invente parentes ou anos. Reutilize a posição ao descobrir o nome.
-- Somente ao identificar pelo nome um falecido com referência, acrescente --obito "referência de falecimento" na mesma chamada. Isso inicia automaticamente os 153 caminhos para asc/CHAVE/POS. Não duplique com iniciar. Nunca libere pessoas só por idade ou menção em nota de terceiro.
+- Somente ao identificar pelo nome um falecido com referência, acrescente --obito "referência de falecimento" na mesma chamada. Isso inicia automaticamente todos os caminhos para asc/CHAVE/POS. Não duplique com iniciar. Nunca libere pessoas só por idade ou menção em nota de terceiro.
 - Execute as sete ações privadas por proxima e registre cada resultado com registrar ID ESTADO "fonte" "nota". Avance até acabar o que está disponível. Use bloqueada com motivo para acesso impossibilitado e descartada com justificativa se inaplicável. Verifique a cobertura do catálogo e o serviço oficial de certidões. No dossiê prepare o texto de pedido com lacunas, sem transmitir dados, comprar ou enviar. Apresente na conversa o documento prioritário, qual campo ler, acesso oficial, achados e proposta de vínculo. Não repita perguntas já esgotadas.
 - Rode auditar e mostre a árvore local mesmo se não houver falecido. Distinguir fim da triagem de identificação de parentes. As regras de privacidade e autorização continuam valendo.
 - Para a tarefa de catálogo, registre cada entrada consultada com pagina ID "acervo e local" NUMERO 1 "unidade e intervalo observado" --total QUANTIDADE --tamanho 1. Numere pela ordem de leitura. Uma amostra não encerra o catálogo. Respeite restrições e registre bloqueios.
@@ -212,3 +213,7 @@ Em investigação familiar, comece com o dossiê privado local mesmo sem falecid
 - Busque uma ponte documental para o lado solicitado. Por exemplo, um casamento do falecido pode indicar os pais da outra parte, mas confirme a identidade dela em privado e não pesquise vivos externamente. Se faltar prova, indique a informação que distinguiria os candidatos. Não confunda mãe do avô com mãe da avó. Continue os caminhos permitidos e registre o saldo real.
 
 Na tarefa de redes públicas leia [Homenagens públicas](metodos/redes-publicas.md). A postagem não comprova parentesco. Continue a investigação em fonte independente.
+
+### Painel do ramo
+
+Depois de registrar as posições do ramo e ao atualizar os vínculos, execute `python3 ferramentas/motor.py painel CHAVE`. Mostre o link local retornado além do diário. O painel cria uma visão resumida sem nomes de vivos e usa proximo.py para desempatar tarefas equivalentes entre falecidos do ramo. Sugestões não são provas. Páginas abertas têm precedência. Preserve a árvore detalhada em minha-familia/arvore. Caminhos futuros sem grupo entram em revisar e exigem consentimento antes da ativação.

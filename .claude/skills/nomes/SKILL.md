@@ -58,4 +58,5 @@ Só uma imagem, sem texto? Transcreva primeiro e guarde o `.txt` ao lado. Nome s
 - Viu o nome escrito de outro jeito? Na hora: `python3 ferramentas/nomes.py anotar "Olívia Imbuia" --forma "Olívia Embuia"`. A forma que apareceu de verdade vale mais que a imaginada.
 - **Entrou gente nova na lista? Passe o nome nos papéis antigos:** `python3 ferramentas/nomes.py texto minha-familia --so "Nome Novo"`. O papel lido no mês passado pode ter a resposta.
 - Vai procurar num site? `python3 ferramentas/nomes.py formas "Firmina Bem-te-vi"` dá grafias, abreviações, nome de casada e curinga.
+- Imigrante? `python3 ferramentas/traduz.py "João" --para italiano` dá o nome na língua de lá e no latim da igreja.
 - Com `/times`, só quem coordena escreve na lista.

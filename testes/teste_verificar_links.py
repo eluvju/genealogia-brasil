@@ -2,6 +2,7 @@
 
 import http.server
 import ssl
+import subprocess
 import sys
 import tempfile
 import threading
@@ -208,6 +209,38 @@ class VerificarLinks(unittest.TestCase):
         self.assertIn("Total: 3 URLs únicas", md)
         self.assertIn("## Quebrados (1)", md)
         self.assertIn("https://b.org", md)
+
+    def test_mudados_pega_commit_novo_e_o_que_nao_tem_commit(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t)
+
+            def git(*args: str) -> None:
+                eu = ["-c", "user.name=x", "-c", "user.email=x"]
+                subprocess.run(
+                    ["git", *eu, "-c", "commit.gpgsign=false", *args],
+                    cwd=t,
+                    check=True,
+                    capture_output=True,
+                )
+
+            with self.assertRaises(ValueError):
+                verificar_links.mudados(raiz)
+            git("init", "-q")
+            git("checkout", "-q", "-b", "main")
+            for nome in ("igual.md", "muda.md", "some.md", "mexe.md"):
+                (raiz / nome).write_text("a", "utf-8")
+            git("add", ".")
+            git("commit", "-q", "-m", "um")
+            self.assertEqual(verificar_links.mudados(raiz), [])
+            git("checkout", "-q", "-b", "novo")
+            (raiz / "muda.md").write_text("b", "utf-8")
+            (raiz / "some.md").unlink()
+            git("commit", "-q", "-a", "-m", "dois")
+            (raiz / "mexe.md").write_text("b", "utf-8")
+            (raiz / "são joão.md").write_text("b", "utf-8")
+            (raiz / "conta.py").write_text("b", "utf-8")
+            achados = [p.name for p in verificar_links.mudados(raiz)]
+            self.assertEqual(achados, ["mexe.md", "muda.md", "são joão.md"])
 
 
 if __name__ == "__main__":

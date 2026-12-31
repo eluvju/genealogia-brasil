@@ -41,6 +41,8 @@ Testado: as leis, lidas em 29/12/2026. E um livro paulista de nascimentos, lido 
 
 Quando um avô não bate entre dois irmãos, peça o inteiro teor dos dois antes de mexer na árvore.
 
+**Vai pedir a certidão de uma linha inteira?** Veja antes o que já há e onde o nome muda: `python3 ferramentas/linha.py "Simão Jatobá"` segue a árvore até ele, diz que papel falta de cada pessoa e compara o nome da ficha com o da transcrição. Papel sem transcrição, leia na imagem.
+
 ## O que o escrivão era obrigado a escrever
 A lei dizia, item por item, o que entrava no livro. Serve para duas coisas: saber **que papel pedir** para achar um nome, e desconfiar quando falta algo que tinha de estar ali.
 
@@ -102,10 +104,13 @@ Quer o processo de casamento dos avós? **Peça antes o óbito dos dois**, que q
 A assinatura do requerimento pode ser pelo gov.br. Modelo em `modelos/PEDIDO-CERTIDAO.md`.
 
 ## Onde pedir
+Vai pessoalmente? `python3 ferramentas/viagem.py "CIDADE"` junta em uma folha todos os papéis da família que faltam ali.
+
 - [registrocivil.org.br](https://www.registrocivil.org.br): portal oficial, com pagamento na hora.
 - No próprio cartório. A lista fica no [Portal da Transparência](https://transparencia.registrocivil.org.br/cartorios).
 - O preço muda por estado e por ano. Veja a tabela do tribunal de justiça antes.
 - **Por e-mail, a busca antes da certidão.** Liste de três a cinco registros, com todas as grafias, e pergunte quais o cartório tem, se trazem os avós e quanto custam. O texto pronto está em `modelos/PEDIDO-CERTIDAO.md`. Em dezembro de 2026, cinco cartórios de São Paulo responderam com livro, folha e número antes de qualquer pagamento, e dois disseram também que o registro trazia os avós. O inteiro teor foi orçado entre R$ 95 e R$ 127. *Engana:* um cartório de Mato Grosso do Sul cobrava R$ 17,50 por busca. Pergunte primeiro. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 317](https://github.com/jotage0410/genealogia-brasil/pull/317).
+- **Já tem a árvore?** `python3 ferramentas/pedido.py` diz de que cidades dá para pedir, e `--lugar "Campinas"` escreve o e-mail com os nomes, os anos e as grafias. Nada é enviado: quem confere e manda é você.
 
 Quem pede e paga é a pessoa. O Claude deixa o texto pronto.
 
@@ -244,6 +249,22 @@ Exemplo inventado: Bento Jatobá morreu em 1931, mas o óbito só foi registrado
 *Engana* porque quem declarou décadas depois não viu o nascimento: a cidade pode ter saído de uma árvore da família. Vale como pista forte, não como prova de época. A falta de anotação nos dois livros também não diz que a pessoa estava viva.
 
 O que testamos, em 29/12/2026, no FamilySearch: um óbito registrado mais de 50 anos depois, lido na imagem, com a cidade de nascimento no exterior e correções do nome por ordem judicial; e um casamento achado em dois livros, em que só o original tinha as anotações. É um caso de cada. O pedido do processo ao fórum e a busca no lugar de origem **ainda não foram feitos**. Dica de [Avila237](https://github.com/Avila237).
+
+## Óbito de "solteiro", mas "casado só na igreja"
+O óbito diz "solteiro" e, mais abaixo, "casado que era só eclesiasticamente com Fulana"? Um dos dois pode ter tido um casamento civil antes. Até a [Lei 6.515, de 1977](https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-6515-26-dezembro-1977-366540-publicacaooriginal-1-pl.html), quem se separava ficava **desquitado**: a sociedade do casal acabava, mas o casamento só se dissolvia com a morte ([Lei 3.071, de 1916, art. 315](https://www2.camara.leg.br/legin/fed/lei/1910-1919/lei-3071-1-janeiro-1916-397989-publicacaooriginal-1-pl.html)). Não dava para casar de novo no cartório, e muita gente casava só na igreja. Leis lidas em 30/12/2026.
+
+Serve para achar os pais e o lugar de nascimento desse marido ou dessa mulher.
+
+1. Anote o nome completo do cônjuge, como está no óbito.
+2. Procure esse nome como noiva, ou noivo, no índice de casamentos do estado, de 10 a 40 anos antes do óbito.
+3. Abra a imagem e leia a **margem**. A anotação do desquite traz a data da sentença, a vara e, às vezes, a volta ao nome de solteira.
+4. Leia o termo: nascimento, terra e pais.
+
+Exemplo inventado: o óbito de Bento Jatobá, de 1980, diz "solteiro" e "casado que era só eclesiasticamente com Rita Curió". O casamento civil de Rita com Pedro Taquari, de 1940, tem o desquite na margem, de 1972. O termo diz que ela nasceu em 1922, filha de Lauro Curió e Dita Ipê.
+
+*Engana* porque nome igual não é a mesma pessoa: some idade, lugar e a data do desquite. Se nenhum papel cita os dois juntos, escreva que a ligação é forte, mas não está escrita. E o filho nascido nesse tempo pode estar só no nome da mãe, ou no nome do marido do civil.
+
+Testado em 30/12/2026, na coleção "Brasil, Paraná, Registro Civil, 1852-2017": de um óbito do começo dos anos 1980 se chegou ao casamento civil da mulher, dos anos 1930, com o desquite anotado nos anos 1970. Foi um caso só. Dica de [rafaelperoco](https://github.com/rafaelperoco), na issue [788](https://github.com/jotage0410/genealogia-brasil/issues/788).
 
 ## O óbito não diz a família? Procure o mesmo número no livro
 No FamilySearch, o mesmo óbito pode estar em dois filmes. Um traz a certidão resumida, que às vezes cita só os pais. O outro é o livro do cartório, com o texto inteiro, que pode dizer o nome da mulher ou do marido, onde casaram e a lista dos filhos. Serve para saber de quem é um óbito de nome comum.

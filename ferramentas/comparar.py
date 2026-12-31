@@ -121,10 +121,11 @@ class Arvore:
             sys.exit(f"Não achei {caminho}.")
         self.p, familias, _ = gedcom.parse_gedcom(texto)
         dono = None
-        for linha in texto.splitlines():  # cada programa guarda o código do FamilySearch com um nome de campo: vale o formato dele
+        # cada programa guarda o código do FamilySearch com um nome de campo: vale o formato dele. Sem letra nenhuma, é ano (1850-1860) ou telefone
+        for linha in texto.splitlines():
             inicio = re.match(r"\s*0 (?:(@[^@]+@) INDI)?", linha)
             dono = inicio[1] if inicio else dono
-            c = re.fullmatch(r"\s*[1-9] \w+ ([A-Z0-9]{4}-[A-Z0-9]{3,4})\s*", linha)
+            c = re.fullmatch(r"\s*[1-9] \w+ (?=\S*[A-Z])([A-Z0-9]{4}-[A-Z0-9]{3,4})\s*", linha)
             if dono and c:
                 codigos.setdefault(dono, c[1])
         if not self.p:

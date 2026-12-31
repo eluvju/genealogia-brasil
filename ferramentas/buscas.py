@@ -4,6 +4,7 @@
   ver       antes de abrir um livro, diz se alguém já passou por ele
   anotar    depois de procurar, guarda uma linha
   faltando  lista o que ficou pela metade e os zeros sem teste
+  lido      junta o que já foi lido de um livro, e mostra os buracos
   placar    conta o que rendeu, por jeito de procurar e por site
 
 Uso:
@@ -13,6 +14,7 @@ Uso:
       --anos 1880-1885 --procurei "Bento Jatobá" --como imagem \\
       --li "imagens 1 a 30" --falta "31 a 50" --resultado "não achei"
   python3 buscas.py faltando
+  python3 buscas.py lido 4700000 --ate 412       até a imagem 412, que é a última
   python3 buscas.py placar
 
 Leu o resto depois? Anote de novo com o mesmo livro, nome, anos e modo, sem
@@ -187,12 +189,14 @@ def dia_ordenavel(texto):
 
 def ultimas(linhas):
     """Mantém a anotação mais recente de cada busca (respeitando o campo dia em ISO ou DD/MM/AAAA)."""
-    grupos = []
+    grupos, por_chave = [], {}
     for ordem, x in enumerate(linhas):
         tempo = (dia_ordenavel(x.get("dia")), ordem)
-        achou = next((g for g in grupos if mesmo_alvo(g[1], x)), None)
+        iguais = por_chave.setdefault(chave(x), [])  # só compara com as do mesmo livro, nome, anos e modo
+        achou = next((g for g in iguais if mesmo_alvo(g[1], x)), None)
         if achou is None:
             grupos.append([tempo, x])
+            iguais.append(grupos[-1])
         elif tempo >= achou[0]:
             achou[0], achou[1] = tempo, x
     return [x for _, x in grupos]
@@ -280,6 +284,89 @@ def cmd_placar(args):
     print("Menos de dez buscas numa linha é pouco para concluir.")
 
 
+UNIDADES = {p: nome for nome, formas in (("imagens", "imagem imagens img imgs foto fotos"), ("páginas", "pagina paginas pag pags"), ("folhas", "folha folhas fl fls")) for p in formas.split()}
+
+
+def lidos(texto):
+    """[(unidade, de, até)] de "imagens 1 a 30 e 45". O "de 412" em "1 a 30 de 412" é o tamanho do livro, e não leitura."""
+    r, unidade, faixa, antes = [], "", False, ""
+    for t in re.findall(r"[a-z]+|[0-9]+", limpo(re.sub(r"(?<=[0-9])\s*[-–]\s*(?=[0-9])", " a ", re.sub(r"\([^)]*\)", " ", texto)))):
+        if t.isdigit():
+            if faixa and r and r[-1][0] == unidade:
+                r[-1] = (unidade, *sorted((r[-1][1], int(t))))
+            elif unidade and antes != "total":
+                r.append((unidade, int(t), int(t)))
+            faixa, antes = False, "tamanho" if antes == "total" else "numero"  # depois de "de 1880", o "a 1885" não estica a leitura
+        elif t in UNIDADES:
+            unidade, faixa, antes = UNIDADES[t], False, ""
+        elif t in ("a", "ate") and antes == "numero":
+            faixa = True
+        elif t in ("a", "ate") and antes == "tamanho":
+            antes = "total"
+        elif t == "de" and antes == "numero":
+            antes = "total"
+        elif t not in ("e", "de", "da", "do", "a", "ate", "v", "r", "verso", "n", "no", "numero"):
+            unidade, faixa, antes = "", False, ""
+    return r
+
+
+def junta(faixas):
+    """[(1, 30), (25, 40), (41, 50)] vira [(1, 50)]."""
+    r = []
+    for de, ate in sorted(faixas):
+        if r and de <= r[-1][1] + 1:
+            r[-1] = (r[-1][0], max(r[-1][1], ate))
+        else:
+            r.append((de, ate))
+    return r
+
+
+def buracos(faixas, ultima):
+    r, proxima = [], 1
+    for de, ate in [*junta(faixas), (ultima + 1, ultima + 1)]:
+        if proxima < de and proxima <= ultima:
+            r.append((proxima, min(de - 1, ultima)))
+        proxima = max(proxima, ate + 1)
+    return r
+
+
+def cmd_lido(args):
+    pedido = pedacos(args.livro)
+    grupos, sem_numero = {}, []
+    for x in ler(args.diario):
+        dela = numeros_do_livro(x) if all(p.isdigit() for p in pedido) else pedacos(x["onde"])
+        if limpo(x["como"]) not in ("imagem", "livro", "transcricao") or falhou(x) or not all(any(bate(p, q) for q in dela) for p in pedido):
+            continue
+        faixas = lidos(x["li"])
+        if not faixas:
+            sem_numero.append(x)
+        livro = numeros_do_livro(x) or pedacos(x["onde"])
+        for unidade, de, ate in faixas:
+            chave_ = (tuple(sorted(map(som, livro))), tuple(sorted(map(som, pedacos(x["procurei"])))), unidade)
+            grupos.setdefault(chave_, {"onde": x["onde"], "procurei": x["procurei"], "unidade": unidade, "faixas": []})["faixas"].append((de, ate))
+    if not grupos and not sem_numero:
+        print("Ninguém anotou leitura deste livro. Confira o número com: buscas.py ver")
+        return
+
+    def diz(faixas):
+        return ", ".join(str(de) if de == ate else f"{de} a {ate}" for de, ate in faixas)
+
+    onde = None
+    for g in sorted(grupos.values(), key=lambda g: limpo(g["onde"])):
+        if limpo(g["onde"]) != onde:
+            onde = limpo(g["onde"])
+            print(g["onde"])
+        ultima = args.ate or max(ate for _, ate in g["faixas"])
+        falta = buracos(g["faixas"], ultima)
+        print(f"  {g['procurei']}: leu {g['unidade']} {diz(junta(g['faixas']))}")
+        print(f"      FALTA: {diz(falta)}" if falta else f"      sem buraco até a {ultima}" + ("" if args.ate else ". Diga a última do livro com --ate"))
+    if sem_numero:
+        print(f"Leitura anotada sem dizer de que número a que número: {len(sem_numero)}")
+        for x in sem_numero:
+            print(f"  {x['dia']}  {x['procurei']}: {x['li'] or 'nada em li'}")
+    print("Cada nome é uma leitura: quem leu atrás de um pode ter pulado o outro.")
+
+
 def modo(texto):
     return next((c for c in COMO if limpo(c) == limpo(texto)), texto)
 
@@ -302,6 +389,10 @@ def main():
     a.set_defaults(faz=cmd_anotar)
     f = s.add_parser("faltando", help="o que ficou pela metade")
     f.set_defaults(faz=cmd_faltando)
+    k = s.add_parser("lido", help="o que já foi lido deste livro, e os buracos")
+    k.add_argument("livro", help="número do filme ou do livro")
+    k.add_argument("--ate", type=int, help="o número da última imagem, página ou folha")
+    k.set_defaults(faz=cmd_lido)
     r = s.add_parser("placar", help="o que rendeu até aqui")
     r.set_defaults(faz=cmd_placar)
     pedido = []

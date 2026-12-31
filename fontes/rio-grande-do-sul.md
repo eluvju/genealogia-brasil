@@ -16,7 +16,8 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Caminhos de Lomba Grande](https://caminhosdelombagrande.com.br/blog), site de história local | Lomba Grande, distrito de Novo Hamburgo que foi de São Leopoldo: lista de cerca de 120 povoadores alemães de 1824 a 1849 e artigos sobre famílias, alguns com aviso de morte traduzido | Grátis, sem conta. [Passo a passo](#lomba-grande-os-povoadores-alemães-de-1824-a-1849) | testado em 28/12/2026: vários sobrenomes já conhecidos no lugar estavam na lista |
 | Recenseamento de 1920, donos de terra do RS, na Biblioteca do IBGE: volumes [1](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v1.pdf) (de Alegrete a Erechim), [2](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v2.pdf) (de Estrela a Passo Fundo), [3](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v3.pdf) (de Pelotas a São João do Montenegro) e [4](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v4.pdf) (de São José do Norte a Viamão) | Nome do dono e da localidade, por município | Grátis, sem login. PDF com texto: use Ctrl+F só com o sobrenome. O nome e a localidade podem sair separados no texto, então confira na página | testado em 28/12/2026: voltaram sobrenomes esperados em Guaporé, no volume 2. Em 29/12/2026, de uma página lida na imagem vieram 13 de 23 nomes no volume 3 e 17 de 22 no 4. O 4 também está no [Internet Archive](https://archive.org/details/recenseamento1920rs4), com texto melhor: 21 de 22 |
 | FamilySearch, livros das colônias italianas da Serra | Guaporé: "Registros de migração", 1886 a 1888, e "Registros de colonização", de 1891 em diante. Veranópolis: nascimentos de 1889 a 1895 | Conta grátis. [Passo a passo](#colônias-italianas-chegada-lote-e-os-quatro-avós) | testado em 28/12/2026: voltaram duas famílias inteiras já conhecidas |
-| [Donos de lotes da colônia Santa Maria da Soledade, c. 1860](https://colonias.heuser.pro.br/proprietarios-de-santa-maria-da-soledade/), site de colônias de Heuser | Transcrição da planta da Sociedade Montravel, Silveiro e Cia (parte da colônia é hoje São Vendelino): distrito, número do lote, dono, viúva, fração do lote e nacionalidade presumida | Grátis, sem conta. Baixe o PDF, procure o sobrenome e anote o **distrito** junto com o lote, porque a numeração se repete em cada um. Exemplo inventado: "Distrito Coelho, 90, Bento Jatobá, 1/2" é metade do lote 90. *Engana:* não traz idade, aldeia nem família, e a nacionalidade é suposição de quem transcreveu. O site supõe que o original seja o códice C313 do AHRS: peça lá para conferir | PDF lido inteiro em 28/12/2026, e a busca por sobrenome funcionou; mapas do site não testados. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 129](https://github.com/jotage0410/genealogia-brasil/pull/129) |
+| [Donos de lotes da colônia Santa Maria da Soledade, c. 1860](https://colonias.heuser.pro.br/proprietarios-de-santa-maria-da-soledade/), site de colônias de Heuser | Transcrição da planta da Sociedade Montravel, Silveiro e Cia (parte da colônia é hoje São Vendelino): distrito, número do lote, dono, viúva, fração do lote e nacionalidade presumida | Grátis, sem conta. Baixe o PDF, procure o sobrenome e anote o **distrito** junto com o lote, porque a numeração se repete em cada um. Exemplo inventado: "Distrito Coelho, 90, Bento Jatobá, 1/2" é metade do lote 90. *Engana:* não traz idade, aldeia nem família, e a nacionalidade é suposição de quem transcreveu. O site supõe que o original seja o códice C313 do AHRS: peça lá para conferir | PDF lido inteiro em 28/12/2026, e a busca por sobrenome funcionou; os mapas do site estão na linha abaixo. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 129](https://github.com/jotage0410/genealogia-brasil/pull/129) |
+| [Colônias de imigrantes RS/SC (geoColony)](https://colonias.heuser.pro.br/), site de Carlos A. Heuser | Lotes coloniais sobre o mapa de hoje, com busca pelo sobrenome do dono: 24.961 lotes do RS, 15.871 deles com dono. Serra italiana (Alfredo Chaves, Antônio Prado, Bento Gonçalves, Caxias, Garibaldi, Guaporé), Silveira Martins, Santa Cruz, São Leopoldo e outras. A ficha traz linha, número do lote, área, preço, anos e a fonte de onde o nome foi copiado | Grátis, sem conta. [Passo a passo](#colônias-do-rs-achar-o-lote-e-os-vizinhos-no-mapa) | testado em 30/12/2026: três donos já conhecidos por registro voltaram com o mesmo número de lote |
 | [Guarda Nacional da Vacaria, 1873 e 1874](https://historiavacaria.blogspot.com/2014/05/listas-da-guarda-nacional-de-vacaria.html), blog Primórdios de Vacaria | Transcrição de 814 homens: quarteirão, estado civil, profissão e idade. A [ficha militar de 1864](https://historiavacaria.blogspot.com/2014/07/ficha-militar-guarda-nacional-relacao.html) traz também o **nome do pai** | Grátis, sem conta. São quatro partes: siga pelas postagens seguintes e use Ctrl+F em cada uma. Exemplo inventado: "Bento Jatobá, casado, criador, 40 anos" nasceu por volta de 1834. Procure-o na ficha de 1864 e só aceite o pai se a idade e o quarteirão ou a mulher também baterem. *Engana:* Bueno está como Boeno, Rodrigues às vezes como Roiz, e as famílias repetiam nomes. O blog cita o AHRS, onde está o original | lido em 28/12/2026: as quatro partes inteiras e a ficha de 1864 em parte. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 130](https://github.com/jotage0410/genealogia-brasil/pull/130) |
 | [Catálogos do APERS em PDF](https://www.apers.rs.gov.br/publicacoes): "O escravo deixado como herança" (quatro volumes, inventários) e "Compra e venda de escravos" (dois volumes) | Inventários e vendas do século 19, de todo o estado: nome, ano, localidade e número do processo | Grátis, sem login. Abra o volume no navegador e procure o sobrenome com Ctrl+F. Também ajuda a separar duas pessoas de mesmo nome. Só entra papel que cita pessoas escravizadas: não achar não quer dizer que não existe | testado em 28/12/2026: cinco inventários de um sobrenome, nos volumes 2 e 3 do primeiro. Dica de [jefterxavier](https://github.com/jefterxavier) |
 | FamilySearch, livros de notas de Cachoeira do Sul, 1820 a 1888, com falhas | Vendas de campo, hipotecas e procurações, em livros com o título "Registros de escravidão" | Conta grátis. [Passo a passo](#cachoeira-do-sul-livros-de-notas-com-outro-título) | testado em 28/12/2026 em um livro |
@@ -30,6 +31,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Jornais do MuseCom de A a Z](https://biblio.cultura.rs.gov.br/cgi-bin/koha/opac-detail.pl?biblionumber=246053), Museu da Comunicação, Porto Alegre | Catálogo em PDF: que jornais o museu guarda, por cidade e ano | Serve para escolher o jornal antes de ir ou de pedir. Não traz o texto. Exemplo inventado: para uma nota de 1949, veja se há *Correio do Povo* daquele ano | três séries da capital conferidas no catálogo em 29/12/2026; pode faltar exemplar. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [209](https://github.com/jotage0410/genealogia-brasil/issues/209) |
 | [Museu Antropológico Diretor Pestana](https://madp.unijui.edu.br/acervo/fundos-e-colecoes/), Ijuí | Noroeste do estado: índices de sobrenomes em PDF (fotos e papéis de família), o *Cotrijornal* (1973 a 1994) para ler na tela, e o *Correio Serrano* (1917 a 1988) e o *Die Serra Post* (1921 a 1978) por pedido | Grátis para buscar, sem conta. [Passo a passo](#ijuí-e-o-noroeste-índices-de-sobrenomes-e-jornais-do-museu) | testado em 29/12/2026: os três índices abriram com texto, e um sobrenome que estava em uma edição do jornal voltou na busca. Pedido ao museu não testado |
 | [Acervo Documental da Diocese de Osório](https://acervodocumental.diocesedeosorio.org/pesquisa/) | Livros originais de batismo, casamento e óbito das paróquias do litoral norte, como Santo Antônio da Patrulha, Osório (antiga Conceição do Arroio) e Torres. O site diz que vão de 1773 a 1930, com falhas; na lista há um de óbitos que começa em 1761 | Grátis, sem login. [Passo a passo](#litoral-norte-livros-originais-da-igreja-abertos-no-site-da-diocese-de-osório) | testado em 29/12/2026: três assentos do século 18 lidos no livro 1 de batismos da Patrulha |
+| [Acervo Benno Lermen](https://www.anchietano.unisinos.br/acervos/acervoBL/primeira.html), Instituto Anchietano de Pesquisas/Unisinos | Recortes de periódicos, especialmente do *Deutsches Volksblatt*, úteis para a genealogia da imigração alemã no RS | Grátis, sem conta. Consulte a [lista alfabética por sobrenome](https://www.anchietano.unisinos.br/acervos/acervoBL/listagem.php?dir=J), incluindo variantes e sobrenomes de casada. Troque a letra ao final do endereço para ver outra inicial. Abra o nome, clique em **tamanho original** e leia também a assinatura. Registre datas, localidades, profissão, relações familiares e nomes de solteira. Exemplo inventado: busque Rosa Jatobá também pelo sobrenome de casada, Curió, na lista da letra C. Cite o acervo, conforme sua orientação de uso | testado em dezembro de 2026: diversas imagens forneceram dados familiares e biográficos. *Engana:* alguns recortes não informam o jornal ou a data de publicação; confronte o conteúdo com registros civis e paroquiais. |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
 
 ### APERS: achar o inventário e o testamento pelo sobrenome
@@ -174,6 +176,27 @@ Exemplo inventado: "JATOBÁ, Bento" está na lista. Procure o Bento entre os mor
 
 *Engana* de três jeitos. A lista traz só o nome, sem data nem parentes, e não inclui a Feitoria. Os artigos nem sempre dizem de que papel veio cada dado. E a imagem do artigo pode ser ilustração, mesmo chamada de pintura da época. Testado em 28/12/2026; os dois livros eu não abri. Dica de [bruschu](https://github.com/bruschu), no [PR 162](https://github.com/jotage0410/genealogia-brasil/pull/162).
 
+### Colônias do RS: achar o lote e os vizinhos no mapa
+Serve quando você tem o sobrenome e quer a linha e o número do lote, ou quando um registro diz "lote 90 da linha tal" e você quer ver onde fica hoje e quem morava ao lado. É grátis e sem conta, no site [colônias de imigrantes RS/SC](https://colonias.heuser.pro.br/).
+
+1. Na página inicial, abra **link direto para os mapas (geoColony)**.
+2. Em **Buscar**, clique em **Lotes dado sobrenome de proprietário** e escreva ao menos três letras. A busca aceita grafia parecida.
+3. Abra o lote. A ficha traz a linha, o número, a área, o preço, os anos e a fonte de onde o nome foi copiado, às vezes com a página.
+4. Não achou? Use **Picada dado seu nome**, abra a linha e leia os donos lote por lote. "Picada" ali é a linha ou o travessão.
+5. Anote os vizinhos. Irmão, cunhado e gente da mesma aldeia muitas vezes pegavam lotes perto. É pista, não prova.
+6. Volte ao papel: com a linha e o número, procure o lote nos livros da colônia (veja [colônias italianas](#colônias-italianas-chegada-lote-e-os-quatro-avós)) e no registro civil, que costuma dizer em que lote a criança nasceu.
+
+Exemplo inventado: o batismo diz que Bento Jatobá morava no lote 90. Na linha, o lote 90 está em nome de "Jatobà Benedetto", e o 92, de "Curió Giovanni", o sobrenome da mulher dele.
+
+*Engana:*
+- É cópia de livro, com erro de leitura no sobrenome. A lista mostra 30 nomes e pode deixar de fora justo a grafia errada: por isso leia a linha inteira.
+- Não traz pais, idade nem aldeia. Mulher e filhos quase não aparecem, e dois homônimos podem estar juntos na mesma página.
+- Mais de um terço dos lotes não tem dono anotado. Não achar não quer dizer que a família não estava ali.
+- O mapa é aproximado, e o próprio site avisa. Os lotes com dono são todos do RS: de Santa Catarina há só mapas antigos digitalizados.
+- Consulte à mão. O site tem limite de consultas por minuto.
+
+Testado em 30/12/2026: na Serra, li quatro linhas inteiras, lote por lote. Três donos já conhecidos por registro civil voltaram com o mesmo número, um deles com uma letra trocada. Quatro famílias de uma página do livro da colônia também bateram no número do lote. Na parte alemã, só vi que a busca por um sobrenome comum devolve nomes. Dica de [GeSalla27](https://github.com/GeSalla27).
+
 ### Colônias italianas: chegada, lote e os quatro avós
 Serve para família da Serra Gaúcha. Tudo no FamilySearch, com conta grátis.
 
@@ -260,6 +283,20 @@ Livros do cartório que abriram com conta grátis, em **Imagens**, no FamilySear
 
 *Engana* porque, em 1994, as folhas não seguem o dia da morte: avance algumas semanas além da data. No item 6 desse grupo, uma das últimas imagens é restrita. Livro recente cita gente viva: esses dados não se usam. Testado em 28/12/2026: folheando o livro de 1913 a 1920 voltou um óbito esperado, que a busca por nome não tinha mostrado. No grupo de 1992 a 1995 só li o fim do item 6. Dica de [math251](https://github.com/math251), no [PR 113](https://github.com/jotage0410/genealogia-brasil/pull/113).
 
+### Ivoti: óbitos de 1868 a 1942, pela lista de nomes de cada página
+Serve quando a busca por nome não acha uma morte na antiga Bom Jardim, hoje Ivoti, porque a máquina leu o sobrenome errado. É o livro católico de São Pedro Apóstolo, com 93 imagens. Grátis, com conta.
+
+1. Abra [a coleção](https://www.familysearch.org/pt/search/collection/2177295), clique em **Ver todas as imagens** e escolha Ivoti, São Pedro Apóstolo, "Óbitos 1868, Nov-1942, Dez". Vá pelo número da imagem: 1881 está na 16; o começo de 1889 está na 24; 1894, nas 32 e 33; 1900, na 37.
+2. Embaixo da imagem, abra a aba **Índice de imagens**. Ela mostra os nomes que a máquina leu naquela página.
+3. Passe de página em página. Procure pelo primeiro nome, pela idade, pelo ano e pelo nome do pai, e não só pelo sobrenome.
+4. Achou algo parecido? Leia na imagem. O registro costuma dizer dia, idade, causa e pais ou cônjuge.
+
+Exemplo inventado: Bento Jatobá, morto em 1892, está na lista como "Bento Jalola". A busca por Jatobá não o mostra. O pai e a idade mostram.
+
+O mesmo caminho serve para outros livros do FamilySearch que tenham essa aba.
+
+*Engana* porque a lista pula registros e erra datas. Há registro lançado fora de ordem, com mais de um ano de atraso. Se o nome não está na lista, olhe a imagem antes de passar. Testado em 30/12/2026, nas imagens 24 a 37: apareceram dois óbitos que a busca por nome não mostrava, e os dois foram lidos na imagem. Dica de [bruschu](https://github.com/bruschu).
+
 ### Santa Cruz do Sul: batismos que dizem os quatro avós
 Serve para colono alemão que não aparece no livro da aldeia de origem. O batismo do filho, feito aqui, pode dar o nome dos avós que ficaram na Alemanha.
 
@@ -271,6 +308,19 @@ Serve para colono alemão que não aparece no livro da aldeia de origem. O batis
 Exemplo inventado: o batismo de Rita Jatobá só diz os pais; o do irmão Simão diz "neto paterno de Bento Jatobá e Ana Curió".
 
 *Engana* de três jeitos. O título do item 4 no site diz "1800 a 1864", mas há batismos de 1867 nele. Às vezes o padre só põe os avós paternos. E dois irmãos podem trazer nomes diferentes para a mesma avó: compare com outro papel. Lido na imagem em 28/12/2026: quatro páginas, de 1861 a 1871, com avós de sete famílias. Em dois batismos, de 1873 e 1879, o índice não mostra avós; não abri a imagem deles. Dica de [math251](https://github.com/math251), no [PR 163](https://github.com/jotage0410/genealogia-brasil/pull/163).
+
+### Santo Amaro do Sul: batismos de 1894 e 1895 que dizem os quatro avós
+Santo Amaro do Sul fica hoje em General Câmara, no vale do Jacuí. Em 1894 e 1895, quase todo batismo de filho legítimo dessa igreja traz os pais e os quatro avós. Serve para subir duas gerações de uma vez, e para achar os avós pelo batismo de um irmão.
+
+1. Com a conta grátis aberta, entre no [filme 004637153](https://www.familysearch.org/search/film/004637153). São 763 imagens, com vários livros.
+2. Digite o número da imagem no alto, à esquerda. O livro de janeiro de 1894 a setembro de 1895 acaba na 218; maio de 1894 está na 154. O livro seguinte começa na 223, em setembro de 1895; outubro de 1899 está na 309. Depois da 481 há batismos de 1860 e 1861.
+3. Feche o painel de baixo e leia a margem: o nome da criança está ali, em letra grande.
+4. No texto, o nome do pai costuma vir sublinhado. Os avós vêm logo depois, em "tendo por avós paternos".
+5. Não achou a criança? Procure os irmãos, e avance alguns anos: muita gente era batizada de um a oito anos depois de nascer.
+
+Exemplo inventado: Rita Curió nasceu em 1889 e só foi batizada em 1894. O assento diz os pais, Bento Jatobá e Ana Curió, e também os pais de Bento e os pais de Ana.
+
+*Engana* porque o índice do site é incompleto: em 1894 ele traz uns três nomes por imagem, e a página tem uns cinco. Zero no índice não vale. Filho natural costuma trazer só a mãe, e às vezes os avós maternos. Há imagens com cadeado e páginas que aparecem duas vezes. Testado em 30/12/2026: lidas na imagem as páginas de maio de 1894 a setembro de 1895. O livro seguinte só foi visto pelo índice, até outubro de 1899. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui).
 
 ### Rio Grande: batismos que dizem os quatro avós
 Os batismos da Matriz de São Pedro do Rio Grande abrem no FamilySearch, com conta grátis, e têm transcrição automática ao lado. Foram vistos livros de 1776 a 1896. Os que foram lidos trazem os quatro avós, e os do século 18 dizem até de que ilha dos Açores cada um veio. Servem também para gente da Colônia do Sacramento.
@@ -588,6 +638,25 @@ O livro de casamentos de 1748 a 1777 também tem a primeira imagem fechada e as 
 
 Exemplo inventado: "Fl. 30; Rita, filha de Bento Jatobá". Procure perto da imagem 68. *Engana* porque folha rasgada vira [corr.], e a máquina gruda números. Testado em 29/12/2026: três batismos achados assim e lidos na imagem. Dica de [felipedavila](https://github.com/felipedavila), na issue [505](https://github.com/jotage0410/genealogia-brasil/issues/505).
 
+### Gravataí: qual livro de batismo abrir, de 1783 a 1805
+Serve para abrir logo o livro certo de Nossa Senhora dos Anjos, a antiga Aldeia dos Anjos. No FamilySearch, o filme 004637140 tem livros separados que cobrem os mesmos anos, e o título não diz que são de famílias diferentes. Grátis, com conta.
+
+| Item do filme | Anos | Quem aparece, no que li |
+|---|---|---|
+| 4 | o título diz 1765 a 1816; a página que vi é da década de 1770 | famílias guaranis |
+| 5 | 1783 a 1805, pelo título; li até cerca de 1795 | quase só famílias guaranis |
+| 6 | fevereiro de 1783 a maio de 1796 | famílias brancas, libertas e escravizadas, no mesmo livro |
+| 7 | 1796 ao fim de 1805, embora o título diga 1765 a 1816 | as mesmas do item 6 |
+
+1. Abra [o filme](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004637140) e escolha o item pela tabela.
+2. Passe página por página, com o painel de transcrição aberto. O campo "Imagem" leva direto a um número.
+3. A mãe era escravizada? Procure também o nome de quem a escravizava: o batismo costuma trazer. Alguns têm, no próprio texto, a declaração de que a criança ficava livre.
+4. Leia a margem na imagem. Achei ali a correção do nome de uma mãe, feita anos depois por sentença.
+
+Exemplo inventado: Rita Curió, filha de Joana, escravizada por Bento Jatobá, foi batizada em 1801. Ela está no item 7, e não no 5, que também cobre 1801.
+
+*Engana* porque as folhas estão rasgadas e manchadas, e a transcrição erra muito os nomes: zero não prova ausência. Algumas imagens não têm transcrição, e há páginas fechadas: a 1 do item 4, a 150 e a 151 do item 6, e no item 7 as 1 a 4 e 152 a 155. Testado em 30/12/2026, pela transcrição, com quatro registros conferidos na imagem: item 5, imagens 4 a 81; item 6, 4 a 149; item 7, 9 a 151, com poucas falhas. Do item 4 vi só uma página. Depois de 1805, veja a ficha seguinte. Dica de [bruschu](https://github.com/bruschu).
+
 ### Gravataí: a continuação dos batismos, de 1805 a 1811
 Serve para não concluir que falta um batismo em Nossa Senhora dos Anjos, em Gravataí. No FamilySearch, o item 7 do filme 004637140 aparece como 1765 a 1816, mas acaba em 1805. A continuação está em outro filme: 004637141, item 1, de abril de 1805 a novembro de 1811. Grátis, com conta.
 
@@ -598,6 +667,17 @@ Serve para não concluir que falta um batismo em Nossa Senhora dos Anjos, em Gra
 Exemplo inventado: Rita Curió nasceu em Gravataí por volta de 1809. O título do primeiro filme sugere que ela estaria lá, mas o lugar certo é o item 1 do segundo.
 
 *Engana* porque há folhas manchadas no pé, onde o nome da criança some, e as imagens 47, 56 e 82 não têm transcrição. Às vezes o registro começa em uma folha e termina na outra. Testado em 29/12/2026: li pela transcrição as imagens 9 a 114, e uma delas na imagem. Dica de [bruschu](https://github.com/bruschu).
+
+### Gravataí: óbitos até 1812, num livro que parece acabar em 1796
+Serve para não desistir de uma morte de 1797 a 1812 em Nossa Senhora dos Anjos, a antiga Aldeia dos Anjos. O livro é o item 2 do filme 004637145. Na lista de imagens do FamilySearch ele aparece como 1777 a 1796, mas vai até 1812. Na coleção de registros da igreja, o mesmo livro traz a data certa: "Óbitos 1777, Maio-1812, Maio". Grátis, com conta.
+
+1. Abra [o filme](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004637145) e escolha o item 2.
+2. Vá pelo número da imagem: maio de 1808 está na 272, e a última que abri, a 298, já é de junho de 1812.
+3. Leia o registro inteiro. Costuma trazer idade, causa, sacramentos e lugar do enterro. Às vezes há um testamento copiado. Quando a pessoa era escravizada, aparece também o nome de quem a escravizava.
+
+Exemplo inventado: Rita Curió morreu em Gravataí em 1808. O título diz que o livro acaba em 1796, mas ela pode estar perto da imagem 272.
+
+*Engana* porque depois de 1812 há um buraco: o item 3 é datado de 1833 em diante, e não pude conferir, porque o começo está fechado. Não olhei os itens 1 e 4, nem outros filmes. As imagens 299 e 300 têm cadeado. Testado em 30/12/2026: li na imagem as datas da 272 e da 298. Dica de [bruschu](https://github.com/bruschu).
 
 ### Habilitação de casamento: os papéis dos noivos, por município
 O processo pode ter o que a certidão não conta, como o batismo do noivo estrangeiro. O Arquivo Público gaúcho guarda, e o FamilySearch fotografou por município. Vimos na lista: Camaquã, 1890 a 1948; Caçapava do Sul, 1892; Bagé, 8º distrito, 1916 a 1922; Rio Grande, 1905 a 1920; e uma ficha de "diverso municípios", 1896 a 1924.

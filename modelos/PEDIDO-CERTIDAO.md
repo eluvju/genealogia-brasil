@@ -23,6 +23,8 @@
 
 Um e-mail só, com três a cinco registros, pergunta o que o cartório tem. Você escolhe o que pagar depois da resposta. O e-mail do cartório está na [consulta do CNJ](https://justicaaberta.cnj.jus.br/produtividade-e-localizacao-de-serventias-extrajudiciais).
 
+Com a árvore montada, `python3 ferramentas/pedido.py --lugar "CIDADE"` preenche este texto.
+
 > **Assunto:** Busca de registros da família [sobrenome], de [ano] a [ano]
 >
 > Bom dia. Sou [neto, bisneta] de [nome] e pesquiso a história da minha família. Antes de pedir as certidões, gostaria de saber quais destes registros estão nos livros do cartório:

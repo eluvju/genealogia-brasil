@@ -9,9 +9,13 @@ foi visto em índice e o que falta. O papel que tira mais dúvida de uma vez vem
   python3 ferramentas/faltam.py --todos                   uma linha por pessoa, com os três papéis
   python3 ferramentas/faltam.py --pessoa "Bento Jatobá"   tudo de uma pessoa
   python3 ferramentas/faltam.py --dados exemplo/arvore/dados
+  python3 ferramentas/faltam.py --planilha                a lista inteira em minha-familia/o-que-falta.csv, para abrir no Excel
 
-Lê minha-familia/arvore/dados/, arquivos.csv e buscas.csv. Ainda não há árvore? Usa minha-familia/nomes.csv. Não muda
-nenhum arquivo e não acessa a internet. Gente viva, ou que pode estar viva, fica de fora.
+A planilha serve para dividir a busca com os primos: escreva quem vai procurar em "quem" e o que quiser em "anotacao".
+Rode de novo quando achar papel: a lista se atualiza, e o que vocês escreveram fica.
+
+Lê minha-familia/arvore/dados/, arquivos.csv e buscas.csv. Ainda não há árvore? Usa minha-familia/nomes.csv. Só grava
+arquivo com --planilha, e não acessa a internet. Gente viva, ou que pode estar viva, fica de fora.
 """
 import argparse
 import datetime
@@ -29,6 +33,7 @@ import auditar  # noqa: E402
 import buscas  # noqa: E402
 import monta  # noqa: E402
 import nomes  # noqa: E402
+import tabela_csv  # noqa: E402
 
 CASA = AQUI.parent / "minha-familia"
 FONTES = AQUI.parent / "fontes"
@@ -70,10 +75,17 @@ class Arvore:
         self.lugares = {x.get("slug"): x for x in monta.fichas(monta.le(pasta, "lugares.json", "lugares", avisos), "lugares", "lugares.json", avisos)}
         self.p = {x["pos"]: x for x in monta.fichas(monta.le(pasta, "pessoas.json", "pessoas", avisos, obrigatorio=True), "pessoas", "pessoas.json", avisos)
                   if isinstance(x.get("pos"), int) and not isinstance(x["pos"], bool) and x["pos"] >= 1 and not self.e_fora(x["pos"])}
+        citam, self.papeis_de = {}, {}  # {posição: papéis}, como está escrito, e com quem aparece em dois ramos em uma posição só
+        for d in self.docs:
+            for q in sorted({x["pos"] for x in monta.lista(d.get("papeis")) if isinstance(x, dict) and isinstance(x.get("pos"), int)}):
+                citam.setdefault(q, []).append(d)
         grupos = {}
         for pos in self.p:
             grupos.setdefault(self.dono(pos), []).append(self.p[pos])
-        self.vivas = {d for d, g in grupos.items() if any(x.get("vivo") is True for x in g) or monta.parece_viva_grupo(g, self.docs, hoje)}
+        self.vivas = {d for d, g in grupos.items() if any(x.get("vivo") is True for x in g) or monta.parece_viva_grupo(g, [d for x in g for d in citam.get(x["pos"], ())], hoje)}
+        for d in self.docs:
+            for q in sorted({self.dono(x["pos"]) for x in monta.lista(d.get("papeis")) if isinstance(x, dict) and isinstance(x.get("pos"), int)}):
+                self.papeis_de.setdefault(q, []).append(d)
         self.fracos = {x["pos"]: x for x in auditar.auditar(pasta, hoje)["passos_fracos"]}
 
     def e_fora(self, pos):
@@ -164,7 +176,7 @@ def janela(a, pos, fato):
 
 def no_brasil(lugar):
     """O apelido do estado, "" quando não se sabe, None quando é outro país."""
-    r = arquivos.apelido((lugar or {}).get("regiao", "").split(",")[0]).replace("brasil", "")
+    r = arquivos.apelido((lugar or {}).get("regiao", "").split(",")[0].replace("-", " ")).replace("brasil", "")
     return UFS.get(r, r) if not r or r in UFS or r in UFS.values() else None
 
 
@@ -228,7 +240,7 @@ def papeis(a, pos, fato, indice, de, ate):
     """[(descrição, lido na imagem?, é batismo?)] dos papéis em que a pessoa é a dona."""
     tipo, titular = FATOS[fato]
     r = []
-    for d in a.docs:
+    for d in a.papeis_de.get(pos, ()):
         if tipo.search(str(d.get("tipo") or "")) and any(isinstance(x, dict) and isinstance(x.get("pos"), int) and a.dono(x["pos"]) == pos and titular.match(str(x.get("papel") or "")) for x in monta.lista(d.get("papeis"))):
             r.append((d.get("titulo") or d.get("slug"), not SO_INDICE.search(str(d.get("lido") or "")), "batis" in str(d.get("tipo")).lower()))
     dela = a.nomes(pos)
@@ -401,6 +413,32 @@ def conta_um(i, n=None):
     return r + [f"   Onde: {i['onde']}.", f"   Situação: {i['frase']}."]
 
 
+PLANILHA = ["titulo", "quando", "lugar", "situacao", "onde", "porque", "quem", "anotacao"]
+
+
+def grava_planilha(r, caminho):
+    """Grava um papel por linha. O que a família escreveu na planilha de antes fica, mesmo se o papel saiu da lista. Devolve quantos saíram."""
+    with tabela_csv.trava(caminho):
+        antes = {}
+        for x in tabela_csv.ler(caminho, PLANILHA, ("titulo", "quem", "anotacao"), "titulo"):
+            antes.setdefault(nomes.limpo(x["titulo"]), []).append(x)
+        linhas, titulos = [], {}
+        for i in r["papeis"]:
+            titulos[nomes.limpo(i["titulo"])] = titulos.get(nomes.limpo(i["titulo"]), 0) + 1
+        for i in r["papeis"]:
+            iguais = antes.get(nomes.limpo(i["titulo"])) or []  # pai e filho de mesmo nome têm o mesmo título: vale a data e o lugar
+            velha = next((x for x in iguais if (x["quando"], x["lugar"]) == (quando(i), i["lugar"])), None) or (iguais[0] if len(iguais) == 1 and titulos[nomes.limpo(i["titulo"])] == 1 else None)
+            if velha:
+                iguais.remove(velha)
+            velha = velha or {}
+            linhas.append({**velha, "titulo": i["titulo"], "quando": quando(i), "lugar": i["lugar"], "situacao": i["frase"], "onde": i["onde"], "porque": ". E ".join(i["porque"])})
+        sairam = [x for l in antes.values() for x in l if any(v for c, v in x.items() if c not in PLANILHA[:6])]
+        for x in sairam:
+            x["situacao"] = "não falta mais, ou mudou de nome"
+        tabela_csv.gravar(caminho, linhas + sairam, PLANILHA)
+    return len(sairam)
+
+
 def resumo(r):
     linhas = [f"{r['titulo']}: {len(r['pessoas'])} {'pessoa que já morreu' if len(r['pessoas']) == 1 else 'pessoas que já morreram'}. Gente viva não entra ({r['vivos']})."]
     posicoes = {p["pos"] for p in r["pessoas"]}
@@ -421,8 +459,16 @@ def main(argv=None):
     ap.add_argument("--todos", action="store_true", help="uma linha por pessoa")
     ap.add_argument("--quantos", type=int, default=10, help="quantos papéis mostrar (10)")
     ap.add_argument("--json", action="store_true", help="imprime tudo em JSON")
+    ap.add_argument("--planilha", nargs="?", const="", metavar="ARQUIVO.csv", help="grava a lista inteira em uma planilha (minha-familia/o-que-falta.csv)")
     o = ap.parse_args(argv)
     da_casa = o.dados.resolve() == (CASA / "arvore" / "dados").resolve()
+    if o.planilha is not None:
+        if o.pessoa:
+            ap.error("a planilha é da família inteira: use --planilha sem --pessoa")
+        if not o.planilha and not da_casa:
+            ap.error("com --dados, diga onde gravar: --planilha ARQUIVO.csv")
+        if o.planilha and not o.planilha.lower().endswith(".csv"):
+            ap.error("o nome da planilha precisa terminar em .csv")
     indice, diario = (arquivos.ler(CASA), buscas.ler(buscas.DIARIO)) if da_casa else ([], [])
     if (o.dados / "pessoas.json").is_file():
         r = da_arvore(o.dados, indice, diario)
@@ -436,6 +482,12 @@ def main(argv=None):
             sys.exit(f"\"{o.pessoa}\" não está entre as pessoas que já morreram desta família.")
         r["pessoas"] = quem
         r["papeis"] = [i for i in r["papeis"] if any(i["pos"] == p["pos"] or i["fato"] == "casamento" and p["pos"] and i["pos"] == p["pos"] ^ 1 for p in quem) and (i["pos"] or any(p["nome"] in i["titulo"] for p in quem))]
+    if o.planilha is not None:
+        destino = Path(o.planilha or CASA / "o-que-falta.csv")
+        sairam = grava_planilha(r, destino)
+        print(f"Gravei {len(r['papeis'])} papéis em {destino}." + (f" No fim ficaram {sairam} que não faltam mais, com o que vocês escreveram." if sairam else ""))
+        print("Tem o nome dos antepassados: mande para a família, e não ponha em site aberto.")
+        return
     if o.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
         return

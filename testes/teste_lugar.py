@@ -17,6 +17,10 @@ VOTORANTIM, SOROCABA, ITUIUTABA, CAXIAS_DO_SUL, MECEJANA, PRAINHA, BREJOLANDIA, 
 TEXTO_VOTORANTIM = """Distrito criado com a denominação de Votorantim, pela Lei Estadual n.º 1.250, de 18-08-1911, subordinado ao município de Sorocaba.
 Em divisão administrativa referente ao ano de 1911, o distrito de Votorantim figura no município de Sorocaba.
 Elevado à categoria de município com a denominação de Votorantim, pela Lei Estadual n.º 8.092, de 28-02-1964, desmembrado de Sorocaba. Sede no atual distrito de Votorantim. Constituído do distrito sede. Instalado em 27-03-1965."""
+PEDRAS_DE_FOGO = "2511202"
+TEXTO_PEDRAS = """Elevado à categoria de vila, com a denominação de Pedras de Fogo, pela lei provincial nº 10, de 06-08-1860, desmembrado de Pilar. Instalado em 29-01-1861.
+Pelo decreto-lei estadual nº 1010, de 30-03-1938, o município aparece com a denominação de Espírito Santo e Pedras de Fogo é distrito do Espírito Santo.
+Elevado à categoria de município, com a denominação de Pedras de Fogo, pela lei estadual nº 895, de 11-03-1953, desmembrado de Cruz do Espírito Santo. Instalado em 01-05-1954."""
 TEXTO_PRAINHA = """Distrito criado com a denominação de Prainha, em 1758.
 Elevado à categoria de vila com a denominação de Prainha, pela Lei Provincial n.º 941, de 14-08-1879, desmembrada do município de Monte Alegre. Instalado em 07-01-1881.
 Pelo Decreto Estadual n.º 78, de 27-12-1930, é extinto o município de Prainha, sendo seu território anexado ao município de Monte Alegre.
@@ -148,6 +152,16 @@ Pilões para Serraria, alterado pela lei estadual nº 80, de 13-10-1897.
 Pela lei estadual nº 1164, de 15-11-1938, o distrito de Pilões passou a denominar-se Entre Rios.""", "Serraria")
         self.assertEqual([lugar.pelo_texto(e, a, "Serraria")["nome"] for a in (1890, 1920, 1950)], ["Pilões", "Serraria", "Serraria"])
 
+    def test_distrito_transferido_de_um_municipio_para_outro(self):
+        texto = """Distrito criado com a denominação de São Sebastião do Erval, pela lei nº 147, de 1839, subordinado ao município de Ubá.
+Pela lei estadual nº 2, de 14-09-1891, veio confirmar a criação do distrito já denominado São Sebastião do Erval. Sob a mesma lei transfere o distrito já denominado São Sebastião do Erval do município de Ubá para o de Viçosa.
+Elevado à categoria de município com a denominação de São Sebastião do Erval, pelo decreto-lei estadual nº 148, de 17-12-1938, desmembrado de Viçosa."""
+        e = evs(texto, "São Sebastião do Erval")
+        self.assertEqual([lugar.pelo_texto(e, ano, "São Sebastião do Erval")["mae"] for ano in (1890, 1891, 1913)], ["Ubá", "Viçosa", "Viçosa"])
+        # a transferência de outro distrito não muda o lugar
+        outro = evs(texto.replace("denominado São Sebastião do Erval do município", "denominado Ipê do município"), "São Sebastião do Erval")
+        self.assertEqual(lugar.pelo_texto(outro, 1913, "São Sebastião do Erval")["mae"], "Ubá")
+
     def test_vila_antes_de_1938_era_municipio_e_depois_e_distrito(self):
         antes = evs("Elevado à categoria de vila com a denominação de Curió, pela Lei n.º 5, de 02-03-1880, desmembrado de Ipê.", "Curió")
         depois = evs("Elevado à categoria de vila com a denominação de Curió, pelo Decreto n.º 5, de 02-03-1940.", "Curió")
@@ -174,6 +188,14 @@ class Juntar(unittest.TestCase):
     def test_texto_sem_o_fim_da_historia_nao_rebaixa_o_municipio(self):
         so_o_distrito = lambda c: ("Distrito criado com a denominação de Sorocaba, pela Lei n.º 5, de 02-03-1800, subordinado ao município de Itu.",) if c == SOROCABA else ()
         self.assertEqual(lugar.estado(SOROCABA, 1950, so_o_distrito)["nivel"], "município")
+
+    def test_volta_a_ser_municipio_sem_o_ibge_contar_a_queda(self):
+        volta = lambda codigo: lugar.paragrafos({"FORMACAO_ADMINISTRATIVA": TEXTO_PEDRAS})
+        for ano in (1890, 1950):
+            e = lugar.estado(PEDRAS_DE_FOGO, ano, volta)
+            self.assertIn("Procure também em Cruz do Espírito Santo", e["aviso"], ano)
+        for ano in (1872, 1953, 1980):
+            self.assertEqual(lugar.estado(PEDRAS_DE_FOGO, ano, volta)["aviso"], "", ano)
 
     def test_fontes_que_brigam_saem_com_aviso(self):
         antes_do_censo = lambda c: ("Elevado à categoria de município com a denominação de Votorantim, pela Lei n.º 5, de 02-03-1905, desmembrado de Sorocaba.",) if c == VOTORANTIM else ()
@@ -234,6 +256,33 @@ class Comando(unittest.TestCase):
         self.assertNotEqual(c.exception.code, 0)
         self.assertIn("estado desconhecido", err.getvalue())
         self.assertIn("e o estado", "\n".join(lugar.sem_achar("Vila Inventada", "XX")))
+
+    def test_perto_mostra_os_vizinhos_do_mais_perto_ao_mais_longe(self):
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("usou a internet")):
+            s = roda("Votorantim, SP", "--perto", "25")
+        self.assertRegex(s, r"\n +\d+ km  Sorocaba \(SP\)")
+        self.assertNotIn("km  Votorantim", s)
+        km = [int(x) for x in re.findall(r"(\d+) km  ", s)]
+        self.assertEqual(km, sorted(km))
+        self.assertLessEqual(max(km), 25)
+        self.assertGreater(roda("Votorantim, SP", "--perto").count(" km  "), len(km), "sem número, vale 30")
+
+    def test_perto_com_o_ano_diz_quem_ainda_nao_era_municipio(self):
+        self.assertIn("Votorantim (SP), em 1930 era parte de Sorocaba", roda("Sorocaba, SP", "--perto", "25", "--ano", "1930"))
+
+    def test_perto_de_uma_vila_mostra_tambem_a_sede(self):
+        vila = next(l[0] for l in lugar.vilas().values() if len(l) == 1 and lugar.chave(l[0][1]) not in lugar.indice() and lugar.tabela()[l[0][0]]["existe"])
+        m = lugar.tabela()[vila[0]]
+        self.assertIn(f"{m['nome']} ({m['uf']})\n", roda(f"{vila[1]}, {m['uf']}", "--perto", "300"))
+
+    def test_perto_recusa_distancia_sem_sentido(self):
+        for ruim in ("0", "9999"):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                roda("Votorantim, SP", "--perto", ruim)
+
+    def test_distancia(self):
+        self.assertAlmostEqual(lugar.distancia((0, 0), (0, 1)), 111.2, delta=0.1)
+        self.assertEqual(lugar.distancia(("-23.5", "-47.4"), ("-23.5", "-47.4")), 0)
 
 
 if __name__ == "__main__":

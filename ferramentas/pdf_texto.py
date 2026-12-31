@@ -6,7 +6,8 @@ Usa o que houver no computador:
   - no Mac, o leitor do próprio sistema, sem instalar nada.
 Com --ocr (ou quando a entrada for imagem: JPG, PNG, TIF, WebP, HEIC):
   - no Mac, usa o leitor do sistema (pede as ferramentas de desenvolvedor da Apple);
-  - em Linux e Windows, usa ocrmypdf (para PDF) ou tesseract (para imagem).
+  - no Windows 10 e 11, usa o leitor do sistema, sem instalar nada;
+  - em Linux, ou se já estiverem instalados, usa ocrmypdf (para PDF) ou tesseract (para imagem).
 
 Uso:
   python3 pdf_texto.py livro.pdf livro.txt
@@ -15,6 +16,7 @@ Uso:
   python3 pdf_texto.py certidao.jpg certidao.txt
 """
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -40,13 +42,15 @@ function run(a) {
 
 
 def rodar(comando, timeout=None):
+    # aberto por dentro do PowerShell 7, o Windows PowerShell herda a pasta de módulos do outro e não acha os dele
+    ambiente = {k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}
     try:
-        r = subprocess.run(comando, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout)
+        r = subprocess.run(comando, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout, env=ambiente)
     except subprocess.TimeoutExpired:
         sys.exit(f"Tempo esgotado ({timeout}s) ao rodar {comando[0]}. Use --de/--ate ou aumente --timeout.")
     if r.returncode:
         sys.exit(f"Não deu certo: {(r.stderr or r.stdout).strip()[-400:]}")
-    if r.stderr.strip() and comando[0] == "swift":
+    if r.stderr.strip() and (comando[0] == "swift" or "-File" in comando):
         print("AVISO:", r.stderr.strip()[-300:])
 
 
@@ -77,6 +81,22 @@ def contar_paginas_pdf(entrada):
     return max(contagens) if contagens else None
 
 
+def powershell():
+    """O Windows PowerShell, o que já vem no sistema. O PowerShell 7 não conversa com o leitor de texto."""
+    return shutil.which("powershell") if sys.platform == "win32" else None
+
+
+def comando_windows(entrada, saida, args):
+    cmd = [powershell(), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(AQUI / "ocr_windows.ps1"), str(entrada), str(saida)]
+    if args.sem_cortar:
+        cmd.append("-SemCortar")
+    if args.de is not None:
+        cmd += ["-De", str(args.de)]
+    if args.ate is not None:
+        cmd += ["-Ate", str(args.ate)]
+    return cmd
+
+
 def montar_comando_ocr(entrada, saida, args, mac, tmp=None):
     eh_imagem = entrada.suffix.lower() in IMAGENS
     if mac and shutil.which("swift"):
@@ -93,6 +113,8 @@ def montar_comando_ocr(entrada, saida, args, mac, tmp=None):
     if eh_imagem:
         if shutil.which("tesseract"):
             return ["tesseract", str(entrada), str(saida.with_suffix("")) if saida.suffix == ".txt" else str(saida), "-l", "por"]
+        if powershell():
+            return comando_windows(entrada, saida, args)
         sys.exit("Para ler foto: no Mac, rode xcode-select --install; nos outros, instale o tesseract com o idioma por")
     if shutil.which("ocrmypdf"):
         cmd = ["ocrmypdf", "--force-ocr", "-l", "por"]
@@ -108,6 +130,8 @@ def montar_comando_ocr(entrada, saida, args, mac, tmp=None):
             cmd += ["--pages", f"{de}-{ate}"]
         cmd += ["--sidecar", str(saida), str(entrada), str(Path(tmp) / "x.pdf")]
         return cmd
+    if powershell():
+        return comando_windows(entrada, saida, args)
     sys.exit("Para ler foto: no Mac, rode xcode-select --install; nos outros, instale o ocrmypdf com o idioma por")
 
 
@@ -140,7 +164,7 @@ def main(argv=None):
     ap.add_argument("saida", help="arquivo .txt de saída")
     ap.add_argument("--ocr", action="store_true", help="lê a imagem das páginas (demora)")
     ap.add_argument("--rapido", action="store_true", help="no Mac, --ocr em segundos, com mais erro")
-    ap.add_argument("--sem-cortar", action="store_true", help="não divide página deitada ao meio no OCR do Mac")
+    ap.add_argument("--sem-cortar", action="store_true", help="não divide página deitada ao meio no OCR do Mac e do Windows")
     ap.add_argument("--de", type=int, default=None, help="primeira página a ler (1 em diante)")
     ap.add_argument("--ate", type=int, default=None, help="última página a ler")
     ap.add_argument("--timeout", type=int, default=None, help="tempo máximo em segundos")
@@ -183,7 +207,7 @@ def main(argv=None):
     elif mac:
         rodar(["osascript", "-l", "JavaScript", "-e", JXA, str(entrada), str(saida), str(args.de or ""), str(args.ate or "")], args.timeout)
     else:
-        sys.exit("Instale o pdftotext (pacote poppler-utils no Linux, poppler no Windows)")
+        sys.exit("Instale o pdftotext (pacote poppler-utils no Linux, poppler no Windows)" + (", ou rode de novo com --ocr, que usa o leitor do próprio Windows" if powershell() else ""))
 
     if not eh_imagem:
         if usou_ocrmypdf and (

@@ -23,6 +23,18 @@ Serve quando o batismo ou o casamento da pessoa não aparece. Em São Paulo, no 
 
 *Engana* porque a maioria dos assentos não traz os avós, e o padre anotava o que ouviu dos noivos. Confira a parte, paterna ou materna, antes de ligar. Testado em dezembro de 2026, em três casamentos paulistas da segunda metade do século 18. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 636](https://github.com/jotage0410/genealogia-brasil/pull/636).
 
+### Averbação de legitimação na margem do batismo: data de casamento perdido e mãe com dois nomes
+Serve quando o livro de casamentos da freguesia se perdeu e um mesmo homem aparece tendo filhos primeiro com uma mulher de sobrenome devocional e depois com outra de mesmo prenome e sobrenome de família (às vezes tratadas décadas depois, em inventários ou sobrepartilhas, como "primeiro e segundo matrimônio").
+
+1. Abra a imagem original dos batismos dos filhos mais velhos — especialmente o primeiro (sob o primeiro nome materno) e o último nascido antes da mudança do sobrenome.
+2. Amplie as entrelinhas da palavra `"natural"` e a margem interna junto à costura do livro (aumente o contraste se houver sombra da encadernação). Quando os pais se casavam anos depois na igreja, o pároco costumava voltar aos assentos antigos, riscar `"natural"`, escrever `"Legitimado"` ou `"Legítimo"` acima e anotar na margem o dia, mês e ano exatos do matrimônio subsequente.
+3. Compare quais filhos foram legitimados por aquele casamento. Pelo Direito Canônico, o matrimônio subsequente só legitima os filhos gerados pelos dois próprios noivos: se tanto o filho batizado sob o primeiro nome da mãe quanto o filho batizado pouco antes da boda já sob o segundo nome da mãe receberam a legitimação daquele mesmo casamento, os dois nomes pertencem à mesma mulher.
+4. Confira depois o casamento religioso desses filhos já adultos: muitas vezes o vigário mistura metade de cada forma num terceiro nome híbrido da mãe ainda viva.
+
+**Exemplo inventado:** o livro de casamentos de 1805 a 1836 da Vila do Riachão sumiu, e uma sobrepartilha tardia diz que Bento Jatobá foi casado duas vezes, com Custódia Sabiá e com Custódia Curió Jatobá. No batismo de 1828 (mãe *"Custódia Sabiá"*), `"natural"` está riscado e a costura traz *"Legitimado por subsequente matrimônio em 14 de junho de 1834"*; no de fevereiro de 1834 (mãe já chamada *"Custódia Curió"*), `"natural"` também foi riscado para `"Legítimo"`; e no casamento desse filho em 1859 a mãe viva é chamada *"Custódia Sabiá Jatobá"*. Apareceu a data exata do casamento perdido e provou-se que era uma mãe só.
+
+*Engana* quando só o filho mais novo traz a nota de legitimação e o mais velho continua como natural (ou de mãe já falecida), quando a costura engole o ano da nota, ou no caso raro de duas irmãs homônimas que casaram em sequência com o mesmo viúvo com dispensa de afinidade. Testado em 30/12/2026, em dois batismos oitocentistas e um duplo casamento lidos na imagem, numa freguesia cujo livro de casamentos de quase quarenta anos se perdera.
+
 ## Abreviações e palavras
 
 | No papel | Quer dizer |
@@ -128,6 +140,16 @@ Exemplo inventado: a transcrição diz "filha de Simão Curió e de Clara Sabiá
 
 *Engana* porque o "digo" também corrige data, idade e lugar: leia o que vem logo antes e logo depois. Testado em 26/12/2026, num batismo do começo do século 20: a transcrição do FamilySearch dava os pais errados, nós descartamos a página por causa disso, e a imagem mostrou a correção. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 305](https://github.com/jotage0410/genealogia-brasil/pull/305).
 
+**Faixas azuis tampando a letra no visor do FamilySearch? Abra a foto sozinha.** Em imagens que têm índice, o visor às vezes pinta faixas azuis e brancas por cima dos assentos (é o realce das linhas do índice), e a letra fica ilegível. Fechar o painel **Índice de imagens** e recarregar a página não tira o realce. Serve para ler a foto limpa de uma imagem que **já abre na sua conta**.
+
+1. Com a imagem aberta no visor, olhe o endereço. Copie o código que vem depois de `ark:/61903/`, que começa com `3:1:`, até o `?`.
+2. Na mesma janela, com a conta aberta, vá a `https://www.familysearch.org/service/records/storage/deepzoomcloud/dz/v1/CÓDIGO/dist.jpg`, trocando `CÓDIGO` pelo que você copiou.
+3. A foto aparece sozinha, sem realce. Clique uma vez nela para ver no tamanho real e leia em faixas, como acima.
+
+Exemplo inventado: o batismo de Bento Jatobá está numa imagem coberta de azul, cujo código no endereço é `3:1:XXXX`. Trocando `CÓDIGO` por `3:1:XXXX` no endereço do passo 2, a foto abre limpa, e dá para ler os pais e os padrinhos.
+
+*Engana* porque não abre imagem com cadeado, e não se deve tentar: imagem fechada é no [centro FamilySearch](03-familysearch-buscar.md#porta-fechada). O endereço é interno do site e pode mudar sem aviso; se parar de funcionar, volte ao visor e tente ler aproximando a imagem. Testado em 30/12/2026, numa imagem aberta de um livro de batismos de 1925 da Diocese de Registro (SP): no visor o realce cobria os três assentos da página, e pela foto sozinha os três ficaram legíveis.
+
 ## Varrer um livro inteiro pela coluna da margem
 
 Serve quando você precisa achar um sobrenome num livro de dezenas ou centenas de imagens, e esse livro não tem índice, não tem transcrição e não entra na busca por texto.
@@ -201,8 +223,36 @@ Exemplo inventado: em um casamento de 1815, o padre escreve `filia legitima defu
 
 Testado em 29/12/2026: em assentos latinos de casamento e batismo de 1806 a 1816 lidos na imagem, a assinatura original no pé da página reunificou uma variante de sobrenome tratada antes como homônimo distinto, e a fórmula no singular apontou corretamente a mãe viva. Dica de [joaoschlickmann](https://github.com/joaoschlickmann), no [PR 409](https://github.com/jotage0410/genealogia-brasil/pull/409).
 
+## Lista de Crisma indexada como batismo
+Em paróquias antigas, cadernos de **Crisma** celebrados durante visita pastoral do bispo foram às vezes encadernados ou indexados como se fossem livros de **Batismo**. Aceitar aquela data como nascimento faz errar a idade da pessoa em até dez ou doze anos e faz irmãos nascidos em anos diferentes parecerem gêmeos.
+
+1. Sempre que um índice de batismos trouxer a pessoa sem data de nascimento, sem idade declarada e com **um único padrinho** (só padrinho para meninos, ou só madrinha para meninas), conte quantos outros registros foram lavrados exatamente no mesmo dia, ou em três a sete dias seguidos.
+2. Há dezenas ou centenas de nomes seguidos sempre com um só padrinho do mesmo sexo? Desconfie de Crisma: o batismo solene costuma trazer casal de padrinhos, enquanto a Crisma exige apenas um padrinho do mesmo sexo do crismando, e no sertão o bispo crismava numa só manhã crianças de dois a doze anos nascidas muito antes.
+3. Volte aos livros regulares de batismo da mesma matriz, de **um a dez anos antes**, para achar o assento verdadeiro com o dia ou a idade do nascimento e o casal de padrinhos.
+4. Olhe também os meses logo seguintes à data coletiva: achar um irmão recém-nascido (de dias ou de um mês) batizado quatro ou seis semanas depois prova de vez que o rol anterior era Crisma de filhos mais velhos.
+
+**Exemplo inventado:** na Matriz da Vila do Cedro, um índice lista em 25 de agosto de 1805 o "batismo" de Tibúrcio e de seu irmão Belmiro, filhos de Gaspar Jatobá e Clara Sabiá, cada um com apenas um padrinho homem e sem idade, no meio de 240 registros do mesmo dia. No livro regular de batismos quase três anos antes aparece o batismo verdadeiro de Tibúrcio, em dezembro de 1802 ("nascido aos nove deste mês", com padrinho e madrinha), e cinco semanas depois de agosto de 1805 o mesmo casal batiza uma menina de um mês. O rol de agosto de 1805 era Crisma.
+
+*Engana* porque em desobrigas de capelas rurais muito distantes o vigário também batizava quinze ou trinta crianças no mesmo dia, e batismos em perigo de vida ou de expostos podem trazer um só padrinho; a diferença é que o batismo de desobriga declara a idade de cada criança ("de três meses", "de um ano") e traz casal de padrinhos na maioria dos termos.
+
+Testado em 30/12/2026: num índice paroquial oitocentista com 483 lançamentos concentrados em sete dias (246 num único dia), todos com um só padrinho do mesmo sexo, as imagens originais do livro regular confirmaram o nascimento verdadeiro de um dos crismandos quase três anos antes e o batismo de uma irmã de um mês cinco semanas após a visita episcopal.
+
 ## Tabelas
 Nunca confie no texto automático de uma tabela: ele lê por coluna e embaralha as linhas. Abra a imagem.
 
 ## Áudio de parente
 Transcreva e separe o que a pessoa viu, o que ouviu contar e o que acha. Depois compare com os papéis.
+
+**Transcrever no próprio computador.** O Claude não ouve áudio. Para virar texto, use o [whisper.cpp](https://github.com/ggml-org/whisper.cpp), programa livre que roda na máquina: o áudio não sai do computador.
+
+1. No Mac com Homebrew: `brew install whisper-cpp ffmpeg`.
+2. Baixe o modelo uma vez (1,6 GB): `mkdir -p ~/.whisper-models && curl -L -o ~/.whisper-models/ggml-large-v3-turbo.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin`
+3. Converta o áudio do WhatsApp: `ffmpeg -i AUDIO.ogg -ar 16000 -ac 1 audio.wav`
+4. Transcreva em português: `whisper-cli -m ~/.whisper-models/ggml-large-v3-turbo.bin -l pt -nt -f audio.wav`
+5. Guarde o texto ao lado do áudio (`audios/NOME.txt`), com a nota "transcrição automática", e passe os nomes pela lista (`nomes.py texto`).
+
+*Exemplo:* a tia Rita Curió manda um áudio de um minuto: "o pai do meu pai, acho que era Bento Jatobá". Em segundos sai o texto, e Bento Jatobá entra na lista como "família", com o "acho".
+
+*Engana:* nome próprio raro sai trocado (um apelido virou outra palavra). Confira cada nome com quem falou. Sotaque forte e barulho pioram. No Windows e no Linux há versões prontas na página do projeto (não testei).
+
+Testado em 31/12/2026, num Mac com chip M4: um áudio de WhatsApp de cerca de um minuto saiu em poucos segundos, quase todo certo.

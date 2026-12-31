@@ -15,14 +15,17 @@ Leia `metodos/06-leitura-de-documentos.md`. Para certidão moderna, também `met
 1. Olhe a página inteira. Que livro é, de que lugar, de que ano? Leia a margem.
 2. Amplie em faixas de quatro ou cinco linhas. Tinta clara: cinza e mais contraste.
 3. **Transcreva** com a grafia do papel. O que não dá para ler vai entre colchetes: `[...]`, `[Silva?]`. Nunca complete em silêncio.
+   Muita abreviatura? Guarde como está no papel e rode `python3 ferramentas/abreviaturas.py texto ARQUIVO.txt`: ele escreve por extenso, com o completado entre colchetes.
 4. Se o texto começa ou acaba no corte da página, peça ou abra a imagem vizinha.
 5. **Explique** em português de hoje, separado da transcrição.
 6. **Quem é quem**: uma tabela com nome e papel. Inclua padrinhos, testemunhas, padre, quem assinou "a rogo" e pessoas escravizadas, com nome.
+   Assento de igreja ou de cartório: `python3 ferramentas/assento.py ARQUIVO.txt --conferir` já separa os campos e diz quem está na lista. Confira cada nome na foto.
 7. **Datas**: `python3 ferramentas/datas.py ler ARQUIVO.txt` dá em número cada data por extenso (7br.º é setembro), "do corrente", dia de festa e o nascimento pela idade. Confira na foto: ele lê a transcrição. Papel com dia da semana? `datas.py semana` confere o ano.
 8. **Passe o texto pela lista de nomes inteira**: `python3 ferramentas/nomes.py texto ARQUIVO.txt --procurava "NOME"`. Apareceu alguém da família, **ou alguém de fora com sobrenome raro da família**? Os dois vão para `minha-familia/ACHADOS-DE-PASSAGEM.md`.
 9. Forma nova de um nome, padrinho, testemunha: ponha na lista na hora (`/nomes`), sem esperar pedido. Só gente viva fica de fora.
 10. O papel estava solto ou na entrada? Guarde com `python3 ferramentas/arquivos.py guardar` (veja `/organizar`): ele dá o nome, leva o texto junto e faz a linha no índice.
 11. Os noivos foram dispensados em algum grau? `python3 ferramentas/parentesco.py papel "A FRASE" --casal "NOME"` diz em que geração está o antepassado comum e de quem falta achar os pais.
+12. Terra em alqueires, valor em contos de réis? `python3 ferramentas/medidas.py "3 alqueires" --uf MG`. A mesma medida muda de um estado para outro.
 
 PDF ou lote de páginas: `ferramentas/README.md` mostra como tirar o texto. Depois passe o livro inteiro pela lista de nomes.
 
@@ -34,7 +37,9 @@ De gente viva, guarde só o recorte dos avós, sem nome e sem CPF.
 
 ## Áudio ou conversa
 
-Transcreva e separe três coisas: o que a pessoa **viu**, o que **ouviu contar** e o que ela **acha**. Compare com os papéis. O que não tem papel é "memória da família", com quem disse e o dia.
+Transcreva (com o whisper.cpp, se houver: veja "Áudio de parente" em `metodos/06-leitura-de-documentos.md`) e separe três coisas: o que a pessoa **viu**, o que **ouviu contar** e o que ela **acha**. Compare com os papéis. O que não tem papel é "memória da família", com quem disse e o dia.
+
+Conversa inteira do WhatsApp? Peça para exportar com mídia e **avise antes**: as mensagens que o script mostrar entram na conversa com o Claude, e ali há assunto de gente viva. Com o sim dela, rode `python3 ferramentas/conversa.py ARQUIVO.zip`, com `--de` ou `--sobre` para mostrar menos. A lista termina com um código: leia com a pessoa, tire o que não é da pesquisa com `--tirar 3,8` e só então grave com `--guardar CÓDIGO`.
 
 ## No fim
 

@@ -121,7 +121,7 @@ class AListaDeNomes(ComArquivos):
         saida = self.roda(str(EXEMPLO), com=str(lista))
         self.assertRegex(saida, r"Na outra, (\d+) falecidos.* As mesmas pessoas: \1\.")  # a lista tem também os sobrinhos
         self.assertNotIn("DISCORDAM", saida)
-        for vivo in ("Clara", "Renato", "Lúcia"):
+        for vivo in ("Marina", "Renato", "Lúcia"):
             self.assertNotIn(vivo, saida)
 
     def test_pai_e_filho_de_mesmo_nome_e_conjuge_que_so_tem_nome(self):
@@ -165,12 +165,12 @@ class DuasVersoes(ComArquivos):
 class OExemplo(ComArquivos):
     def test_a_mesma_arvore_nao_tem_novidade_e_ninguem_vivo_aparece(self):
         comparar.gedcom.exportar(EXEMPLO, self.pasta / "exemplo.ged", hoje=2026)
-        self.assertIn("Clara", (self.pasta / "exemplo.ged").read_text("utf-8"))
+        self.assertIn("Marina", (self.pasta / "exemplo.ged").read_text("utf-8"))
         saida = self.roda(str(self.pasta / "exemplo.ged"), "--pares", "--max", "99", com=str(EXEMPLO))
         self.assertRegex(saida, r"Na sua, (\d+) falecidos .* As mesmas pessoas: \1\.")
         self.assertNotIn("SÓ A OUTRA", saida)
         self.assertNotIn("DISCORDAM", saida)
-        for vivo in ("Clara", "Renato", "Lúcia"):
+        for vivo in ("Marina", "Renato", "Lúcia"):
             self.assertNotIn(vivo, saida)
 
 
@@ -229,6 +229,15 @@ class QuemEQuem(ComArquivos):
         for arq, c in ((a, x), (b, y)):
             Path(arq).write_text(Path(arq).read_text("utf-8").replace("@A@ INDI\n", f"@A@ INDI\n1 _FSFTID {c}\n"), "utf-8")
         self.assertIn(f"código do FamilySearch: na sua, {x}; na outra, {y}. Uma das fichas pode ter sido unida", self.roda(b, com=a))
+
+    def test_faixa_de_anos_nao_e_codigo(self):
+        a = "A|Bento /Jatobá/|M|1850-1860||1910|", ""
+        b = "B|Rita /Curió/|F|1850-1860||1920|", ""
+        self.assertEqual(self.pares(a, b), ({}, set()))
+        codigo = "ABCD" + "-123"  # inventado, e escrito depois da data
+        arq = Path(self.grava("c.ged", *a))
+        arq.write_text(arq.read_text("utf-8").replace("2 DATE 1850-1860\n", f"2 DATE 1850-1860\n1 _FSFTID {codigo}\n"), "utf-8")
+        self.assertEqual(comparar.Arvore(arq, 2026).p["@A@"]["codigo"], codigo)
 
     def test_a_outra_tem_a_pessoa_duas_vezes(self):
         a = "A|Bento /Jatobá/|M|1850||1910|", ""

@@ -15,6 +15,34 @@ A árvore é uma só para todo mundo. O que você muda, muda para todos.
 4. Sobrou vínculo repetido? Remova pelo lápis do quadro repetido.
 5. **Tradução perigosa:** "Excluir pessoa" ali é só o vínculo ("Remove Person"). Na dúvida, troque `/pt/` por `/en/` no endereço e releia.
 
+## Família de criação: padrasto, madrasta, avó que criou
+Serve para montar também a árvore de quem criou a pessoa, sem misturar com os pais de sangue, e para entender o filho de outro casamento que aparece na casa.
+
+**Nas suas anotações.** Duas linhas separadas, cada uma com o nome certo. No [dossiê](../modelos/DOSSIE.md) há um quadro só para isso. Na [árvore em HTML](../ferramentas/arvore/README.md), a posição de pai e a de mãe são dos pais de sangue. Quem criou não tem lugar próprio no desenho: escreva na `nota` da pessoa. Se ele teve filhos com a mãe, entra em `pares` dela. Quer a árvore inteira dele? Monte outra pasta de dados, partindo dele.
+
+**Na árvore coletiva.** O filho pode ter mais de um casal de pais, e cada ligação diz de que tipo é. Quem já morreu, só com o seu sim:
+1. Ligue o padrasto como pai, sem tirar o pai de sangue. O site supõe que toda ligação nova é "Biológico".
+2. Na ficha do filho, aba Detalhes, em "Pais e irmãos", clique no lápis ao lado do nome **dele**.
+3. Embaixo do nome do padrasto, troque o tipo. A [ajuda do site, em inglês](https://www.familysearch.org/en/help/helpcenter/article/how-do-i-specify-biological-step-adopted-and-foster-relationships-in-family-tree), lista cinco: biológico, adotivo, guarda, criação e padrasto ou madrasta. Escreva o motivo e salve.
+
+**Onde o papel mostra a criação:**
+
+| Papel | O que ver |
+|---|---|
+| Segundo casamento do viúvo ou da viúva | quem passou a morar na casa, e desde quando |
+| Óbito | a lista de filhos: some a idade de cada um e compare com a data do casamento |
+| Inventário e tutela | quem ficou com os menores. Veja [em que folha está](08-inventarios-e-escrituras.md#em-que-folha-está-cada-coisa) |
+| Testamento | "a quem criei", "meu enteado", "meu afilhado" |
+| Nascimento e batismo | os pais de sangue. É por ele que se tira a dúvida |
+
+Adoção com papel é outro caminho: veja [filho adotivo](07-certidoes.md#filho-adotivo-onde-está-o-papel-em-cada-época).
+
+Exemplo inventado: Rita Curió foi criada pelo padrasto, Simão Jatobá, e quer as duas árvores. O pai dela continua como pai. Simão aparece como padrasto, e os antepassados dele ficam numa árvore à parte.
+
+*Engana* porque o papel quase nunca escreve "criado por". O óbito do padrasto pode chamar de "filho" quem era enteado, e aí parece filho de sangue. **Padrasto, madrasta e meio-irmãos costumam estar vivos:** nesse caso ficam só na sua anotação, sem pesquisa.
+
+Duas famílias assim já foram montadas nas anotações, por quem deu a ideia. **A troca do tipo no site não foi testada:** os passos vêm da ajuda do FamilySearch, vista pela busca em 30/12/2026, e o nome do botão pode mudar. Ideia de [almeidafb](https://github.com/almeidafb), na [issue 678](https://github.com/jotage0410/genealogia-brasil/issues/678).
+
 ## Começar uma família que ainda não se liga a ninguém
 Serve quando um documento prova um casal e os filhos, mas nenhum deles está ligado à sua linha.
 
@@ -40,6 +68,20 @@ Testado em 28/12/2026. O grupo recolhido fez uma fonte parar na ficha do irmão;
   3. Leia outra vez, salve e reabra a ficha para ver se o texto ficou.
 
   Exemplo inventado: o motivo "Batismo de Rita Curió, 1850" some do campo; com o passo 2, fica. *Engana:* `execCommand` é antigo e um navegador novo pode deixar de aceitar; não testei fora do Chrome. Testado em 29/12/2026, criando fontes e anotações, com as fichas reabertas depois. Dica de [marcosteixeira](https://github.com/marcosteixeira).
+
+### Papel de outro site: a fonte com link, sem subir a imagem
+Serve quando a prova está no site de um arquivo, e não no FamilySearch, e o arquivo não deixa claro se a foto pode ser republicada. Quem abrir a ficha confere o papel na origem.
+
+1. Na ficha, aba Fontes, "Acrescentar fonte", "Acrescentar nova fonte".
+2. Ponha a data do evento e um título com o que é, de quem, onde e quando.
+3. Em "URL da página da internet", cole o link do livro no site do arquivo.
+4. Na citação, escreva o arquivo, o livro, o código, a folha e o **número da imagem**. O link costuma abrir o livro na capa, e não na página.
+5. Nas anotações, copie o trecho que interessa e diga como leu: na imagem, no índice ou no resumo do arquivo.
+6. No motivo, diga o que o papel prova sobre **aquela** pessoa. Depois marque a fonte nos dados que ela prova.
+
+Exemplo inventado: batismo de Rita Curió, 02/02/1740. O link abre o livro, a citação diz "imagem 15, folha 14", as anotações trazem o trecho com os pais e os avós, e o motivo diz "o batismo nomeia os pais".
+
+*Engana* quando o arquivo muda de endereço: o link quebra, e só a citação completa salva. E o link abre o papel inteiro: se ele cita gente viva, não repita o nome dela na fonte. Testado em 30/12/2026, com dezenas de fontes de um arquivo de Portugal, que entraram na hora. No mesmo dia, parte das imagens de livro enviadas às Recordações foi restrita pelo site, sem dizer a regra. Dica de [fornalhacriativa](https://github.com/fornalhacriativa).
 
 ### Uma fonte para a família inteira
 Lista de navio, de hospedaria ou de censo nomeia a família toda. Criar a mesma fonte em cada ficha espalha cópias, e um conserto depois teria de ser feito em todas. Crie uma vez e anexe a cada pessoa:
@@ -119,6 +161,17 @@ Uma linha por mudança salva: número, dia, ficha, mudança, **valor de antes**,
 Serve também depois. O nascimento de Bento entrou como "por volta de 1850" e hoje apareceu o batismo, com o dia? O item volta para o começo da fila, com o que está no site e o que deve ficar.
 
 *Engana* porque ele só sabe o que está no diário. O que outro parente já pôs na ficha aparece como se faltasse: abra a ficha antes e tire da fila com `--ja-estava`. Papel guardado entra pelo nome e pela época, e pode ser de um homônimo.
+
+### A peneira: o que já pode ajudar outras famílias
+A ficha com papel lido ajuda parente que você nem conhece. A ficha errada também se espalha. `python3 ferramentas/verificar.py` só dá alguém como pronto depois de três portas:
+
+1. **A conta.** Já morreu, o parentesco está escrito em papel lido, as datas fecham, nada discorda e nada pesa contra.
+2. **A releitura às cegas.** `verificar.py reler "Bento Jatobá"` dá as perguntas, sem as respostas. Outra pessoa, ou um agente que não viu a pesquisa, lê a imagem, e `verificar.py leu` diz se bateu.
+3. **A procura.** Alguém já olhou se outro parente fez a ficha.
+
+Depois vem o seu sim, e só então o lançamento. Mudou uma data ou o papel? A verificação perde a validade.
+
+*Engana* porque homônimo pode passar pelas três: o papel foi bem lido, e é de outro Bento. Antes do sim, compare lugar, cônjuge e idade.
 
 ## Conferência
 Reabra as fichas no fim, com nome, datas e número de fontes, e compare com o diário. "Ver parentesco" mostra o caminho inteiro até você: é o jeito mais rápido de saber se a linha está ligada.

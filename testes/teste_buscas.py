@@ -165,6 +165,12 @@ class Diario(unittest.TestCase):
         self.assertIn("Fechou", self.anotar(lugar="Matriz de Santa Rita", li="imagens 31 a 50"))
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
+    def test_anotacao_sem_site_fecha_a_primeira_e_nao_muda_a_ordem(self):
+        def busca(onde, dia):
+            return {**dict.fromkeys(buscas.COLUNAS, ""), "onde": onde, "dia": dia, "anos": "1890", "procurei": "Rita Curió", "como": "imagem"}
+        a, b, c, d = busca("FS 123456", "01/01/2020"), busca("FS 567890", "02/01/2020"), busca("Ancestry 123456", "03/01/2020"), busca("123456", "04/01/2020")
+        self.assertEqual(buscas.ultimas([a, b, c, d, a]), [d, b, c])
+
     def test_dia_retroativo_nao_reabre_busca_mais_recente(self):
         self.anotar(dia="2026-12-20", li="imagens 1 a 50")
         self.anotar(dia="2026-12-10", li="imagens 1 a 20", falta="21 a 50")
@@ -192,6 +198,35 @@ class Diario(unittest.TestCase):
         self.assertIn("imagem: achou em 0 de 1", self.roda("placar"))
         self.anotar(li="imagens 31 a 50", resultado="achei na imagem 44")
         self.assertIn("imagem: achou em 1 de 1", self.roda("placar"), "a mesma busca não conta duas vezes")
+
+    def test_lidos_entende_os_jeitos_de_anotar(self):
+        for texto, certo in (("imagens 1 a 30", [("imagens", 1, 30)]), ("imagens 1-30, 45 e 50 a 60", [("imagens", 1, 30), ("imagens", 45, 45), ("imagens", 50, 60)]),
+                             ("Imagens de 1 até 30 de 412", [("imagens", 1, 30)]), ("folhas 3v a 7", [("folhas", 3, 7)]), ("livro 2, fls. 10 a 12, anos 1880 a 1885", [("folhas", 10, 12)]),
+                             ("página 9", [("páginas", 9, 9)]), ("imagens 1 a 30, de 1880 a 1885", [("imagens", 1, 30)]), ("imagens 1 a 30 (1880 a 1885)", [("imagens", 1, 30)]), ("tudo", []), ("1880 a 1885", []), ("", [])):
+            self.assertEqual(buscas.lidos(texto), certo, texto)
+
+    def test_lido_junta_e_mostra_o_buraco(self):
+        self.anotar(li="imagens 1 a 30")
+        self.anotar(li="imagens 25 a 40", onde="FamilySearch, filme 4700000", procurei="Bento Jathobá", anos="1886")
+        self.anotar(li="imagens 61 a 70")
+        s = self.roda("lido", "4700000")
+        self.assertIn("leu imagens 1 a 40, 61 a 70", s)
+        self.assertIn("FALTA: 41 a 60", s)
+        self.assertIn("FALTA: 41 a 60, 71 a 412", self.roda("lido", "004700000", "--ate", "412"))
+        self.assertIn("sem buraco até a 40", self.roda("lido", "4700000", "--ate", "40"))
+
+    def test_lido_separa_nome_livro_e_o_que_nao_foi_lido(self):
+        self.anotar(li="imagens 1 a 30")
+        self.anotar(li="imagens 31 a 50", procurei="Rita Curió")
+        self.anotar(li="imagens 90 a 99", onde="FamilySearch, filme 004799999")
+        self.anotar(li="imagens 80 a 89", resultado="429")
+        self.anotar(li="o livro quase todo", procurei="Simão Ipê")
+        s = self.roda("lido", "4700000")
+        self.assertRegex(s, r"Rita Curió: leu imagens 31 a 50\n +FALTA: 1 a 30")
+        self.assertIn("sem buraco até a 30", s)
+        self.assertNotRegex(s, "8[09] a|9[09]")
+        self.assertIn("Simão Ipê: o livro quase todo", s)
+        self.assertIn("Ninguém anotou", self.roda("lido", "123456"))
 
 
 if __name__ == "__main__":

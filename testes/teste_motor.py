@@ -56,13 +56,24 @@ class Motor(unittest.TestCase):
 
     def test_roteiro_completo(self):
         tarefas = self.db.execute("SELECT ordem,acao FROM tarefas WHERE ordem>1000 ORDER BY ordem").fetchall()
-        self.assertEqual([r[0]-1000 for r in tarefas],list(range(1,154)))
+        self.assertEqual([r[0]-1000 for r in tarefas],list(range(1,169)))
         for ordem,acao in tarefas:
             self.assertTrue(acao.endswith(motor.caminhos.CAMINHOS[ordem-1000]))
-        self.assertEqual(motor.saldo(self.db),{'pendente':28,'avaliar':133})
+        self.assertEqual(motor.saldo(self.db),{'pendente':28,'avaliar':148})
         for g in motor.caminhos.GRUPOS:
             motor.caminhos.ativar(self.db,'a',g,'Teste',True)
-        self.assertEqual(len(motor.fila(self.db)),161)
+        self.assertEqual(len(motor.fila(self.db)),176)
+
+    def test_migracao_153(self):
+        with self.db:
+            self.db.execute("DELETE FROM tarefas WHERE ordem > 1153")
+            self.db.execute("UPDATE versoes SET nome='roteiro153'")
+            motor.caminhos.pagina(self.db,4,'A',1,20,'Primeira',992,20)
+        for _ in range(2):
+            db = motor.abrir(self.base)
+            self.addCleanup(db.close)
+            self.assertEqual(sum(motor.saldo(db).values()), 176)
+            self.assertIn('página 2 (20/992', motor.fila(db)[0]['acao'])
 
     def test_opcional(self):
         with self.assertRaises(ValueError):

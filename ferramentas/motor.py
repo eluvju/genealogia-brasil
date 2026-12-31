@@ -7,9 +7,9 @@ from contextlib import closing
 from pathlib import Path
 
 if __package__:
-    from . import caminhos, geracoes
+    from . import fila_caminhos as caminhos, familia_privada as geracoes
 else:
-    import caminhos, geracoes
+    import fila_caminhos as caminhos, familia_privada as geracoes
 
 BASE = Path(__file__).resolve().parents[1] / 'minha-familia'
 ACOES = (
@@ -97,7 +97,8 @@ def fila(db):
             f"{r['fonte']} → página {r['proxima']} ({r['lidos']}/{r['total'] if r['total'] is not None else '?'} lidos)")
     tarefas = db.execute("""SELECT t.id,p.nome,p.lugar,t.acao FROM tarefas t
       JOIN pessoas p ON p.id=t.pessoa WHERE estado='pendente' AND (p.obito!='' OR t.ordem<0)
-      ORDER BY CASE WHEN ordem=0 THEN -8 ELSE ordem END,t.id""").fetchall()
+      ORDER BY CASE WHEN ordem=0 THEN -8 ELSE ordem END,
+      COALESCE((SELECT MIN(prioridade) FROM familiares WHERE historico=p.id),99999),t.id""").fetchall()
     itens = [dict(t) for t in tarefas]
     for t in itens:
         if t['id'] in leituras:
@@ -174,7 +175,9 @@ def main():
     with closing(abrir(BASE)) as db:
         with db:
             db.execute('BEGIN IMMEDIATE')
-            if a.op=='caminhos':
+            if a.op=='painel':
+                print(geracoes.painel(db,BASE,a.chave))
+            elif a.op=='caminhos':
                 caminhos.listar(db,a.chave,a.grupo)
                 return
             if a.op=='comparar':

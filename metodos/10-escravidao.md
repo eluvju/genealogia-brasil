@@ -56,6 +56,27 @@ Para quem obteve liberdade antes da emancipação, consulte as [alforrias de 183
 
 *Engana:* os livros do Suriname de 1826 a 1830 se perderam, e o nome antigo do lugar, na Guiana, pode não ser o da cidade de hoje. Visto em 29/12/2026: os guias e os anos de cada série, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 356](https://github.com/jotage0410/genealogia-brasil/pull/356).
 
+## A cor na margem, e como ela muda de um papel para outro
+Serve quando nenhum papel diz de onde a família veio, e você quer saber se há sinal escrito de origem africana. Em alguns livros de casamento do século 19, a idade e a cor dos noivos estão **só na margem**, e não no texto. Quem lê só o texto, ou só a transcrição automática, perde.
+
+1. Abra a imagem inteira, com a margem. Não use só o recorte do assento.
+2. Copie a palavra como está, entre aspas: "criolo", "parda", "preto".
+3. Procure a mesma pessoa no batismo dos filhos, no casamento dos irmãos e no óbito.
+4. Faça uma tabela: ano, papel, quem é, palavra usada.
+5. Escreva o que os papéis dizem, e pare aí.
+
+Exemplo inventado:
+
+| Ano | Papel | Bento Jatobá aparece como |
+|---|---|---|
+| 1850 | casamento dele, na margem | "criolo" |
+| 1850 | casamento da irmã, no texto | os noivos são "ambos criolos" |
+| 1855 | batismo do filho, no texto | "pardo" |
+
+"Crioulo" era, em geral, a pessoa negra nascida no Brasil. Aqui há sinal de origem africana, em dois papéis. Não há povo, nem lugar da África, nem prova de que ele foi escravizado.
+
+*Engana* porque a palavra era de quem escrevia, não da pessoa, e mudava de um padre para outro. Papel sem cor não quer dizer branco. Testado em 30/12/2026, em uma paróquia de Pernambuco: no mesmo casal, a palavra do noivo mudou entre o casamento e o batismo dos filhos, quatro anos depois. Dica de [rckmath](https://github.com/rckmath).
+
 ## Cuidado
 - **Sobrenome do senhor não é parentesco.** Muita gente libertada adotou esse sobrenome. Outras, um nome de devoção: de Jesus, dos Santos, da Conceição.
 - **O sobrenome pode vir inteiro ou pela metade.** Quem saiu da casa dos Jatobá Curió pode ser "Rita Jatobá Curió" num batismo e "Rita Curió" no óbito. Para saber se é a mesma, compare o cônjuge e os compadres. Só o nome não basta: outras pessoas da mesma casa usavam o mesmo sobrenome.
