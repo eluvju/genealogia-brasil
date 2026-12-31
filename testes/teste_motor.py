@@ -22,23 +22,23 @@ class Motor(unittest.TestCase):
             motor.registrar(self.db, 1, 'bloqueada', 'Arquivo', 'Login')
         db = motor.abrir(self.base)
         self.addCleanup(db.close)
-        self.assertEqual(len(motor.fila(db)), 26)
+        self.assertEqual(len(motor.fila(db)), 27)
         self.assertEqual(motor.fila(db)[0]['id'], 2)
 
     def test_expansao(self):
         with self.db:
             motor.registrar(self.db, 1, 'pista', 'Jornal', 'Nome citado',
                             [('b', 'pai', 'Pai fictício')])
-        self.assertEqual(len(motor.fila(self.db)), 26)
+        self.assertEqual(len(motor.fila(self.db)), 27)
         with self.db:
             motor.planejar(self.db,'b','Pai fictício','','Óbito fictício',1,'pai')
-        self.assertEqual(len(motor.fila(self.db)), 53)
+        self.assertEqual(len(motor.fila(self.db)), 55)
         self.assertEqual(motor.fila(self.db)[0]['nome'], 'Pai fictício')
 
     def test_transacao(self):
         with self.assertRaises(ValueError), self.db:
             motor.registrar(self.db,1,'pista','Jornal','Teste',[('a','pai','Outro')])
-        self.assertEqual(len(motor.fila(self.db)),27)
+        self.assertEqual(len(motor.fila(self.db)),28)
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM diario').fetchone()[0],0)
 
     def test_fonte_obrigatoria(self):
@@ -59,10 +59,10 @@ class Motor(unittest.TestCase):
         self.assertEqual([r[0]-1000 for r in tarefas],list(range(1,154)))
         for ordem,acao in tarefas:
             self.assertTrue(acao.endswith(motor.caminhos.CAMINHOS[ordem-1000]))
-        self.assertEqual(motor.saldo(self.db),{'pendente':27,'avaliar':133})
+        self.assertEqual(motor.saldo(self.db),{'pendente':28,'avaliar':133})
         for g in motor.caminhos.GRUPOS:
             motor.caminhos.ativar(self.db,'a',g,'Teste',True)
-        self.assertEqual(len(motor.fila(self.db)),160)
+        self.assertEqual(len(motor.fila(self.db)),161)
 
     def test_opcional(self):
         with self.assertRaises(ValueError):
@@ -122,7 +122,7 @@ class Motor(unittest.TestCase):
         motor.caminhos.instalar(self.db)
         motor.caminhos.instalar(self.db)
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM diario').fetchone()[0],2)
-        self.assertEqual(len(motor.fila(self.db)),27)
+        self.assertEqual(len(motor.fila(self.db)),28)
         with self.assertRaises(ValueError):
             motor.registrar(self.db,4,'sem_resultado','A','Fim',unica=True)
         motor.caminhos.pagina(self.db,4,'B',1,0,'Zero',0,20)
@@ -131,3 +131,12 @@ class Motor(unittest.TestCase):
         self.assertIn('0/992', motor.fila(self.db)[0]['acao'])
         motor.caminhos.pagina(self.db,4,'A',1,20,'Retomada',992,20)
         self.assertIn('20/992', motor.fila(self.db)[0]['acao'])
+
+    def test_redes_somente_pista(self):
+        t=self.db.execute('SELECT id FROM tarefas WHERE ordem=7').fetchone()[0]
+        for estado,fonte,parentes in [('conferida','https://example.org',[]),
+              ('pista','sem link',[]),('pista','https://example.org',[('b','pai','Exemplo')])]:
+            with self.assertRaises(ValueError):
+                motor.registrar(self.db,t,estado,fonte,'Teste',parentes)
+        motor.registrar(self.db,t,'pista','https://example.org/nota','Conferir em registro civil')
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM pessoas').fetchone()[0],1)

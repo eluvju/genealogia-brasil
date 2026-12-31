@@ -42,7 +42,7 @@ class Geracoes(unittest.TestCase):
         self.incluir(2, "?")
         for _ in range(2):
             self.incluir(2, "Pai fictício", "Ficha fictícia")
-        self.assertEqual(sum(motor.saldo(self.db).values()), 167)
+        self.assertEqual(sum(motor.saldo(self.db).values()), 168)
         self.assertEqual(
             self.db.execute("SELECT count(*) FROM tarefas WHERE ordem>1000").fetchone()[
                 0

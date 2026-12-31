@@ -20,6 +20,7 @@ ACOES = (
     'Procurar nascimento ou batismo e conferir os pais',
     'Consultar jornais locais e arquivos históricos com variantes de grafia',
     'Comparar homônimos, datas e vínculos com fonte independente',
+    'Redes públicas: consultar homenagens e avisos de falecidos em páginas institucionais e de memória local. Seguir metodos/redes-publicas.md.',
 )
 ESTADOS = ('pista', 'sem_resultado', 'bloqueada', 'descartada', 'conferida')
 
@@ -42,6 +43,9 @@ def abrir(base):
     """)
     caminhos.instalar(db)
     geracoes.instalar(db)
+    with db:
+        db.execute("""INSERT OR IGNORE INTO tarefas(pessoa,ordem,acao)
+            SELECT id,7,? FROM pessoas WHERE obito!=''""",(ACOES[7],))
     return db
 
 
@@ -69,6 +73,11 @@ def registrar(db, tarefa, estado, fonte, nota, parentes=(), unica=False):
         raise ValueError('Indique estado, fonte ou tentativa, e conclusão ou motivo.')
     if parentes and estado not in ('pista','conferida'):
         raise ValueError('Parentes exigem uma pista ou fonte conferida.')
+    if db.execute('SELECT 1 FROM tarefas WHERE id=? AND ordem=7',(tarefa,)).fetchone():
+        if parentes or estado=='conferida':
+            raise ValueError('Redes sociais só geram pistas. Confira o vínculo em fonte independente.')
+        if estado=='pista' and not fonte.startswith(('https://','http://')):
+            raise ValueError('Informe o link público direto da publicação.')
     caminhos.verificar(db,tarefa,estado,unica,nota)
     db.execute("UPDATE tarefas SET estado=? WHERE id=?", (estado,tarefa))
     if unica:
