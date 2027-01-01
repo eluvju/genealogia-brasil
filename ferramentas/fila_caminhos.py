@@ -138,7 +138,7 @@ def instalar(db):
                        (f"C004 [entrevista] {CAMINHOS[4]}", OFFSET + 4))
         # Filas antigas guardam o texto anterior, inclusive ao reabrir uma tarefa.
         if db.execute("INSERT OR IGNORE INTO versoes VALUES('autonomia-176')").rowcount:
-            for n in (33, 69, 79, 90, 93, 94, 99, 103, 106, 152, 158, 164, 167, 168):
+            for n in (4, 33, 69, 79, 90, 93, 94, 99, 103, 106, 152, 158, 164, 167, 168, 174):
                 db.execute("UPDATE tarefas SET acao=? WHERE ordem=?",
                            (f"C{n:03} [{GRUPO[n]}] {CAMINHOS[n]}", OFFSET + n))
             db.executemany("UPDATE tarefas SET estado='avaliar' WHERE ordem=? AND estado='pendente'",
@@ -178,8 +178,12 @@ def instalar(db):
 def ativar(db, chave, grupo, motivo, autorizado=False):
     if grupo not in GRUPOS or not motivo.strip():
         raise ValueError("Grupo e justificativa são obrigatórios.")
-    if grupo in RESTRITOS and not autorizado:
-        raise ValueError("Caminhos opcionais exigem autorização.")
+    if grupo in RESTRITOS:
+        if not autorizado:
+            raise ValueError("Caminhos opcionais exigem autorização.")
+        banco = db.execute("PRAGMA database_list").fetchone()[2]
+        if banco and Path(banco).with_name("rodada.txt").exists():
+            raise ValueError("Rodadas automáticas não podem ativar grupos restritos.")
     p = db.execute(
         "SELECT id FROM pessoas WHERE chave=? AND obito!=''", (chave,)
     ).fetchone()

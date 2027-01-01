@@ -78,6 +78,8 @@ class Motor(unittest.TestCase):
     def test_migracao_168_preserva_diario(self):
         with self.db:
             self.db.execute("DELETE FROM tarefas WHERE ordem > 1168")
+            self.db.execute("DELETE FROM versoes WHERE nome='autonomia-176'")
+            motor.caminhos.pagina(self.db, 4, 'A', 1, 20, 'Primeira', 992, 20)
             self.db.execute("UPDATE versoes SET nome='roteiro168' WHERE nome='roteiro176'")
             motor.registrar(self.db, 1, 'sem_resultado', 'Índice', 'Controle conferido', unica=True)
         anterior = list(self.db.execute("SELECT * FROM tarefas ORDER BY id"))
@@ -86,6 +88,7 @@ class Motor(unittest.TestCase):
             motor.caminhos.instalar(self.db)
             self.assertEqual(anterior, list(self.db.execute("SELECT * FROM tarefas WHERE ordem<=1168 ORDER BY id")))
             self.assertEqual(diario, list(self.db.execute("SELECT * FROM diario")))
+            self.assertIn('página 2 (20/992', motor.fila(self.db)[0]['acao'])
             novas = self.db.execute("SELECT estado FROM tarefas WHERE ordem>1168").fetchall()
             self.assertEqual([r[0] for r in novas], ['avaliar'] * 8)
         self.assertNotIn('revisar', motor.caminhos.GRUPOS)
@@ -109,6 +112,23 @@ class Motor(unittest.TestCase):
         self.assertEqual(motor.caminhos.GRUPOS['pedidos'], (69, 79))
         self.assertEqual(motor.caminhos.GRUPOS['entrevista'], (4,))
         self.assertIn('pedido explícito', motor.caminhos.CAMINHOS[4])
+
+    def test_caminhos_apenas_leitura(self):
+        for numero in (93, 174):
+            texto = motor.caminhos.CAMINHOS[numero]
+            self.assertIn('Somente leitura', texto)
+            self.assertNotRegex(texto, r'(?i)formulário|por pedido|para escrever a ela')
+
+    def test_entrevista_legada_encerrada(self):
+        with self.db:
+            self.db.execute("DELETE FROM versoes WHERE nome='autonomia-176'")
+            self.db.execute("UPDATE tarefas SET estado='descartada', acao='Texto antigo' WHERE ordem=1004")
+        motor.caminhos.instalar(self.db)
+        t = self.db.execute("SELECT id, estado, acao FROM tarefas WHERE ordem=1004").fetchone()
+        self.assertEqual(t['estado'], 'descartada')
+        self.assertIn('pedido explícito', t['acao'])
+        motor.caminhos.reabrir(self.db, t['id'], 'Nova informação')
+        self.assertNotIn(t['id'], [r['id'] for r in motor.fila(self.db)])
 
     def test_pedidos_legados_e_reabertura(self):
         with self.db:
