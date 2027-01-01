@@ -13,12 +13,14 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Destaque para o *Diario de Pernambuco* (o jornal em circulação mais antigo da América Latina, desde 1825), além de folhas de Olinda, Goiana, Caruaru, Garanhuns e Petrolina | Grátis no navegador; pede código de verificação ao abrir páginas. O *Diario de Pernambuco* noticiava óbitos, editais, navios e negócios de todo o Nordeste, não só de Pernambuco | usado em pesquisas anteriores; exige navegador e código |
 | [*Diario de Pernambuco* no Internet Archive](https://archive.org/search?query=identifier%3ADiarioDePernambuco_PE*) | **36.890 edições, de 1825 a 1959**: cerca de 3.000 por década entre 1830 e 1949, menos nos anos 1820 (410) e 1950 (1.471) | Grátis, sem login e **sem código de verificação**, com texto automático que dá para procurar e baixar. Passo a passo em [Diario de Pernambuco no Internet Archive](#diario-de-pernambuco-no-internet-archive-sem-código-de-verificação) | em 29/12/2026 contei as edições por década e li trechos de 11 edições no texto automático; não conferi na imagem |
 | [*Diario de Pernambuco* na Universidade da Flórida](https://ufdc.ufl.edu/title-sets/AA00011611) | 27.863 edições, dos anos 1820 aos 1920, com busca no texto do jornal | **Grátis, sem login e sem código de verificação.** Bom para começar, antes da Hemeroteca. [Passo a passo](#diario-de-pernambuco-na-universidade-da-flórida-sem-código-de-verificação) | testado em 29/12/2026: "engenho Massangana" trouxe 53 edições, e um nome inventado, nenhuma. *Engana:* zero ali não prova ausência |
+| [*Diario da Manhã*, do Recife](https://acervo.cepe.com.br/colecao-do-jornal-diario-da-manha-1927-1985) e [jornais do Recife do século 19](https://acervo.cepe.com.br/colecao-jornais-seculo-xix-recife), no acervo da CEPE, a imprensa oficial do estado | *Diario da Manhã* de 1927 a 1950 e de 1964 a 1985, uma pasta por ano; na outra coleção, jornais pequenos do Recife no século 19 | Grátis, sem login, com busca por palavra. [Passo a passo](#diario-da-manhã-do-recife-no-acervo-da-cepe) | testado em 31/12/2026: uma palavra comum trouxe 1.360 páginas em 1928; um nome inventado, zero |
 | [Projeto Resgate (Capitania de Pernambuco)](https://resgate.bn.gov.br), BN / AHU | Documentos coloniais do Arquivo Histórico Ultramarino: sesmarias, patentes, requerimentos, devassas e listas de moradores | Grátis no navegador; pode pedir verificação humana. Como Pernambuco foi capitania-mãe de boa parte do Nordeste, traz também papéis antigos de Alagoas, Paraíba, Rio Grande do Norte e Ceará | conferido em 26/12/2026; falta controle |
 | [Portal do TJPE](https://www.tjpe.jus.br) | Consulta processual, Diário de Justiça Eletrônico e informações do Memorial da Justiça de Pernambuco | Grátis no navegador para editais e informações sobre acervo judicial histórico | endereço abriu em 27/12/2026; falta busca de controle |
 | [Digitarq, Inquisição de Lisboa](https://digitarq.arquivos.pt) | Processos da visitação do Santo Ofício a Pernambuco e Itamaracá (1593 a 1595) e processos posteriores de cristãos-novos | Grátis, sem login. Passo a passo em [Inquisição](../metodos/18-inquisicao.md) | testado em [18-inquisicao.md](../metodos/18-inquisicao.md) |
 | Clóvis Beviláqua, *História da Faculdade de Direito do Recife* | Listas de bacharéis formados no Recife (desde Olinda, 1828), de todas as províncias do Norte e Nordeste | Procure no Google Livros, Internet Archive ou bibliotecas digitais. Ótimo para localizar filhos de famílias do Nordeste que estudaram Direito | citado em [lista.md](lista.md) |
 | Fr. Antonio de Santa Maria Jaboatão, *Catálogo genealógico das principais famílias* (Revista do IHGB, t. 52, 1889) | Famílias da Bahia e de Pernambuco até 1768 | Obra antiga focada em famílias ricas; use apenas como pista e confirme nos assentos originais | pesquisado em [lista.md](lista.md) |
 | Borges da Fonseca, *Nobiliarchia Pernambucana*, século 18, no Internet Archive: [volume 1](https://archive.org/details/nobiliarchia-pernambucana-vol-1) e [volume 2](https://archive.org/details/nobiliarquia-pernambucana-vol.-2-borges-da-fonseca_202211) | Famílias antigas de Pernambuco e as que foram para o Ceará, a Paraíba e a Bahia, de 1535 até cerca de 1777. Muitas vezes diz de que papel tirou o dado | Grátis, sem conta. Em "Full text", procure com Ctrl+F o **casal**, na grafia antiga (Vasconcellos, Accioly, Thereza), e confira na imagem. "Em titulo de" manda para outra parte do livro. Exemplo inventado: Bento Jatobá está no título dos Curiós, e os pais dele, no dos Jatobás. *Engana:* é genealogia, e não registro. O livro se contradiz: vi a mesma pessoa com duas mães | pesquisado em 30/12/2026: três gerações bateram com registros de igreja já lidos. Dica de [luancavalcanti11](https://github.com/luancavalcanti11), na issue [586](https://github.com/jotage0410/genealogia-brasil/issues/586) |
+| *Gente de Pernambuco*, no Internet Archive: [volume 1](https://archive.org/details/gente-de-pernambuco-vol.-1-cavalcanti), e os volumes 2 e 3 no mesmo endereço, trocando o número | Famílias de Águas Belas, Itaíba, Pedra, Buíque e Garanhuns, de cerca de 1700 a 1950: casamentos da matriz, filhos com idade tirados de inventários e o cartório onde está cada inventário | Grátis, sem conta. Em "Full text", procure o **casal** com Ctrl+F. Cada filho tem número (3-12, por exemplo): procure o número para achar a mulher e os filhos dele. Engana: a leitura automática troca letra e número, e o autor avisa que algumas listas de filhos estão incompletas. É livro, então é pista | testado em 30/12/2026, nos três volumes: um inventário citado bateu com a imagem do original |
 | [Genealogia Pernambucana](https://www.genealogiapernambucana.com.br) (Famílias Sertanejas) | Nove livros genealógicos em PDF, cerca de 1,7 milhão de palavras somadas, e um banco consultável com mais de cem mil pessoas: pai, mãe, datas e, em muitas fichas, o **ID do FamilySearch** | Grátis, sem login. Os livros ficam em `livros.asp` e baixam inteiros. Para o banco, abra `pesquisa.asp`, escolha o campo no seletor **>> Selecione onde...** (nome, início do nome, profissão, notas, local de nascimento, de batismo, de falecimento, de sepultamento, Family Search ID, data de nascimento ou de falecimento) e tecle Enter. Veja o cuidado em [Como ler o Genealogia Pernambucana](#como-ler-o-genealogia-pernambucana) | testado em 29/12/2026: baixei os nove PDFs e procurei neles uma lista inteira de nomes; consultei o banco por nome e por local de nascimento, com nome inventado de controle em toda rodada |
 
 ## Como ler o Genealogia Pernambucana
@@ -63,6 +65,18 @@ Eles dizem o volume e os anos, quase nunca o nome das pessoas. Servem para chega
 - Não estar na lista não quer dizer que o papel não existe: os anos têm buracos.
 - Os talões de cartório são recentes e citam gente viva. Esses dados não se usam nem se guardam.
 
+### Passaportes antigos: pessoas que seguiram viagem
+Os registros de passaportes podem servir para investigar a passagem de uma família por Pernambuco antes de se estabelecer em outra província. No [Catálogo dos Registros](https://www.acervo.arquivopublico.pe.gov.br/index.php/catalogo-dos-registros-pdf), do Arquivo Público Estadual Jordão Emerenciano, abra o PDF e procure **Registros de Passaportes**, páginas 17 e 18.
+
+- R.P. 1, Passaportes de Pessoas (antigo R.A. 2.1): volume R.P. 1/2, de 1793 a 1830; R.P. 1/3, de 1830 a 1840; R.P. 1/4 e 1/5, de 1858 a 1863 e 1865; R.P. 1/6, de 1865 a 1868.
+- R.P. 2, Passaportes de Embarcações (antigo R.A. 2.2): série diferente. R.P. 2/7 cobre 1827 a 1830 e R.P. 2/8 cobre 1838 a 1851. Não há volume intermediário indicado no catálogo.
+
+O projeto acadêmico [Trânsitos no Brasil Imperial](https://www.tbrasilimperial.com/projecto-3), na seção **Documentos Digitalizados**, indica cinco livros de passaportes de Pernambuco digitalizados, com acesso por link externo. A busca por nome, na página **Banco de dados**, não inclui esses cinco livros. Escolha o volume pela referência do catálogo, examine os nomes e datas e anote a folha. Se não conseguir abrir, peça orientação ao arquivo com os códigos novo e antigo.
+
+Exemplo inventado: Bento Jatobá teria deixado o Recife em 1833. Procure primeiro no R.P. 1/3, não no R.P. 2/8, que começa em 1838.
+
+*Engana:* a emissão de um passaporte não prova que a viagem foi feita, e uma lacuna entre volumes não é prova de que ninguém tenha viajado. Testado em 31/12/2026: o catálogo original abriu e os códigos e períodos foram conferidos; a página do projeto lista cinco volumes. Não li os livros digitalizados nem testei pedido ao arquivo.
+
 ## Diario de Pernambuco na Universidade da Flórida, sem código de verificação
 A Universidade da Flórida pôs na internet as edições antigas do *Diario de Pernambuco*. Serve para notícia, edital, aviso de fuga de pessoa escravizada, dono de engenho e venda de terra. O site é em inglês, e o jornal, em português. Procura depois dos anos 1920? O [Internet Archive](#diario-de-pernambuco-no-internet-archive-sem-código-de-verificação) vai até 1959.
 
@@ -81,6 +95,29 @@ A Universidade da Flórida pôs na internet as edições antigas do *Diario de P
 - **Em "Images", a página pode vir em branco.** Em "Zoomable" ela abriu.
 
 **O que testei, em 29/12/2026:** "engenho Massangana", 53 edições; um nome inventado, zero; e uma edição de 1843 aberta na imagem. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 619](https://github.com/jotage0410/genealogia-brasil/pull/619).
+
+### Listas do Diario de Pernambuco que trazem gente comum
+Estas saem com o nome completo e às vezes com o do pai:
+
+- **Eleitores do Recife**, em 1899, 1903 e 1904: número, nome, idade, pai, estado civil, ofício e lugar. **"Filho de outro" quer dizer pai com o mesmo nome**, e não pai desconhecido.
+- **Exames das escolas**, em novembro e dezembro: alunos por classe, inclusive de escola pública e noturna. Procure o nome de cada filho: irmãos podem sair na mesma nota.
+- **Crianças matriculadas** em instituição de caridade: nome, idade em meses e bairro.
+
+**Exemplo inventado:** "Bento Jatobá Curió, 38 annos, filho de outro, casado, artista, Torre". O pai também se chamava Bento Jatobá Curió.
+
+*Engana* porque há muita gente com o mesmo nome, e as notas de escola não trazem os pais: junte mais de um sinal antes de ligar. O texto automático erra muito, e zero não descarta. Testado em 31/12/2026 no site da Flórida: li na imagem duas listas de eleitores, uma de matrículas e três notas de escola, de 1899 a 1922.
+
+## Diario da Manhã, do Recife, no acervo da CEPE
+Serve para o Recife depois de 1926, onde a coleção da Flórida já acabou. Além de notícia, traz proclamas de casamento, aniversários, falecimentos e as decisões das **caixas de aposentadoria**, com o nome do associado, da esposa e dos filhos.
+
+1. Abra a [coleção](https://acervo.cepe.com.br/colecao-do-jornal-diario-da-manha-1927-1985) e escolha o ano.
+2. No leitor, escreva o nome **entre aspas** na caixa de pesquisa. A lista ao lado mostra em que edição ele aparece.
+3. Vá de uma ocorrência a outra pelas setas e leia na imagem.
+4. Repita com a grafia da época (Moysés, Luiz) e só com os dois últimos sobrenomes.
+
+**Exemplo inventado:** "Jatobá Curió", em 1936, leva à lista de uma caixa: "Bento Jatobá Curió, associado, Rita, esposa, e filhos".
+
+*Engana* porque faltam os anos de 1949 e de 1951 a 1963, e edições soltas dos outros; nome partido no fim da linha some da busca; e o jornal cita gente que pode estar viva, cujos dados não se guardam. Testado em 31/12/2026, em edições de 1927 a 1950: a palavra "Recife" trouxe 1.360 páginas em 1928, um nome inventado deu zero, e um nome conhecido apareceu e foi lido na imagem.
 
 ## Presencial
 
@@ -158,12 +195,15 @@ Lidos ou folheados por [Lucasilva999](https://github.com/Lucasilva999) de 23 a 2
 
 | Lugar | Filme |
 |---|---|
-| Correntes | 4144926: casamentos de 1909 a 1931 e óbitos de 1889 a 1929. 4145503: casamentos de 1931 a 1951 e óbitos de 1931 a 1945. 4145514: óbitos de 1945 a 1976 |
+| Correntes | 4144926: casamentos de 1909 a 1931 e óbitos de 1889 a 1929. 4145503: casamentos de 1931 a 1951 e óbitos de 1931 a 1945. 4145514: óbitos de 1945 a 1976. 4145515: óbitos de 1978 a 1999, e os de Poço Comprido de 1932 a 1939 |
 | Igapó e Lagoa do Ouro | 4145517: em Igapó, casamentos entre 1896 e 1929, óbitos de 1946 a 1951 (item 15) e de ago/1962 a fev/1989 (item 17); em Lagoa do Ouro, óbitos de 1971 a 1999 (item 2) |
 | Saloá e Iatecá | 4145495: casamentos de Saloá, de 1921 a 1951 (item 6). 4145500: óbitos de Saloá, de 1972 a 1992 (item 2), e de Iatecá, de 1949 a 1951 (item 10) |
 | Brejão | 4145522: casamentos de 1914 a 1921 (item 7) e de mai/1922 a abr/1925 (item 11) |
 | Jupi | 4145700: óbitos, em livros de 1934 a 1956. 4145701: óbitos de 1979 a 1996 (itens 6 e 7). 103444479: nascimentos de 1937 a 1939, com parte das imagens em cadeado |
 | Angelim | 4145557: óbitos, em livros de 1934 a 1940 |
+| Taquaritinga do Norte | 004146316: casamentos de nov/1948 a jan/1953 (item 5) e óbitos de jan/1951 a jul/1954 (item 11, com o título errado: veja abaixo) |
+
+**Taquaritinga do Norte, óbitos com título de casamentos.** No [filme 004146316](https://www.familysearch.org/pt/search/film/004146316), o site chama o item 11 de "Registros de casamento dez 1950-jun 1954". A placa da primeira imagem diz "ÓBITOS 11", e os termos são de óbito. Para casamento, abra o item 5; 34 das 124 imagens dele têm cadeado. Exemplo inventado: o casamento de Bento Jatobá, em 1952, se procura no item 5. *Engana* a busca de texto completo, que pode mostrar esses óbitos como casamento. Testado em 29/12/2026: imagens 1, 5 e 253 do item 11 e uma do item 5, lidas a olho. Dica de [raphaellins1994](https://github.com/raphaellins1994), na issue [1126](https://github.com/jotage0410/genealogia-brasil/issues/1126).
 
 Óbito recente cita filhos e declarantes que podem estar vivos: esses dados não se guardam.
 
@@ -195,6 +235,25 @@ Num município com mais de 600 estabelecimentos, a melhor das três leituras rec
 *Engana* porque reconhecer o número não garante que o nome da mesma linha saiu certo. O zero fica bem mais forte, mas só a leitura da imagem inteira dá certeza.
 
 **O tesseract travou?** O `OMP_THREAD_LIMIT=1` importa quando várias páginas são lidas ao mesmo tempo. Num computador de 4 núcleos, quatro leituras juntas sem ele não terminaram em 40 segundos e deixaram arquivos vazios; com ele, as quatro acabaram em menos de 2 segundos. Uma página por vez, tanto faz. Com ele, as 443 páginas do volume levaram 16 minutos.
+
+## Buíque: igreja e cartório no FamilySearch
+
+Os livros de Buíque abrem de casa, com conta grátis, e a busca de texto completo lê a letra do padre e do escrivão. Servem para achar os pais dos noivos e os irmãos de alguém sem folhear tudo.
+
+| Filme | O que há (anos do título e do catálogo do site) | Repare |
+|---|---|---|
+| 004683310 | Igreja: casamentos de 1853 a 1865, 1873 a 1888 e 1893 a 1949; óbitos de 1873 a 1906 e de 1941 a 1971 | Pelo título, faltam casamentos de 1865 a 1873 e de 1888 a 1893. Traz também casamentos de Arcoverde, de 1938 a 1953 |
+| 004683311 | Igreja: batismos. Apareceram folhas de 1872 a 1914 | Não conferi o primeiro nem o último ano |
+| [004144930](https://www.familysearch.org/pt/search/catalog/koha:503020) | Cartório: nascimentos de 1889 a 1933, casamentos, e óbitos de 1889 a 1931 | Os anos seguintes estão nos filmes 4145719 e 4145720, que não abri |
+
+1. Abra `https://www.familysearch.org/pt/search/full-text/results?q.text=%2BJatobá&q.groupName=004683310`. Troque o nome e o número do filme. O `%2B` é o sinal `+`.
+2. Espere a lista carregar. Antes disso a tela pode mostrar (0).
+3. Deu zero? Troque o fim do nome por `*`: `+Custod*` no lugar de `+Custódia`. O `*` não funciona entre aspas.
+4. Abra a folha e confira na imagem quem é filho de quem.
+
+Exemplo inventado: `+Custod* +Jatobá` no filme 004683311 mostra os batismos dos filhos de Custódia Jatobá, com os padrinhos.
+
+*Engana:* perto da costura do livro a transcrição mistura as linhas, e o índice chegou a dar os pais de uma criança à criança do lado. O sobrenome da mãe muda de um papel para outro. Zero não prova ausência: num caso, o nome inteiro deu zero e o mesmo nome com `*` deu 55 folhas. Testado em 31/12/2026: li na imagem batismos de 1883 a 1907, casamentos na igreja de 1893 a 1906 e casamentos no cartório de 1900 e 1919.
 
 ## Sertão do Pajeú: inventários no FamilySearch
 
@@ -266,6 +325,33 @@ O nome do exemplo é inventado e serve de controle: deu zero, com `succeeded: tr
 ### Onde aparecia gente comum
 
 Nas edições que li, os nomes saíam sobretudo em listas: presos recolhidos à casa de detenção (com o motivo e, às vezes, o município), julgamentos do Superior Tribunal, despachos de requerimentos, jurados sorteados, óbitos e batizados com o nome dos pais. As listas de jurados e de batizados que li eram do Recife. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 498](https://github.com/jotage0410/genealogia-brasil/pull/498).
+
+## Recife: o cartório de registro civil mudou de número
+A certidão velha do Recife traz o número antigo do cartório. Quem procura esse número hoje cai em outro bairro. A [lista oficial de cartórios](https://transparencia.registrocivil.org.br/cartorios) mostra os dois:
+
+| Número antigo | Hoje | Onde fica |
+|---|---|---|
+| 3º | 2º | Rua Barão da Vitória |
+| 4º | 3º | Rua Gervásio Pires |
+| 5º | 1º | Avenida Marquês de Olinda |
+| 6º | 4º | Espinheiro |
+| 7º | 5º | Campo Grande |
+| 8º | 6º | Afogados |
+| 9º | 7º | Madalena |
+| 10º | 8º | Tejipió |
+| 11º | 9º | Pina |
+| 12º | 10º | Casa Forte |
+| 13º | 11º | Casa Amarela |
+| 14º | 12º | Iputinga |
+| 15º | 13º | Arruda |
+
+1. Veja o número escrito na certidão ou no livro, e ache-o na primeira coluna.
+2. Abra a lista oficial, clique em **Pernambuco** e em **Recife**, e pegue o telefone e o endereço.
+3. Peça pelo número de hoje e diga também o antigo.
+
+**Exemplo inventado:** a certidão de Bento Jatobá, de 1950, diz "8º, Afogados". Hoje se pede no 6º. O 8º de hoje fica em Tejipió.
+
+*Engana:* a lista não diz desde que ano cada cartório existe, nem que bairros ele cobria. O 1º e o 2º antigos não aparecem nela, e não sei para onde foram os livros. Quem morreu em hospital pode estar no cartório do bairro do hospital. Lista lida em 31/12/2026, sem fazer pedido.
 
 ## Cuidados daqui
 

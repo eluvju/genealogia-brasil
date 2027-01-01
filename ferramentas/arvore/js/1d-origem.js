@@ -1,7 +1,7 @@
 /* Onde cada pessoa nasceu: a bandeira do estado, para quem é do Brasil, ou a do país, para quem veio de fora.
    As bandeiras são desenhadas aqui, e o mesmo desenho sai redondo (a bolinha) ou retangular (a bandeirinha). O brasão complicado vira a forma principal dele.
    Para acrescentar uma: os nomes em LOCAIS, e o desenho em BANDEIRAS, feito para um círculo que vai de -30 a 30. No retângulo o fundo é achatado sozinho. */
-const { origemDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem, legendaOrigem } = (() => {
+const { origemDe, codigoDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem, legendaOrigem } = (() => {
   /* ---------- o nome dos lugares ---------- */
 
   /* Código, nome, e depois outros jeitos de escrever. Com asterisco, uma cidade ou região dele. Estado usa a sigla. País usa o código de duas letras,
@@ -15,7 +15,7 @@ const { origemDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem
       |SP São Paulo|SE Sergipe,Sergipe del Rei,Sergipe del Rey,Sergipe d'El-Rei,*Aracaju|TO Tocantins|BR Brasil,Brazil`,
     fora: `PT Portugal,*Açores,*Ilha da Madeira,*Minho,*Trás-os-Montes,*Alentejo,*Algarve,*Lisboa,*Porto,*Braga,*Coimbra|IT Itália,*Vêneto,*Lombardia,*Trentino,*Calábria,*Sicília,*Toscana,*Piemonte,*Campânia,*Basilicata,*Friuli,*Gênova,*Nápoles
       |ESP Espanha,*Galiza,*Andaluzia,*Catalunha,*Ilhas Canárias|DE Alemanha,Império Alemão,*Prússia,*Pomerânia,*Baviera,*Renânia,*Hunsrück,*Saxônia,*Vestfália|JP Japão,*Okinawa|LB Líbano,*Monte Líbano,*Beirute|SY Síria,*Damasco
-      |PL Polônia|UA Ucrânia|RU Rússia,Império Russo|AT Áustria,Áustria-Hungria,Império Austro-Húngaro,*Tirol|CH Suíça|FR França,*Alsácia|NL Holanda,Países Baixos|BE Bélgica
+      |PL Polônia|UA Ucrânia|RU Rússia,Império Russo|AT Áustria,Áustria-Hungria,Império Austro-Húngaro,*Tirol|CH Suíça|SUE Suécia,Reino da Suécia,*Estocolmo|CZ República Tcheca,Tchéquia,*Boêmia,*Morávia|FR França,*Alsácia|NL Holanda,Países Baixos|BE Bélgica|LU Luxemburgo,Grão-Ducado de Luxemburgo
       |GB Inglaterra,Reino Unido,Grã-Bretanha,*Escócia,*País de Gales,*Irlanda do Norte|IE Irlanda|HU Hungria|ROU Romênia|LT Lituânia|GR Grécia|TR Turquia,Império Otomano|ARM Armênia|IL Israel|EG Egito|MAR Marrocos
       |AO Angola,*Benguela,*Luanda|MZ Moçambique|CV Cabo Verde|GW Guiné-Bissau,*Cacheu|ST São Tomé e Príncipe,São Tomé|NG Nigéria|BJ Benim,Benin,Daomé|GH Gana|CD Congo,República Democrática do Congo,Zaire|CG República do Congo
       |CN China,*Macau|KR Coreia do Sul,Coreia|AR Argentina|UY Uruguai,Banda Oriental|PY Paraguai|BO Bolívia|PER Peru|CL Chile|CO Colômbia|VE Venezuela|US Estados Unidos,Estados Unidos da América,EUA`
@@ -44,7 +44,7 @@ const { origemDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem
     return p && p.codigo !== d?.codigo ? p : d || null;
   }
   const lugarDe = x => !x ? null : LUG.has(x) ? doLugar(LUG.get(x)) : typeof x === 'string' ? parte(x) || naFrase(x) : null;
-  const NO = 'AC AP AM CE DF ES MA PA PR PI RJ RN RS TO BR JP LB EG BJ CD UY PY PER CL', NA = 'BA PB IT ESP DE SY PL UA RU AT CH FR NL BE GB IE HU ROU LT GR TR ARM GW NG CG CN KR AR BO CO VE', tem = (l, c) => ` ${l} `.includes(` ${c} `);
+  const NO = 'AC AP AM CE DF ES MA PA PR PI RJ RN RS TO BR JP LB EG BJ CD UY PY PER CL', NA = 'BA PB IT ESP DE SY PL UA RU AT CH SUE CZ FR NL BE GB IE HU ROU LT GR TR ARM GW NG CG CN KR AR BO CO VE', tem = (l, c) => ` ${l} `.includes(` ${c} `);
   const em = n => { const c = CHAVES.get(limpa(n)), k = c && NOMES.get(c.codigo) === n ? c.codigo : ''; return (k ? tem(NO, k) ? 'no ' : tem(NA, k) ? 'na ' : k === 'US' ? 'nos ' : 'em ' : /^(?:Recife|Porto|Engenho .*|Alentejo|Algarve|Minho)$/.test(n) ? 'no ' : /^(?:Ilha|Fazenda|Capela|Sicília|Prússia|Toscana)/.test(n) ? 'na ' : n === 'Açores' ? 'nos ' : 'em ') + n; };
 
   /* ---------- o desenho ---------- */
@@ -135,9 +135,12 @@ const { origemDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem
     RU: () => deita('#fff #0039a6 #d52b1e'),
     AT: () => deita('#c8102e #fff #c8102e'),
     CH: () => bola('#da291c', 0, 0, 30) + forma('#fff', 'M-5 -17H5V-5H17V5H5V17H-5V5H-17V-5H-5Z'),
+    SUE: () => chao('#006aa7') + barra('#fecc02', 8, -8, -31, -8, 31) + barra('#fecc02', 12, -31, 0, 31, 0),
+    CZ: () => deita('#fff #d7141a') + pol('#11457e', -31, -31, 0, 0, -31, 31),
     FR: () => empe('#002654 #fff #ce1126'),
     NL: () => deita('#ae1c28 #fff #21468b'),
     BE: () => empe('#000 #fdda24 #ef3340'),
+    LU: () => deita('#ef3340 #fff #00a3e0'),
     GB: () => chao('#012169') + barra('#fff', 11, -31, -31, 31, 31) + barra('#fff', 11, 31, -31, -31, 31) + [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = b * 1.5, y = -a * 1.5; return barra('#c8102e', 3.4, x, y, a * 31 + x, b * 31 + y); }).join('') + barra('#fff', 17, 0, -31, 0, 31) + barra('#fff', 17, -31, 0, 31, 0) + barra('#c8102e', 10, 0, -31, 0, 31) + barra('#c8102e', 10, -31, 0, 31, 0),
     IE: () => empe('#169b62 #fff #ff883e'),
     HU: () => deita('#ce2939 #fff #477050'),
@@ -236,7 +239,7 @@ const { origemDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem
       for (const { pos, nome: n, papel = '' } of d.papeis || []) {
         const id = pos ? 'p' + pos : porNome.get(limpa(n)); if (!id || !morto(id)) continue;
         if (como === 'casou') { if (/^(?:[oa] )?(?:noiv|espos)[oa]\b/i.test(papel)) poe(passou, id, e); }
-        else if (/^(?:[oa] )?(?:batizad|registrad|nascid|criança|recém)/i.test(papel)) { if (!/\d\d anos/.test(d.titulo + papel)) poe(nasceu, id, e); }
+        else if (/^(?:(?:[oa] |quem foi )?(?:batizad|registrad|nascid|criança|recém)|quem nasceu)/i.test(papel)) { if (!/\d\d anos/.test(d.titulo + papel)) poe(nasceu, id, e); }
         else if (nm && /^(?:[oa] )?(?:pai|mãe)\b/i.test(papel)) doFilho(id, nm, e);
       }
     }
@@ -361,5 +364,6 @@ const { origemDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem
     if (estado.origem === 'nao') return ''; const r = resumoOrigens(), c = (r.estados[0] || r.paises[0])?.codigo || 'BR', fig = p => `<span class="casaL orB">${bandeira(c, { provavel: p, tam: 22 })}</span>`;
     return `<ul class="origemL"><li>${fig(false)}Onde nasceu</li><li>${fig(true)}Onde deve ter nascido</li></ul><ul class="origemL">${[...r.estados, ...r.paises].map(o => `<li><span class="casaL orB">${bandeira(o.codigo, { tam: 22 })}</span>${esc(o.nome)}</li>`).join('')}</ul>`;
   };
-  return { origemDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem, legendaOrigem };
+  const codigoDe = nome => CHAVES.get(limpa(nome))?.codigo; // o código de um estado ou país pelo nome, mesmo que ninguém da família tenha nascido lá
+  return { origemDe, codigoDe, resumoOrigens, bandeira, bandeiraSVG, marcaOrigem, fichaOrigem, legendaOrigem };
 })();

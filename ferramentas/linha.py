@@ -81,6 +81,12 @@ def diferenca(escrito, nome):
 
 # ---------- a linha ----------
 
+def sem_dizer(a, doc, pos):
+    """O papel cita a pessoa e não diz o que ela é nele: nem noivo, nem falecido, nem pai, nem testemunha."""
+    dela = [str(x.get("papel") or "") for x in doc.get("papeis") or [] if isinstance(x, dict) and isinstance(x.get("pos"), int) and a.dono(x["pos"]) == pos]
+    return bool(dela) and all(nomes.limpo(x).strip() in ("", "citado", "citada") for x in dela)
+
+
 def linha(prov, alvo, papeis):
     """[{pos, nome, anos, viva, papeis: {fato: estado}, grafias: [{papel, escrito, muda}], lidos, sem_texto}], de quem pesquisa até o antepassado."""
     a, r = prov.a, []
@@ -95,6 +101,7 @@ def linha(prov, alvo, papeis):
         docs = sorted(prov.citam.get(d, {}).values(), key=lambda x: monta.ano_de(x.get("ano")) or 9999)
         grafias = [{"papel": prov.titulo(x), "lido": provas.leitura(x)[0], "escrito": n, "muda": diferenca(n, a.nome(d))} for x in docs for n in escritos(a, d, x) if prov.sem_vivo(n) == n]  # o neto vivo com o nome do avô não é outra grafia dele
         r.append({"pos": q, "nome": a.nome(d), "anos": str(a.p[d].get("anos") or ""), "papeis": papeis.get(d, {}), "grafias": grafias, "docs": len(docs),
+                  "sem_dizer": sum(sem_dizer(a, x, d) for x in docs),
                   "sem_texto": sum(not x.get("transcricao") for x in docs), "anotados": [n for n in a.nomes(d)[1:] if diferenca(n, a.nome(d))], "nivel": a.p[q].get("nivel") if q > 1 else None})
     return r
 
@@ -115,6 +122,10 @@ def mostra(titulo, pessoas):
         if p["nivel"] in ("provavel", "familia", "pista"):
             r.append(f"   Atenção: o passo até aqui é só {provas.NIVEL[p['nivel']]}. Prove antes de gastar com certidão.")
         r.append("   Papéis: " + "; ".join(f"{fato} {ESTADO[e]}" for fato, e in p["papeis"].items()) + ".")
+        if p["sem_dizer"] and any(e != "tem" for e in p["papeis"].values()):
+            um = p["sem_dizer"] == 1
+            r.append(f"   Antes de pedir certidão: {p['sem_dizer']} {'papel guardado cita' if um else 'papéis guardados citam'} esta pessoa sem dizer o que ela é {'nele' if um else 'neles'}. "
+                     "Se for o registro dela, escreva o \"papel\" no documentos.json.")
         diferentes = [g for g in p["grafias"] if g["muda"]]
         r += [f"   \"{g['escrito']}\" em {g['papel']} ({g['lido']}): {g['muda']}." for g in diferentes]
         if p["anotados"]:

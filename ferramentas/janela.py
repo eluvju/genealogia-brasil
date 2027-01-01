@@ -33,7 +33,8 @@ MAE, PAI = (12, 52), (14, 80)
 VIDA, REGUA, ADULTO = 105, 5, 12
 IDADE = re.compile(r"(?<![\d/])(\d{1,3})\s+anos?\b(?!\s+(?:depois|antes|mais|de (?:casad|servi|trabalh)))", re.I)
 DE_ADULTO = re.compile(r"\b(?:noiv[oa]|espos[oa]|marido|mulher|pai|m[ãa]e|av[óô]|padrinho|madrinha|testemunha|declarante|vi[úu]v[oa]|chefe|eleitor|s[óo]gr[oa]|vendedor|comprador)", re.I)
-JA_MORTO = re.compile(r"j[áa] (?:era |estava )?(?:falecid|defunt|mort)|\bfinad[oa]|\bherança d|\binventariad", re.I)
+# "filho do inventariado" e "viúva do finado Bento" falam da morte de outra pessoa: depois de "de", "do" e "da" não vale
+JA_MORTO = re.compile(r"(?<!\bd[aeo] )(?<!\bd[ao]s )(?:j[áa] (?:era |estava )?(?:falecid|defunt|mort)|\bfinad[oa]|\bherança d|\binventariad)", re.I)
 O_FALECIDO = faltam.FATOS["óbito"][1]
 O_BATIZADO = faltam.FATOS["nascimento"][1]
 DEPOIS_DA_MORTE = re.compile(r"invent[áa]ri|partilha|missa|necrol", re.I)

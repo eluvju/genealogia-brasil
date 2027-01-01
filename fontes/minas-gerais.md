@@ -28,6 +28,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. As linhas do recenseam
 | [Minhas Origens](https://minhasorigens.com.br) | Só Minas. [Listas nominativas](https://minhasorigens.com.br/censo) transcritas de 351 lugares, quase todas de 1831/1832: cada morador com idade, cor, estado civil e condição, fogo por fogo. [Índice de inventários](https://minhasorigens.com.br/inventarios) de 27 cidades: inventariado, inventariante e ano | Grátis, sem login para ler. Abra o lugar e use a busca do navegador (Ctrl+F). É transcrição e índice: use como pista e confira no original | um casal do índice de inventários apareceu na lista de 1831 do mesmo lugar, com as idades, em 27/12/2026 |
 | Minas Novas, Araçuaí e Virgem da Lapa: [FamilySearch, Imagens](https://www.familysearch.org/pt/records/images/) e a [lista de moradores de Minas Novas](https://minhasorigens.com.br/censo/minas-novas/1838-1841) no Minhas Origens | São Domingos do Araçuaí, antes de Minas Novas, é a atual Virgem da Lapa. Em Minas Novas há 1.690 conjuntos de imagens, quase todos inventários, testamentos e papéis de cartório, alguns do começo do século 19. **Nenhum de batismo.** Virgem da Lapa e Araçuaí dão zero. A lista mostra os moradores de Minas Novas de 1838 a 1841, casa por casa | Grátis; Imagens pede conta. Escreva "Minas Novas" e clique na sugestão "Município, 1840 - Atual": o nome antigo da vila, logo abaixo, dá zero. Depois abra "Eventos da vida", que conta os conjuntos de cada tipo: se "Nascimento" não aparece, o site não tem livro de batismo guardado com aquele lugar (serve para qualquer cidade). Use os inventários e a lista, e peça o batismo à paróquia ou à diocese de Araçuaí. Na lista, teste a grafia antiga: nome sem H, "Joze" por José. São Domingos de Minas Novas não está entre os lugares transcritos: os "S. Domingos" de lá são outros | contagens vistas em 28/12/2026; podem mudar quando o site ganhar livros. Não testei o pedido à paróquia nem à diocese. Dica de [renatoppinheiro](https://github.com/renatoppinheiro), no [PR 152](https://github.com/jotage0410/genealogia-brasil/pull/152) |
 | [Retratos de Família](https://retratosdefamiliabh.blogspot.com/2016/01/), blog | Dores do Indaiá e região: linhagens de famílias antigas da cidade, do século 18 ao 20, com os livros e registros que o autor cita. Ver os posts de janeiro de 2016 | Grátis, sem login. Abra o mês, entre em cada post e procure o sobrenome com Ctrl+F. O post “Linhagens genealógicas de famílias em Dores do Indaiá do século XVIII ao XX” traz a lista de livros. É trabalho de pesquisador: use como pista e confirme no registro | um sobrenome de família antiga da cidade voltou, com parentesco e referência de livro de paróquia, em 28/12/2026; os livros citados não foram abertos |
+| [EFECADEPATOS](https://efecadepatos.com.br), site de história | Patos de Minas e distritos: mais de 7 mil textos, com notícias de jornais antigos transcritas, biografias, nomes de rua, listas de doadores e a Revolução de 1930. Serve para achar um morador citado em jornal local que não está na Hemeroteca | Grátis, sem login e sem código. Busque pelo endereço `https://efecadepatos.com.br/?s=SOBRENOME`, abra cada resultado e procure o nome na página com Ctrl+F. A origem vem no rodapé do texto. Exemplo inventado: "Jatobá" traz a lista de doadores de uma escola, com "Bento Jatobá (50$000)". *Engana:* com duas palavras, vêm textos que só têm uma delas; e é transcrição, confira no jornal quando der | testado em 31/12/2026: seis buscas, e o site abriu sem código. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo) |
 | [GeneaMinas](https://www.geneaminas.com.br/), árvore coletiva | Famílias de Minas, montadas por colaboradores: pais, irmãos, cônjuge, filhos e, em parte das fichas, datas, cemitério e quem cadastrou | Grátis, a busca não pede cadastro. Na página inicial, escreva o nome em "Pesquisar pessoas", escolha pela cidade e pelas datas e abra o casal. Os pais ficam no alto da ficha; o colaborador e a fonte, no pé: é a quem pedir o documento. **É pista, não prova:** quase nunca traz registro, e há gente repetida em duas gerações da mesma família. Mostra gente viva, que não se pesquisa. Link vindo de buscador pode dar erro 404: entre pela busca do site. **Sem saber o nome:** percorra a cidade inteira. Ache o número dela em `cidades.asp?letra=A` (troque a letra) e abra `cidpess.asp?codcidade=NÚMERO&link=nascidas&pagina=1`, ou `link=falecidas`; cada linha já traz pais ou cônjuge, e dá para ler página por página procurando o sobrenome. Na ficha do casal, "Parentes" lista tios, meios-irmãos e primos com os pais de cada um: mostra quando duas famílias casavam entre si | em 29/12/2026, três datas já conhecidas, de gente do Alto Paranaíba, bateram com as fichas; vários outros nomes da mesma região não apareceram. Dica de [mrslemos](https://github.com/mrslemos), no [PR 540](https://github.com/jotage0410/genealogia-brasil/pull/540). Também em 29/12/2026, 14 cidades da Zona da Mata percorridas pela lista (2 a 48 páginas cada): apareceu um filho que não estava em nenhuma outra árvore, a data e o lugar da morte do pai e, em "Parentes", o laço entre duas famílias; a fonte citada no pé era página da Hemeroteca Digital. Dica de [rafael1717y](https://github.com/rafael1717y), no [PR 639](https://github.com/jotage0410/genealogia-brasil/pull/639) |
 | Lista de sepultados no site da prefeitura | Nome, idade, data da morte, sepultura e quem está no mesmo lote. No município que testei, de 2014 em diante | No site da prefeitura, procure "Cemitérios", ou tente o endereço do site seguido de `/portal/cemiterios/`. Dá para buscar por nome e por data. Abra a ficha da pessoa para ver quem mais está no lote | município do sul de Minas, em 27/12/2026: 696 registros, e um sobrenome conhecido voltou. Em três prefeituras vizinhas a página existe e está vazia |
 | [FamilySearch, texto completo](https://www.familysearch.org/search/full-text): "Secretaria do Interior - Eleitores: Minas Gerais" | Listas de eleitores por município e distrito: recenseamentos de 1890, 1895, 1897, 1901-1902 e 1919; cadastros de 1927-1929, 1933 e 1936-1937. As de 1897 que abrimos trazem nome, idade, **filiação** (o pai), estado civil, profissão e domicílio (o sítio ou a fazenda). As de 1890 e 1901-1902 que vimos só têm nomes; as de 1918-1919 e 1927-1929 que vimos primeiro são em boa parte atas de eleição, com quem votou, sem pais, mas há livros desses anos com [o nome do pai](#lista-de-eleitores-o-pai-e-o-sítio-de-cada-homem-adulto); as de 1933 são requerimentos individuais | Pede login. **[Veja o passo a passo](#lista-de-eleitores-o-pai-e-o-sítio-de-cada-homem-adulto)**. Só aparece homem maior de 21 anos que sabia ler; idade declarada; nome igual em outro distrito é outra família até prova contrária | em 29/12/2026, numa lista de 1897 da Zona da Mata, pai e filho apareceram no mesmo sítio de uma escritura de 1924 da família; noutra lista do mesmo ano, três gerações de um sobrenome. Zero testado dentro de um grupo com um nome que estava lá |
@@ -37,6 +38,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. As linhas do recenseam
 | [O Faiscador de Queluz de Minas](http://ofaiscadordequeluzdeminas.blogspot.com), blog de Geraldo Castro | A antiga Comarca de Queluz: hoje Conselheiro Lafaiete, Itaverava, Queluzito, Catas Altas da Noruega, Capela Nova e Caranaíba. Transcreve sesmarias (1793, 1794), vendas de fazenda (1815, 1823, 1854, 1878), habilitação de casamento (1777), listas de devedores e a lista da Comarca de Queluz no Almanak de Minas de 1874, freguesia por freguesia, com fazendeiros, juízes de paz e solicitadores. De cerca de 1700 a 1900. Cita o AEAM, a Genealogia Paulistana, o Dicionário Histórico-Geográfico de Barbosa (1971) e manuscritos do Museu Antônio Perdigão | Grátis, sem login. Use a busca do Blogspot: o endereço do blog seguido de `/search?q=SOBRENOME`. Ela traz só a primeira página de resultados; siga o link "Próximas postagens". Teste também sem acento. Exemplo inventado: `?q=Jatobá` traz o post do Almanak de 1874 com "Bento Jatobá" entre os fazendeiros de uma freguesia, o que situa a família no lugar e na época antes de abrir livro de igreja | testado em 29/12/2026, com três buscas: um sobrenome comum na região trouxe 7 posts, um nome composto entre aspas trouxe 1 e um sobrenome pouco comum deu zero, com a mensagem "Nenhuma postagem correspondente". *Engana:* **a busca junta palavras soltas**, então um nome entre aspas pode devolver um post em que as duas palavras estão em frases diferentes; confira no texto. É trabalho de pesquisador, não o documento: confirme no original. Vi erro de grafia e um ano datilografado como 1932 onde o contexto diz 1832. Nome igual não prova parentesco. Dica de [felipecunha11-rgb](https://github.com/felipecunha11-rgb), no [PR 425](https://github.com/jotage0410/genealogia-brasil/pull/425) |
 | [Histórias de Lafaiete](http://historiaegenealogialafaiete.blogspot.com), blog de Luiz Fernando Azevedo | Conselheiro Lafaiete: famílias antigas da cidade, entre elas a descendência de um tropeiro português chegado por volta de 1735, e a história de cada bairro e de cada rua, com a lei que deu nome a elas, de 1939 a 2017. Serve para datar um endereço que aparece numa certidão. Traz também um casamento transcrito de 1833, numa capela que já pertenceu a Ouro Branco, e uma venda de terras na mesma freguesia em 1854, citando o manuscrito do Pe. José Duarte (1978) com a página | Grátis, sem login, com a mesma busca `/search?q=SOBRENOME`. Leia os comentários dos posts: descendentes corrigem dados e deixam contato | testado em 29/12/2026, com três buscas de sobrenome: 4, 8 e 9 posts. *Engana:* boa parte dos resultados de um sobrenome é só nome de rua, sem a pessoa, e o sobrenome de um historiador que colabora no blog aparece em quase todo post. Dica de [felipecunha11-rgb](https://github.com/felipecunha11-rgb), no [PR 425](https://github.com/jotage0410/genealogia-brasil/pull/425) |
 | "História e Genealogia de Capela Nova das Dores", do Pe. José Duarte de Souza | Origem e descendência das famílias principais de Capela Nova, que foi distrito de Queluz até 1923 e depois de Carandaí, do fim do século 18 em diante. Datilografado, nunca publicado por editora. É a fonte que a prefeitura de Capela Nova e os dois blogs acima citam, com número de página | Não achei o livro inteiro aberto. Há uma cópia parcial ("parte 2", 94 páginas) no Scribd, que pede conta. Vale pedir à paróquia de Nossa Senhora das Dores, à prefeitura de Capela Nova ou aos autores dos dois blogs, que o citam com página | em 29/12/2026 só li citações dele em três sites; **não li o livro**. *Engana:* circula em cópias com paginação diferente, e parte do texto não traz o documento ao lado. Diga sempre qual cópia usou. Dica de [felipecunha11-rgb](https://github.com/felipecunha11-rgb), no [PR 425](https://github.com/jotage0410/genealogia-brasil/pull/425) |
+| *Velhos Troncos Mineiros*, do Cônego Raimundo Trindade, 3 volumes, 1955 | Famílias antigas de Minas, sobretudo dos séculos 18 e 19: pais, filhos e freguesia de origem. O volume 3 transcreve batismos, casamentos e óbitos, muitos com livro e folha | Procure o sobrenome no Google Livros, dentro do [volume 1](https://books.google.com.br/books?id=hio9AQAAIAAJ) e do [volume 3](https://books.google.com.br/books?id=2yo9AQAAIAAJ): é grátis e mostra trechos, com a página. O 2 não apareceu ali. Leia o capítulo inteiro numa biblioteca: a obra ainda tem direito autoral. Achou a família no volume 1 ou 2? Procure os mesmos nomes no 3. Exemplo inventado: o volume 1 casa Bento Jatobá com Rita Curió, e o 3 traz o assento, com a freguesia dos pais dele em Portugal | pesquisado em 31/12/2026: uma família de Ouro Preto voltou, com os filhos e os assentos. *Engana* se tomado como o original: num casamento, o mês era um no resumo e outro na transcrição. Dica de [erickbretas](https://github.com/erickbretas), na issue [1081](https://github.com/jotage0410/genealogia-brasil/issues/1081) |
 | [Índice de casamentos de Leopoldina](https://cantoni.pro.br/wp-content/uploads/2011/11/3e694-indicecasamentos22mai2009.pdf) e [estudos sobre imigrantes](https://cantoni.pro.br), site de pesquisa local | Casamentos da Paróquia de São Sebastião de Leopoldina, 1861 a 1930: noivo, noiva, data, livro, folha e termo. O site tem também artigos sobre famílias italianas do município, com fontes. Serve para achar a folha antes de abrir ou pedir a imagem | Grátis, sem login. Baixe o PDF (3,7 MB) e procure o sobrenome com Ctrl+F. No site, use a busca e leia também os comentários, onde a pesquisadora responde a descendentes. Exemplo inventado: “Jatobá” traz Bento Jatobá, com data, livro e folha. *Engana:* o nome italiano pode estar na forma original no índice e aportuguesado no livro. Entre 1861 e 1877 só há o livro chamado “de escravos”, então zero nesses anos não diz nada | testado em 29/12/2026: um casamento que eu já tinha em imagem voltou com data, livro, folha e termo certos. Dica de [leandrorsampaio](https://github.com/leandrorsampaio) |
 | [Batismos de Leopoldina](http://genealogiaehorizontes.blogspot.com/2021/05/registros-de-batismos-jan-1852-jan-1876.html), projeto Origens e Horizontes, da UFJF | Transcrição do livro de batismos da Paróquia de São Sebastião de Leopoldina. O título diz janeiro de 1852 a janeiro de 1876, mas quase tudo vai até cerca de 1870. Serve para procurar por qualquer nome do texto, e não só pelo da criança | Grátis, sem login. Abra a página, baixe o PDF e use Ctrl+F. A transcrição marca a quebra de linha com uma barra e parte palavras no meio: procure também só um pedaço do nome. Exemplo inventado: “Jatobá” pode estar como “Jato / bá”; procure “Jato”. *Engana:* quem nasceu de 1871 a 1876 quase nunca está ali, apesar do título. Zero nesses anos não vale: siga pelas imagens | testado em 29/12/2026: um nome raro, que está no índice do livro, voltou no texto. Contei os anos escritos por extenso: dezenas por ano até 1870, um ou dois por ano de 1871 a 1876. Dica de [leandrorsampaio](https://github.com/leandrorsampaio) |
 
@@ -212,6 +214,28 @@ O Acervo Minas Justiça só mostra parte dos processos. O índice do arquivo per
 
 **O que testei:** a busca, a pasta e as quatro comarcas que faltam, em 29/12/2026. Não testei o pedido de digitalização. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 616](https://github.com/jotage0410/genealogia-brasil/pull/616).
 
+### Livro de presos da cadeia: idade e filiação de um adulto
+
+Serve para achar o pai ou a mãe de um homem adulto quando não há batismo. Os registros da Chefia de Polícia de Minas, no FamilySearch, têm presos de cadeias do interior, com colunas de idade, estado civil, naturalidade, profissão e filiação.
+
+1. Na [pesquisa de texto completo](https://www.familysearch.org/pt/search/full-text), que pede conta grátis, escreva o sobrenome e a cidade entre aspas, cada um com `+` na frente.
+2. Abra os resultados com "Chefia de Polícia" no título e leia a imagem. A transcrição automática embaralha as colunas.
+
+**Exemplo inventado:** `+"Jatobá" +"Peçanha"` traz Simão Jatobá, 20 anos, filho de Bento Jatobá.
+
+**O que testei, em 31/12/2026:** só a cadeia de Peçanha, de 1909 a 1914; veio um preso com o nome do pai. *Engana:* um dos conjuntos se chama "Registros escolares" e é livro de presos. Muitos têm só um dos pais, e a letra pode ser fraca.
+
+### Patos de Minas: os inventários estavam no fórum
+A comarca de Patos de Minas não aparece no Acervo Minas Justiça, no Raízes de Minas nem na pasta do Tribunal. O zero ali não quer dizer que não houve inventário. Um [estudo de 2018](https://revistas.unipam.edu.br/index.php/revistaalpha/article/download/4906/2633/15655) usou inventários e processos do século 19 guardados no Arquivo do Fórum Olímpio Borges, na cidade.
+
+1. Procure antes nas comarcas vizinhas, que estão no índice: Carmo do Paranaíba e Patrocínio.
+2. Não achou? Escreva ao Fórum Olímpio Borges, em Patos de Minas, e pergunte se o arquivo ainda está lá.
+3. Peça o inventário pelo nome do morto e pelo ano.
+
+**Exemplo inventado:** Bento Jatobá morreu em Patos em 1880. O nome dá zero no índice, e o inventário pode estar no arquivo do fórum.
+
+*Engana:* o estudo é de 2018, e os papéis podem ter mudado de lugar. Em 31/12/2026, "Patos de Minas" deu zero no acervo, e a comarca não estava entre as 142 do Raízes de Minas nem entre as 146 planilhas da pasta. Não fiz pedido ao fórum.
+
 ### Jornal Minas Gerais: tire a letra acentuada
 Nas edições antigas, a leitura automática muitas vezes **apaga** a letra com acento: "Viçosa" virou "Viosa". Quem procura a palavra certa perde a maior parte.
 
@@ -225,6 +249,15 @@ Nas edições antigas, a leitura automática muitas vezes **apaga** a letra com 
 
 **O que testei, em 29/12/2026, no ano de 1909:** "Viosa", 247 resultados; "Viçosa", 49. O site mudou de versão nesse dia, e a armadilha continua. *Engana* porque a leitura também erra outras letras: zero não prova ausência. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 616](https://github.com/jotage0410/genealogia-brasil/pull/616).
 
+**Abrir direto a página de um dia.** Serve quando outra busca, um livro ou um parente já deu a data e a página, e você não quer folhear o jornal.
+1. Comece por `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dados=`
+2. Cole depois do sinal de igual, trocando a data, a página e a palavra: `{"dataPublicacaoSelecionada":"1920-05-10T00:00:00","paginaSelecionada":7,"textoPesquisa":"Jatob"}`
+3. A data vai como ano, mês e dia. Mude só a data, a página e a palavra: aspas, chaves e vírgulas ficam.
+
+Exemplo inventado: a nomeação da professora Rita Curió saiu em 10/05/1920, na página 7. O endereço acima abre nessa página. *Engana* porque palavra com acento não é achada (veja o passo 2 da lista de cima), e o endereço pode mudar quando o site trocar de versão. Testado em 30/12/2026, em edições de 1919 e 1935: abriu a página certa. Dica de [iarleylcs](https://github.com/iarleylcs).
+
+**Testar várias grafias sem preencher o formulário de novo.** Depois da primeira busca, o endereço da página guarda tudo: a palavra (`textoPesquisa`), as datas, os cadernos e a página do resultado (`PaginaAtual`). Troque só a palavra e abra, uma busca por vez. Guarde o endereço para repetir igual outro dia. Exemplo inventado: a busca por `Jatob` está feita; troque por `Jatuba`. *Engana* o vazio: veja se `PaginaAtual` voltou para 1. Testado em 31/12/2026: `Viosa`, em 1909, trouxe pelo endereço os mesmos 247 resultados do formulário. Dica de [leoporto15](https://github.com/leoporto15), na issue [1179](https://github.com/jotage0410/genealogia-brasil/issues/1179).
+
 **Testamento dentro do inventário.** Serve para achar a terra de origem de um imigrante, que o testamento pode dizer. A ficha não avisa que ele está lá.
 1. Abra o PDF do inventário e leia o título de herdeiros.
 2. Siga até o fim, atrás de um traslado (cópia) de testamento juntado mais adiante.
@@ -234,13 +267,52 @@ Não junte ao sobrenome o nome da cidade: a busca pode dar zero mesmo com o proc
 
 *Engana* porque a data da ficha é a do processo, que pode ser anos depois da morte, e o nome das partes pode sair com erro de leitura. Testado em 29/12/2026, num caso: cidade com sobrenome deu zero, o sobrenome sozinho trouxe dois inventários, o nome inteiro entre aspas trouxe um, e um dos PDFs tinha o testamento. Dica de [leandrorsampaio](https://github.com/leandrorsampaio).
 
+### Jornal Minas Gerais: o sorteio militar traz o nome do pai
+Serve para saber quem era o pai de um rapaz em idade de servir. O jornal publicava, por município, a lista dos sorteados para o Exército. A lista que vi é de 1922.
+
+A lista traz **só o primeiro nome do rapaz**, seguido do nome do pai. Por isso a busca pelo nome completo dele dá zero.
+
+1. Entre na busca do [Jornal Minas Gerais](https://www.jornalminasgerais.mg.gov.br), como na [parte de cima](#jornal-minas-gerais-tire-a-letra-acentuada).
+2. Busque o **nome do pai**, sem as letras acentuadas.
+3. Busque uma frase só. Não junte a cidade: sobrenome e cidade juntos deram zero, com os dois na mesma notícia.
+4. Abra a página e suba a coluna até achar o título com o município.
+
+**Exemplo inventado:** "Simo Jatob" traz "12, Bento, filho de Simão Jatobá". O título lá em cima diz Vila do Ipê.
+
+**Também sai nesse jornal:** a lista de oficiais da Guarda Nacional por comarca, com a patente (vi em 1912). Busque o nome do próprio oficial.
+
+*Engana* porque ser sorteado não quer dizer que serviu, a lista não cita a mãe, e nome igual em outro município é outra pessoa. O nome da cidade pode sair com erro de imprensa. Testado em 31/12/2026: uma lista de sorteio e uma de oficiais, lidas na imagem. Outros anos, não testei. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo).
+
+### Jornal Minas Gerais: os editais de terra, com herdeiros, vizinhos e moradores
+Dois tipos de edital trazem gente do campo, com lugar e data. A busca é a da [parte de cima](#jornal-minas-gerais-tire-a-letra-acentuada), sem as letras acentuadas.
+
+**Divisão de fazenda: os pais de uma mulher casada.** O juiz chamava pelo jornal os donos que moravam fora. Se um deles já tinha morrido, o edital podia dizer os filhos, com quem cada um era casado e onde morava.
+1. Busque o nome inteiro do **marido**. O edital pode trazer só o primeiro nome dela: "Fulana, casada com Fulano".
+2. Ponha datas largas, de antes do casamento até uns 40 anos depois.
+3. Abra os resultados com "edital", "divisão", "condôminos", "ausentes" ou "herdeiros". Leia o edital inteiro na imagem: ele pode passar de uma coluna para outra.
+4. Anote a fazenda, o distrito, a comarca e os outros donos. Com isso dá para pedir [o processo](../metodos/08-inventarios-e-escrituras.md#divisão-de-fazenda-de-quem-cada-dono-é-filho).
+
+Exemplo inventado: ninguém sabe os pais de Rita, mulher de Gaspar Curió. `Gaspar Curi` traz "Ana Sabiá, casada com Bento Jatobá, ambos falecidos e representados pelos filhos: a) Rita, casada com Gaspar Curió".
+
+*Engana:* só são chamados os donos ausentes, e ter parte na mesma fazenda não prova parentesco. Testado em 31/12/2026 em um caso, com um edital de 1933: o nome do marido trouxe os pais e duas irmãs; o nome completo dela deu zero. Dica de [gustoleao](https://github.com/gustoleao), na issue [1145](https://github.com/jotage0410/genealogia-brasil/issues/1145).
+
+**Registro Torrens: os vizinhos e quem morava na terra.** Quem inscrevia uma fazenda nesse registro juntava o nome e a residência dos moradores (*occupantes*) e dos vizinhos (*confrontantes*), e o pedido saía no jornal ([Decreto 451-B, de 1890](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-451-b-31-maio-1890-516631-publicacaooriginal-1-pe.html), artigos 7 e 8). Serve também para família que morava em terra dos outros.
+1. Busque só `Torrens`, nos anos em que a família estava na região. O trecho do resultado costuma dizer a comarca. `Torrens occupantes` dá zero, porque o campo procura a frase exata.
+2. Busque também o nome de cada um da família, com os cunhados e os genros.
+3. Leia a imagem e passe os vizinhos pelos papéis que a família já tem. Um deles pode ser padrinho ou sogro.
+
+Exemplo inventado: o edital de uma fazenda de Vila do Cedro cita entre os vizinhos Bento Jatobá, com o distrito onde morava.
+
+*Engana:* o edital quase nunca diz parentesco, alguns não citam vizinho nenhum, e pouca terra entrou nesse registro: zero não quer dizer nada. Testado em 31/12/2026: `Torrens`, de 1892 a 1935, trouxe 2.653 resultados, e um edital citava sete vizinhos, com a residência. Outros estados, não testamos. Dica de [leoporto15](https://github.com/leoporto15), na issue [1172](https://github.com/jotage0410/genealogia-brasil/issues/1172).
+
 ### Cataguases: a imagem pede um centro, o índice abre em casa
 Serve para famílias da Zona da Mata, também espanhóis e italianos. Os livros da igreja de Cataguases não apareceram on-line, então o caminho é o cartório, de 1889 a cerca de 1937.
 
 1. Busque o nome na coleção [Minas Gerais, Registro Civil](https://www.familysearch.org/search/collection/3479702), com o lugar "Cataguases". Vêm noivos, pais e testemunhas, mesmo dos filmes com cadeado, como os casamentos de 1905 a 1919.
 2. Anote o número do filme e da imagem que o índice mostra.
 3. Com esse número, veja a imagem num [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator) ou peça a certidão de inteiro teor ao cartório.
-4. Para batismos, tente os livros de São Sebastião de Leopoldina, na coleção da igreja de Minas. Abrem em casa e trazem gente de Cataguases.
+4. Para batismos, tente os livros de São Sebastião de Leopoldina, na coleção da igreja de Minas. Abrem em casa e trazem gente de Cataguases. Alguns filmes aparecem com o nome "Cataguases" e são de Leopoldina, como o 004640627, batismos de 1852 a 1889 ([catálogo](https://www.familysearch.org/pt/search/catalog/koha:345430)): confira o nome da freguesia no assento. De cerca de 1872 a outubro de 1878 não vimos livro seguido, e há páginas com cadeado.
+5. Não achou? Peça o batismo na paróquia. A [Cúria de Leopoldina](https://dioceseleopoldina.com.br/curia-diocesana/) avisa que não guarda batismos nem casamentos: eles são consultados na secretaria de cada paróquia. Lido em 31/12/2026; não fizemos o pedido.
 
 Exemplo inventado: a busca por Bento Jatobá em Cataguases traz o casamento de 1910 com Rita Curió, os pais dos dois e o número da imagem.
 
@@ -311,6 +383,20 @@ O catálogo de Pratinha não tem livro de casamentos de 1897 a 1913, nem óbitos
 - O Livro 01 de casamentos e óbitos de Pratinha (DGS 4324999) e os batismos de 1933 a 1946 (DGS 4324943, 4324959 e 4324968) estavam com imagens restritas quando foram consultados. Imagem restrita se vê num centro do FamilySearch, se lá abrir.
 
 Catálogo conferido em 30/12/2026, pelos dados públicos dos três registros. As restrições e a ordem das imagens vêm de consultas feitas em 29/12/2026, com a conta aberta. Os livros que não foram abertos estão aqui só como aparecem no catálogo.
+
+### Nova Ponte e Ponte Nova: duas cidades que se confundem
+Nova Ponte fica no Triângulo Mineiro e [se chamou São Miguel da Ponte Nova até 1923](https://biblioteca.ibge.gov.br/visualizacao/dtb/minasgerais/novaponte.pdf). Ponte Nova é outra cidade, na Zona da Mata, a centenas de quilômetros. Papel que diz "Ponte Nova" pode ser das duas.
+
+1. Veja onde os pais casaram e onde nasceram os irmãos. Foi em Sacramento, Araguari, Uberlândia ou perto? Comece por Nova Ponte.
+2. Use o nome da época. Até 17/12/1938 Nova Ponte era distrito de Sacramento. A outra margem do rio, São Sebastião da Ponte Nova, era de Monte Carmelo.
+3. Nova Ponte tem um só cartório de registro civil. Não está lá? Aí sim, vá a Ponte Nova.
+4. No FamilySearch, em Imagens, quem escreve "Nova Ponte" recebe Ponte Nova como primeira opção. Escolha a segunda.
+5. Os livros de batismo de Nova Ponte estão no filme 004005153. São cinco, de 1870 a 1875 e de 1884 a fevereiro de 1915. O de 1899 a 1908 traz também batismos da capela de São Sebastião da Ponte Nova.
+
+**Exemplo inventado:** a identidade de Rita Curió diz Ponte Nova, 1930. Os pais casaram em Araguari. O registro dela aparece em Nova Ponte.
+
+*Engana:* a pessoa pode ser mesmo de Ponte Nova. Só o registro de nascimento decide. Em 31/12/2026 li a história no IBGE, o cartório na [lista oficial](https://transparencia.registrocivil.org.br/cartorios) e parte do livro de 1899 a 1908. A troca é provável num caso que vi, ainda sem o nascimento na mão.
+
 ### Campo Belo: inventários no FamilySearch
 Em [Imagens, Campo Belo](https://www.familysearch.org/pt/records/images/search-results?place=3053608), havia 1.222 volumes, com livros da igreja e muitos inventários e arrolamentos soltos. Serve para achar filhos, genros e idades quando o batismo não traz os pais.
 
@@ -336,6 +422,17 @@ Visto em 30/12/2026: na lista há inventários de 1903, 1904 e 1914. Não abri n
 A Diocese de Mariana foi criada em **1745** (junto com São Paulo) e cobriu quase toda Minas Gerais colonial, exceto o norte/nordeste (que dependeu da Bahia/Pernambuco) e o Triângulo Mineiro (ligado a Goiás e São Paulo em diferentes períodos). Depois surgiram Diamantina (**1854**), Pouso Alegre (**1900**), Uberaba (**1907**), Campanha (**1907**), Belo Horizonte (**1921**) e Juiz de Fora (**1924**).
 
 O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.br/arquidiocese/arquivo](https://arqmariana.com.br/arquidiocese/arquivo), endereço abriu em 27/12/2026) guarda livros paroquiais, processos matrimoniais (dispensas de parentesco), habilitações de genere (ordenação de padres) e devassas eclesiásticas dos séculos 18 e 19.
+
+**A página do AEAM diz que livros existem, paróquia por paróquia.** Serve para saber, antes de telefonar ou viajar, se há livro que o FamilySearch não mostra.
+
+1. Abra a [página do arquivo](https://arqmariana.com.br/arquidiocese/arquivo) e desça até "Relação de Livros Paroquiais".
+2. Aperte Ctrl+F e escreva o nome de hoje da cidade. Não veio? Tente o nome antigo: ele aparece entre parênteses.
+3. Anote o tipo de livro, os anos e a observação ("fora de ordem", "com lacunas").
+4. Peça a busca, ou marque a visita, pelo telefone que está na própria página.
+
+Exemplo inventado: no FamilySearch, a paróquia de Bento Jatobá só tem batismos. A lista do arquivo mostra também um livro de casamentos de 1890 a 1905. É esse livro que você pede.
+
+*Engana:* a lista não mostra a imagem nem os nomes de dentro do livro. As paróquias que passaram a outra diocese, como as de Leopoldina, em geral não estão ali: procure na própria paróquia. Testado em 31/12/2026: a lista tinha 769 linhas; procuramos por lugar, e uma paróquia que no catálogo do FamilySearch só tinha batismos apareceu também com dois livros de casamentos. Não fizemos o pedido.
 
 **Diocese de Pouso Alegre (sul de Minas):** os livros das paróquias dela que estão no FamilySearch aparecem em Imagens com o guardião **"Arquivo Diocesano de Pouso Alegre"**. Para ver só esses livros, filtre a busca de Imagens pelo guardião ([como fazer](../metodos/03-familysearch-buscar.md#quem-guarda-o-livro-o-filtro-por-guardião)). Visto em 28/12/2026, com a conta logada, num município da diocese: o próprio site gerou o endereço com esse filtro. Não contei os livros nem as paróquias. Dica de [felipera11](https://github.com/felipera11), no [PR 150](https://github.com/jotage0410/genealogia-brasil/pull/150).
 
@@ -377,6 +474,27 @@ Para casamento, abra o grupo 004449440. O site diz 1922, mas ele chega pelo meno
 
 Testado em 30/12/2026: li na imagem as Marias de 1906 a 1911 e a letra S. No livro de casamentos, li pela transcrição automática de 1925 a maio de 1927.
 
+### Oliveira: dois livros com o rótulo errado no FamilySearch
+Serve para achar casamento em Santo Antônio do Amparo e em Morro do Ferro, distrito de Oliveira. Os dois livros existem, mas o título engana: quem procura pelo lugar ou pelo tipo certo não chega neles.
+
+| Grupo de imagens | O site diz | O que tem |
+|---|---|---|
+| 004950589 | Oliveira, casamentos, 1884 a 1902 | Casamentos da matriz de **Santo Antônio do Amparo**. O termo do fim, na imagem 219, cita essa freguesia |
+| 004433548 | Morro do Ferro, óbitos, 1880 a 1934 | Antes da imagem 78, **proclamas de casamento**, com os pais dos dois noivos. Da 78 em diante, óbitos soltos |
+
+1. Com a conta grátis aberta, abra [Imagens](https://www.familysearch.org/pt/records/images/) e escolha o lugar que o site usa: "Oliveira" para o primeiro livro, [Morro do Ferro](https://www.familysearch.org/pt/records/images/search-results?place=8117216) para o segundo. Procure o número do grupo na lista.
+2. A primeira imagem tem cadeado. Escreva outro número no campo "Imagem": 110 no primeiro livro, 5 no segundo.
+3. No segundo livro não há transcrição: leia a olho. As proclamas começam com "Com o favor de Deus querem casar".
+4. Não achou em Morro do Ferro? Em 1900 o distrito era de Bom Sucesso. Veja também [os livros de lá](https://www.familysearch.org/pt/records/images/search-results?place=3053511), que incluem inventários.
+
+**Exemplo inventado:** Bento Jatobá casou em Santo Antônio do Amparo em 1890. O livro não aparece com esse nome: está no grupo 004950589, com o título de Oliveira.
+
+**Quando engana:**
+- As proclamas de Morro do Ferro não trazem o ano. Pelos nomes, as que vi parecem dos anos 1930 em diante.
+- Os óbitos do mesmo livro estão fora de ordem e com falhas. Vi folhas de 1888 e 1889, 1900 a 1903, 1907 a 1912 e 1930 a 1934. Os de 1933 e 1934 costumam dar os pais.
+
+Testado em 31/12/2026: no primeiro livro, imagens 110 a 219, pela transcrição automática; não li da 1 à 109. No segundo, li a olho os óbitos da 78 à 117, menos a 93, e oito páginas de proclamas.
+
 ### Luz: o índice de batismos feito pela paróquia
 A paróquia de Nossa Senhora da Luz fez cadernos com os batismos separados pela letra do primeiro nome. Cada linha traz a criança, o pai ou a mãe, a folha e o ano. O [catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog/koha:343809) dá os anos de 1863 a 1963, que mudam de letra para letra. Serve para achar um batismo sem folhear o livro e para ver quantas crianças de mesmo nome tinham pai de mesmo sobrenome.
 
@@ -388,6 +506,66 @@ A paróquia de Nossa Senhora da Luz fez cadernos com os batismos separados pela 
 Exemplo inventado: para Jacinto, filho de Bento Jatobá, batizado em 1885, leia a letra J nas linhas de 1885.
 
 *Testado em 30/12/2026:* na letra J, um batismo já lido no livro apareceu com o pai e o ano certos. *Engana:* o índice tem falhas, e um batismo de 1884 que está na busca do FamilySearch não apareceu nele. O caderno do F começa em 1894. Muitas imagens têm cadeado. No catálogo, os casamentos de Luz vão só de 1902 a 1919.
+
+### Ouro Preto: a lista alfabética dos batizados, de 1851 a 1951
+Dois cadernos escritos à mão, com os batizados de Ouro Preto separados pela letra do primeiro nome. O catálogo diz 1851 a 1951. Cada linha traz a criança, os pais, o ano, o livro e a folha. Serve para achar o batismo e o nome dos pais sem folhear livro por livro, também no século 20.
+
+1. Com a conta grátis aberta, abra o [filme 004004970](https://www.familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=004004970) em Imagens e escolha o item 5 ou o 6. Os dois se chamam "Lista alfabetica do batizados". O 5 começa no A. No 6, o L aparece na imagem 89 e o M na 110.
+2. Vá até a letra do primeiro nome. Dentro dela, as linhas seguem o ano do batismo.
+3. Procure pelo nome dos pais: a criança aparece só com o primeiro nome.
+4. Anote o livro e a folha, para abrir ou pedir o assento.
+
+**Exemplo inventado:** você procura um Bento que nasceu perto de 1912. Na letra B, nas linhas desse ano, está "Bento, filho de Gaspar Jatobá e Rita Curió, livro X, folha 12".
+
+**Quando engana:** Ouro Preto tem mais de uma matriz, e a lista não disse de qual é. Não achar ali não prova que a criança não foi batizada na cidade. Algumas imagens têm cadeado.
+
+Testado em 31/12/2026 por [gustoleao](https://github.com/gustoleao): abriu os dois itens em casa e leu na imagem uma letra, nos anos 1920 e 1930. Os batizados daqueles anos estavam lá, com os pais. A pessoa procurada não apareceu. Falta uma busca por alguém que se sabe que está no livro.
+
+### Itabirito: os batismos de 1776 a 1795 estão guardados como Itaverava
+O livro é da matriz de Nossa Senhora da Boa Viagem da Itabira, a antiga Itabira do Campo, hoje Itabirito, e das capelas dela, como São Caetano da Moeda. O FamilySearch diz "Itaverava", que é outra cidade. Quem procura só por Itabirito não encontra.
+
+1. Com a conta grátis aberta, abra o [filme 004004956](https://www.familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=004004956) e escolha o item 7, "Itaverava, 1776-1795".
+2. Para pular de ano, escreva o número da imagem: a 43 é de 1783, a 114 de 1790, a 140 de 1792 e a 160 de 1794.
+3. Para achar por nome, busque o sobrenome no filme inteiro, sem cidade: `https://www.familysearch.org/pt/search/full-text/results?q.surname=Jatobá&q.groupName=004004956`.
+4. Leia o termo inteiro na imagem. Há termo de 1794 com os quatro avós e a freguesia deles em Portugal.
+
+No mesmo filme, o título engana também em outros itens:
+
+| Item | O site diz | O que tem |
+|---|---|---|
+| 1 | Itabirito, óbitos, 1780 a 1799 | nas folhas vistas, contas e termos de irmandade |
+| 2, 3 e 4 | Itabirito, óbitos, 1803 a 1836 | óbitos mesmo, também de capelas como São José do Paraopeba |
+| 5 | Itabirito, óbitos, 1828 a 1877 | listas de irmandade e de vendas, poucos enterros e, nas imagens 56 a 64, testamentos dos anos 1790. Parte tem cadeado |
+| 7 | Itaverava, batismos, 1776 a 1795 | **Itabirito** |
+| 8 e 9 | Itaverava, batismos, 1742 a 1824 e 1790 a 1799 | nas folhas vistas, Itaverava mesmo |
+
+Exemplo inventado: um termo de 1794 diz "Bento, filho legítimo de Gaspar Jatobá, neto pela parte materna de Inácio Sabiá, da freguesia de Santa Maria, Arcebispado de Braga".
+
+*Engana* a transcrição, que erra muito nome e mistura as duas páginas abertas. Há páginas apagadas, e zero não prova nada. Testado em 31/12/2026: as imagens 5 a 183 do item 7 lidas na transcrição, e quatro na imagem. Dos itens 1, 8 e 9, só algumas folhas; o 6, não abrimos. Dica de [gustoleao](https://github.com/gustoleao), na issue [1188](https://github.com/jotage0410/genealogia-brasil/issues/1188).
+
+### Porteirinha: os batismos de 1882 a 1903
+
+O livro abre de casa, com conta grátis, e tem índice. Serve para achar os filhos de um casal do norte de Minas sem folhear. Na época, Porteirinha se chamava **Nossa Senhora da Conceição de Jatobá** e era distrito de Grão Mogol. O livro está no filme 004016080, item 3 ([catálogo](https://www.familysearch.org/pt/search/catalog/koha:387482)).
+
+1. Abra `https://www.familysearch.org/pt/search/record/results?q.filmNumber=1285539&q.fatherGivenName=Bento&q.motherGivenName=Rita`. Troque os nomes. O 1285539 é o número antigo do filme.
+2. Não veio? Use a busca de texto completo, com o número novo: `https://www.familysearch.org/pt/search/full-text/results?q.text=%2B%22Bento%20Jatobá%22&q.groupName=004016080`.
+3. Abra a imagem e leia os pais e os padrinhos.
+
+Exemplo inventado: Bento Jatobá dos Santos e Rita Curió tiveram Simão em 1887. No índice o menino está como "Simão dos Santos", sem o Jatobá. Pelo nome do pai, ele aparece.
+
+*Engana:* o índice pode guardar só o último sobrenome da criança. A busca de registros com o número novo do filme trouxe outra lista, com nomes mal lidos: use o antigo. De 1890 a 1892 há poucas linhas no índice, e zero ali não prova ausência. O catálogo não mostra nada em "Riacho dos Machados", ali perto: procure também em Porteirinha e em Grão Mogol. Testado em 31/12/2026: dois batismos, de 1887 e 1888, achados pelo nome do pai e lidos na imagem. Não li o livro inteiro.
+
+### Abre Campo: os casamentos da igreja, de 1861 a 1906
+Serve para casamento de Abre Campo e dos distritos da época, como Matipó. O livro passa despercebido: o catálogo só diz "Registros da Paróquia", e a página dele aponta para uma coleção de batismos. No fim há poucas folhas de óbitos de 1862 e 1863.
+
+1. Com a conta grátis aberta, abra o [filme 004000729](https://www.familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=004000729) e escolha o item 2.
+2. As três primeiras imagens têm cadeado. Escreva outro número na caixa "Imagem": a 95 é de agosto de 1886, a 110 de 1889, a 125 de 1894, a 136 de 1899, a 150 de 1904 e a 154 de 1906.
+3. Leia a margem: ela traz o primeiro nome do noivo e, embaixo, o da noiva.
+4. Bateram os dois? Leia o termo. De agosto de 1897 em diante, quase sempre diz os pais. Antes, costuma dar só os noivos e as testemunhas.
+
+Exemplo inventado: a margem de 1899 diz "Bento e Rita", e o termo, "Bento Jatobá, filho legítimo de Gaspar Jatobá e Ana Sabiá".
+
+*Engana* a busca por palavra, que não alcançou este item: zero ali não diz nada. Há margens apagadas, e um distrito podia ter livro próprio. Testado em 31/12/2026: margens de 1886 a 1906 lidas na imagem; as de 1861 a 1886, não. Dica de [gustoleao](https://github.com/gustoleao), na issue [1158](https://github.com/jotage0410/genealogia-brasil/issues/1158).
 
 ## Cuidados daqui
 
@@ -408,6 +586,18 @@ Exemplo inventado: para Jacinto, filho de Bento Jatobá, batizado em 1885, leia 
 
   Exemplo inventado: Bento Jatobá casou em Brasília de Minas em 1890. Pelo lugar, zero. Só pelo nome, ele vem num livro "Resplendor, 1839 a 1875". *Engana:* Resplendor existe, no vale do Rio Doce, e pode ter livros próprios: olhe o guardião e o criador antes de anotar a cidade. Visto em 29/12/2026: dois assentos lidos na imagem, um de casamento e um de batismo; os outros sete livros só vi na lista. Dica de [fabfagundes10](https://github.com/fabfagundes10), no [PR 486](https://github.com/jotage0410/genealogia-brasil/pull/486).
 - **Santana do Jacaré também aparece como "Resplendor":** dos 17 livros de "Sant'Ana, Resplendor" [em Imagens](https://www.familysearch.org/pt/records/images/search-results?place=3054080), nove são de Brasília de Minas, como está acima. Os outros oito, no filme 004640326, são de Santana do Jacaré: batismos de 1841 a 1849 e de 1910 a 1922, óbitos de 1840 a 1926 e casamentos de 1914 a 1942, pelos anos do catálogo. Em "Informações", leia o "Criador" antes de folhear. Exemplo inventado: Rita Curió casou em Santana do Jacaré em 1920, e o livro se chama "Resplendor, 1914 a 1942". *Engana:* o "Criador" cita também Cana Verde e São Tiago. Quem procura Resplendor, no vale do Rio Doce, deve perguntar no cartório e na paróquia de lá. Testado em 29/12/2026, num livro dos oito. Dica de [pedrooliveirajg](https://github.com/pedrooliveirajg), na issue [524](https://github.com/jotage0410/genealogia-brasil/issues/524).
+- **Dores do Indaiá: os batismos antigos aparecem como "Diocese de Uberlândia" no FamilySearch:** em Imagens, o lugar "Dores do Indaiá" mostra batismos só de 1891 em diante. O filme 004640348 tem outros quatro livros, com o título "Nossa Senhora das Dores, Diocese de Uberlândia": 1848 a 1866, 1867 a 1871, 1872 a 1884 e 1891 a 1892.
+  1. Abra o [Texto completo](https://www.familysearch.org/pt/search/full-text), com a conta aberta.
+  2. Preencha o sobrenome e o número do grupo de imagens: 004640348. Não preencha o lugar.
+  3. Abra um resultado do livro que serve e folheie. O de 1848 a 1866 é o item 1, com 200 imagens, e cobre também as capelas em volta, como Espírito Santo do Indaiá.
+
+  Exemplo inventado: Bento Jatobá foi batizado em Dores do Indaiá em 1859. Pelo lugar, zero. Pelo número do filme, ele vem num livro "Diocese de Uberlândia". *Engana:* o livro está fora de ordem, e depois de 1861 volta para 1857 e 1856: não pare no primeiro ano que passar do seu. A transcrição de 1860 e 1861 é ruim, então leia a imagem. Testado em 31/12/2026: li a transcrição de 32 imagens do primeiro livro, de 1855 a 1861, e os assentos citam as fazendas e capelas da região. Os outros três só vi nos resultados da busca. Dica de [iarleylcs](https://github.com/iarleylcs).
+- **Tiros: batismos de 1921 a 1924 aparecem como "Agua Limpa, Pederneiras, São Paulo" no FamilySearch:** são dois grupos de imagens: 004276555 (1921 a 1922, 245 imagens) e 004276655 (dezembro de 1922 a dezembro de 1924, 243 imagens). A página é da igreja de Tiros: o alto do formulário diz "Diocese do Aterrado", hoje Luz, em Minas, e um dos assentos cita a "Matriz de Tiros".
+  1. Abra o [Texto completo](https://www.familysearch.org/pt/search/full-text), com a conta aberta.
+  2. Preencha o sobrenome e o número do grupo de imagens. Não preencha o lugar: com Tiros ou Minas Gerais, esses livros podem não vir.
+  3. Abra o resultado e leia a imagem. Sem resultado, folheie o livro do ano.
+
+  Exemplo inventado: Jacinto, filho de Bento Jatobá, foi batizado em Tiros em 1923. Pelo lugar, zero. Pelo grupo 004276655, ele vem num livro "Agua Limpa". *Engana:* Pederneiras existe, em São Paulo, e tem livros próprios: olhe o nome da diocese no alto da página antes de anotar a cidade. Há imagens com cadeado no livro de 1922 a 1924. Testado em 31/12/2026: abri quatro páginas dos dois livros, e o vigário é o mesmo do livro de Tiros de 1925 a 1927. Não folheei os livros inteiros. Dica de [iarleylcs](https://github.com/iarleylcs).
 - **Araponga, casamentos de 1910 a 1914 não estão no livro:** o filme 004000729 do FamilySearch, item 3, tem os casamentos de São Miguel de Araponga de 1890 a 1918. Na folha 118 (imagem 122), logo depois de 1909, o vigário anota em 1º de janeiro de 1915 que os casamentos desses cinco anos não constam dos livros da paróquia. O índice também não traz nenhum. Procure o casamento civil ou o batismo dos filhos. Exemplo inventado: Rita Curió, casada ali em 1912, não aparece no índice nem na imagem, e mesmo assim casou. *Engana:* pode haver outro livro ou o processo de casamento no arquivo da arquidiocese, em Mariana; não verifiquei. A nota foi lida na imagem em 30/12/2026; o livro inteiro, não. Dica de [marcosteixeira](https://github.com/marcosteixeira).
 - **Santa Rita do Glória é Miradouro, na Zona da Mata.** Pela [ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/minasgerais/miradouro.pdf), lida em 30/12/2026, foi distrito de São Paulo do Muriaé (hoje Muriaé) desde 1882, virou o município de Glória em dezembro de 1938 e se chama Miradouro desde o decreto de 31/12/1943.
   1. No índice do FamilySearch, busque com o lugar Miradouro.

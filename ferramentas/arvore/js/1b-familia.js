@@ -15,7 +15,7 @@
    Quem desenha ouve document.addEventListener('gente', ...). refDe(id) dá o endereço que se escreve no arquivo, e achaRef(texto) faz o contrário. */
 const GENTE = new Map();
 let ANOTADOS = [];
-const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, entre, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe, jaMorreu, nascimentoDe } = (() => {
+const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, entre, eramParentes, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe, outrosDe, avulsosDe, htmlCivis, jaMorreu, nascimentoDe } = (() => {
   const igual = new Map(), geracao = new Map(), memoRel = new Map(), crus = new Map(), fichas = l => (Array.isArray(l) ? l : l ? [l] : []).filter(x => x && x.nome);
   const C = id => { const v = new Set(); while (igual.has(id) && !v.has(id)) { v.add(id); id = igual.get(id); } return id; };
   const ePos = id => /^p\d+$/.test(id), dentro = (id, i) => ePos(id) ? `${id.slice(1)}:${i}` : `${id}/${i}`, soma = (l, x) => { if (x && !l.includes(x)) l.push(x); };
@@ -136,9 +136,10 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   const MORTE = /\bmorr(?:e|eu|em|er|era|eram|endo|ia|iam|id[oa]s?)(?!\p{L})|\bfalec|óbito|\bfoi (?:enterrad|sepultad)|†/iu, SEM = /não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)/i;
   const VIDA_NA_NOTA = /^(?:cerca de )?(?:\d{1,2}\/\d{1,2}\/\d{4} (?:a|até) \d{1,2}\/\d{1,2}\/\d{4}(?!\d)|\d{4} (?:a|até) \d{4}[^\p{L}\d]*$)/u; // "14/08/1936 a 09/11/1996, no Rio"
   const ABERTA = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?(?:depois de|após|a partir de)\s/iu, ENTRE = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?entre\s.*?(?<!\d)(\d{4})(?!\d).*?(?<!\d)(\d{4})(?!\d)/iu;
+  const OU = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?(?:em )?(?:(?:cerca|por volta) de )?(?:\d{1,2}\/){0,2}(\d{4})\s+ou\s+(?:\d{1,2}\/){0,2}(\d{4})(?!\d)/iu, DECADA = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?(?:na )?d[ée]cada de (\d{3})0(?!\d)/iu;
   const escrita = v => String(v?.texto ?? v?.ano ?? (typeof v === 'object' ? '' : v) ?? '');
-  /* Em "entre 1900 e 1950" vale 1950. "Depois de 1900" não tem limite: não prova que a pessoa já morreu */
-  const limites = (...l) => { const a = /(?<!\d)\d{4}(?!\d)/, t = l.find(t => a.test(t || '')) || '', m = ENTRE.exec(t); return ABERTA.test(t) ? { apos: +a.exec(t)[0] } : { ate: m && Math.max(+m[1], +m[2]) }; };
+  /* Em "entre 1900 e 1950" e em "1900 ou 1950" vale 1950. Em "década de 1910" vale 1919. "Depois de 1900" não tem limite: não prova que a pessoa já morreu */
+  const limites = (...l) => { const a = /(?<!\d)\d{4}(?!\d)/, t = l.find(t => a.test(t || '')) || '', m = ENTRE.exec(t) || OU.exec(t), d = DECADA.exec(t); return ABERTA.test(t) ? { apos: +a.exec(t)[0] } : { ate: m ? Math.max(+m[1], +m[2]) : d && +(d[1] + '9') }; };
   /* ano: o último em que pode ter nascido. apos: nasceu depois dele, e não se sabe até quando */
   const nascimentoDe = x => { const { ate, apos } = limites(escrita(x.nasc), x.anos, x.nota); return apos ? { ano: null, apos } : { ano: ate || x.nasc?.ano || +(/\d{4}/.exec(escrita(x.nasc)) || [])[0] || nasceu({ anos: x.anos }) || nasceu({ anos: x.nota }), apos: null }; };
   /* Uma faixa de anos só vale como nascimento e morte em "anos", ou quando a nota começa por ela. "Morou lá de 1975 a 1990" não diz que alguém morreu */
@@ -193,6 +194,11 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   const noDe = id => GENTE.get(C(typeof id === 'number' ? 'p' + id : id));
   const fichaDe = id => { const n = noDe(id); return n && !omite(n) && crus.get(n.id) || {}; };
   const nomeDe = id => { const n = noDe(id); return !n ? '' : n.vivo && estado.esconder ? ESCONDIDO : n.pos ? nome(n.pos) : aspas(n.nome); };
+  /* Os outros nomes que a página pode mostrar. O que termina em "(de casada, desde 1890)" é o nome de antes ou de depois do casamento: vale também para quem está vivo */
+  const CIVIL = /^(.*\S)\s*\(((?:de )?(?:casad|solteir)[oa]\b[^)]*)\)\s*$/i;
+  const outrosDe = id => { const n = noDe(id), l = n && crus.get(n.id)?.outros_nomes; return !Array.isArray(l) || n.vivo && estado.esconder ? [] : l.map(String).filter(s => !omite(n) || CIVIL.test(s)); };
+  const avulsosDe = id => outrosDe(id).filter(s => !CIVIL.test(s));
+  const htmlCivis = id => outrosDe(id).map(s => CIVIL.exec(s)).filter(Boolean).map(([, nm, q]) => `<p class="civil">${T(maiuscula(/^de /i.test(q) ? q : 'de ' + q))}: <b>${T(nm)}</b></p>`).join('');
   const anosDe = id => { const n = noDe(id); return !n ? '' : n.anos || (n.semNoticia ? SEM_NOTICIA : n.vivo ? (n.sexo === 'F' ? 'viva' : 'vivo') : ''); };
   const paisDe = id => noDe(id)?.pais || [], unioesDe = id => noDe(id)?.unioes || [], filhosDe = id => [...new Set(unioesDe(id).flatMap(u => u.filhos))], gerDe = id => geracao.get(C(typeof id === 'number' ? 'p' + id : id)) ?? null;
   const soltosDe = id => { const eu = noDe(id), r = []; const anda = n => n.soltos.forEach(q => { if (q !== eu.id && !r.includes(q)) { r.push(q); anda(GENTE.get(q)); } }); if (eu) anda(eu); return r; };
@@ -276,6 +282,14 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     for (const u of x.unioes) { const q = u.par && sangue(u.par, y.id); if (q) tenta(q.u + q.d, q.u === 1 && !q.d ? g2(y.id, 'sogro', 'sogra') : q.u === 1 && q.d === 1 ? g2(y.id, 'cunhado', 'cunhada') : !q.u && q.d === 1 ? g2(y.id, 'enteado', 'enteada') : `${graus(q)} ${dO(u.par, conjuge(u.par, u))}`, [x.id, ...via(q)]); }
     return r;
   }
+  /* O casal que já era da mesma família, da linha direta aos primos distantes. curto: "primos", "tio e sobrinha" ou "parentes". diz: a frase inteira. firme: cada passo tem registro ou é certeza. null se a árvore não mostra sangue em comum */
+  function eramParentes(a, b) {
+    let x = noDe(a), y = noDe(b); if (!x || !y || x === y || !sangue(x.id, y.id)) return null; if (x.sexo === 'F' && y.sexo === 'M') [x, y] = [y, x];
+    const r = porLaco(x.id, y.id), t = [porLaco(y.id, x.id).t, r.t], X = nomeDe(x.id), Y = nomeDe(y.id), vivos = x.vivo && y.vivo, firme = r.via.every(q => { const n = GENTE.get(q); return n.vivo || n.pos === 1 || FORCA[n.nivel] === 4; });
+    const par = [[/^meio-irmão$|^meia-irmã$/, 'meio-irmãos'], [/^irm(ão|ã)$/, 'irmãos'], [/^prim[oa]( de .* grau)?$/, 'primos']].find(([rx]) => t.every(z => rx.test(z))), grauP = par && /^prim/.test(t[0]) ? t[0].replace(/^prim[oa]/, '') : '';
+    const curto = par ? par[1] + grauP : t.some(z => / d[oa] | ou /.test(z)) ? 'parentes' : (/^(sobrinh|filh|net|bisnet|trinet|tataranet|descend)/.test(t[0]) ? [...t].reverse() : t).join(' e '); // o mais velho primeiro
+    return { curto, diz: curto === 'parentes' ? `${X} ${vivos ? 'é' : 'era'} ${t[0]} de ${Y}.` : `${vivos ? 'São' : 'Eram'} ${curto}.`, comum: r.comum, firme };
+  }
   /* Um dos dois, ou alguém ligado a ele, foi escrito como "primo" ou "parente a confirmar" de uma ficha. Passa por ali com as palavras da família: "primo do bisavô" e, na volta, "bisneta do primo" */
   const VOLTA = { pri: ['primo', 'prima'], tio: ['sobrinho', 'sobrinha'], tia: ['sobrinho', 'sobrinha'], sob: ['tio', 'tia'], cun: ['cunhado', 'cunhada'], con: ['concunhado', 'concunhada'], par: ['parente', 'parente'] };
   function peloEscrito(a, b) {
@@ -323,7 +337,7 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   function escondeTambem() {
     const L = '\\p{L}', rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), lim = x => new RegExp(`(?<!${L})${x}(?!${L})`, 'gu'), lig = /^(d[aeo]s?|e)$/, formas = s => { const t = s.replace(/["“][^"”]*["”]/g, ' '), m = /(\S+)\s*\(\s*ou\s+([^)]+)\)/i.exec(t); return [s, ...(m ? [t.replace(m[0], m[1]), t.replace(m[0], m[2])] : [t])].map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean); };
     const vivos = new Map(), ditos = new Set(), mortos = new Set(), poe = x => formas(x.nome).forEach(n => { if (!x.vivo) { mortos.add(n); return; } vivos.set(n, x.sexo); if (!x.sem_noticia && !x.semNoticia) ditos.add(n); });
-    const outros = x => { if (x.outros_nomes && x.vivo) for (const nome of x.outros_nomes) poe({ ...x, nome }); else if (x.outros_nomes) x.outros_nomes.flatMap(n => [n, ...formas(n.replace(/\((?!\s*ou\s)[^)]*\)/gi, ' '))]).forEach(n => mortos.add(n)); // "(como o cartório escrevia)" não é nome
+    const outros = x => { if (x.outros_nomes && x.vivo) for (const nome of x.outros_nomes.flatMap(n => [n, n.replace(/\((?!\s*ou\s)[^)]*\)/gi, ' ').trim()])) poe({ ...x, nome }); else if (x.outros_nomes) x.outros_nomes.flatMap(n => [n, ...formas(n.replace(/\((?!\s*ou\s)[^)]*\)/gi, ' '))]).forEach(n => mortos.add(n)); // "(como o cartório escrevia)" não é nome
       for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(y => { poe(y); outros(y); }); };
     for (const x of [...INTEIRA.pessoas, ...(INTEIRA.parentes || [])]) { if (x.nome && !x.mesmo_que) poe(x); outros(x); } // sempre a família inteira: num lado só, os textos ainda podem citar quem ficou de fora
     D.pessoas.forEach(outros); (D.parentes || []).forEach(outros); for (const n of GENTE.values()) poe(n); vivos.delete(ESCONDIDO);
@@ -355,5 +369,5 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     document.dispatchEvent(new Event('gente')); return { gente: [...GENTE.values()].filter(n => !n.mesmo).length, perdidos };
   }
   religa();
-  return { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, entre, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe, jaMorreu, nascimentoDe };
+  return { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, entre, eramParentes, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe, outrosDe, avulsosDe, htmlCivis, jaMorreu, nascimentoDe };
 })();

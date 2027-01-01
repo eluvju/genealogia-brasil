@@ -9,6 +9,11 @@ Uso:
     python3 grafias.py Menezes
     python3 grafias.py Moraes --duas
     python3 grafias.py Menezes --ou --com Bento      uma linha só, pronta para colar
+    python3 grafias.py Pereira --mal-lido             o que a máquina pode ter lido no lugar
+
+Com --mal-lido, a troca não é de som, é de desenho: na letra de mão, "ri" parece
+"n", "n" parece "u" e o S grande parece L. Serve quando o índice foi feito por
+máquina ou por quem não conhecia a família, e a busca pelo nome certo deu zero.
 
 Com --ou sai "Bento Menezes" OR "Bento Meneses" OR ..., para buscador que aceita
 aspas e OR. Vão as 8 mais comuns: linha comprida demais, muito site corta ou
@@ -61,14 +66,35 @@ TROCAS = [
     (r"b", ["b", "v"]),
     (r"h", ["h", ""]),
 ]
+# Letras que se parecem na escrita de mão, da confusão mais fácil para a mais
+# rara. Não é conta de quantas vezes acontece: é o desenho da letra.
+PARECIDAS = [
+    ("ss", "rr"), ("n", "u"), ("u", "n"), ("ri", "n"), ("m", "ni"), ("ni", "m"),
+    ("in", "m"), ("m", "nn"), ("rn", "m"), ("e", "c"), ("c", "e"), ("a", "o"), ("o", "a"),
+    ("ss", "fs"), ("s", "r"), ("r", "s"), ("l", "t"), ("t", "l"), ("l", "b"),
+    ("b", "l"), ("h", "k"), ("h", "b"), ("cl", "d"), ("d", "cl"), ("v", "r"),
+    ("r", "v"), ("v", "u"), ("g", "y"), ("y", "g"), ("q", "g"), ("z", "r"),
+    ("a", "u"), ("i", "e"), ("m", "n"), ("f", "p"),
+]
+# A maiúscula tem voltas, e as confusões são outras.
+PARECIDAS_NO_COMECO = {
+    "a": "ch", "b": "rp", "c": "eg", "d": "o", "e": "c", "f": "t", "g": "cy",
+    "h": "nk", "i": "j", "j": "ift", "k": "h", "l": "s", "m": "n", "n": "m",
+    "o": "d", "p": "rb", "q": "g", "r": "pb", "s": "l", "t": "fj", "u": "v",
+    "v": "u", "y": "g", "z": "l",
+}
 PADROES = tuple((re.compile(padrao), trocas) for padrao, trocas in TROCAS)
 VOGAIS = tuple(
     "aeiouy"
 )  # antes delas o escrivão às vezes põe um H que não existe
 
 
-def limpo(texto: str) -> str:
-    """Minúsculas e sem acento, mas guarda o ç para saber que tem som de s."""
+# Letras que não são "letra com acento": a normalização não mexe nelas, e a palavra se partia ali (Spieß virava "spie").
+LETRAS = str.maketrans({"ß": "ss", "ẞ": "SS", "ł": "l", "Ł": "L", "ø": "o", "Ø": "O", "đ": "d", "Đ": "D", "ð": "d", "Ð": "D", "þ": "th", "Þ": "Th", "æ": "ae", "Æ": "Ae", "œ": "oe", "Œ": "Oe", "ı": "i", "ſ": "s"})
+
+
+def limpo(texto: str, trocar: bool = True) -> str:
+    """Minúsculas e sem acento, mas guarda o ç para saber que tem som de s. Sem trocar, ß e ł também ficam."""
     fora = []
     for letra in texto.lower():
         if letra == "ç":
@@ -79,12 +105,12 @@ def limpo(texto: str) -> str:
             for c in unicodedata.normalize("NFD", letra)
             if not unicodedata.combining(c)
         ]
-    return "".join(fora)
+    return "".join(fora).translate(LETRAS if trocar else {})
 
 
-def pedacos(nome: str) -> list[tuple[str, list[str]]]:
+def pedacos(nome: str, trocar: bool = True) -> list[tuple[str, list[str]]]:
     """Quebra o nome em pedaços: [(o que está escrito, [trocas])]."""
-    nome, i = limpo(nome), 0
+    nome, i = limpo(nome, trocar), 0
     saida: list[tuple[str, list[str]]] = []
     while i < len(nome):
         for padrao, trocas in PADROES:
@@ -109,6 +135,12 @@ def pedacos(nome: str) -> list[tuple[str, list[str]]]:
             saida.append((nome[i], []))
             i += 1
     return saida
+
+
+def escritas(nome: str) -> list[list[tuple[str, list[str]]]]:
+    """Os pedaços do nome. Com ß, ł ou ø são duas escritas: a trocada (weiss) e a do livro (weiß)."""
+    trocada, do_livro = pedacos(nome), pedacos(nome, trocar=False)
+    return [trocada] if trocada == do_livro else [trocada, do_livro]
 
 
 def peso(pedaco: str) -> int:
@@ -181,36 +213,69 @@ def variantes(nome: str, duas: bool = False) -> list[str]:
     return saida
 
 
+def mal_lidas(nome: str) -> list[str]:
+    """O que se pode ler no lugar do nome, com um erro de cada vez.
+
+    Começa pelas trocas no meio do nome, da mais fácil para a mais rara. As
+    da maiúscula entram no meio da lista, para não ficarem fora das primeiras.
+    """
+    base = limpo(nome).replace("ç", "c")
+    # o começo de cada palavra: em "Vaz Curió" há duas maiúsculas
+    comeco = {m.start() for m in re.finditer(r"[a-z]+", base)}
+    meio = [
+        base[:i] + para + base[i + len(de) :]
+        for de, para in PARECIDAS
+        for i in range(len(base))
+        if base.startswith(de, i) and i not in comeco
+    ]
+    grandes = [
+        base[:i] + t + base[i + 1 :]
+        for i in sorted(comeco)
+        for t in PARECIDAS_NO_COMECO.get(base[i], "")
+    ]
+    return [
+        x
+        for x in dict.fromkeys(meio[:4] + grandes + meio[4:])
+        if x != base
+    ]
+
+
 def curingas(nome: str) -> list[str]:
     """Uma busca por letra duvidosa. Mantém ao menos três letras certas."""
-    p = pedacos(nome)
     saida: list[str] = []
-    for i, (atual, trocas) in enumerate(p):
-        if not trocas or i == 0:
-            continue
-        # um "?" por letra do pedaço: "gom??" acha Gomes e Gomez, e "gom?" não acha nenhum dos dois
-        sinal = "?" * len(atual) if all(len(t) == len(atual) for t in trocas[:2]) else "*"
-        novo = "".join(sinal if j == i else x for j, (x, _) in enumerate(p))
-        if len(re.sub(r"[?*]", "", novo)) >= 3 and novo not in saida:
-            saida.append(novo)
+    for p in escritas(nome):
+        for i, (atual, trocas) in enumerate(p):
+            if not trocas or i == 0:
+                continue
+            # um "?" por letra do pedaço: "gom??" acha Gomes e Gomez, e "gom?" não acha nenhum dos dois
+            sinal = "?" * len(atual) if all(len(t) == len(atual) for t in trocas[:2]) else "*"
+            novo = "".join(sinal if j == i else x for j, (x, _) in enumerate(p))
+            if len(re.sub(r"[?*]", "", novo)) >= 3 and novo not in saida:
+                saida.append(novo)
     return saida
 
 
 def expressao(nome: str) -> str:
     """Pega o nome certo e qualquer mistura das trocas, em texto sem acento."""
-    p = pedacos(nome)
-    return ("h?" if p and p[0][0] in VOGAIS else "") + "".join(
-        re.escape(a)
-        if not ts
-        else "(?:"
-        + "|".join(re.escape(x) for x in [a, *ts] if x)
-        + ")"
-        + ("?" if "" in ts else "")
-        for a, ts in p
-    )
+    formas = [
+        ("h?" if p and p[0][0] in VOGAIS else "")
+        + "".join(
+            re.escape(a)
+            if not ts
+            else "(?:"
+            + "|".join(re.escape(x) for x in [a, *ts] if x)
+            + ")"
+            + ("?" if "" in ts else "")
+            for a, ts in p
+        )
+        for p in escritas(nome)
+    ]
+    return formas[0] if len(formas) == 1 else f"(?:{'|'.join(formas)})"
 
 
-def linha_ou(nome: str, com: str = "", duas: bool = False, quantas: int = 8) -> str:
+def linha_ou(
+    nome: str, com: str = "", duas: bool = False, quantas: int = 8, lido: bool = False
+) -> str:
     """Junta o nome e as grafias mais comuns em uma busca só, com aspas e OR.
 
     Args:
@@ -218,8 +283,10 @@ def linha_ou(nome: str, com: str = "", duas: bool = False, quantas: int = 8) -> 
         com: Prenome que vai antes, dentro das aspas.
         duas: Inclui combinações de duas trocas.
         quantas: Quantas formas pôr na linha, contando o próprio nome.
+        lido: Usa os erros de leitura no lugar das grafias.
     """
-    formas = [nome, *(x.capitalize() for x in variantes(nome, duas))]
+    outras = mal_lidas(nome) if lido else variantes(nome, duas)
+    formas = [nome, *(x.title() if lido else x.capitalize() for x in outras)]
     return " OR ".join(
         f'"{" ".join(f"{com} {x}".split())}"' for x in formas[: max(quantas, 1)]
     )
@@ -230,6 +297,11 @@ def main() -> None:
     ap.add_argument("nome", nargs="+", help="um ou mais nomes ou sobrenomes")
     ap.add_argument(
         "--duas", action="store_true", help="inclui duas trocas ao mesmo tempo"
+    )
+    ap.add_argument(
+        "--mal-lido",
+        action="store_true",
+        help="o que a máquina pode ter lido errado, pelo desenho da letra",
     )
     ap.add_argument(
         "--max",
@@ -250,11 +322,24 @@ def main() -> None:
     args = ap.parse_args()
     if args.com and not args.ou:
         ap.error("--com só vale junto com --ou")
+    if args.mal_lido and args.duas:
+        ap.error("--duas é para grafia, e não funciona com --mal-lido")
     if args.ou:
         for nome in args.nome:
-            print(linha_ou(nome, args.com, args.duas, args.max or 8))
+            print(linha_ou(nome, args.com, args.duas, args.max or 8, args.mal_lido))
         return
     args.max = 40 if args.max is None else args.max
+    if args.mal_lido:
+        for nome in args.nome:
+            v = mal_lidas(nome)
+            print(f"\n{nome}")
+            print(
+                "  Mal lido: "
+                + ", ".join(x.title() for x in v[: args.max])
+                + (" ..." if len(v) > args.max else "")
+            )
+        print("\nAchou com um destes? Abra a imagem e leia: pode ser outra família.")
+        return
     for nome in args.nome:
         v = variantes(nome, args.duas)
         print(f"\n{nome}")

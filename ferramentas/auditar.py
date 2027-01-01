@@ -30,8 +30,12 @@ import nomes  # noqa: E402
 # Documento que o passo cita e que foi lido só em resumo ou índice (campo "lido" da ficha do documento).
 LIDO_FRACO = {"resumo", "índice", "indice", "não lido", "nao lido"}
 POS_MORTE_OK = re.compile(r"(morr|falec|óbito|obito|enterr|sepult|invent[áa]ri|testament|heran[çc]a|vi[úu]v|missa|exequi|já falec)", re.I)
-TITULAR_NASC = re.compile(r"^(?:[oa]\s+)?(?:registrad|batizad|nascid|rec[ée]m|beb[êe]|crian[çc]a)", re.I)
-TITULAR_OBITO = re.compile(r"^(?:[oa]\s+)?(?:falecid|defunt|mort|enterrad|sepultad)", re.I)
+# O registro do neto traz os avós mesmo já mortos, e nem sempre o papel avisa. Só o parentesco puro passa:
+# "avó materna e madrinha" ou "avó, testemunha" diz que ela estava lá, e aí a data é contradição.
+SO_AVO = re.compile(r"(?:[oa]s?\s+)?(?:bis|tris|tatar|tetr|pent|hex|hept|oct|non)?av[ôóo]s?(?:\s+(?:patern|matern)[oa]s?)?(?:\s+d[aeo]s?\s+(?:batiz(?:ad|and)|registr(?:ad|and)|noiv|crian[çc])\w+)?", re.I)
+CITA_AVOS = ("nascimento", "batismo", "certidão", "certidao", "casamento")
+TITULAR_NASC = re.compile(r"^(?:[oa]\s+|quem\s+(?:foi\s+)?)?(?:nasceu|registrad|batizad|nascid|rec[ée]m|beb[êe]|crian[çc]a)", re.I)
+TITULAR_OBITO = re.compile(r"^(?:[oa]\s+|quem\s+(?:foi\s+|j[áa]\s+)?)?(?:morreu|faleceu|falecid|finad|defunt|mort|enterrad|sepultad)", re.I)
 APROX = re.compile(r"(cerca|por volta|aprox|prov[áa]vel|antes de|depois de|entre|\?)", re.I)
 ANTES_DE = re.compile(r"\bantes\s+de\b", re.I)
 DEPOIS_DE = re.compile(r"\bdepois\s+de\b", re.I)
@@ -39,6 +43,10 @@ ENTRE_ANOS = re.compile(
     r"\bentre\b[^,.;]*?(?<!\d)(\d{4})(?!\d)[^,.;]*?(?:\s+(?:e|a)\s+|\s*[-\u2013]\s*)[^,.;]*?(?<!\d)(\d{4})(?!\d)",
     re.I,
 )
+# O ano faz parte: em "12/05/1901, registrado após 1950", a data continua sendo 1901
+APOS = re.compile(r"\b(?:ap[óo]s|a\s+partir\s+de)\b[^,.;]*?(?<!\d)(\d{4})(?!\d)", re.I)
+OU_ANOS = re.compile(r"(?<!\d)(\d{4})\s+ou\s+(?:\d{1,2}/){0,2}(\d{4})(?!\d)", re.I)
+DECADA = re.compile(r"\bd[ée]cada\s+de\s+(\d{3}0)(?!\d)", re.I)
 CL_MORTE = re.compile(r"[,;]?\s*\b(?:morr|falec|óbito|obito)", re.I)
 SEP_RESUMO = re.compile(r"\s+(?:a|até|-|\u2013)\s+(?=(?:cerca|por volta|aprox|prov[áa]vel|antes de|depois de|entre|\d{4}))", re.I)
 
@@ -86,7 +94,7 @@ def _pedaco_anos(texto_anos, tipo):
 
 
 def _limites_data(bloco, texto_anos="", tipo="nasc"):
-    """Devolve (ano, aprox, dt, ano_min, ano_max) respeitando 'antes de', 'depois de' e 'entre A e B'."""
+    """Devolve (ano, aprox, dt, ano_min, ano_max) respeitando 'antes de', 'depois de', 'após', 'entre A e B', 'A ou B' e 'década de A'."""
     ano, aprox, dt = _ano_e_aprox(bloco, texto_anos, tipo)
     if ano is None:
         return None, False, None, None, None
@@ -101,8 +109,12 @@ def _limites_data(bloco, texto_anos="", tipo="nasc"):
     if m_entre:
         a1, a2 = int(m_entre.group(1)), int(m_entre.group(2))
         return ano, True, dt, min(a1, a2), max(a1, a2)
+    faixas = [sorted(map(int, m.groups())) for m in OU_ANOS.finditer(txt)] + [(int(m[1]), int(m[1]) + 9) for m in DECADA.finditer(txt)]
+    dita = next(((de, ate) for de, ate in faixas if de <= ano <= ate), None)
+    if dita:
+        return ano, True, dt, *dita
     tem_antes = bool(ANTES_DE.search(txt))
-    tem_depois = bool(DEPOIS_DE.search(txt))
+    tem_depois = bool(DEPOIS_DE.search(txt)) or any(int(m[1]) == ano for m in APOS.finditer(txt))
     if tem_antes and not tem_depois:
         return ano, True, dt, None, ano
     if tem_depois and not tem_antes:
@@ -318,7 +330,7 @@ def auditar(pasta_dados, hoje=None):
             folga_m = 0 if ma_ap else 1
             if n_min is not None and da < n_min - folga_n:
                 erros.append(f"pos {pos} ({nome}): citado em {slug} ({da}) antes de nascer ({na})")
-            if m_max is not None and da > m_max + folga_m and tipo not in ("óbito", "obito", "inventário", "inventario", "testamento") and not POS_MORTE_OK.search(papel):
+            if m_max is not None and da > m_max + folga_m and tipo not in ("óbito", "obito", "inventário", "inventario", "testamento") and not POS_MORTE_OK.search(papel) and not (tipo in CITA_AVOS and SO_AVO.fullmatch(papel.strip())):
                 avisos.append(f"pos {pos} ({nome}): citado em {slug} ({da}) como '{papel}' depois da morte ({ma})")
 
     # 4b. Passo marcado provado ou certo, mas apoiado só em documento lido de resumo ou índice

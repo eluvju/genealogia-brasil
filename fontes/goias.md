@@ -68,6 +68,8 @@ Até 31/12/1943 a cidade se chamava **Santa Luzia** ([ficha do IBGE](https://bib
 
 *Engana* porque quem mora perto do Distrito Federal pode ter morrido em hospital de lá, e o óbito fica lá. Há outras cidades chamadas Santa Luzia. Visto em 29/12/2026, sem fazer pedido. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR), na issue [342](https://github.com/jotage0410/genealogia-brasil/issues/342).
 
+**Livro das famílias antigas.** Gelmires Reis publicou em 1929 uma genealogia das famílias de Santa Luzia. Procure o livro em biblioteca pelo autor. Exemplo inventado: o livro traz os filhos de Bento Curió. *Engana* porque livro não é registro: serve de pista.
+
 ## Goiânia: em qual cartório pedir, pelo ano
 Serve para não pedir certidão a um cartório que ainda não existia. As datas são as da [lista do Tribunal](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf) de julho de 2026.
 
@@ -88,6 +90,38 @@ A 2ª é mais velha que a cidade porque Goiânia foi feita em terras do antigo m
 Exemplo inventado: Bento Jatobá nasceu em Goiânia em 1950. Pergunte na 1ª e na 2ª. A 3ª e a 4ª ainda não existiam.
 
 *Engana* porque nascimento registrado com anos de atraso pode estar em cartório mais novo, e os distritos têm cartório próprio. Não achamos a divisa das circunscrições em cada época. Datas lidas na página do PDF em 30/12/2026. O site da 1ª diz que o primeiro nascimento de lá é de 10/01/1936. Nenhum pedido foi feito.
+
+## Goiânia: o índice de sepultamentos traz o nome da mãe
+Serve para separar pessoas de mesmo nome e ganhar uma geração antes de pagar certidão. A [consulta da prefeitura](https://www10.goiania.go.gov.br/sisobweb/) cobre os cemitérios públicos da cidade e mostra nome, mãe, nascimento, óbito e cemitério. Grátis, sem login.
+
+1. Em **Nome Inumado**, comece pelo **primeiro nome**. A busca só casa o começo do que está escrito.
+2. **Nome da Mãe** e **Cemitério** são opcionais. Só com a mãe, o site exige o cemitério.
+3. Clique em **Pesquisar** e espere alguns segundos. Passou de 50? O site pede para melhorar a pesquisa: escreva mais um pedaço do nome.
+4. Abra a ficha. Ela pode trazer também o pai, a data do sepultamento e o número da sepultura.
+5. Compare rua, quadra e número de quem tem os mesmos pais: sepultura repetida costuma ser o túmulo da família.
+
+Exemplo inventado: a família lembra que Bento Jatobá morreu em Goiânia nos anos 1980. A busca por "BENTO JATOBA" traz dois homens. Um é filho de Rita Curió, e a data serve.
+
+*Engana* de quatro jeitos:
+- **Sobrenome sozinho dá zero**, mesmo com a pessoa no índice.
+- **O campo da mãe falha em registro antigo.** Use para conferir, e não para dizer que a pessoa não está lá.
+- Linha antiga pode vir sem mãe e com nascimento 00/00/0000. A grafia também erra: tente outras formas do primeiro nome.
+- Cemitério particular e outra cidade não aparecem.
+
+Testado em 29/12/2026: um primeiro nome comum passou de 50 linhas; um sobrenome comum só trouxe quem tem essa palavra no começo do nome; e um registro que já conhecíamos, com a mãe preenchida, não voltou na busca pela mãe.
+
+**Os livros estão no FamilySearch, mas fechados.** O catálogo tem as folhas de sepultamento dos cemitérios municipais, [de 1958 a 2016](https://www.familysearch.org/pt/search/catalog/olib:4114720), e as do Cemitério Santana, [de 1994 a 2015](https://www.familysearch.org/pt/search/catalog/olib:2813277). Ache o dia na consulta da prefeitura e anote o filme daquele período: ajuda no pedido à prefeitura. Testado em 29/12/2026, com conta: os quatro filmes que tentamos, de 1962, 1995 e 2003, tinham cadeado. Não sabemos se abrem num Centro FamilySearch.
+
+## Nova Veneza: foi Goianás, e era de Anápolis
+Serve para quem procura família italiana de Goiás e não acha nada em "Nova Veneza". Pela [ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/goias/novaveneza.pdf), o lugar foi distrito de Anápolis desde 1927, chamou-se **Goianás de 31/12/1943 a 14/11/1958** e só então virou município, de novo como Nova Veneza.
+
+1. Veja o ano do papel. De 1943 a 1958, procure também "Goianás" e "Goianaz".
+2. Para ato até 1958, busque também em [Anápolis](#anápolis-em-qual-cartório-pedir), que era a sede.
+3. O distrito pode ter tido cartório próprio: antes de pagar, pergunte ao de Nova Veneza desde que ano ele tem livros.
+
+Exemplo inventado: a família diz que Rita Curió nasceu em Nova Veneza em 1950. O papel pode dizer "Goianás, município de Anápolis".
+
+*Engana* porque há outra Nova Veneza, em Santa Catarina, também italiana e mais conhecida. Confira o estado. Lemos a ficha do IBGE em 29 e 31/12/2026; não fizemos pedido a cartório.
 
 ## Pirenópolis e Corumbá: onde estão os livros de igreja
 Serve para saber a quem pedir. Em 28/12/2026, a busca por lugar em Imagens do FamilySearch deu zero livros para Pirenópolis, Meia Ponte e Corumbá de Goiás. **Pirenópolis se chamava Meia Ponte.**

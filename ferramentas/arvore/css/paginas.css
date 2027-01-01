@@ -27,6 +27,7 @@
 .pap-t i{display:block;padding-bottom:7px;margin-bottom:9px;border-bottom:1px solid rgba(35,35,39,.16);font:normal 12px/1.3 var(--ui);color:#5d5d64}
 .pap-t span{display:block;height:calc(100% - 34px);overflow:hidden;font:12.5px/1.46 var(--nome);overflow-wrap:break-word;-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}
 .pap-t .curto{font-size:15px;line-height:1.42;-webkit-mask-image:none;mask-image:none}
+.pap-t .diz{font-style:italic}
 .pap-t em{display:block;font:normal 14px/1.35 var(--nome);color:#5d5d64}
 button:active>.pap{transform:scale(.975);transition-duration:.1s}
 @media (hover:hover) and (pointer:fine){
@@ -173,6 +174,16 @@ button:active>.pap{transform:scale(.975);transition-duration:.1s}
 .tpR [aria-current] em{visibility:visible;color:var(--tinta);font-weight:600}
 .tpR output{position:absolute;right:calc(100% + 4px);transform:translateY(-50%);padding:7px 13px;border-radius:999px;background:var(--tinta);color:var(--fundo);font-size:15px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;pointer-events:none}
 @media (hover:hover) and (pointer:fine){.tpR button:hover:not(:disabled){background:var(--toque)}.tpR button:hover em{visibility:visible}}
+/* Ache a sua data: dia e mês numa linha, e a resposta embaixo */
+.sd{margin-bottom:34px;padding:22px 0;border-block:1px solid var(--fio)}
+.sdC{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}.sdC>div:first-child{flex:1 1 300px;max-width:35em}
+.sd h3{font-size:25px}.sd .tpO{margin-top:5px;line-height:1.45;text-wrap:pretty}
+.sdE{display:flex;gap:10px}.sdE select{min-height:44px;font-size:16px;background-color:var(--folha2)}
+.sdR{max-width:660px}.sdR:not(:empty){margin-top:26px}.sdR h4{font-size:23px}.sdR h5{margin-top:22px;font:600 18px/1.3 var(--nome)}
+.sdR li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--fio)}
+.sdA{font:600 20px/1.3 var(--nome);font-variant-numeric:lining-nums tabular-nums}.sdQ{display:flex;flex-wrap:wrap;gap:2px 24px;margin:6px 0 4px}.sdR .bt{margin-top:18px}
+@media (max-width:759px){.sd{margin-bottom:24px}.sdE{flex:1 1 100%}.sdE label{flex:1}.sdE select{width:100%}.sdQ .pgP{min-height:44px;padding:8px 0 0}}
+@media print{.sd{display:none}}
 
 /* ==================== Dúvidas ==================== */
 .dvL>li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;padding:36px 0 34px;border-top:1px solid var(--fio);scroll-margin-top:8px}
@@ -195,6 +206,8 @@ button:active>.pap{transform:scale(.975);transition-duration:.1s}
 /* As capas */
 .hsL{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px 36px;padding-top:8px}
 .hsL button{display:block;width:100%}
+.hsL>li[hidden]{display:none}.hsL.soUma .forte{grid-column:auto}.hsL.soUma .forte button{display:block}.hsL.soUma .forte .hsTx{padding-top:18px}.hsL.soUma .forte b{margin:5px 0 8px;font-size:25px;line-height:1.14}.hsL.soUma .forte .hsTx>span{font-size:15.5px}
+.buscaH{max-width:480px;margin-bottom:12px}.capaF q.semA::before,.capaF q.semA::after{content:none}
 .capaF{display:block;position:relative;aspect-ratio:3/2;border-radius:var(--rCartao);overflow:hidden;background:var(--c);transition:transform .3s var(--sai)}
 .capaF .pap{width:100%;height:100%;border-radius:0;background:none;box-shadow:none;transform:none!important}
 .capaF .pap img{filter:grayscale(1) contrast(1.12) brightness(1.1);mix-blend-mode:multiply}
@@ -338,7 +351,7 @@ button:active>.pap{transform:scale(.975);transition-duration:.1s}
 
 
 @media print{
-  .filtrosP,.tpR,.hsI,.hsV,.hsB,.hsW,.hsK,.pgF,.dvB,.rs>p>.bt{display:none!important}
+  .filtrosP,.buscaH,.tpR,.hsI,.hsV,.hsB,.hsW,.hsK,.pgF,.dvB,.rs>p>.bt{display:none!important}
   .pagina{animation:none}.pg{max-width:none}.pgC,.rsC,.hsA{padding:0 0 18px;text-align:left}.pgC h2,.rsC h2,.hsA h2{margin:0;font-size:30px;max-width:none}:is(.pgC,.rsC) p,.hsA .rs1{margin:8px 0 0;font-size:14px}.hsG{justify-content:flex-start}
   .rs,.dvG,.hsZ{margin-top:30px}.rs>h3,.dvG>h3{font-size:22px}.copa{margin-top:14px}.rsV{margin-top:16px}.rsN{gap:16px 26px;margin-top:14px}.rsN b{font-size:calc(14px + var(--n)*26px)}
   .galeria{--u:120px;gap:22px}.dcE{gap:20px 16px}.dcM{font-size:26px}.tpG,.hsX{display:block}.tpA h3{position:static;font-size:22px}

@@ -55,7 +55,7 @@ class QuemOPapelLiga(Base):
     def test_o_que_cada_um_e_no_papel(self):
         for texto, certo in {"pai": "pais", "mãe, já falecida": "pais", "pai da noiva e testemunha": "pais", "testemunha e pai da noiva": "pais", "avó materna": "avos", "filha, quem declarou": "filho",
                              "quem declarou, filha": "filho", "filha batizada": "dono", "o noivo": "casal", "cônjuge": "casal", "a falecida": "dono", "chefe da família, 38 anos": "dono",
-                             "padrinho": "outro", "viúva": "outro", "o padrasto": "outro", "dono da oficina": "outro", "o nomeado": "", None: "", 7: ""}.items():
+                             "quem morreu": "dono", "quem faleceu, viúva": "dono", "quem nasceu": "dono", "quem foi batizado": "dono", "quem já morreu": "dono", "o finado": "dono", "quem registrou": "outro", "quem batizou": "outro", "quem declarou": "outro", "padrinho": "outro", "viúva": "outro", "o padrasto": "outro", "dono da oficina": "outro", "o nomeado": "", None: "", 7: ""}.items():
             self.assertEqual(provas.classe(texto), certo, texto)
 
     def test_batismo_diz_os_pais_e_nao_os_padrinhos(self):
@@ -68,6 +68,10 @@ class QuemOPapelLiga(Base):
 
     def test_o_falecido_e_pai_da_filha_e_o_pai_dele_nao(self):
         self.assertEqual(self.liga({"o falecido": 8, "pai": 16, "viúva": 9, "filho": 4}), {(8, 16), (4, 8)})
+
+    def test_os_pais_de_quem_morreu_nao_sao_do_viuvo(self):
+        for dela in ("a falecida", "a finada", "quem morreu", "quem já faleceu"):
+            self.assertEqual(self.liga({dela: 5, "o marido, que declarou": 4, "pai": 8}), {(5, 8)}, dela)
 
     def test_lista_de_chegada(self):
         self.assertEqual(self.liga({"chefe da família, 38 anos": 8, "mulher, 34 anos": 9, "filho, 10 anos": 4}), {(4, 8)}, "a mulher do chefe pode ser madrasta")

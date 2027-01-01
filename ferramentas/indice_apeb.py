@@ -10,7 +10,8 @@ O que o script faz:
   1. conserta os acentos trocados (texto Latin-1 lido como Mac Roman);
   2. tira cabeçalhos e rodapés de página;
   3. junta as linhas até o próximo número de processo;
-  4. opcionalmente, filtra por expressões regulares, sem acento e em maiúsculas.
+  4. opcionalmente, filtra por expressões regulares. Acento e maiúscula não
+     contam.
 
 Entrada: o texto do PDF, tirado com pdf_texto.py. O índice está no Internet
 Archive. Para outro arquivo público, troque os padrões INICIO, RODAPE, TITULO e
@@ -28,7 +29,9 @@ sem --busca. Processo sem ano legível aparece no fim, à parte: a leitura do PD
 às vezes perde a data, e ele pode ser o que você procura.
 
 Todos os termos de --busca precisam aparecer no mesmo processo. Cada termo é
-uma expressão regular: 'S[OU]U[SZ]A' cobre quatro grafias de uma vez.
+uma expressão regular: 'S[OU]U[SZ]A' cobre quatro grafias de uma vez. Pode
+escrever com acento e em minúsculas, em --busca e em --sem: 'jatobá' acha
+JATOBA.
 
 Colunas do índice original: número, núcleo, série, estante, caixa, maço, data
 inicial, data final, interessado, parte, lugar, folhas, número do documento,
@@ -69,6 +72,19 @@ def sem_acento(texto):
     decomposto = unicodedata.normalize("NFD", texto)
     limpo = "".join(c for c in decomposto if not unicodedata.combining(c))
     return re.sub(r"\s+", " ", limpo).strip().upper()
+
+
+def termo(expressao):
+    """A expressão de --busca ou de --sem, pronta para comparar: sem acento, e
+    sem diferença entre maiúscula e minúscula. O que vem depois da barra
+    invertida fica como está: "\\d" e "\\b" continuam valendo."""
+    limpa = "".join(
+        p if p.startswith("\\") else "".join(
+            c for c in unicodedata.normalize("NFD", p) if not unicodedata.combining(c)
+        )
+        for p in re.split(r"(\\.)", expressao)
+    )
+    return re.compile(limpa, re.IGNORECASE)
 
 
 def montar(texto):
@@ -129,11 +145,13 @@ def main():
             f.writelines(f"{pagina}\t{p}\n" for pagina, p in processos)
 
     if args.busca or args.anos:
+        busca = [termo(t) for t in args.busca]
+        sem = [termo(t) for t in args.sem]
         sem_ano = []
         for pagina, p in processos:
             alvo = sem_acento(p)
-            if all(re.search(t, alvo) for t in args.busca) and not any(
-                re.search(t, alvo) for t in args.sem
+            if all(t.search(alvo) for t in busca) and not any(
+                t.search(alvo) for t in sem
             ):
                 citados = anos(p) if args.anos else []
                 if args.anos and not citados:

@@ -53,6 +53,12 @@ class Linha(unittest.TestCase):
             linha.main([ate, "--dados", str(self.pasta), *args], HOJE)
         return s.getvalue()
 
+    def test_avisa_do_papel_que_nao_diz_o_que_a_pessoa_e(self):
+        solto = papel("registro guardado", "casamento", 1905, {"citado": 4})
+        t = self.roda("Simão Jatobá", docs=(solto,))
+        self.assertIn("1 papel guardado cita esta pessoa sem dizer o que ela é nele", t)
+        self.assertNotIn("sem dizer o que ela é", self.roda("Simão Jatobá"))
+
     def test_a_linha_so_tem_quem_esta_no_caminho(self):
         t = self.roda("Simão Jatobá")
         self.assertIn("LINHA ATÉ Simão Jatobá: 4 pessoas", t)

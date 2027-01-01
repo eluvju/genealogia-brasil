@@ -62,6 +62,18 @@ class Filhos(Base):
         self.casal(irmao("Luzia Jatobá", 1878), irmao("Anna Jatobá", 1882), mae=gente(9, "Rita Curió", 1856, 1883))
         self.assertNotIn("depois de Anna", self.roda("--pessoa", "Rita Curió"))
 
+    def test_morte_com_limite_de_data(self):
+        irmaos = irmao("Luzia Jatobá", 1878), irmao("Anna Jatobá", 1882)
+        for morte, quer in (("depois de 1883", "procure de 1883 a 1894, depois de Anna"), ("depois de 1887", "procure de 1883 a 1894, depois de Anna"), ("entre 1883 e 1890", "procure de 1883 a 1890, depois de Anna")):
+            with self.subTest(morte=morte):
+                self.casal(*irmaos, mae=gente(9, "Rita Curió", 1856, morte))
+                self.assertIn(quer, self.roda("--pessoa", "Rita Curió"))
+        self.casal(*irmaos, mae=gente(9, "Rita Curió", 1856, "antes de 1884"))
+        self.assertNotIn("depois de Anna", self.roda("--pessoa", "Rita Curió"))
+        # sem outra data, vai até o ano em que os dois ainda viviam
+        self.grava(gente(4, "Bento Jatobá", (1880, "ipe"), 1950, irmaos=list(irmaos)), gente(8, "Simão Jatobá", 1850, "depois de 1889"), gente(9, "Rita Curió", None, "depois de 1887"))
+        self.assertIn("procure de 1883 a 1887, depois de Anna", self.roda("--pessoa", "Rita Curió"))
+
     def test_buraco_menor_so_quando_se_pede(self):
         self.casal(irmao("Luzia Jatobá", 1877), irmao("Anna Jatobá", 1882), mae=gente(9, "Rita Curió", 1856, 1883))
         self.assertNotIn("entre Luzia", self.roda("--pessoa", "Rita Curió"))

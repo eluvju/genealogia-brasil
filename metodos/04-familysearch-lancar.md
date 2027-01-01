@@ -15,6 +15,23 @@ A árvore é uma só para todo mundo. O que você muda, muda para todos.
 4. Sobrou vínculo repetido? Remova pelo lápis do quadro repetido.
 5. **Tradução perigosa:** "Excluir pessoa" ali é só o vínculo ("Remove Person"). Na dúvida, troque `/pt/` por `/en/` no endereço e releia.
 
+## Subir um ramo inteiro, de uma vez
+Serve quando você tem casamentos antigos que dizem os pais e os avós dos noivos, e a ficha da árvore coletiva para num casal sem pais. Em Portugal, no século 18, quatro casamentos de uma aldeia podem dar trinta pessoas. Faça antes a lista de quem vai entrar, com o papel de cada ligação: o Claude só lança depois do seu sim.
+
+1. **Antes de criar, abra a ficha de cada ponta** e veja "Pais e irmãos". Muitas vezes outra pessoa já subiu o ramo, com outra grafia.
+2. Suba um casal por vez: primeiro o pai, em "Acrescentar pai ou mãe", depois a mãe, em "Acrescentar o cônjuge", no quadro dele.
+3. **Leia todas as sugestões do site**, e não só a primeira: aldeia, época e cônjuge. Nome igual em outro distrito não é ele.
+4. **A sugestão pode ser alguém que você criou há dois minutos.** Em aldeia pequena, sogra e nora têm o mesmo nome, e os maridos também. Confira o código antes de clicar em "Acrescentar correspondência".
+5. O casal já existe, porque é avô por dois lados? Use "Por número de ID" com o código do marido e escolha **Selecionar casal**: os dois entram juntos.
+6. No casamento, escreva no motivo o arquivo, o livro, a imagem e o link. Há dois casais com os mesmos nomes? Diga isso ali, para ninguém unificar por engano.
+7. No fim, abra a árvore a partir do casal de baixo e confira linha por linha.
+
+**Exemplo inventado:** Bento Jatobá e Rita Curió casam em 1730. Os pais dele também se chamam Bento Jatobá e Rita Curió. Ao criar a sogra, o site sugere a nora. É outra pessoa: crie nova e avise no motivo do casamento.
+
+**Quando engana:** o site também sugere um casal da mesma aldeia e da época certa que não é o seu. Abra as fichas dos filhos: se a família deles vivia longe e nenhuma fonte liga os dois lugares, não junte. Anote a pista para depois.
+
+*Testado* em 31/12/2026, em Portugal: 32 pessoas de um ramo, com quatro casamentos lidos na imagem.
+
 ## Família de criação: padrasto, madrasta, avó que criou
 Serve para montar também a árvore de quem criou a pessoa, sem misturar com os pais de sangue, e para entender o filho de outro casamento que aparece na casa.
 

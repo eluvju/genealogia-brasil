@@ -35,6 +35,19 @@ Serve quando o livro de casamentos da freguesia se perdeu e um mesmo homem apare
 
 *Engana* quando só o filho mais novo traz a nota de legitimação e o mais velho continua como natural (ou de mãe já falecida), quando a costura engole o ano da nota, ou no caso raro de duas irmãs homônimas que casaram em sequência com o mesmo viúvo com dispensa de afinidade. Testado em 30/12/2026, em dois batismos oitocentistas e um duplo casamento lidos na imagem, numa freguesia cujo livro de casamentos de quase quarenta anos se perdera.
 
+### Nota de casamento na margem do batismo: a criança é a mesma pessoa que casou
+Serve quando você tem um batismo com o nome certo e os pais certos, mas falta provar que aquela criança é a pessoa adulta que você segue, e não uma homônima. Serve também quando o livro de casamentos daquele ano não está na internet. Completa o [caminho 115](01-caminhos.md), que fala da margem do registro de cartório.
+
+1. Ache o batismo no livro da paróquia. Abra a imagem e olhe a página inteira, não só o texto do assento.
+2. Olhe as duas margens. Em livros do século XX, o padre podia voltar ao batismo quando a pessoa casava e escrever, em outra letra e muitas vezes na diagonal: *"Casou-se nesta paróquia a (dia) de (mês) de (ano) com (nome)"*. Às vezes a nota diz que casou em outra paróquia, com a data.
+3. O nome do cônjuge na nota bate com o que você já sabe? Então a criança do batismo é a sua pessoa. Anote a data e a paróquia do casamento e procure esse casamento na igreja e no cartório.
+4. Não confie na transcrição automática para a nota. Letra pequena e torta sai truncada ou colada no assento vizinho. Quem lê a margem é você, na imagem.
+5. Guarde o recorte do assento com a margem na mesma imagem.
+
+**Exemplo inventado:** Rita Curió, filha de Bento Curió, foi batizada em 1915. Na margem, em outra letra: *"Casou-se nesta paróquia a 5 de maio de 1934 com Gaspar Jatobá"*. A Rita que morreu em outro estado era casada com Gaspar Jatobá: é a mesma. E o casamento foi em 1934, ano que o livro de casamentos on-line não cobre.
+
+*Engana* quando o padre não anotava: margem vazia não quer dizer que a pessoa não casou. A nota traz só o nome do cônjuge, sem os pais dele. Ela fica entre dois assentos, então confira de qual batismo é. E o livro pode ser cópia, sem as notas do original. Testado em 31/12/2026, num livro de batismos de 1912 a 1916 de uma paróquia do sul de Minas: a nota estava na margem do batismo procurado, e a transcrição automática do FamilySearch trouxe só o começo dela, sem o nome do cônjuge.
+
 ## Abreviações e palavras
 
 | No papel | Quer dizer |
@@ -103,6 +116,18 @@ O primeiro diz se o antepassado comum já está na árvore. Se não está, mostr
 
 **Exemplo inventado.** No casamento de Bento Jatobá e Rita Curió, de 1875: "dispensados no segundo gráo de consanguinidade". São primos-irmãos, então o pai ou a mãe dele era irmão do pai ou da mãe dela. O pai de Bento é Manoel Jatobá, e a mãe de Rita é Anna Jathobá. O casamento de Anna diz que ela é filha de Simão Jatobá e Thereza Sabiá, os pais de Manoel. Pronto: são os avós dos dois, e Rita ganhou uma geração.
 
+**Pai incógnito: o grau aponta a família dele.** Quando o filho de pai incógnito casava com parente do pai, também precisava de licença. O processo pode calar o nome do pai e mesmo assim dizer o grau, com palavras como "consanguinidade illicita". Serve quando batismo, casamento e óbito não dizem quem era o pai.
+
+1. Procure a dispensa de cada irmão, filho da mesma mãe, e não só a do seu antepassado.
+2. Leia o pedido inteiro. Confirme que o parentesco é de sangue e que vem pelo lado do pai: suba também a família da mãe, para ver se o grau não sai dela.
+3. Suba a árvore do outro noivo até a geração que o grau indica. No segundo grau igual, o casal em comum são os avós dos dois. No terceiro, os bisavós. No quarto, os trisavós.
+4. O pai procurado está uma geração mais perto do casal do que o noivo: no segundo grau, ele é filho daquele casal; no terceiro, neto; no quarto, bisneto. Liste os homens da família que cabem aí, com idade e lugar.
+5. Junte outra prova para escolher um deles: óbito dos filhos, tutor, padrinho, dívida ou herança.
+
+Exemplo inventado: Bento Jatobá, filho de Clara Jatobá e de pai incógnito, pede licença para casar com Rita Curió, "em terceiro gráo por consanguinidade illicita". Simão e Thereza Sabiá são bisavós de Rita. Um neto deles, Joaquim Sabiá, morava perto de Clara, e o óbito de um irmão de Bento diz "filho de Joaquim Sabiá". Joaquim passa a ser o pai provável.
+
+*Engana* porque o grau aponta a família, não o homem: qualquer irmão do suspeito, e muitos primos, dão a mesma conta. O parentesco também pode vir de outro ramo do noivo ou da noiva, e o padre podia errar o grau. Sozinho, é pista. Testado em 31/12/2026, em um processo paulista do século 19, lido na imagem: o terceiro grau fechou com a árvore da noiva, e o óbito de dois irmãos dava o nome do mesmo homem.
+
 **Nem toda dispensa é de sangue**, e as outras também abrem caminho:
 
 | No papel | Quer dizer | Onde procurar |
@@ -129,7 +154,7 @@ O primeiro diz se o antepassado comum já está na árvore. Se não está, mostr
 4. Transcreva com a grafia do papel. O que falta vai entre colchetes: `[...]`.
 5. Mancha no meio do sobrenome: anote só o que se vê. Só depois compare com outros papéis.
 6. Leia até as assinaturas. As correções vêm no fim.
-7. Confira o ano pelos vizinhos da folha. O padre também erra.
+7. Confira o ano pelos vizinhos da folha e pela virada de ano na imagem. O número da página no visualizador não diz o ano, e o padre também erra. Guarde a captura da folha onde o ano muda quando a data decidir uma ligação.
 8. Passe a data para número. `python3 ferramentas/datas.py ler "a cinco do corrente" --do-papel 20/05/1880` resolve data por extenso, mês abreviado, festa da igreja e idade ("de dois mezes").
 
 A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se lê na foto.
@@ -149,6 +174,61 @@ Exemplo inventado: a transcrição diz "filha de Simão Curió e de Clara Sabiá
 Exemplo inventado: o batismo de Bento Jatobá está numa imagem coberta de azul, cujo código no endereço é `3:1:XXXX`. Trocando `CÓDIGO` por `3:1:XXXX` no endereço do passo 2, a foto abre limpa, e dá para ler os pais e os padrinhos.
 
 *Engana* porque não abre imagem com cadeado, e não se deve tentar: imagem fechada é no [centro FamilySearch](03-familysearch-buscar.md#porta-fechada). O endereço é interno do site e pode mudar sem aviso; se parar de funcionar, volte ao visor e tente ler aproximando a imagem. Testado em 30/12/2026, numa imagem aberta de um livro de batismos de 1925 da Diocese de Registro (SP): no visor o realce cobria os três assentos da página, e pela foto sozinha os três ficaram legíveis.
+
+## Letra muito inclinada: endireite a imagem
+Serve quando a foto está nítida, mas a letra é tão deitada que nem você nem a transcrição automática leem. Antes de achar que a página está espelhada ou perdida, incline a imagem para o lado contrário.
+
+1. Baixe o repositório e abra `ferramentas/desinclinar.html` com dois cliques. Funciona sem internet, e a foto não sai do computador.
+2. Em **Foto**, escolha a imagem. Recorte antes só o assento que quer ler: fica mais leve e dá para ampliar mais.
+3. Mexa em **Inclinar** até as hastes do "l", do "d" e do "f" ficarem em pé. Letra deitada para a esquerda pede número positivo; para a direita, negativo.
+4. Aumente **Tamanho** e **Contraste**. **Salvar cópia** grava um PNG novo e não muda a foto original.
+5. Leia de novo, começando pelo que você já sabe, como o nome dos noivos na margem, para aprender a mão do padre.
+
+**Exemplo inventado:** no casamento de Bento Jatobá com Rita Curió, só a margem se lê. Com 43 graus, aparece no meio do texto "filho legitimo de Simão Jatobá e Thereza Sabiá".
+
+*Engana* porque endireitar não recupera tinta apagada nem verso que vazou, e a imagem mexida pode fazer uma letra parecer outra. Confira sempre na foto original e guarde as duas. Foto torta é outro problema: se são as linhas que sobem ou descem, gire a foto antes.
+
+Testado em 31/12/2026, em um só assento, de um livro de casamentos do Nordeste dos anos 1920, com a letra deitada uns 45 graus para a esquerda: os pais dos noivos, que não se liam, apareceram.
+
+
+## Tinta apagada: divida a foto pelo fundo dela
+Serve para página amarelada ou de tinta fraca, quando aumentar o contraste deixa tudo cinza. A conta compara cada ponto com o papel em volta dele: o papel fica branco, com mancha ou sem, e o traço escurece.
+
+1. Abra a foto no navegador, no maior tamanho que o site der.
+2. Peça ao Claude para rodar a conta abaixo na foto aberta. Ela trabalha em uma cópia, só na tela: o original não muda e nada é baixado.
+3. Comece com força 3. Tinta muito fraca: 4.
+4. Achou um nome? Volte à foto original e confira a letra antes de anotar.
+
+```js
+function clarear(foto, forca = 3) {
+  const novo = () => Object.assign(document.createElement('canvas'),
+    { width: foto.naturalWidth, height: foto.naturalHeight });
+  const quadro = novo(), fundo = novo();
+  const q = quadro.getContext('2d'), f = fundo.getContext('2d');
+  q.drawImage(foto, 0, 0);
+  f.filter = `blur(${Math.round(quadro.width / 60)}px)`; // borrada, a foto vira só papel
+  f.drawImage(foto, 0, 0);
+  const letra = q.getImageData(0, 0, quadro.width, quadro.height);
+  const papel = f.getImageData(0, 0, quadro.width, quadro.height).data;
+  const d = letra.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const parte = Math.min(1, d[i] / Math.max(60, papel[i]));
+    d[i] = d[i + 1] = d[i + 2] = 255 * parte ** forca;
+  }
+  q.putImageData(letra, 0, 0);
+  return quadro; // ponha na página com document.body.append(...)
+}
+```
+
+Exemplo inventado: numa página de 1888 só se vê uma mancha clara. Depois da conta, lê-se "Bento Jatobá, casado com Rita Curió".
+
+*Engana* de quatro jeitos:
+- Não traz de volta a tinta que sumiu.
+- Mancha pequena e letra do verso também escurecem e parecem traço.
+- Junto da borda escura do livro, a letra some. Leia esse pedaço na foto original.
+- Só funciona se o site deixar o programa ler a foto. Não deixou? Não force.
+
+Testado em 31/12/2026, no navegador do aplicativo do Claude, em fotos do [BrasilisGen](../fontes/brasilisgen.md): num livro de óbitos de 204 fotos, as páginas fracas ficaram cinza com o contraste comum, e a maior parte voltou a dar leitura com a conta. Não testado no FamilySearch.
 
 ## Varrer um livro inteiro pela coluna da margem
 
@@ -222,6 +302,22 @@ Exemplo inventado: em um casamento de 1815, o padre escreve `filia legitima defu
 *Engana:* há padres que omitem a mãe ou usam o singular por descuido, e nem todo contraente ou padrinho sabia assinar. Trate a concordância como pista forte e confirme pelo óbito quando houver dúvida.
 
 Testado em 29/12/2026: em assentos latinos de casamento e batismo de 1806 a 1816 lidos na imagem, a assinatura original no pé da página reunificou uma variante de sobrenome tratada antes como homônimo distinto, e a fórmula no singular apontou corretamente a mãe viva. Dica de [joaoschlickmann](https://github.com/joaoschlickmann), no [PR 409](https://github.com/jotage0410/genealogia-brasil/pull/409).
+
+### Nome da casa, `b.` (*Bauerschaft*), aspas de repetição e recasamento
+Serve para ler livros de igreja feitos em tabela, no Brasil do fim do século 19, e livros da Alemanha e de Luxemburgo dos séculos 18 e 19. Evita juntar dois casais num só, inventar sobrenome de solteira e copiar a data da linha errada.
+
+1. **Aspas de repetição (`"`) em livros tabulares:** em batismos em tabela, colunas como capela, data e celebrante repetem o valor de cima com aspas. Nunca transcreva uma linha isolada; suba até a linha que traz a data e o lugar por escrito.
+2. **Nomes de casa (`nat.`, `gnt.`, `modò`, `sive`):** no noroeste da Europa rural, o homem que casava com a herdeira de um sítio passava a usar o nome da propriedade. Anote as duas formas (`nat.` = nascido, `gnt.`/`genannt` = chamado, `modò` = agora, `sive` = ou) e só junte as duas pessoas quando um registro trouxer os dois nomes, como no batismo do primeiro filho. Se na mesma paróquia e década surgirem grafias quase iguais (uma letra a mais no início, um `i` com ou sem ponto), trate como famílias separadas até prova em contrário.
+3. **`b.` (*Bauerschaft*) não é sobrenome de solteira:** em livros alemães, um `b.` isolado diante de um topônimo na coluna de moradia costuma abreviar o distrito rural (*Bauerschaft*), e não *geb.*/*geborene*. Confira sempre o cabeçalho da coluna antes de atribuir sobrenome de solteira.
+4. **Cópia não é segunda prova:** o livro paroquial original e a cópia enviada à autoridade são **o mesmo ato**, não duas provas independentes; as divergências entre eles só indicam qual letra conferir na imagem.
+5. **Data-limite de óbito por recasamento:** se o livro de óbitos do ano estimado faltar no arquivo, leia os casamentos dos 2 a 4 anos seguintes. A menção `vidua de [nome]` no recasamento da viúva prova que o marido já havia morrido antes daquela data.
+6. **Dois batismos com uns dois meses de diferença:** antes de dar os dois ao mesmo casal, confira o nome do pai e da mãe nas duas imagens.
+
+**Exemplo inventado:** em 1779, o batismo do primeiro filho escreve `Bento Jatobá sive Ipê` e `Rita Curió sive Sabiá`, ligando os sobrenomes alternados entre o casamento anterior e a geração seguinte. Em 1822, `b. Pedreira` na coluna de moradia indica o distrito rural da família, e não sobrenome de solteira de Rita.
+
+*Engana* porque dois casais com sobrenomes quase iguais na mesma aldeia podem dar origem a falsas fusões se não houver um assento com as duas formas juntas, e o `b.` só indica *Bauerschaft* quando está na coluna de lugar (confira sempre o título da coluna). No Brasil, batismos de crianças com mais de um ano (ou em atraso) podem encurtar o intervalo entre assentos de irmãos sem erro do padre.
+
+Testado em 30 e 31/12/2026: aplicado em livros paroquiais alemães, luxemburgueses e do sul do Brasil lidos na imagem, evitando atribuição incorreta de sobrenome de solteira (`b.`), separando famílias de grafia próxima na mesma freguesia, unificando um casal via cláusula `sive` e fixando uma data-limite de óbito pela menção `vidua de`.
 
 ## Lista de Crisma indexada como batismo
 Em paróquias antigas, cadernos de **Crisma** celebrados durante visita pastoral do bispo foram às vezes encadernados ou indexados como se fossem livros de **Batismo**. Aceitar aquela data como nascimento faz errar a idade da pessoa em até dez ou doze anos e faz irmãos nascidos em anos diferentes parecerem gêmeos.

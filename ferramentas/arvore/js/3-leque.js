@@ -179,6 +179,7 @@ const leque = {
     poe(r, 0, 180);
     // pai e mãe desconhecidos são uma pergunta só
     for (const [q, c] of [...this.C]) if (c.tipo === 'falta' && !(q % 2) && this.C.get(q + 1)?.tipo === 'falta') { const a = out.get(q), b = out.get(q + 1); a.a0 = b.a0; c.dois = 1; this.C.delete(q + 1); out.delete(q + 1); }
+    for (const [q, c] of [...this.C]) if (!(q % 2) && c.tipo === 'pessoa' && jaNoLeque(q) && this.C.has(q + 1) && jaNoLeque(q + 1)) { out.get(q).a0 = out.get(q + 1).a0; this.C.delete(q + 1); out.delete(q + 1); }
     for (const [q, c] of this.C) if (c.tipo === 'falta') { const z = out.get(q); z.r1 = Math.min(z.r1, z.r0 + LEQ.falta); }
     const perto = (a, b) => Math.abs(a - b) < 1e-6, ex = this.risca2;
     const beira = a => perto(a, eixo) ? ex : perto(a, A0) || perto(a, A1) ? 0 : [...juntas].some(j => perto(j, a)) ? LEQ.folha / 2 : LEQ.vao / 2;
@@ -261,11 +262,11 @@ const leque = {
   },
   /* O melhor texto que cabe na casa: primeiro o nome inteiro com os anos, por último só o nome curto */
   cabeTexto(pos, z, k, pedras = []) {
-    const t = (z.r1 - z.r0) * k, x = this.curtos.get(pos), vivo = oculto(pos), min = celular() ? 12 : 11, cheio = nome(pos), an = vivo ? '' : anos(PES.get(pos)), nomes = [...new Set([cheio, x.cru, ...x.l])], longo = s => s === cheio || s === x.cru;
+    const t = (z.r1 - z.r0) * k, x = this.curtos.get(pos), vivo = oculto(pos), min = celular() ? 12 : 11, cheio = nome(pos), ja = jaNoLeque(pos), an = vivo || ja ? '' : anos(PES.get(pos)), nomes = ja ? jaEm(pos) : [...new Set([cheio, x.cru, ...x.l])], longo = s => s === cheio || s === x.cru;
     const op = []; for (const s of nomes) { if (an) op.push([s, an]); if (!x.gemeo || !an || s !== cheio) op.push([s, '']); }
     op.sort((a, b) => !longo(a[0]) - !longo(b[0])); // nome inteiro sem anos vale mais que nome curto com anos
     const curtosAntes = l => [...l.filter(o => !longo(o[0])), ...l.filter(o => longo(o[0]))]; // sem respiro, o nome curto vale mais que o inteiro espremido
-    const bons = op.filter(o => o[0] !== x.fim || nomes.length < 2), ultimos = op.filter(o => !bons.includes(o)), so = x.so ? [[x.so, '']] : [];
+    const bons = op.filter(o => o[0] !== x.fim || nomes.length < 2), ultimos = op.filter(o => !bons.includes(o)), so = x.so && !ja ? [[x.so, '']] : [];
     const acha = modo => {
       const f0 = this.corpo(modo, t), fs = LEQ.letras.filter(f => f <= f0 && f >= min);
       for (const [lista, aps] of [[bons, [5, 2]], [ultimos, [5, 2]], [bons, [0]], [ultimos, [0]], [so, [0, -1.9]]]) for (let i = 0; i < fs.length; i += 2) for (const ap of aps) for (const f of fs.slice(i, i + 2)) {
@@ -311,7 +312,7 @@ const leque = {
       for (const q of [2 * pos, 2 * pos + 1]) { const y = this.geo.get(q); if (y && !oculto(q) && this.C.get(q).tipo === 'pessoa') pedras.push({ ...rs(z.r1), a: this.meio(y, y.r0) }); }
       if (falta) { const sobe = this.pontas.has(z) ? 9.5 : 0, b = this.convite(pos, z, k, sobe), e = S('g', { class: 'rot cv-l', 'data-de': pos }); if (b) this.poeTexto(e, z, b, k); else { const [x, y] = this.pt(z.r0 + (9.5 + sobe) / k, am), i = Math.min(4.2, Math.max(2.8, L * .2)); e.append(S('circle', { class: 'ponta', cx: n2(x), cy: n2(y), r: n2(i / k) }), seloSVG('falta', x, y, i / k)); } g.rotulos.append(e); }
       else {
-        const { b, band } = this.nomeEBandeira(pos, z, k, menor, pedras); if (band) marcas.push(band);
+        const { b, band } = this.nomeEBandeira(pos, z, k, menor, pedras); if (band && !jaNoLeque(pos)) marcas.push(band);
         if (b) { const e = S('g', { class: `rot t${ramo(pos)} n-${c.nivel}`, 'data-de': pos }); this.poeTexto(e, z, b, k); g.rotulos.append(e); ditos.set(pos, b.f); frases.set(pos, [b.modo, ...b.l, ...b.al].join('|')); }
         if (this.rel(pos) === this.G && this.G < this.fundoR && this.temPais(pos)) { // a família continua para fora do desenho
           const e = S('g', { class: `segue t${ramo(pos)}` }), r = z.r1 + (this.pontas.has(pos) ? 16 : 6) / k; for (const i of [-1, 0, 1]) { const [x, y] = this.pt(r, am + i * 5.5 / k / r / RAD); e.append(S('circle', { cx: n2(x), cy: n2(y), r: n2(1.35 / k) })); } g.selos.append(e);

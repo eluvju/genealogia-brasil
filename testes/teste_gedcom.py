@@ -224,12 +224,22 @@ class Gedcom(unittest.TestCase):
             ("ABT 1859", "ABT 1921", "cerca de 1859, morreu por volta de 1921", ("ABT 1859", "ABT 1921")),
             # antes de 12 de novembro de 1921 ainda pode ser em 1921
             ("1859", "BEF 12 NOV 1921", "nasceu em 1859, morreu antes de 1922", ("1859", "BEF 1922")),
+            ("BEF 1870", "1921", "nasceu antes de 1870, morreu em 1921", ("BEF 1870", "1921")),
+            ("BEF 12 NOV 1870", "", "nasceu antes de 1871", ("BEF 1871", "")),
+            ("AFT 1870", "1921", "nasceu depois de 1870, morreu em 1921", ("AFT 1870", "1921")),
+            ("1859", "AFT 1915", "nasceu em 1859, morreu depois de 1915", ("1859", "AFT 1915")),
+            # depois de 12 de novembro de 1915 ainda pode ser em 1915
+            ("ABT 1859", "AFT 12 NOV 1915", "cerca de 1859, morreu depois de 1914", ("ABT 1859", "AFT 1914")),
+            ("BET 1880 AND 1885", "", "nasceu entre 1880 e 1885", ("BET 1880 AND 1885", "")),
+            ("BET 1880 AND 1885", "BET 1910 AND 1920", "nasceu entre 1880 e 1885, morreu entre 1910 e 1920", ("BET 1880 AND 1885", "BET 1910 AND 1920")),
         ):
             pessoa = {"sexo": "M", "nasc": evento("BIRT", nasc), "morte": evento("DEAT", morte)}
             self.assertEqual(gedcom._anos_resumo(pessoa), resumo)
             self.assertEqual(gedcom._anos_para_ged(resumo), (*volta, False), resumo)
         batizada = {"sexo": "F", "nasc": evento("CHR", "ABT 1859"), "morte": evento("DEAT", "BEF 1921")}
         self.assertEqual(gedcom._anos_resumo(batizada), "batizada por volta de 1859, morreu antes de 1921")
+        batizado = {"sexo": "M", "nasc": evento("CHR", "AFT 1859"), "morte": evento("DEAT", "1921")}
+        self.assertEqual(gedcom._anos_resumo(batizado), "batizado depois de 1859, morreu em 1921")
 
     def test_decodificar_ansel(self):
         bruto = b"0 HEAD\n1 CHAR ANSEL\n0 @I1@ INDI\n1 NAME Jo\xe4ao /Curi\xe2o/\n0 TRLR\n"
@@ -804,6 +814,13 @@ class Privacidade(unittest.TestCase):
         self.importa(ged, para_nomes=csv)  # de novo: não dobra
         self.assertEqual(len(nomes.ler(csv)), 2)
 
+    def test_importar_de_novo_com_a_mae_nao_repete_o_filho(self):
+        gente = "0 HEAD\n" + "".join(f"0 @I{i}@ INDI\n1 NAME {n}\n1 DEAT Y\n{liga}\n" for i, n, liga in ((1, "Simão /Jatobá/", "1 FAMS @F1@"), (2, "Rita /Curió/", "1 FAMS @F1@"), (3, "Tomé /Jatobá/", "1 FAMC @F1@")))
+        csv = self.pasta / "nomes.csv"
+        for mae in ("", "1 WIFE @I2@\n"):
+            self.importa(f"{gente}0 @F1@ FAM\n1 HUSB @I1@\n{mae}1 CHIL @I3@\n0 TRLR\n", para_nomes=csv)
+        self.assertEqual([x["pais"] for x in nomes.ler(csv) if x["nome"] == "Tomé Jatobá"], ["Simão Jatobá|Rita Curió"])
+
     def test_le_utf16(self):
         csv = self.pasta / "nomes.csv"
         self.importa("0 HEAD\n0 @I1@ INDI\n1 NAME Inácio /Curió/\n1 DEAT Y\n0 TRLR\n".encode("utf-16"), para_nomes=csv)
@@ -1028,6 +1045,17 @@ class Ver(unittest.TestCase):
         for dado in ("1987", "Cedro"):
             self.assertNotIn(dado, s + self.ver("--nome", "Zelda"))
         self.assertNotIn("Pais", self.ver("--nome", "Zelda"))
+
+    def test_nome_de_casada_vai_e_volta_com_o_tipo(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            dados = Path(pasta) / "dados"
+            dados.mkdir()
+            gente = [{"pos": 1, "nome": "Otávio Jatobá", "sexo": "M", "anos": "1900 a 1960"}, {"pos": 3, "nome": "Rita Curió", "sexo": "F", "anos": "1870 a 1940", "outros_nomes": ["Rita Curió Jatobá (de casada, desde 1890)", "Ritta Curió"]}]
+            (dados / "pessoas.json").write_text(json.dumps({"pessoas": gente}), "utf-8")
+            texto = gedcom.exportar(dados, Path(pasta) / "a.ged", hoje=HOJE) and (Path(pasta) / "a.ged").read_text("utf-8")
+        self.assertIn("1 NAME Rita Curió /Jatobá/\n2 TYPE married\n1 NAME Ritta /Curió/\n", texto)
+        pessoas, _, _ = gedcom.parse_gedcom(texto)
+        self.assertEqual(next(p for p in pessoas.values() if p["nome"] == "Rita Curió")["outros_nomes"], ["Rita Curió Jatobá (de casada)", "Ritta Curió"])
 
     def test_ver_acha_pelo_nome_com_outra_grafia(self):
         self.assertIn("@I2@  Bento Jathobá, 1901 a 1970. Pais: Simão Jatobá", self.ver("--nome", "Bento Jatobá"))

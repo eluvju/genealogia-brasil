@@ -35,7 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from buscar_texto import ler_texto, paginas  # noqa: E402
-from grafias import VOGAIS, curingas, expressao, pedacos, variantes  # noqa: E402
+from grafias import LETRAS, VOGAIS, curingas, expressao, pedacos, variantes  # noqa: E402
 import tabela_csv  # noqa: E402
 
 LISTA = Path(__file__).resolve().parent.parent / "minha-familia" / "nomes.csv"
@@ -214,7 +214,7 @@ def sem_acento(texto):
     texto = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", texto)  # palavra partida no fim da linha
     texto = re.sub(r"(?<!\w)(?:\w ){3,}\w(?!\w)", lambda m: m.group().replace(" ", ""), texto)  # M A R I A
     texto = texto.replace("º", "o").replace("ª", "a").replace("°", "o").replace("’", "'").replace("ʼ", "'")
-    texto = "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
+    texto = "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c)).translate(LETRAS)
     texto = re.sub(r"\b([dD])'(?=\w)", r"\1 ", texto)  # d'Almeida
     texto = re.sub(r"\b([Ss])ant[ao]?[ ']+[Aa]nn?a\b", r"\1antana", texto)  # Sant'Anna, Santa Anna
     texto = re.sub(r"(?<=\w)['-](?=\w)", "", texto)  # Bem-te-vi vira Bemtevi
@@ -349,21 +349,32 @@ def pode_estar_viva(nasceu, morreu):
     return not regras.ano_de(morreu) and ultimo is not None and ultimo > HOJE - VIVO
 
 
+def falta_nos_pais(a, b):
+    """Quem está nos pais de b e não está nos de a."""
+    tem = {limpo(x) for x in partes(a["pais"])}
+    return [x for x in partes(b["pais"]) if limpo(x) not in tem]
+
+
 def mesma(a, b):
     """É a mesma linha da lista? Pai e filho com o mesmo nome são duas."""
     if limpo(a["nome"]) != limpo(b["nome"]):
         return False
     if "posição" in a["onde"] and "posição" in b["onde"]:
         return a["onde"] == b["onde"]
-    for c in ("nasceu", "pais"):
-        if a[c] and b[c] and limpo(a[c]) != limpo(b[c]):
-            return False
+    if a["nasceu"] and b["nasceu"] and limpo(a["nasceu"]) != limpo(b["nasceu"]):
+        return False
+    if falta_nos_pais(a, b) and falta_nos_pais(b, a):  # só o pai, e depois o pai e a mãe: é a mesma pessoa
+        return False
     return (a["tipo"] == "não é") == (b["tipo"] == "não é")
 
 
 def completar(velha, nova):
-    """Só preenche o que está vazio e soma formas. Não troca nem apaga."""
+    """Só preenche o que está vazio, soma formas e põe o pai ou a mãe que faltava. Não troca nem apaga."""
     mudou = False
+    mais = falta_nos_pais(velha, nova)
+    if mais and not falta_nos_pais(nova, velha):  # se um dos pais é outro, fica o que estava
+        velha["pais"] = "|".join(partes(velha["pais"]) + mais)
+        mudou = True
     for c in ("outras_formas", "lugares"):
         tem = {limpo(x) for x in partes(velha[c])} | {limpo(velha["nome"])}
         mais = [x for x in partes(nova[c]) if limpo(x) not in tem]
@@ -479,12 +490,14 @@ def da_arvore(pasta):
         if x.get("vivo") is not None:
             return bool(x["vivo"])
         if nasceu:  # "entre 1900 e 1950" vale 1950; "depois de 1900" vale como sem data
-            nasceu = _monta.nasceu_ate(HOJE, nasceu, (x.get("nasc") or {}).get("texto"), x.get("anos"))
+            n = x.get("nasc")
+            nasceu = _monta.nasceu_ate(HOJE, nasceu, n.get("texto") if isinstance(n, dict) else n, x.get("anos"))
         return not morreu and (nasceu > HOJE - VIVO if nasceu else geracao <= 3)
 
     def anos(x):
-        n, m = x.get("nasc") or {}, x.get("morte") or {}
-        nasceu, morreu = n.get("ano"), m.get("ano") or ("sim" if m.get("texto") else None)
+        # como a página: a data pode estar escrita como ano, como texto ou como ficha inteira, e "não se sabe se já morreu" não é notícia da morte
+        n, m = (_monta.quando(x.get(k)) or {} for k in ("nasc", "morte"))
+        nasceu, morreu = n.get("ano"), m.get("ano") or ("sim" if m and not _monta.SEM_NOTICIA.search(m["texto"]) else None)
         texto = x.get("anos") or ""
         n_resumo, m_resumo = anos_do_resumo(texto)
         return nasceu or n_resumo, morreu or m_resumo or ("sim" if _monta.tem_morte(texto) else None)
@@ -519,7 +532,7 @@ def da_arvore(pasta):
         if p_vivo:
             vivos += 1
         else:
-            onde = {lugares.get((p.get(c) or {}).get("lugar")) for c in ("nasc", "morte")} | {lugares.get(f.get("lugar")) for f in p.get("fatos") or []}
+            onde = {lugares.get(v.get("lugar")) for v in (p.get("nasc"), p.get("morte")) if isinstance(v, dict)} | {lugares.get(f.get("lugar")) for f in p.get("fatos") or []}
             mulher = p.get("sexo") == "F" if p.get("sexo") else pos % 2
             geracao = {3: ("avô", "avó"), 4: ("bisavô", "bisavó"), 5: ("trisavô", "trisavó")}.get(pos.bit_length(), ("antepassado", "antepassada"))[bool(mulher)]
             linhas.append(linha(
@@ -1072,6 +1085,26 @@ def abreviacoes(prenome):
     return [x for x in PRENOMES[GRUPO[prenome]] if x != prenome] if prenome in GRUPO else []
 
 
+def nome_de_casado(nome, conjuge):
+    """Como o nome pode estar depois do casamento, e antes dele. (["Rita Jatobá", "Rita Curió Jatobá"], "")
+    Se o nome já termina no sobrenome do cônjuge, ele pode ser o de casado: devolve também como seria sem ele."""
+    p, c = nome.split(), conjuge.split()
+    while len(c) > 1 and limpo(c[-1]) in ("filho", "neto", "junior", "sobrinho"):  # a mulher de Raul Umbu Filho não vira "Filho"
+        c.pop()
+    if len(c) < 2 or not p:
+        return [], ""
+    corte = len(c) - 1
+    while corte > 1 and c[corte - 1].lower() in PARTICULAS:
+        corte -= 1
+    fim = c[corte:]
+    if len(p) > 1 and limpo(p[-1]) == limpo(c[-1]):
+        antes = p[:-1]
+        while len(antes) > 1 and antes[-1].lower() in PARTICULAS:
+            antes.pop()
+        return [f"{p[0]} {' '.join(fim)}"] if len(antes) > 1 else [], " ".join(antes) if len(antes) > 1 else ""
+    return list(dict.fromkeys(" ".join([*x, *fim]) for x in (p[:1], p))), ""
+
+
 def cmd_formas(args):
     lista = abrir_lista(args)
     if args.nome:
@@ -1092,10 +1125,12 @@ def cmd_formas(args):
                 print(f"  {s.capitalize() + ':':<20} comum demais: junte lugar, cônjuge ou pais")
             else:
                 print(f"  {s.capitalize() + ':':<20} " + ", ".join(v.capitalize() for v in variantes(s)[:8]) + "   curinga: " + ", ".join(v.capitalize() for v in curingas(s)[:3]))
-        if x["sexo"] != "M":
-            for c in partes(x["conjuge"]):
-                if len(palavras(c)) > 1:
-                    print(f"  Como casada:         {x['nome'].split()[0]} {c.split()[-1]}")
+        for c in partes(x["conjuge"]):
+            casada, solteira = nome_de_casado(x["nome"], c)
+            if casada and x["sexo"] != "M":  # o homem raramente muda de nome. Mudou? O papel diz, e fica em outras_formas
+                print("  Como casada:         " + ", ".join(casada))
+            if solteira and x["sexo"] != "M":
+                print(f"  Como solteira:       {solteira}   (se {x['nome'].split()[-1]} veio do marido)")
         for rotulo, campo in (("Pelos pais", "pais"), ("Pelo cônjuge", "conjuge")):
             if x[campo]:
                 print(f"  {rotulo + ':':<20} " + " e ".join(partes(x[campo])) + ", com o nome da pessoa em branco")

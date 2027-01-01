@@ -20,5 +20,7 @@ Antes de mexer em qualquer coisa, `python3 ferramentas/copia.py guardar`. Se nad
 4. Passe os nomes novos pelos papéis antigos: `python3 ferramentas/nomes.py texto minha-familia --so "NOME"`. Achado de passagem que está em "ver" é trabalho quase pronto.
 5. Veja que linhas de `metodos/01-caminhos.md` ainda não foram feitas em cada ramo. Com dez buscas ou mais no diário, `python3 ferramentas/buscas.py placar` mostra que caminho está rendendo nesta família. `python3 ferramentas/geracoes.py` mostra em quem cada linha parou.
 
+Releia “Como combinamos” no dossiê e respeite as preferências registradas sem flexibilizar as cinco travas. Agrupe acessos bloqueados por site no registro privado. Só se todas as alternativas dependerem da pessoa, apresente o impedimento prioritário, uma pergunta por vez.
+
 Execute a próxima verificação permitida. Resuma achados e fontes. Registre bloqueios parciais internamente e avance nos demais caminhos. Só prepare perguntas para terceiros a pedido explícito. Mantenha compras, edições e envios pendentes até aprovação. O que mudou depois de lançado vem primeiro.
 Deixe contribuições para quando não houver pergunta de pesquisa pendente.

@@ -10,7 +10,7 @@ Pedido: $ARGUMENTS
 
 Leia `ferramentas/arvore/README.md`: ele tem o formato de cada arquivo.
 
-1. **Dados** em `minha-familia/arvore/dados/`: `pessoas.json`, `parentes.json`, `documentos.json`, `lugares.json`, `historias.json` e `familia.json`. Primeira vez? Copie o formato de `exemplo/arvore/dados/` e troque tudo pelo que está nas propostas e conferidos.
+1. **Dados** em `minha-familia/arvore/dados/`: `pessoas.json`, `parentes.json`, `documentos.json`, `lugares.json`, `historias.json` e `familia.json`. Quer mostrar também o andamento da pesquisa? `pesquisa.json` abre a aba Pesquisa. Primeira vez? Copie o formato de `exemplo/arvore/dados/` e troque tudo pelo que está nas propostas e conferidos.
 2. **Fotos** dos documentos em `minha-familia/arvore/fotos/`. Papel de menos de 110 anos precisa de `transcricao`: sem ela, a página não sabe se ele cita um vivo e esconde a foto junto com os nomes.
 3. **Parentes de lado** (filhos da pessoa 1, tios, primos, sobrinhos, maridos e mulheres): irmão de antepassado vai em `irmaos`, na ficha dele. Os outros vão em `parentes.json`, apontando para quem já existe: `"p4"`, `"p4>Zulmira"` ou o `slug`. Diga sempre o pai e a mãe em `filho_de`, e `"?"` quando não se sabe. Mandaram um `anotados.json`, ou uma mensagem com a lista de quem foi anotado na página? Ponha em `dados/anotados.json` (veio de mais de um parente? um arquivo para cada, como `anotados-tia.json`), confira cada pessoa e passe para o `parentes.json`. As fichas `liga-` só ligam quem já existe: deixe junto. `contou` diz de quem veio a informação: é memória da família até haver papel.
 4. Cada pessoa leva o nível do passo, por que se acredita nele, o que pesa contra e o que falta. A página mostra a dúvida, não esconde.

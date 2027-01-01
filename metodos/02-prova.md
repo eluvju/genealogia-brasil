@@ -120,6 +120,21 @@ Um registro só dá o nome dos pais uma vez, e o escrivão erra: repete o nome d
 
 **Quando engana:** nome de devoção, como "Maria das Dores", repete-se em muitas famílias; sem o lugar ou outro dado, dois casais iguais podem ser dois casais. E nenhum papel junta os irmãos: que são irmãos é conclusão sua, e fica dito assim. Testado em 29/12/2026, num caso, na Paraíba, com os quatro registros lidos na imagem. Dica de [dantba](https://github.com/dantba).
 
+### Nenhum papel diz quem é o pai? Compare duas listas de irmãos
+Serve para antepassado antigo, dos séculos 16 e 17, que mudou de terra: aqui não sobrou o nome do pai dele, e lá a genealogia da família não conta que ele existiu.
+
+1. **Ache a lista daqui.** Procure um papel em que ele, um filho ou um neto diga quem eram os irmãos ou os tios: petição para provar nobreza ou serviços, testamento, dispensa de casamento, processo de padre, habilitação. O papel do neto vale tanto quanto o dele.
+2. **Ache a lista de lá.** Na terra de origem, procure casais com o mesmo sobrenome e anote os filhos: testamentos, morgados e capelas (veja o [Vinculum](../fontes/lista.md)), nobiliários, estudos que copiam documentos.
+3. **Ponha as duas lado a lado**, com o cônjuge e a terra de cada irmão.
+4. **Só nomes iguais não bastam.** Procure pelo menos um irmão com um dado raro nas duas, como o nome completo do marido.
+5. **Escreva como "provável"** e diga por quê: "nenhum papel lido traz o nome do pai; as duas listas de irmãos combinam".
+
+**Exemplo inventado:** em 1570, na Vila do Cedro, Bento Jatobá pede que reconheçam a nobreza dele. Diz que o pai, Simão, era irmão de Gaspar, de Tomé e de Clara, mulher de Afonso Pitanga da Serra. Não diz quem era o avô. Na ilha de onde vieram, um livro antigo dá a Inácio Jatobá os filhos Gaspar, Tomé e Clara, casada com Afonso Pitanga da Serra, e não fala em Simão. O marido de Clara é o dado raro: Inácio é o pai provável de Simão.
+
+**Quando engana:** quem pedia nobreza tinha interesse em escolher a família, então a lista dele não vale sozinha. Gaspar, Tomé e Clara existem em toda casa: sem o dado raro, são só três nomes comuns. Um nobiliário pode ter copiado o outro, e aí é uma lista só. E o silêncio do livro de lá sobre o seu antepassado é uma dúvida que fica anotada.
+
+*Testado* em 31/12/2026, em um caso do século 16, entre São Paulo e a Ilha da Madeira. As duas listas foram lidas em estudos que citam os documentos, e não nos originais.
+
 ## Para não trocar de pessoa
 Todos com família inventada.
 
@@ -129,6 +144,8 @@ Todos com família inventada.
 - **O nome do neto.** Um neto chamado Simão não prova um avô Simão. Abra o batismo dele: se o padrinho se chama Simão, o nome pode ter vindo dali. *Engana* quando o padrinho é o próprio avô. Procure a palavra "avô" ao lado do nome.
 - **A idade da testemunha que vira.** O papel onde a pessoa só é testemunha não diz os pais, mas pode dar a idade. Pegue o mesmo nome em vários registros do mesmo ano e anote data, idade, ofício e assinatura. Gaspar Ipê tem 22 anos em 8 de janeiro e 23 em 2 de fevereiro: fez anos nesse meio-tempo. Se o nascimento que você tem é de 24 de janeiro, combina. Fica como **provável**. *Engana* porque muita idade era dita por alto: só vale com idades que seguem certas em vários papéis, e sem outro do mesmo nome nos nascimentos daquele lugar. Se falta livro ou ano, não dá para dizer que não havia outro. Testado em um livro francês de 1858 a 1873, em um caso. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 149](https://github.com/jotage0410/genealogia-brasil/pull/149).
 - **O último papel antes de partir.** Quem emigrou some dos registros da aldeia. O último em que ele assina dá a data mais antiga da viagem; o primeiro no Brasil dá a mais nova. Procure a chegada entre as duas. *Engana* porque ele pode só ter deixado de ser chamado: quando muda o prefeito ou o escrivão, mudam as testemunhas de sempre. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 149](https://github.com/jotage0410/genealogia-brasil/pull/149).
+- **O padrinho mostra a paróquia, e a idade dos filhos dá uma ideia do casamento.** Um homem que aparece como padrinho numa paróquia anos antes de ter filhos ali provavelmente nasceu ou morava nela: procure o batismo dele lá. A idade do filho mais velho na lista de passageiros ajuda a estimar o casamento dos pais, mas ele pode ter nascido antes. Dois irmãos de sobrenome raro são padrinhos dos primeiros filhos do casal? A mãe pode ser irmã deles. Fica como **provável** até um papel dizer os pais dela. Testado em 30 e 31/12/2026 em livros paroquiais europeus.
+- **Meses entre o casamento e o primeiro filho, e coluna de condição.** Na árvore, o filho nasce 3 ou 4 meses depois do casamento dos pais? É alerta, não prova de erro: muita noiva casava grávida. Veja no registro se os pais são os mesmos. Em tabelas de casamento do século XIX, confira também a quem se refere cada abreviatura da coluna de condição ou moradia: muitas vezes ela descreve o dono da casa onde o noivo morava, e não o próprio noivo. Testado em 30/12/2026.
 
 - **O batismo que serve, na aldeia vizinha.** O índice mostra uma Rita Curió nascida no ano certo, a poucos quilômetros. Antes de ligar os pais dela à sua árvore, procure com quem **aquela** Rita casou e quando morreu.
   1. Busque o nome com a aldeia do batismo, sem pôr o marido que você conhece.
@@ -148,7 +165,7 @@ Por isso:
 1. **Veja de onde veio cada data.** Data da árvore sem documento não entra na conta. Ela pode errar 1 ano ou quase 20, e não descarta ninguém.
 2. **Dois papéis discordam? Até uns 5 anos não descarta.** Acima disso é alerta, e ainda não é prova de que é outro. Rosa Curió foi batizada em 1840. O óbito, de 1901, diz 45 anos. São 16 anos de diferença, e pode ser ela.
 3. **Data que bate também não confirma.** Dois Tomé Sabiá nasceram na Vila do Ipê com 2 anos de diferença, de mães diferentes. Quem separa é o pai, a mãe ou o cônjuge. Depois vêm lugar e padrinhos.
-4. Vale mais a data do papel feito **mais perto do nascimento**: batismo de criança, depois registro na hora, depois casamento, depois óbito.
+4. Vale mais a data do papel feito **mais perto do nascimento**: batismo de criança, depois registro na hora, depois casamento, depois óbito. Quem diz "27 anos" pode ter nascido em dois anos diferentes: a idade sozinha não escolhe entre dois candidatos. O noivo às vezes erra o próprio ano. Quem declara o óbito erra mais: vimos 12 anos de diferença, sobrenome da mãe trocado e cidade errada.
 5. Antes de descartar, abra a imagem e leia a **margem**. Às vezes está ali com quem a pessoa casou.
 6. Escreva as duas datas, com o papel de cada uma. Não escolha em silêncio.
 
@@ -181,8 +198,21 @@ Dois erros frequentes copiados em árvores on-line merecem conferência direta n
 
 *Engana:* dois casais com nomes parecidos podem casar na mesma semana; confira pais, profissão, testemunhas e moradia antes de descartar. Testado em 29/12/2026, em dois assentos paroquiais europeus lidos na imagem. Dica de [joaoschlickmann](https://github.com/joaoschlickmann), no [PR 409](https://github.com/jotage0410/genealogia-brasil/pull/409).
 
+## O batismo não diz o pai: siga as irmãs da mãe
+O batismo de filho natural cala o pai, mas muitas vezes diz os avós maternos. Com esses dois nomes se acham as irmãs da mãe. Se uma delas casou com um irmão do suposto pai, as duas famílias já conviviam. Serve quando o nome do pai só aparece anos depois, no papel de um neto, e falta saber se aquele homem é mesmo da mesma gente.
+
+1. Copie os nomes dos avós maternos como estão no batismo.
+2. No FamilySearch, em texto completo, busque os dois nomes juntos, só nos filmes de batismo e de casamento daquela paróquia: `+Bento +Luzia`, com o número do filme no campo do grupo de imagens.
+3. Anote com quem casaram as outras filhas do casal e quem são os sogros.
+4. Compare os sogros com os pais do suposto pai. O óbito da mãe dele costuma listar os filhos vivos, com a idade: é ali que se vê se os dois homens são irmãos.
+5. Abra a imagem do casamento e confira os quatro pais.
+
+**Exemplo inventado.** Rita, batizada em 1882, é filha natural de Ana, neta de Bento Jatobá e Luzia Sabiá. Em 1900, o batismo de uma filha de Rita diz que o avô é Tomé Curió. A busca por Bento e Luzia traz o casamento de Clara, irmã de Ana, com José Curió, em 1879. O óbito da mãe de José lista os filhos: José e Tomé. O nome de 1900 ganhou apoio, e o batismo de 1882 também.
+
+*Engana* porque mostra que as famílias eram ligadas, não que aquele homem é o pai: podia ser outro irmão. E os avós podem ter o mesmo nome de outro casal do lugar. O passo sobe de pista para **provável** e para ali, até um papel juntar os dois. Testado em 31/12/2026, em uma paróquia do Rio Grande do Sul, de 1877 a 1893: casamento e batismo lidos na imagem, óbito pela transcrição automática.
+
 ## O zero
-"Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe, **no mesmo livro ou filme**. Número de filme digitado errado também dá zero, e a tela é igual. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada.
+"Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe, **no mesmo livro ou filme**, incluindo as letras trocáveis (`B`/`P`, `C`/`K`, `F`/`V`). Número de filme digitado errado também dá zero, e a tela é igual. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada. **Amostra não é varredura:** folhear páginas soltas (uma a cada cinco, por exemplo) e não achar nada não prova ausência; anote sempre como amostra no diário.
 
 ## Quando a prova não vem
 - Não ligue. Escreva a pista como alerta na ficha do último antepassado provado, com o motivo da dúvida e onde procurar.

@@ -19,6 +19,7 @@
 .quemI{display:flex;gap:8px;max-width:100%}
 .quemI select{min-width:0;text-overflow:ellipsis;max-width:360px;background-color:var(--folha);box-shadow:0 0 0 .5px var(--fio)}
 .quemI .bt{flex:none;background:var(--folha);box-shadow:0 0 0 .5px var(--fio)}
+.ramoI .bt[aria-pressed=true]{background:var(--escolha)}
 .textoI{background:var(--folha);box-shadow:0 0 0 .5px var(--fio)}.textoI.foiI svg{display:none}
 .avisoI{position:absolute;z-index:12;left:50%;bottom:70px;width:max-content;max-width:calc(100% - 32px);padding:10px 18px;border-radius:22px;background:var(--tinta);color:var(--fundo);font-size:14.5px;line-height:1.35;text-align:center;text-wrap:balance;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .22s var(--sai),transform .22s var(--sai)}
 .avisoI.vale{opacity:1;transform:translate(-50%,0)}
@@ -91,6 +92,7 @@
   .linhaI .seg i{display:none}
   .linhaI{padding:0}.linhaI+.linhaI{margin:0}.linhaI>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .linhaI .seg button{flex:1 1 auto;min-height:40px;padding:0 9px;font-size:14px}.comInteira .linhaI .seg button{padding:0 5px;font-size:13.5px}
+  .comPoster .duasI{grid-template-columns:minmax(0,1fr)} /* com o Pôster são cinco formatos: a aparência desce para a linha de baixo */
   #folhaI .chave{margin:0 -2px 2px;min-height:54px;padding:6px;font-size:16px}
   .peI{grid-area:4/1;padding:4px 14px calc(10px + env(safe-area-inset-bottom))}
   .peI .bt{min-height:48px}

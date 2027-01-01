@@ -193,6 +193,24 @@ class QuemEQuem(ComArquivos):
         self.assertEqual(pares, {"P": "P", "M": "M"})
         self.assertEqual(talvez, {("X", "Y")})
 
+    def test_data_com_limite_nao_separa_a_mesma_pessoa(self):
+        """"Antes de 1880" não desmente 1850. Também não prova nada: sem outro dado, continua sendo só o nome."""
+        arvore = "P|Simão /Jatobá/|M|1820||1890|\nX|Bento /Jatobá/|M|{}||{}|", "P+>X"
+        for nasceu, morreu, nasceu_la, morreu_la in (("BEF 1880", "1910", "1850", "1910"), ("1850", "1910", "BEF 1880", "1910"), ("BET 1840 AND 1875", "1910", "1842", "1910"), ("1850", "AFT 1900", "1850", "1935")):
+            with self.subTest(nasceu=nasceu, morreu=morreu):
+                a, b = (arvore[0].format(*x) for x in ((nasceu, morreu), (nasceu_la, morreu_la)))
+                self.assertEqual(self.pares((a, arvore[1]), (b, arvore[1])), ({"P": "P", "X": "X"}, set()))
+        self.assertEqual(self.pares(("A|Bento /Jatobá/|M|BEF 1880||Y|", ""), ("B|Bento /Jatobá/|M|1850||Y|", "")), ({}, set()))
+        a, b = (arvore[0].format(n, "1910") for n in ("BEF 1850", "1880"))  # aqui o limite desmente
+        self.assertEqual(self.pares((a, arvore[1]), (b, arvore[1]))[0], {"P": "P"})
+
+    def test_data_com_limite_diz_quem_sabe_mais(self):
+        familia = "P|Simão /Jatobá/|M|1820||1890|\nX|Bento /Jatobá/|M|{}||1910|", "P+>X"
+        minha, dele = (self.grava(f"{n}.ged", familia[0].format(nasceu), familia[1]) for n, nasceu in (("a", "BEF 1880"), ("b", "1850")))
+        saida = self.roda(dele, com=minha)
+        self.assertIn("nascimento: 1850 (na sua, antes de 1880)", saida)
+        self.assertNotIn("DISCORDAM", saida)
+
     def test_nomes_compostos(self):
         c = comparar.chave
         self.assertEqual(comparar.bate([c("Maria Rita Curió")], [c("Maria Clara Curió")]), 0)
@@ -256,6 +274,14 @@ class Contas(ComArquivos):
                            ("1853", "ABT 1850", "menos"), ("ABT 1850", "ABT 1852", "igual"), ("ABT 1850", "1860", "não"), ("", "1850", "mais"), ("1850", "", "menos"), ("", "", "igual")):
             with self.subTest(p=p, q=q):
                 self.assertEqual(comparar.mesma_data(self.ev("BIRT", p), self.ev("BIRT", q)), quer)
+
+    def test_datas_com_limite(self):
+        for p, q, quer, anos in (("BEF 1880", "1850", "mais", None), ("1850", "BEF 1880", "menos", None), ("BEF 1880", "1890", "não", 10), ("AFT 1900", "1935", "mais", None), ("AFT 1900", "1890", "não", 10),
+                                 ("BET 1860 AND 1895", "1862", "mais", None), ("BET 1860 AND 1895", "1850", "não", 10), ("BET 1860 AND 1895", "1859", "mais", 2), ("BEF 1880", "BEF 1850", "igual", None),
+                                 ("BEF 1880", "AFT 1890", "não", 10), ("BEF 1880", "BEF 1880", "igual", 0), ("ABT 1850", "1860", "não", 10), ("1850", "1860", "não", 10), ("1850", "", "menos", None)):
+            with self.subTest(p=p, q=q):
+                self.assertEqual(comparar.mesma_data(self.ev("BIRT", p), self.ev("BIRT", q)), quer)
+                self.assertEqual(comparar.longe(self.ev("BIRT", p), self.ev("BIRT", q)), anos)
 
     def test_lugares(self):
         for p, q, quer in (("Cedro", "Cedro, Bahia", True), ("São José, Vila do Ipê, Bahia", "Vila do Ipê, Bahia, Brasil", True), ("Cedro, Bahia", "Vila do Ipê, Bahia", False), ("Brasil", "Cedro", True), ("", "Cedro", True)):

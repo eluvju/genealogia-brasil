@@ -28,7 +28,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'arvore-')), vivosDe = {}; pro
 let paginas = args.map(a => path.resolve(a));
 if (!paginas.length) {
   // os nomes de quem está vivo: os marcados nos arquivos e os que o monta.py tratou como vivos, em qualquer profundidade
-  const nomes = new Set(), junta = x => { if (x.vivo) for (const s of [x.nome, ...(x.outros_nomes || [])]) nomes.add(s); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(junta); };
+  const nomes = new Set(), junta = x => { if (x.vivo) for (const s of [x.nome, ...(x.outros_nomes || []).map(o => o.replace(/\s*\((?!ou )[^)]*\)/, ''))]) nomes.add(s); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(junta); };
   const fotosDir = fs.existsSync(EXEMPLO_FOTOS) ? EXEMPLO_FOTOS : path.join(tmp, 'fotos');
   // o exemplo, mais o botão para uma segunda árvore, que é o caso com mais botões no alto
   const dados = path.join(tmp, 'dados'), fam = path.join(dados, 'familia.json'); fs.cpSync(EXEMPLO, dados, { recursive: true });
@@ -37,11 +37,17 @@ if (!paginas.length) {
   const muda = (a, f) => { const q = path.join(dados, a), d = JSON.parse(fs.readFileSync(q, 'utf8')); f(d); fs.writeFileSync(q, JSON.stringify(d)); };
   muda('lugares.json', d => d.lugares.push({ slug: 'salvador', nome: 'Salvador', regiao: 'Bahia', lat: -12.9714, lon: -38.5014, nota: null }));
   muda('pessoas.json', d => (d.pessoas.find(p => p.pos === 8).fatos ||= []).push({ ano: 1936, data: '02/05/1936', texto: 'Mora em Salvador.', lugar: 'salvador', docs: [] }));
+  // e um país de fora no mesmo caso: tem bandeira no mapa, mesmo sem ninguém que nasceu lá
+  muda('lugares.json', d => d.lugares.push({ slug: 'praga', nome: 'Praga', regiao: 'República Tcheca', lat: 50.0755, lon: 14.4378, nota: null }));
+  muda('pessoas.json', d => d.pessoas.find(p => p.pos === 8).fatos.push({ ano: 1937, data: '03/06/1937', texto: 'Passa por Praga.', lugar: 'praga', docs: [] }));
   // um meio-irmão com o outro lado dele, que abre a escolha "Família de...", e, da posição 1, o que só pode aparecer com --com-vivos
   muda('pessoas.json', d => {
     const um = d.pessoas.find(p => p.pos === 1), mae = d.pessoas.find(p => p.pos === 3), outro_lado = [{ pos: 2, nome: 'Hugo Cedro', sexo: 'M', vivo: true }, { pos: 4, nome: 'Abel Cedro', sexo: 'M', anos: '1925 a 1990', nota: 'Era ferreiro.' }, { pos: 5, nome: 'Rute Peroba', sexo: 'F', anos: '1930 a 2001' }];
     (um.irmaos ||= []).push({ nome: 'Davi Sabiá Cedro', sexo: 'M', vivo: true, lado: 'mae', par: 'Hugo Cedro', outro_lado }); (mae.pares ||= []).push({ nome: 'Hugo Cedro', sexo: 'M', vivo: true });
+    (um.pares ||= []).push({ nome: 'Ivo Umburana', sexo: 'M' }); (um.filhos ||= []).push({ nome: 'Nina Umburana', sexo: 'F', par: 'Ivo Umburana' });
     Object.assign(um, { nasc: '12/05/1984, em Curitiba', anos: 'nasceu em 1984', outros_nomes: ['Beija-flor Inventada'], historia: ['Marina guarda as fotos da família.'] });
+    // o nome de casada: da mãe, que está viva, e de uma avó, que já morreu
+    mae.outros_nomes = ['Lúcia Quaresmeira (de casada, desde 1981)', 'Pintassilga']; d.pessoas.find(p => p.pos === 5).outros_nomes = ['Dalva Quaresmeira (de casada, desde 1956)', 'Dalwa Ipê'];
   });
   for (const [a, k] of [['pessoas', 'pessoas'], ['parentes', 'parentes'], ['anotados', 'parentes']]) { const f = path.join(dados, a + '.json'); if (fs.existsSync(f)) JSON.parse(fs.readFileSync(f, 'utf8'))[k].forEach(junta); }
   for (const f of ['outra.html', 'outra-sem-vivos.html']) fs.writeFileSync(path.join(tmp, f), '<title>outra</title>');
@@ -381,15 +387,28 @@ async function testa(b, arq, [tela, width, height]) {
       $('#bVivos').click(); if (/1984|guarda as fotos|Beija-flor/.test(olha()) || anosDe('p1') !== 'viva' || noDe('p1').nasc || !vidaDe(1).vivo || docsDe(1).length) r.push('com os vivos escondidos, os dados continuam na tela'); $('#bVivos').click(); return r;
     }); ok(!inteira.length, `com-vivos: ${inteira}`);
   }
+  // o nome de casada fica embaixo do nome, também em quem está vivo, e some com "Esconder vivos". A data e o apelido de quem vive só aparecem com --com-vivos
+  if (vivosDe[arq]) {
+    const casada = await p.evaluate(() => {
+      const r = [], cheia = !!FAM.com_vivos, ficha = q => { abrePessoa(q); const t = [$('.civil', painel)?.textContent || '', painel.innerText]; fechaPainel(); return t; }, acha = t => { abreBusca(); $('#buscaTexto').value = t; $('#buscaTexto').dispatchEvent(new Event('input', { bubbles: true })); const x = $$('#buscaLista [data-pos]').map(e => e.dataset.pos); $('#busca').close(); return x; };
+      const [avo, tudo] = ficha(5), [mae, dela] = ficha(3), viva = FAM.sem_vivos ? '' : cheia ? 'De casada, desde 1981: Lúcia Quaresmeira' : 'De casada: Lúcia Quaresmeira';
+      if (avo !== 'De casada, desde 1956: Dalva Quaresmeira') r.push(`a avó: "${avo}"`); if (!/também aparece como Dalwa Ipê\./.test(tudo)) r.push('o outro nome da avó saiu do lugar'); if (mae !== viva) r.push(`a mãe: "${mae}"`); if (!cheia && /1981|Pintassilga/.test(dela)) r.push('a ficha de quem vive diz mais que o nome');
+      if (acha('quaresmeira').join() !== (FAM.sem_vivos ? '5' : '3,5')) r.push(`a busca achou ${acha('quaresmeira')}`);
+      if (!FAM.sem_vivos) { const era = estado.esconder; if (!era) $('#bVivos').click(); if (ficha(3)[0] || acha('quaresmeira').join() !== '5') r.push('com os vivos escondidos, o nome de casada ficou'); if (!era) $('#bVivos').click(); }
+      return r;
+    }); ok(!casada.length, `nome de casada: ${casada.join('; ')}`);
+  }
   // o país escrito em "nasc" manda no lugar: a Pomerânia, hoje, é na Polônia
-  const pais = await p.evaluate(() => { const x = [...GENTE.values()].find(x => x.pos > 3 && !x.vivo && !x.mesmo && x.nivel !== 'pista' && !x.origem && !(PES.get(x.pos).fatos || []).some(f => /^(?:Nasce|É batizad)/.test(f.texto))), era = x.nasc, d = n => { x.nasc = n; document.dispatchEvent(new Event('gente')); return origemDe(x.id)?.codigo; }, r = [d({ texto: '1844, em Trento, Itália' }), d({ texto: '1830, em Pomerânia', pais: 'Polônia' }), d({ texto: '1830, no Recife', pais: 'Portugal' })]; x.nasc = era; document.dispatchEvent(new Event('gente')); return r.join(); });
-  ok(pais === 'IT,PL,PT', `país de nascimento: ${pais}`);
+  const pais = await p.evaluate(() => { const x = [...GENTE.values()].find(x => x.pos > 3 && !x.vivo && !x.mesmo && x.nivel !== 'pista' && !x.origem && !(PES.get(x.pos).fatos || []).some(f => /^(?:Nasce|É batizad)/.test(f.texto))), era = x.nasc, d = n => { x.nasc = n; document.dispatchEvent(new Event('gente')); return origemDe(x.id)?.codigo; }, r = [d({ texto: '1844, em Trento, Itália' }), d({ texto: '1830, em Pomerânia', pais: 'Polônia' }), d({ texto: '1830, no Recife', pais: 'Portugal' }), d({ texto: '1850, em Estocolmo, Suécia' }), d({ texto: '1850, em Praga, República Tcheca' })]; x.nasc = era; document.dispatchEvent(new Event('gente')); return r.join(); });
+  ok(pais === 'IT,PL,PT,SUE,CZ', `país de nascimento: ${pais}`);
+  const neutras = await p.evaluate(() => ['SUE', 'CZ'].filter(c => /bd-neutro/.test(bandeira(c)))); ok(!neutras.length, `país sem bandeira desenhada: ${neutras}`);
 
   // Mapa: a bandeira traz o mesmo número do Resumo, os estados e os países de fora aparecem ao abrir, e trocar a bandeira não tira o Brasil da tela
   if (n.lugares.length) {
     const map = await p.evaluate(async () => {
       const r = [], espera = ms => new Promise(f => setTimeout(f, ms)), s = resumoOrigens(), M = mapa.vista; modo('leque'); modo('mapa'); mapa.vista.tocado = false; mapa.cabe(0); await espera(500);
       for (const x of [...s.estados, ...s.paises]) { const b = $(`#palcoMapa .mLins [data-vai="${CSS.escape(x.nome)}"] em`); if (b && b.textContent !== String(x.total)) r.push(`${x.nome} tem ${b.textContent} no Mapa e ${x.total} no Resumo`); }
+      const tcheca = $('#palcoMapa .mLins [data-vai="República Tcheca"]'); if (tcheca && !$('.bandeira', tcheca)) r.push('país só de papéis sem bandeira na lista');
       const L = areaLivre(innerWidth, innerHeight), rodas = $$('#palcoMapa .mRoda').filter(e => s.estados.some(x => x.nome === e.dataset.r)).map(e => [e.dataset.r, e.getBoundingClientRect()]); if (s.estados.some(x => x.codigo !== 'BR') && !rodas.length) r.push('nenhum estado no mapa'); for (const [q, b] of rodas) if (b.width && (b.left < L.l - 2 || b.right > L.r + 2 || b.top < L.t - 2 || b.bottom > L.b + 2)) r.push(`${q} fica fora da tela ao abrir`);
       for (const x of s.paises) { const e = $(`#palcoMapa .mBe[data-r="${CSS.escape(x.nome)}"]`); if (e && (e.inert || !e.offsetWidth)) r.push(`${x.nome} não aparece na beira do mapa`); }
       const antes = [M.x, M.y], era = estado.origem; estado.origem = 'bolinha'; refaz(); await espera(250); if (Math.hypot(M.x - antes[0], M.y - antes[1]) > 40) r.push('trocar a bandeira tirou o mapa do lugar'); estado.origem = era; refaz();
@@ -429,6 +448,10 @@ async function testa(b, arq, [tela, width, height]) {
   }
 
   // o botão de copiar leva a história inteira, sem sobra de código, e tem saída quando o navegador não deixa copiar
+  if (n.abas.includes('pesquisa')) { // a busca abre o grupo em que achou, e a pílula mostra uma parte só
+    await vaiAba('pesquisa'); const r = await p.evaluate(() => { const s = $('#aba-pesquisa'), ve = () => $$('.dvG', s).filter(x => !x.hidden).length, i = $('#pqBusca'), poe = v => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); }, total = ve(), li = $('.pqD li h4', s); if (!li) return { total }; poe(li.textContent.toUpperCase()); const achou = li.checkVisibility() && ve() > 0; poe('zzqx'); const nada = !ve() && !$('.vazioP', s).hidden; poe(''); const b = $('.pil', s); b?.click(); const uma = !b || ve() === 1; b?.click(); return { total, achou, nada, uma, volta: ve() === total }; });
+    ok(r.total && r.achou !== false && r.nada !== false && r.uma !== false && r.volta !== false, `pesquisa: ${JSON.stringify(r)}`);
+  }
   if (n.abas.includes('historias')) {
     const f = await p.evaluate(async () => {
       const r = [], espera = ms => new Promise(x => setTimeout(x, ms)), velho = document.execCommand; let foi = null;
@@ -442,6 +465,21 @@ async function testa(b, arq, [tela, width, height]) {
     });
     ok(!f.length, `copiar a história para o WhatsApp falhou: ${f}`);
   }
+
+  // ache a sua data: todo dia tem resposta, o próprio dia ou os mais perto, sem gente viva, e a data escolhida não fica guardada
+  const sd = await p.evaluate(async () => {
+    aba('tempo'); const r = [], s = $('#aba-tempo'), espera = ms => new Promise(x => setTimeout(x, ms)), muda = (k, v) => { const e = $(`[name=${k}]`, s); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }; if (!$('.sd', s)) return eventos().length ? ['não apareceu'] : r;
+    if ($('.sdR', s).textContent) r.push('começou com resposta'); const vivos = new Set([...GENTE.values()].filter(q => q.vivo).map(q => q.nome)), mortos = new Set([...GENTE.values()].filter(q => !q.vivo).map(q => q.nome)); let foi = null, n = 0;
+    for (let m = 1; m < 13; m++) for (let d = 1; d < 32; d += m % 2 ? 1 : 3) {
+      muda('sdMes', m); muda('sdDia', d); if ($('[name=sdDia]', s).value !== String(d)) continue; const t = $('.sdR', s).textContent, h = $('.sdR h4', s).textContent; n += !h.includes('ninguém');
+      if (/undefined|NaN|null|\[object/.test(t) || !$('.sdR li', s)) r.push(`${d}/${m}: ${h}`); if ($$('.sdR .pgP b', s).some(b => vivos.has(b.textContent) && !mortos.has(b.textContent))) r.push(`gente viva em ${d}/${m}`);
+    }
+    if (!n) r.push('nenhum dia achado'); muda('sdDia', 31); muda('sdMes', 2); if ($('[name=sdDia]', s).value !== '29') r.push('31 de fevereiro');
+    const f = D.pessoas.find(q => !q.vivo && !ePista(q.pos) && !FORA.has(q.pos) && !ePonteiro(q.pos) && !acimaDePonteiro(q.pos) && /^\d\d\/\d\d\/\d{4}/.test(q.morte?.texto || '')); if (f) { const [d, m] = f.morte.texto.split('/').map(Number); muda('sdMes', m); muda('sdDia', d); if (!$$('.sdR .pgP b', s).some(b => b.textContent === nome(f.pos))) r.push(`${f.nome} não apareceu no dia em que morreu`); }
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async t => { foi = t; } } }); $('[data-copia-dia]', s).click(); await espera(20); if (!foi || /undefined|NaN|\[\[/.test(foi) || !foi.includes('na nossa família')) r.push('copiar'); delete navigator.clipboard;
+    if (JSON.stringify(localStorage).includes('sdDia') || /sdDia|sdMes/.test(location.href)) r.push('a data ficou guardada'); muda('sdDia', 0); muda('sdMes', 0); if ($('.sdR', s).textContent) r.push('não limpou'); return r;
+  });
+  ok(!sd.length, `ache a sua data: ${sd.slice(0, 6)}`);
 
   // o resumo também se copia, e os cartões dele abrem a pessoa
   const res = await p.evaluate(async () => {
@@ -528,8 +566,32 @@ async function testa(b, arq, [tela, width, height]) {
   else {
     const NOME = 'Ubirajara Testador', acha = () => p.evaluate(nm => { const x = [...GENTE.values()].find(x => x.nome === nm); return x && { id: x.id, vivo: x.vivo, nasc: x.nasc?.ano ?? null, anos: x.anos || null, ficha: JSON.stringify(x), guardado: Object.keys(localStorage).filter(k => k.includes('anotados')).map(k => localStorage.getItem(k)).join('') }; }, NOME);
     const de = await p.evaluate(() => { const l = [...GENTE.values()].filter(x => !x.mesmo && !x.vivo && x.nivel !== 'pista' && x.pos && paisDe(x.id).length === 2); return l.at(-1)?.id || 'p1'; }), quantos = await p.evaluate(() => GENTE.size);
+    if (vivosDe[arq]) {
+      await p.evaluate(() => adicionar.abre({ de: 'p1' })); await quando(() => $('#anota')?.open && $('#anota').dataset.tela === 'como');
+      const registrados = await p.evaluate(() => {
+        const cena = $('#anota .ligA'), cartoes = inicio => [...cena.querySelectorAll('.noA')].filter(n => n.dataset.chave.startsWith(inicio + '-'));
+        return {
+          irmaos: cartoes('irmao').length === irmaosDo('p1').length,
+          pares: cartoes('par').length === unioesDe('p1').filter(u => u.par).length && cartoes('par').some(n => n.textContent.includes('Ivo Umburana')),
+          filhos: cartoes('filho').length === filhosDe('p1').length && cartoes('filho').some(n => n.textContent.includes('Nina Umburana')),
+          vagas: ['irmao', 'par', 'filho'].every(q => !!cena.querySelector(`[data-como=${q}]`))
+        };
+      });
+      ok(Object.values(registrados).every(Boolean), `parentes existentes na cena: ${JSON.stringify(registrados)}`);
+      await p.keyboard.press('Escape'); await quando(() => !$('#anota').open);
+    }
     const comeca = async vida => { // o caminho de quem usa: o botão "+", de quem é parente, o que é dele, o nome e se está vivo
       await abreMais('bMais'); await quando(() => $('#anota')?.open && !!$('#anotaQ')); await escreve('#anotaQ', await p.evaluate(id => nomeDe(id), de)); await p.evaluate(id => ($(`#anotaL [data-id="${id}"]`) || $('#anotaL .op')).click(), de); await quando(() => $('#anota').dataset.tela === 'como');
+      const geometria = () => p.evaluate(() => {
+        const cena = $('#anota .ligA'), botao = cena.querySelector('[data-como=par]'), texto = botao?.querySelector('span'), c = cena.getBoundingClientRect(), b = botao?.getBoundingClientRect(), t = texto?.getBoundingClientRect();
+        return !!b && !!t && b.left >= c.left - 1 && b.right <= c.right + 1 && t.left >= b.left - 1 && t.right <= b.right + 1;
+      });
+      ok(await geometria(), 'o cartão “Marido ou mulher” ou o texto saiu da largura da cena');
+      if (cel) {
+        await p.setViewportSize({ width: 320, height }); await esp(100);
+        ok(await geometria(), 'o cartão “Marido ou mulher” ou o texto saiu da largura da cena ao estreitar a janela');
+        await p.setViewportSize({ width, height }); await esp(100);
+      }
       await p.evaluate(() => $('#anota [data-como=irmao]').click()); await quando(() => !!$('#anotaN')); await escreve('#anotaN', NOME); await p.evaluate(() => $('#anota [data-sexo=M]').click()); await p.evaluate(() => $('#anota .peA .forte').click()); await quando(() => ['vida', 'datas'].includes($('#anota').dataset.tela));
       if (vida === 'vivo') await p.evaluate(() => { if ($('#anota').dataset.tela === 'datas') $('#anota [data-faz=vida]').click(); }); else await p.evaluate(() => $('#anota [data-vida=morto]')?.click());
     };
@@ -608,9 +670,18 @@ async function testa(b, arq, [tela, width, height]) {
     F.fillText = function (t, ...a) { foi.push(String(t)); return vf.call(this, t, ...a); }; F.strokeText = function (t, ...a) { foi.push(String(t)); return vs.call(this, t, ...a); }; X.serializeToString = function (e) { foi.push(e.textContent || ''); return vx.call(this, e); };
     const morto = [...GENTE.values()].find(x => !x.vivo && x.pos && x.anos)?.id, vivo = [...GENTE.values()].find(x => x.vivo)?.id, faz = async op => { foi = []; const x = await imagem.cartaz(op), b = await createImageBitmap(x.arquivo); n++; return { x, b, tx: foi.join(' \n ') + ' \n ' + foi.join(' ') + ' ' + x.nome.replace(/-/g, ' ') }; };
     try {
-      for (const m of ['leque', 'origens', 'pessoa', 'vista']) for (const f of ['status', 'quadrado', 'deitado', ...(m === 'vista' ? ['inteira'] : [])]) for (const pessoa of m === 'pessoa' ? [morto, vivo] : [morto]) for (const v of m === 'vista' ? ['familia', 'leque', 'arvore', 'datas', 'mapa'] : ['']) {
+      for (const m of ['leque', 'origens', 'pessoa', 'vista']) for (const f of ['status', 'quadrado', 'deitado', ...(m === 'vista' ? ['inteira', 'poster'] : [])]) for (const pessoa of m === 'pessoa' ? [morto, vivo] : [morto]) for (const v of m === 'vista' ? ['familia', 'leque', 'arvore', 'datas', 'mapa'] : ['']) {
         if (!pessoa || m === 'origens' && !D.lugares.length) continue; if (v) { modo(v); await new Promise(f => setTimeout(f, 350)); }
         const { x, b, tx } = await faz({ modelo: m, formato: f, escuro: n % 2 > 0, pessoa }), q = testaVivos(tx), onde = `${m} ${v} ${f}${pessoa === vivo ? ', de alguém vivo' : ''}`; if (MED[f] && (b.width !== MED[f][0] || b.height !== MED[f][1])) r.push(`${onde}: ${b.width}x${b.height}`); if (q.length) r.push(`${onde}: aparece ${q[0]}`); if (!foi.length || x.arquivo.size < 8000) r.push(`${onde}: vazio`); if (m === 'leque' && !numeros.every(k => foi.join(' ').includes(k))) r.push(`${onde}: os números não são os do Resumo (${numeros})`); if (estado.esconder !== era) r.push(`${onde}: a página ficou sem os nomes`);
+      }
+      // o pôster: a árvore toda aberta ou só um ramo, sem depender da janela nem do zoom, com todos os antepassados que já morreram. Depois dele, a página está como estava
+      modo('arvore'); await new Promise(f => setTimeout(f, 350)); arvore.tudo(false); await new Promise(f => setTimeout(f, 900)); {
+        const V = arvore.vista, retrato = () => JSON.stringify([[...estado.fechados].sort(), [...estado.irmX].sort(), estado.abre ?? null, V.x, V.y, V.k, V.tocado, $('#quadro').style.cssText, casca.t, casca.b, arvore.vivos.size]), antes = retrato(), mortos = [...PES.keys()].filter(q => !VIVOS.has(q)), falta = (tx, l) => l.filter(q => !tx.includes(nomeCru(q).split(' ')[0]));
+        const tela = await faz({ modelo: 'vista', formato: 'inteira' }), todo = await faz({ modelo: 'vista', formato: 'poster' }), pos = [...arvore.C.values()].find(c => c.tipo === 'pessoa' && c.pos > 1 && arvore.temPais(c.pos))?.pos, um = pos && await faz({ modelo: 'vista', formato: 'poster', ramo: pos, caminho: true }), cima = pos && await faz({ modelo: 'vista', formato: 'poster', ramo: pos });
+        if (retrato() !== antes) r.push('pôster: a página não voltou ao que era'); if (falta(todo.tx, mortos).length) r.push(`pôster: falta ${falta(todo.tx, mortos).length} de ${mortos.length} antepassados`); if (!/-poster-/.test(todo.x.nome)) r.push(`pôster: nome do arquivo ${todo.x.nome}`); if (testaVivos(todo.tx).length) r.push(`pôster: aparece ${testaVivos(todo.tx)[0]}`);
+        if (mortos.length > 14 && todo.b.width * todo.b.height <= tela.b.width * tela.b.height * .6) r.push(`pôster: ${todo.b.width}x${todo.b.height}, menor que a tela (${tela.b.width}x${tela.b.height})`); if (Math.max(todo.b.width, todo.b.height) > 16000) r.push(`pôster: grande demais, ${todo.b.width}x${todo.b.height}`);
+        if (um) { const dentro = mortos.filter(q => q >= pos && q >>> (32 - Math.clz32(q)) - (32 - Math.clz32(pos)) === pos); if (falta(um.tx, dentro).length) r.push(`pôster do ramo ${pos}: falta gente do ramo`); if (um.b.width * um.b.height > todo.b.width * todo.b.height * 1.02) r.push(`pôster do ramo ${pos}: maior que o da árvore inteira`); if (retrato() !== antes) r.push('pôster do ramo: a página não voltou ao que era'); const fora = mortos.filter(q => !dentro.includes(q)), ficou = fora.filter(q => !dentro.some(d => nomeCru(d).includes(nomeCru(q).split(' ')[0])) && cima.tx.includes(nomeCru(q))); // de alguém para cima: todos do ramo, ninguém de fora, e nunca maior que o ramo com o caminho
+          if (falta(cima.tx, dentro).length) r.push(`pôster de ${pos} para cima: falta gente do ramo`); if (ficou.length) r.push(`pôster de ${pos} para cima: aparece quem não é do ramo (${ficou.length})`); if (cima.b.height > um.b.height + 2 || cima.b.width > um.b.width + 2) r.push(`pôster de ${pos} para cima: maior que o ramo com o caminho`); if ($$('#svgArvore [style*="display: none"]').length) r.push('pôster: ficou peça escondida na página'); }
       }
       // a prova de que esta conferência enxerga os nomes: com a proteção desligada, eles aparecem
       modo('familia'); familia.vai('p1', { ms: 0 }); await new Promise(f => setTimeout(f, 350)); if (!FAM.sem_vivos && VIVOS.has(1) && !testaVivos((await faz({ modelo: 'vista', formato: 'quadrado', sem: false })).tx).length) r.push('a conferência não enxergou os nomes');
@@ -740,15 +811,15 @@ async function testaTema(b, arq, [tela, width, height]) {
     const tela = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), memo = new Map(), rgba = c => { if (!memo.has(c)) { tela.clearRect(0, 0, 1, 1); tela.fillStyle = c; tela.fillRect(0, 0, 1, 1); memo.set(c, [...tela.getImageData(0, 0, 1, 1).data]); } return memo.get(c); };
     const luz = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0), sobre = (a, b) => a.map((v, i) => i < 3 ? v * a[3] / 255 + b[i] * (1 - a[3] / 255) : 255), razao = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
     const r = new Set(), e = document.createElement('i'), ve = (cl, v) => { e.className = cl; e.style.color = `var(${v})`; return rgba(getComputedStyle(e).color); }; document.body.append(e);
-    for (const [cl, a, b] of [...['--fundo', '--folha', '--folha2'].flatMap(b => [['', '--tinta', b], ['', '--tinta2', b]]), ['', '--acao', '--fundo'], ['', '--acao', '--folha'], ['', '--naAcao', '--acao'], ...[0, 4, 5, 6, 7].flatMap(t => [['t' + t, '--f', '--c'], ['t' + t, '--f', '--c2'], ['t' + t, '--f', '--folha']])]) { const k = razao(ve(cl, a), ve(cl, b)); if (k < 4.5) r.add(`${cl} ${a} em ${b}: ${k.toFixed(2)}`); }
+    for (const [cl, a, b] of [...['--fundo', '--folha', '--folha2'].flatMap(b => [['', '--tinta', b], ['', '--tinta2', b]]), ['', '--acao', '--fundo'], ['', '--acao', '--folha'], ['', '--acao', '--folha2'], ['', '--naAcao', '--acao'], ...[0, 4, 5, 6, 7].flatMap(t => [['t' + t, '--f', '--c'], ['t' + t, '--f', '--c2'], ['t' + t, '--f', '--folha']])]) { const k = razao(ve(cl, a), ve(cl, b)); if (k < 4.5) r.add(`${cl} ${a} em ${b}: ${k.toFixed(2)}`); }
     e.remove(); const fundo = x => { const l = []; for (let y = x; y; y = y.parentElement) { const s = getComputedStyle(y); if (s.backgroundImage !== 'none' && y !== document.body) return null; const f = rgba(s.backgroundColor); l.push(f); if (f[3] === 255) break; } return l.reverse().reduce((a, f) => sobre(f, a), [255, 255, 255, 255]); };
     for (const a of partes) { aba(a); await new Promise(f => setTimeout(f, 260)); for (const x of $$(`#aba-${a} *, .topo *, .barra *`)) {
       if (x.closest('svg') || !x.offsetWidth || !x.checkVisibility?.({ opacityProperty: true }) || ![...x.childNodes].some(q => q.nodeType === 3 && q.data.trim()) || x.closest(':disabled')) continue;
       const f = fundo(x), s = getComputedStyle(x), px = parseFloat(s.fontSize), k = f && razao(sobre(rgba(s.color), f), f); if (f && k < (px >= 24 || px >= 18.6 && s.fontWeight >= 600 ? 3 : 4.5)) r.add(`${a}: ${x.tagName}.${x.className} "${x.textContent.trim().slice(0, 20)}" ${k.toFixed(2)}`);
     } }
     aba('arvore'); const f = rgba(getComputedStyle(document.body).backgroundColor); return { r: [...r], escura: luz(f) < .1, clara: luz(f) > .9, letra: razao(rgba(getComputedStyle(document.body).color), f) };
-  }, ['historias', 'documentos', 'tempo', 'duvidas', 'resumo'].filter(a => a !== 'historias' || temHist));
-  const temHist = await p.evaluate(() => !!HIST.length), escolhe = async t => { await p.click('#bMostrar'); await esp(450); await p.click(`[data-tema=${t}]`); await esp(500); await p.keyboard.press('Escape'); await esp(100); };
+  }, ['historias', 'documentos', 'tempo', 'duvidas', 'pesquisa', 'resumo'].filter(a => a !== 'historias' || temHist).filter(a => a !== 'pesquisa' || temPesq));
+  const temHist = await p.evaluate(() => !!HIST.length), temPesq = await p.evaluate(() => !!PESQ), escolhe = async t => { await p.click('#bMostrar'); await esp(450); await p.click(`[data-tema=${t}]`); await esp(500); await p.keyboard.press('Escape'); await esp(100); };
   for (const [t, escura] of [['auto', true], ['claro', false], ['escuro', true]]) {
     await escolhe(t); const x = await cores(); ok(x.escura === escura && x.clara === !escura && x.letra > 10, `${t}: a página não ficou ${escura ? 'escura' : 'clara'}`); ok(!x.r.length, `${t}: letra difícil de ler: ${x.r.slice(0, 6).join('; ')}`);
     ok(await p.evaluate(t => guarda.le('tema') === t && $(`[data-tema=${t}]`).getAttribute('aria-pressed') === 'true', t), `${t}: a escolha não ficou guardada`);
@@ -814,8 +885,20 @@ async function testaPrimos(b, marcado) {
   for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos: [] }], ['lugares', { lugares: [] }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
   execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
   const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(); await abre(p, arq); await p.waitForTimeout(500);
+  const z = await p.evaluate(async () => { aba('resumo'); await new Promise(f => setTimeout(f, 500)); const s = $('#cruzaR'), t = s?.textContent || '', l = s && $('a.lk', s); l?.click(); await new Promise(f => setTimeout(f, 300)); const v = { t, nome: l?.textContent, abriu: $('.nomeP h2', painel)?.textContent, nota: $('.sangueP', painel)?.textContent }; fechaPainel(); aba('arvore'); await new Promise(f => setTimeout(f, 400)); return v; });
+  ok(z.t.includes('Eram primos.') && z.t.includes('Tomé Buriti e Clara Angico') && !/const |undefined|=>/.test(z.t), `o casal de primos no Resumo: ${JSON.stringify(z.t)}`); ok(z.nome === z.abriu?.replace(/\u00a0/g, ' ') && z.nota === 'Eram primos.', `tocar no nome abre a ficha, que diz o parentesco: ${JSON.stringify(z)}`);
   const r = await p.evaluate(async () => { modo('arvore'); await new Promise(f => setTimeout(f, 500)); $('#aAbrir').click(); await new Promise(f => setTimeout(f, 1200)); const l = [...$$('#svgArvore .cel:not(.vaga)').map(e => +e.dataset.pos).filter(q => !ePonteiro(q)).map(q => 'p' + q), ...$$('#svgArvore .deLado').map(e => noDe(e.dataset.irm).id)]; return { n: l.length, dois: l.filter((q, i) => l.indexOf(q) !== i), pont: [...PES.keys()].filter(ePonteiro), gente: [...GENTE.values()].filter(x => !x.mesmo).length }; });
-  ok(!r.dois.length && r.n === r.gente, `"Abrir tudo" repetiu ou perdeu gente: ${JSON.stringify(r)}`); ok(r.pont.join() === (marcado ? '12,13' : '12,13,24'), `os atalhos são ${r.pont}`); await c.close();
+  ok(!r.dois.length && r.n === r.gente, `"Abrir tudo" repetiu ou perdeu gente: ${JSON.stringify(r)}`); ok(r.pont.join() === (marcado ? '12,13' : '12,13,24'), `os atalhos são ${r.pont}`);
+  // "Juntar repetidos" começa desligado: a árvore é a de sempre. Ligado, o casal aparece uma vez e nenhum filho perde a linha. Desligado de novo, volta igual.
+  const j = await p.evaluate(async () => {
+    const e = ms => new Promise(f => setTimeout(f, ms)), ve = async () => { modo('arvore'); await e(500); const rep = $$('#svgArvore .cel:not(.vaga)').map(x => +x.dataset.pos).filter(ePonteiro).sort((x, y) => x - y).join(), tem = [8, 12].every(q => arvore.geo.has('p' + (q >> 1))), fios = [...arvore.juntas.principal].map(([q, o]) => [q, ...o].join()).join(' '); modo('leque'); await e(500); return [rep, tem, fios, [12, 13].filter(q => leque.C.has(q)).join()]; };
+    const a = await ve(), escondido = $('#bJuntar').hidden; $('#bJuntar').click(); await e(900); const b = await ve(); $('#bJuntar').click(); await e(900); return { escondido, a, b, c: await ve() };
+  });
+  ok(!j.escondido && JSON.stringify(j.a) === '["12,13",true,"","12,13"]', `antes de juntar: ${JSON.stringify(j)}`); ok(JSON.stringify(j.b) === '["",true,"4,6","12"]', `juntar repetidos: ${JSON.stringify(j.b)}`); ok(JSON.stringify(j.a) === JSON.stringify(j.c), `desligar não voltou ao que era: ${JSON.stringify(j.c)}`);
+  const fora = await p.evaluate(async () => { // fora da árvore, a opção também vale, e a página aberta se refaz
+    const e = ms => new Promise(r => setTimeout(r, ms)), ve = () => $('#aba-resumo').textContent; aba('resumo'); await e(400); const a = ve(); $('#bJuntar').click(); await e(400); const b = ve(); $('#bJuntar').click(); await e(400); return { a: /repete/.test(a), b: /repete/.test(b), volta: a === ve() };
+  });
+  ok(fora.a && !fora.b && fora.volta, `juntar repetidos no Resumo: ${JSON.stringify(fora)}`); await c.close();
 }
 
 /* O "primo" escrito em irmaos: com os vivos escondidos, o rel não mostra o nome nem o ano de ninguém vivo, em vista nenhuma. E num lado só ele não vira filho */
@@ -843,26 +926,50 @@ async function testaRetrato(b) {
   const pasta = path.join(tmp, 'retrato'), arq = pasta + '.html', ok = (cond, oque) => { feitas++; if (!cond) falhas.push(`retrato: ${oque}`); }; fs.mkdirSync(path.join(pasta, 'fotos'), { recursive: true });
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAANUlEQVR42u3OMQ0AAAzDsCIZfyiFNRLTLku5I6czJx1tGiAgICAgICAgICAgICAgICCgT9ACzqQYW+mQU1AAAAAASUVORK5CYII=', 'base64');
   for (const [i, n] of ['casal.png', 'festa.png'].entries()) fs.writeFileSync(path.join(pasta, 'fotos', n), Buffer.concat([png, Buffer.from([i])])); // um byte depois do fim: são dois arquivos diferentes
-  const x = (pos, nome, anos, o = {}) => ({ pos, nome, sexo: pos % 2 ? 'F' : 'M', anos, nivel: 'certo', ...o }), pessoas = [{ pos: 1, nome: 'Marina Ipê Buriti', sexo: 'F', vivo: true }, x(2, 'Bento Buriti', '1900 a 1970', { retrato: { foto: 'casal.png', corte: [0, 0, .5], por: 'A Marina disse quem é.' } }), x(3, 'Joana Angico', '1904 a 1980', { retrato: { foto: 'festa.png', corte: [.5, 0, .5] } })];
+  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage();
+  const verde = await p.evaluate(() => {
+    const t = document.createElement('canvas'), g = t.getContext('2d'); t.width = 24; t.height = 32;
+    g.fillStyle = '#00ff00'; g.fillRect(0, 0, t.width, t.height); return t.toDataURL().split(',')[1];
+  });
+  fs.writeFileSync(path.join(pasta, 'fotos', 'perfil.png'), Buffer.from(verde, 'base64'));
+  const x = (pos, nome, anos, o = {}) => ({ pos, nome, sexo: pos % 2 ? 'F' : 'M', anos, nivel: 'certo', ...o }), pessoas = [{ pos: 1, nome: 'Marina Ipê Buriti', sexo: 'F', vivo: true, retrato: 'perfil.png' }, x(2, 'Bento Buriti', '1900 a 1970', { retrato: { foto: 'casal.png', corte: [0, 0, .5], por: 'A Marina disse quem é.' } }), x(3, 'Joana Angico', '1904 a 1980', { retrato: { foto: 'festa.png', corte: [.5, 0, .5] } })];
   const documentos = [{ slug: 'casal', titulo: 'Retrato antigo', tipo: 'foto', ano: 1905, foto: 'casal.png', papeis: [{ pos: 2, papel: 'na foto' }] }, { slug: 'festa', titulo: 'Festa na roça', tipo: 'foto', ano: 1960, foto: 'festa.png', transcricao: 'Marina Ipê Buriti no colo da mãe.', papeis: [{ pos: 3, papel: 'na foto' }] }];
   for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos }], ['lugares', { lugares: [] }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
-  execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
-  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(); await abre(p, arq); await p.waitForTimeout(500);
+  execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq, '--com-vivos'], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
+  await abre(p, arq); await p.waitForTimeout(500);
   const olha = sem => p.evaluate(async sem => {
-    const e = ms => new Promise(f => setTimeout(f, ms)), cor = async f => { const i = await createImageBitmap(f), t = document.createElement('canvas'); t.width = i.width; t.height = i.height; const g = t.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, t.width, t.height).data; let r = 0, a = 0; for (let k = 0; k < d.length; k += 4) { if (d[k] > 170 && d[k + 1] < 60 && d[k + 2] < 60) r++; if (d[k] < 60 && d[k + 1] < 60 && d[k + 2] > 170) a++; } return [r > 200, a > 200]; };
-    modo('arvore'); await e(700); const r = { cartao: [2, 3].map(q => !!$(`#svgArvore .cel[data-pos="${q}"] image`)?.getAttribute('href')?.startsWith('data:image/jpeg')), ficha: [], ret: '' };
-    for (const q of [2, 3]) { abrePessoa(q); await e(300); const i = $('.retP img', painel); r.ficha.push(!!i && i.naturalHeight > i.naturalWidth); if (q === 2) r.ret = $('.retP', painel)?.textContent; } fechaPainel(); await e(300);
+    const e = ms => new Promise(f => setTimeout(f, ms)), cor = async f => { const i = await createImageBitmap(f), t = document.createElement('canvas'); t.width = i.width; t.height = i.height; const g = t.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, t.width, t.height).data; let r = 0, a = 0, v = 0; for (let k = 0; k < d.length; k += 4) { if (d[k] > 170 && d[k + 1] < 60 && d[k + 2] < 60) r++; if (d[k] < 60 && d[k + 1] < 60 && d[k + 2] > 170) a++; if (d[k] < 60 && d[k + 1] > 230 && d[k + 2] < 60) v++; } return [r > 200, a > 200, v > 200]; };
+    modo('arvore'); await e(700); const r = { cartao: [1, 2, 3].map(q => !!$(`#svgArvore .cel[data-pos="${q}"] image`)?.getAttribute('href')?.startsWith('data:image/jpeg')), ficha: [], ret: '' };
+    for (const q of [1, 2, 3]) { abrePessoa(q); const i = $('.retP img', painel); if (i) await i.decode(); r.ficha.push(!!i && i.naturalHeight > i.naturalWidth); if (q === 2) r.ret = $('.retP', painel)?.textContent; } fechaPainel(); await e(300);
     r.salva = await cor((await imagem.faz({ sem })).arquivo); return r;
   }, sem);
-  const a = await olha(false), s = await olha(true); ok(JSON.stringify([a.cartao, a.ficha, a.salva]) === '[[true,true],[true,true],[true,true]]' && a.ret === 'A Marina disse quem é.', `com os nomes à mostra: ${JSON.stringify(a)}`); ok(s.cartao[1] && s.salva.join() === 'true,false', `a imagem salva sem os vivos: ${JSON.stringify(s)}`);
-  await p.evaluate(() => $('#bVivos').click()); await p.waitForTimeout(400); const v = await olha(true); ok(JSON.stringify([v.cartao, v.ficha, v.salva]) === '[[true,false],[true,false],[true,false]]' && !v.ret.includes('Marina'), `com os vivos escondidos: ${JSON.stringify(v)}`);
+  const a = await olha(false), s = await olha(true); ok(JSON.stringify([a.cartao, a.ficha, a.salva]) === '[[true,true,true],[true,true,true],[true,true,true]]' && a.ret === 'A Marina disse quem é.', `com os nomes à mostra: ${JSON.stringify(a)}`); ok(s.cartao[0] && s.cartao[2] && s.salva.join() === 'true,false,false', `a imagem salva sem os vivos: ${JSON.stringify(s)}`);
+  await p.evaluate(() => $('#bVivos').click()); await p.waitForTimeout(400); const v = await olha(true); ok(JSON.stringify([v.cartao, v.ficha, v.salva]) === '[[false,true,false],[false,true,false],[true,false,false]]' && !v.ret.includes('Marina'), `com os vivos escondidos: ${JSON.stringify(v)}`);
   ok(await p.evaluate(() => { abrePessoa(2); $('.retP [data-doc]', painel).click(); return visor.open && visor.dataset.slug === 'casal'; }), 'o retrato não abre a foto de onde saiu'); await c.close();
+}
+
+// Muitas histórias: os botões de tema e a busca por palavra. Sem tema, a página fica como era.
+async function testaTemas(b, comTema) {
+  const pasta = path.join(tmp, 'temas' + comTema), arq = pasta + '.html', ok = (cond, oque) => { feitas++; if (!cond) falhas.push(`histórias ${comTema ? 'com' : 'sem'} tema: ${oque}`); }; fs.mkdirSync(pasta, { recursive: true });
+  const pessoas = [{ pos: 1, nome: 'Rita Buriti', sexo: 'F', anos: '1900 a 1970', nivel: 'certo' }, { pos: 2, nome: 'Bento Buriti', sexo: 'M', anos: '1870 a 1940', nivel: 'certo' }];
+  const conta = (slug, titulo, tema, texto) => ({ slug, titulo, resumo: `${titulo}.`, anos: '1900', ...(comTema ? { tema } : {}), quem: [], liga: [2], blocos: [{ t: 'p', x: [texto] }], fontes: ['inventada'] });
+  const historias = [conta('a-roca', 'A roça', 'Terra', 'Plantavam milho e feijão na beira do rio.'), conta('o-navio', 'O navio', 'Viagens', 'Bento atravessou o mar em trinta dias.'), conta('a-divisa', 'A divisa', 'Terra', 'A briga durou anos, por causa de uma cerca.')];
+  for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos: [] }], ['lugares', { lugares: [] }], ['historias', { historias }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
+  execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
+  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(); await abre(p, arq); await p.evaluate(() => aba('historias')); await p.waitForTimeout(500);
+  const vistos = () => p.evaluate(() => $$('#aba-historias .hsL > li:not([hidden]) [data-hist]').map(e => e.dataset.hist).sort().join()), todas = 'a-divisa,a-roca,o-navio';
+  ok(await vistos() === todas, 'não começou com todas'); ok(await p.evaluate(() => !!$('#hsBusca')) === !!comTema, 'o campo de busca');
+  if (comTema) {
+    await p.click('[data-tema-h="Terra"]'); ok(await vistos() === 'a-divisa,a-roca', 'o botão do tema não filtrou'); await p.click('[data-tema-h=""]'); await p.fill('#hsBusca', 'FEIJAO'); ok(await vistos() === 'a-roca', 'a busca sem acento não achou');
+    await p.click('[data-tema-h="Viagens"]'); ok(await vistos() === '', 'tema e busca não valem juntos'); await p.fill('#hsBusca', 'zzz'); ok(await p.evaluate(() => !$('#aba-historias .vazioP').hidden), 'não avisou que não achou nada'); await p.click('[data-limpa-h]'); ok(await vistos() === todas, 'não voltaram todas');
+  }
+  await c.close();
 }
 
 const b = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 const quais = [...paginas]; // testaPrimos, testaRel e testaRetrato põem mais páginas na lista
 const roda = (f, a, t) => () => f(b, a, t).catch(e => falhas.push(`${path.basename(a)}, ${t[0]}: parou: ${e.message.split('\n')[0]}`));
-const fila = [testa, testaTema].flatMap(f => quais.flatMap(a => TELAS.map(t => roda(f, a, t)))); if (!args.length && !so) fila.push(() => testaPrimos(b, 1), () => testaPrimos(b, 0), () => testaRel(b, 0), () => testaRel(b, 1), () => testaRetrato(b));
+const fila = [testa, testaTema].flatMap(f => quais.flatMap(a => TELAS.map(t => roda(f, a, t)))); if (!args.length && !so) fila.push(() => testaTemas(b, 1), () => testaTemas(b, 0), () => testaPrimos(b, 1), () => testaPrimos(b, 0), () => testaRel(b, 0), () => testaRel(b, 1), () => testaRetrato(b));
 try { await Promise.all(Array.from({ length: 6 }, async () => { while (fila.length) await fila.shift()(); })); } // seis de cada vez: com mais, a máquina da checagem atrasa os movimentos, e o teste mede no meio deles
 
 finally { await b.close(); if (servidor) servidor.close(); }

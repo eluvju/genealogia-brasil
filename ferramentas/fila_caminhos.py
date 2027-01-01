@@ -29,8 +29,9 @@ GRUPOS = {
         101,
     ),
     "entrevista": (4,),
-    "casamento": (7, 36, 56, 113, 141, 143, 149, 155, 160, 165),
-    "parentes": (8, 10, 11, 12, 13, 14, 42, 43, 45, 60, 84, 86, 88, 131, 139, 140, 147, 154),
+    "pedidos": (69, 79),
+    "casamento": (7, 36, 56, 113, 141, 143, 149, 155, 160, 165, 173),
+    "parentes": (8, 10, 11, 12, 13, 14, 42, 43, 45, 60, 84, 86, 88, 131, 139, 140, 147, 154, 169),
     "mulher": (9,),
     "filme": (
         15,
@@ -49,11 +50,11 @@ GRUPOS = {
         133,
         144,
         150,
-        153, 157, 161, 163, 166,
+        153, 157, 161, 163, 166, 170, 171,
     ),
-    "localidade": (18, 80, 100, 107, 132, 136, 142),
+    "localidade": (18, 80, 100, 107, 132, 136, 142, 176),
     "documento": (20, 30, 34, 35, 38, 40, 41, 58, 85, 91, 104, 114, 115, 118, 146, 148),
-    "arquivo": (22, 24, 25, 33, 37, 55, 65, 69, 79, 90, 99, 138),
+    "arquivo": (22, 24, 25, 33, 37, 55, 65, 90, 99, 138, 174),
     "clero": (
         27,
         73,
@@ -62,7 +63,7 @@ GRUPOS = {
     "obito": (46, 47, 57, 76, 93, 112, 120),
     "jornais": (49, 50, 110, 127),
     "historico": (51, 52, 68, 89, 94, 102, 108, 109, 125, 145),
-    "imigracao": (53, 116, 117, 137, 152, 162),
+    "imigracao": (53, 116, 117, 137, 152, 162, 175),
     "livro": (62, 63, 64, 66, 67, 135),
     "arvore": (70, 77, 78, 134),
     "impasse": (
@@ -72,12 +73,13 @@ GRUPOS = {
         87,
     ),
     "opcional": (92, 124),
-    "sao-paulo": (95, 103),
+    "sao-paulo": (95, 103, 172),
     "portugal": (96, 97, 98, 105),
     "espanha": (106, 123),
     "italia": (121, 151, 164, 168),
     "europa-central": (156, 158, 159, 167),
 }
+RESTRITOS = frozenset({"opcional", "revisar", "entrevista", "pedidos"})
 GRUPO = {n: g for g, nums in GRUPOS.items() for n in nums}
 
 
@@ -134,6 +136,13 @@ def instalar(db):
             db.execute("""UPDATE tarefas SET acao=?, estado='avaliar'
                           WHERE ordem=? AND estado IN ('avaliar','pendente')""",
                        (f"C004 [entrevista] {CAMINHOS[4]}", OFFSET + 4))
+        # Filas antigas guardam o texto anterior, inclusive ao reabrir uma tarefa.
+        if db.execute("INSERT OR IGNORE INTO versoes VALUES('autonomia-176')").rowcount:
+            for n in (33, 69, 79, 90, 93, 94, 99, 103, 106, 152, 158, 164, 167, 168):
+                db.execute("UPDATE tarefas SET acao=? WHERE ordem=?",
+                           (f"C{n:03} [{GRUPO[n]}] {CAMINHOS[n]}", OFFSET + n))
+            db.executemany("UPDATE tarefas SET estado='avaliar' WHERE ordem=? AND estado='pendente'",
+                           [(OFFSET + n,) for n in GRUPOS["pedidos"]])
         versao = f"roteiro{len(CAMINHOS)}"
         if not db.execute(
             "INSERT OR IGNORE INTO versoes VALUES(?)", (versao,)
@@ -141,7 +150,8 @@ def instalar(db):
             return
         for p in db.execute("SELECT id FROM pessoas WHERE obito!=''").fetchall():
             expandir(db, p[0])
-        if db.execute("SELECT 1 FROM versoes WHERE nome='roteiro153'").fetchone():
+        # A revisão de buscas sem paginação só se aplica a bases sem roteiro anterior.
+        if db.execute("SELECT 1 FROM versoes WHERE nome GLOB 'roteiro[0-9]*' AND nome != ?", (versao,)).fetchone():
             return
         # O legado não guardava contadores estruturados nem uma página final.
         for r in db.execute(
@@ -168,7 +178,7 @@ def instalar(db):
 def ativar(db, chave, grupo, motivo, autorizado=False):
     if grupo not in GRUPOS or not motivo.strip():
         raise ValueError("Grupo e justificativa são obrigatórios.")
-    if grupo in ("opcional", "revisar", "entrevista") and not autorizado:
+    if grupo in RESTRITOS and not autorizado:
         raise ValueError("Caminhos opcionais exigem autorização.")
     p = db.execute(
         "SELECT id FROM pessoas WHERE chave=? AND obito!=''", (chave,)
@@ -327,7 +337,7 @@ def reabrir(db, tarefa, motivo):
     r = db.execute("SELECT ordem,estado FROM tarefas WHERE id=?", (tarefa,)).fetchone()
     if not motivo.strip() or not r or r["estado"] in ("pendente", "avaliar"):
         raise ValueError("Informe tarefa encerrada e motivo.")
-    estado = "avaliar" if GRUPO.get(r["ordem"] - OFFSET) in ("opcional", "revisar", "entrevista") else "pendente"
+    estado = "avaliar" if GRUPO.get(r["ordem"] - OFFSET) in RESTRITOS else "pendente"
     db.execute("UPDATE tarefas SET estado=? WHERE id=?", (estado, tarefa))
     db.execute(
         "INSERT INTO diario(tarefa,estado,fonte,nota) VALUES(?,?,'reabertura',?)",

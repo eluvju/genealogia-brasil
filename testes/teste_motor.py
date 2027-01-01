@@ -56,24 +56,79 @@ class Motor(unittest.TestCase):
 
     def test_roteiro_completo(self):
         tarefas = self.db.execute("SELECT ordem,acao FROM tarefas WHERE ordem>1000 ORDER BY ordem").fetchall()
-        self.assertEqual([r[0]-1000 for r in tarefas],list(range(1,169)))
+        self.assertEqual([r[0]-1000 for r in tarefas],list(range(1,177)))
         for ordem,acao in tarefas:
             self.assertTrue(acao.endswith(motor.caminhos.CAMINHOS[ordem-1000]))
-        self.assertEqual(motor.saldo(self.db),{'pendente':28,'avaliar':148})
+        self.assertEqual(motor.saldo(self.db),{'pendente':28,'avaliar':156})
         for g in motor.caminhos.GRUPOS:
             motor.caminhos.ativar(self.db,'a',g,'Teste',True)
-        self.assertEqual(len(motor.fila(self.db)),176)
+        self.assertEqual(len(motor.fila(self.db)),184)
 
     def test_migracao_153(self):
         with self.db:
             self.db.execute("DELETE FROM tarefas WHERE ordem > 1153")
-            self.db.execute("UPDATE versoes SET nome='roteiro153' WHERE nome='roteiro168'")
+            self.db.execute("UPDATE versoes SET nome='roteiro153' WHERE nome='roteiro176'")
             motor.caminhos.pagina(self.db,4,'A',1,20,'Primeira',992,20)
         for _ in range(2):
             db = motor.abrir(self.base)
             self.addCleanup(db.close)
-            self.assertEqual(sum(motor.saldo(db).values()), 176)
+            self.assertEqual(sum(motor.saldo(db).values()), 184)
             self.assertIn('página 2 (20/992', motor.fila(db)[0]['acao'])
+
+    def test_migracao_168_preserva_diario(self):
+        with self.db:
+            self.db.execute("DELETE FROM tarefas WHERE ordem > 1168")
+            self.db.execute("UPDATE versoes SET nome='roteiro168' WHERE nome='roteiro176'")
+            motor.registrar(self.db, 1, 'sem_resultado', 'Índice', 'Controle conferido', unica=True)
+        anterior = list(self.db.execute("SELECT * FROM tarefas ORDER BY id"))
+        diario = list(self.db.execute("SELECT * FROM diario"))
+        for _ in range(2):
+            motor.caminhos.instalar(self.db)
+            self.assertEqual(anterior, list(self.db.execute("SELECT * FROM tarefas WHERE ordem<=1168 ORDER BY id")))
+            self.assertEqual(diario, list(self.db.execute("SELECT * FROM diario")))
+            novas = self.db.execute("SELECT estado FROM tarefas WHERE ordem>1168").fetchall()
+            self.assertEqual([r[0] for r in novas], ['avaliar'] * 8)
+        self.assertNotIn('revisar', motor.caminhos.GRUPOS)
+
+    def test_autonomia_do_fork(self):
+        raiz = Path(__file__).resolve().parents[1]
+        for arquivo in ['CLAUDE.md'] + [
+            f'.claude/skills/{nome}/SKILL.md'
+            for nome in ('comecar', 'proxima-rodada', 'pesquisar-ramo')
+        ]:
+            with self.subTest(arquivo=arquivo):
+                texto = (raiz / arquivo).read_text(encoding='utf8')
+                self.assertIn('Pesquise sem entrevista por padrão', texto)
+                self.assertIn('Não peça documentos, fotos, buscas em casa ou contato com familiares', texto)
+                self.assertIn('Se houver outra ação permitida, execute-a sem perguntar', texto)
+                self.assertNotRegex(texto, r'(?im)^\s*[-*]\s+\**Você (pergunta|pede)\b')
+        for n, texto in motor.caminhos.CAMINHOS.items():
+            if motor.caminhos.GRUPO[n] not in motor.caminhos.RESTRITOS:
+                with self.subTest(caminho=n):
+                    self.assertNotRegex(texto, r'(?i)\b(peça|pergunte|envie|contate|perguntar na família)\b')
+        self.assertEqual(motor.caminhos.GRUPOS['pedidos'], (69, 79))
+        self.assertEqual(motor.caminhos.GRUPOS['entrevista'], (4,))
+        self.assertIn('pedido explícito', motor.caminhos.CAMINHOS[4])
+
+    def test_pedidos_legados_e_reabertura(self):
+        with self.db:
+            self.db.execute("DELETE FROM versoes WHERE nome='autonomia-176'")
+            self.db.execute("UPDATE tarefas SET estado='pendente', acao='Pedir documento' WHERE ordem IN (1069,1079)")
+            self.db.execute("UPDATE tarefas SET acao='Perguntar na família' WHERE ordem=1152")
+        motor.caminhos.instalar(self.db)
+        motor.caminhos.ativar(self.db, "a", "arquivo", "Acervo aberto")
+        motor.caminhos.ativar(self.db, "a", "imigracao", "Pista")
+        self.assertFalse(any('Perguntar na família' in t['acao'] for t in motor.fila(self.db)))
+        for grupo, numero in [('pedidos', 69), ('pedidos', 79), ('entrevista', 4)]:
+            tarefa = self.db.execute("SELECT id FROM tarefas WHERE ordem=?", (1000 + numero,)).fetchone()[0]
+            self.assertNotIn(tarefa, [t['id'] for t in motor.fila(self.db)])
+            motor.registrar(self.db, tarefa, 'descartada', 'Dossiê', 'Sem solicitação')
+            motor.caminhos.reabrir(self.db, tarefa, 'Nova pista')
+            with self.assertRaises(ValueError):
+                motor.caminhos.ativar(self.db, 'a', grupo, 'Sem autorização')
+            with self.assertRaises(ValueError):
+                motor.registrar(self.db, tarefa, 'conferida', 'Arquivo', 'Sem autorização')
+            self.assertNotIn(tarefa, [t['id'] for t in motor.fila(self.db)])
 
     def test_entrevista_opcional(self):
         self.assertIn("C004", motor.caminhos.triagem(self.db)[-1]["acao"])

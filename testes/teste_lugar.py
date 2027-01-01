@@ -62,6 +62,13 @@ class Nomes(unittest.TestCase):
             self.assertEqual((nome.lower(), uf), ("votorantim", "SP"), texto)
         self.assertEqual(lugar.separa("São João del-Rei"), ("São João del-Rei", ""))
 
+    def test_o_pais_no_fim_nao_atrapalha(self):
+        for texto in ("Votorantim, São Paulo, Brasil", "Votorantim, SP, Brazil", "Votorantim (São Paulo, Brasil)", "Votorantim - SP - Brasil"):
+            self.assertEqual(lugar.separa(texto), ("Votorantim", "SP"), texto)
+        self.assertEqual(lugar.separa("Votorantim, Brasil"), ("Votorantim", ""))
+        for texto, esperado in (("Assis Brasil", ("Assis Brasil", "")), ("Pau Brasil, BA", ("Pau Brasil", "BA")), ("Pau-Brasil", ("Pau-Brasil", "")), ("Pau Brasil, Bahia, Brasil", ("Pau Brasil", "BA"))):
+            self.assertEqual(lugar.separa(texto), esperado, texto)
+
 
 class Tabela(unittest.TestCase):
     def test_tem_os_municipios_de_hoje_e_toda_historia_se_le(self):
@@ -247,6 +254,7 @@ class Comando(unittest.TestCase):
     def test_uf_por_extenso_e_estado_desconhecido(self):
         self.assertEqual(lugar.separa("Votorantim", "São Paulo"), ("Votorantim", "SP"))
         self.assertIn("Sorocaba", roda("Votorantim", "--uf", "São Paulo", "--ano", "1930", "--so-tabela"))
+        self.assertIn("Sorocaba", roda("Votorantim, São Paulo, Brasil", "--ano", "1930", "--so-tabela"))
         with self.assertRaises(SystemExit) as c:
             roda("Vitorantim", "--uf", "São Paulo", "--so-tabela")
         self.assertIn("Votorantim (SP)", str(c.exception))

@@ -68,14 +68,19 @@ class Retratos(unittest.TestCase):
         self.assertEqual((r, list(d['fotos'])), ({}, ['casal.jpg']))
         self.assertTrue(any('recorte antes' in a for a in avisos))
 
-    def test_pessoa_viva_fica_sem_retrato(self):
-        """Nem com --com-vivos. Quem não tem notícia da morte também fica protegido."""
+    def test_retratos_de_vivos_so_entram_com_com_vivos(self):
         gente = [{'nome': 'Davi Sabiá', 'sexo': 'M', 'vivo': True, 'retrato': 'retrato-bento.jpg'}, {'nome': 'Ivo Sabiá', 'sexo': 'M', 'anos': 'nasceu em 1950', 'retrato': 'retrato-bento.jpg'}]
-        for com_vivos in (False, True):
-            with self.subTest(com_vivos=com_vivos):
-                d, r, avisos = self.faz(eu={'retrato': 'retrato-bento.jpg', 'irmaos': gente}, com_vivos=com_vivos)
-                self.assertNotIn('retrato', json.dumps([d['pessoas'], d['parentes'], list(d['fotos'])]))
+        eu = {'retrato': 'retrato-bento.jpg', 'irmaos': gente}
+        for sem_vivos in (False, True):
+            with self.subTest(sem_vivos=sem_vivos):
+                d, r, avisos = self.faz(eu=eu, sem_vivos=sem_vivos)
+                self.assertEqual(r, {})
+                self.assertFalse(any(k.startswith('retrato-') for k in d['fotos']))
                 self.assertEqual(sum('o retrato não entrou' in a for a in avisos), 3)
+        d, r, avisos = self.faz(eu=eu, com_vivos=True)
+        self.assertEqual(r, dict.fromkeys(['1', '1:0', '1:1'], {'foto': 'retrato-1'}))
+        self.assertTrue(d['fotos']['retrato-1'].startswith('data:image/jpeg;base64,'))
+        self.assertFalse(any('o retrato não entrou' in a for a in avisos))
 
     def test_todo_parente_que_ja_morreu_pode_ter(self):
         x = {'anos': '1890 a 1940', 'retrato': 'retrato-bento.jpg'}

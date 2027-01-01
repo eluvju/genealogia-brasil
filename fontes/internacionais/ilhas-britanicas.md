@@ -105,7 +105,7 @@ Separe o distrito de registro civil da paróquia. Procure uma certidão civil e 
 | [FreeBMD](https://www.freebmd.org.uk/) | índices, casamentos, nascimentos, óbitos | inglês | respondeu |
 | [FreeCEN](https://www.freecen.org.uk/) | moradores e censos | inglês | respondeu |
 | [FreeCEN — moradores e censos](https://freecen2.freecen.org.uk/) | moradores e censos | inglês | redirecionou |
-| [FreeREG](https://www.freereg.org.uk/) | batismos, casamentos, sepultamentos, livros religiosos | inglês | respondeu |
+| [FreeREG](https://www.freereg.org.uk/) | batismos, casamentos, sepultamentos, livros religiosos | inglês | respondeu. [Guia do projeto](../../metodos/11-imigrantes.md#inglaterra-o-batismo-no-freereg-sem-conta) |
 | [General Register Office — England and Wales](https://www.gro.gov.uk/) | registro civil, índices | inglês | tempo esgotado |
 | [General Register Office, England and Wales](https://www.gro.gov.uk/gro/content/certificates/) | registro civil, índices | inglês | pediu acesso |
 | [GENUKI](https://www.genuki.org.uk/) | livros religiosos, lugares e mapas, obras de referência | inglês | respondeu |

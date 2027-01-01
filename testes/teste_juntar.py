@@ -101,6 +101,14 @@ class Juntar(unittest.TestCase):
                 self.roda("--fazer")
                 self.assertEqual([(x["morreu"], x["lugares"], x["outras_formas"]) for x in nomes.ler(self.meu / "nomes.csv")], [("1910", "Ipê", "Joze Pereira")])
 
+    def test_o_primo_sabe_a_mae_e_eu_so_o_pai(self):
+        minha = dict(nome="José Pereira", pais="Simão Pereira")
+        s, lista = self.duas(minha, dict(nome="José Pereira", pais="Simão Pereira|Rita Curió"), "--fazer")
+        self.assertIn("José Pereira: pais Rita Curió (combina: pais)", s)
+        self.assertNotIn("Entrou em outra linha", s)
+        self.assertEqual([x["pais"] for x in lista], ["Simão Pereira|Rita Curió"])
+        self.assertIn("Nada novo", self.roda("--fazer"))
+
     def test_dois_homonimos_dele_continuam_dois(self):
         self.pasta(self.dele, [dict(nome="Tomé Umbu", nasceu="1850"), dict(nome="Tomé Umbu", morreu="1910"), dict(nome="Clara Ipê", conjuge="Tomé Umbu")], {})
         s = self.roda("--fazer")

@@ -60,17 +60,18 @@ function marco(q, d) { // { texto, ano, lugar }: data certa vira ano e dia; o qu
   const aprox = d.ano && new RegExp(`^(?:por volta de|cerca de) ${d.ano}(?:, |\\. ?|$)`, 'i').exec(t); // o ano já está no alto: não se repete
   return { ano: d.ano || null, verbo, diz: aprox ? ['Ano aproximado', maiuscula(t.slice(aprox[0].length).replace(DIA, dataBonita))] : [maiuscula(t.replace(DIA, dataBonita))], oco: !certo };
 }
-function vidaDe(n, c) {
+function vidaDe(n, c) { // "Nasce a filha Rita" e "Morre o pai" são de outra pessoa: não viram o nascimento nem a morte do dono da ficha
   const a = datas.leAnos(n); n = { ...n, nasc: n.nasc?.texto ? n.nasc : a.nasc, morte: n.morte?.texto ? n.morte : a.morte }; // muita gente só tem o texto dos anos: "1870 a 1950"
   const l = [], fatos = c.fatos || [], doFato = (rx, verbo) => { const f = fatos.find(f => rx.test(f.texto) && f.ano); return f && { ano: f.ano, verbo, diz: [diaMes(f.data), lugarNome(f.lugar)] }; };
-  const nasceu = n.nasc?.texto ? marco('Nasceu', n.nasc) : doFato(/^Nasce\b/, 'Nasceu') || doFato(/^É batizad/, porSexo(n, 'Batizado', 'Batizada')); if (nasceu) l.push(nasceu);
+  const nasceu = n.nasc?.texto ? marco('Nasceu', n.nasc) : doFato(/^Nasce\b(?! [oa]s? )/, 'Nasceu') || doFato(/^É batizad/, porSexo(n, 'Batizado', 'Batizada')); if (nasceu) l.push(nasceu);
   const casou = unioesDe(n.id).filter(u => u.par && u.casados && u.ano && ve(u.par)).map(u => ({ ano: u.ano, verbo: `Casou com ${nomeDe(u.par).split(' ')[0]}`, diz: [diaMes(u.data), lugarNome(u.lugar)], oco: u.nivel === 'pista' || u.nivel === 'provavel' })); l.push(...casou.slice(0, 3));
-  const morreu = n.morte?.texto ? marco('Morreu', n.morte) : doFato(/^(Morre|Falece)\b/, 'Morreu') || doFato(/^É (enterrad|sepultad)/, porSexo(n, 'Enterrado', 'Enterrada')); if (morreu) l.push({ ...morreu, fim: true });
+  const morreu = n.morte?.texto ? marco('Morreu', n.morte) : doFato(/^(Morre|Falece)\b(?! [oa]s? )/, 'Morreu') || doFato(/^É (enterrad|sepultad)/, porSexo(n, 'Enterrado', 'Enterrada')); if (morreu) l.push({ ...morreu, fim: true });
   return l;
 }
 const htmlVida = l => l.length ? `<ol class="vidaP" style="--n:${l.length}">${l.map(x => `<li class="${x.oco ? 'oco' : ''}${x.fim ? ' fim' : ''}"><b>${x.ano || '?'}</b><span>${T(x.verbo)}</span>${x.diz.filter(Boolean).map(q => `<small>${T(q)}</small>`).join('')}</li>`).join('')}</ol>` : '';
 
 /* ---------- A família, um casamento de cada vez ---------- */
+const notaSangue = (a, b) => { const r = eramParentes(a, b); return r ? `<p class="notaP sangueP">${T(r.diz)}${r.firme ? '' : ' Falta provar um dos passos.'}</p>` : ''; };
 function htmlFamilia(n, c) {
   const pais = n.pais.filter(ve), falta = [], pos = n.pos;
   if (pos && n.nivel !== 'pista') for (const q of [2 * pos, 2 * pos + 1]) if (!FORA.has(q) && !(PES.has(q) && (estado.pistas || !ePista(q)))) falta.push(q);
@@ -80,7 +81,7 @@ function htmlFamilia(n, c) {
   h += us.map(u => {
     const fs = u.filhos.filter(ve), quando = [u.ano ? 'em ' + u.ano : '', lugarNome(u.lugar) ? 'em ' + lugarNome(u.lugar) : ''].filter(Boolean).join(', '), num = casou > 1 && u.ordem && numeroUniao(u);
     const tit = !u.par ? (us.length > 1 ? 'Outros filhos' : 'Filhos') : num ? `${num}${quando && ', ' + quando}` : !u.casados ? 'Teve filhos com' : quando ? `Casou ${quando}, com` : 'Casou com';
-    return `<div class="uniaoP${u.par ? '' : ' soP'}"><h4>${T(tit)}</h4>${u.par ? linhaGente(u.par) : `<p class="notaP">Não se sabe quem é ${porSexo(n, 'a mãe', 'o pai')}.</p>`}${fs.length ? `<div class="filhosP" role="group" aria-label="${fs.length > 1 ? 'Filhos' : 'Filho ou filha'}">${u.par ? `<p>${plu(fs.length, porSexo(noDe(fs[0]), 'filho', 'filha'), 'filhos')}</p>` : ''}${comeco(fs, 6, (q, cls) => linhaGente(q, '', { cls }), `Ver os ${fs.length} filhos`)}</div>` : ''}</div>`;
+    return `<div class="uniaoP${u.par ? '' : ' soP'}"><h4>${T(tit)}</h4>${u.par ? linhaGente(u.par) + notaSangue(n.id, u.par) : `<p class="notaP">Não se sabe quem é ${porSexo(n, 'a mãe', 'o pai')}.</p>`}${fs.length ? `<div class="filhosP" role="group" aria-label="${fs.length > 1 ? 'Filhos' : 'Filho ou filha'}">${u.par ? `<p>${plu(fs.length, porSexo(noDe(fs[0]), 'filho', 'filha'), 'filhos')}</p>` : ''}${comeco(fs, 6, (q, cls) => linhaGente(q, '', { cls }), `Ver os ${fs.length} filhos`)}</div>` : ''}</div>`;
   }).join('');
   const ir = irmaosDo(n.id).filter(x => ve(x.id)), dito = x => { const r = fichaDe(x.id).rel; return [r || '', x.meio ? `só por parte de ${x.meio === 'pai' ? 'pai' : 'mãe'}` : ''].filter(Boolean).join(', '); };
   if (ir.length) h += `<div class="irmaosP"><h4>${ir.length > 1 ? 'Irmãos' : porSexo(noDe(ir[0].id), 'Irmão', 'Irmã')}</h4>${comeco(ir, 4, (x, cls) => linhaGente(x.id, dito(x), { cls }), `Ver os ${ir.length} irmãos`)}</div>`;
@@ -162,9 +163,9 @@ function htmlFicha(n, pos = n.pos || 0) {
   const seloB = vivo || pos === 1 ? '' : `<button type="button" class="seloB${duvida || aberto ? ' dito' : ''}" data-sabe aria-label="${NIVEIS[k].rot}${aberto ? ', com uma dúvida' : ''}. Ver como sabemos" title="Ver como sabemos">${selo(k, n.ramo ?? 0)}${duvida ? NIVEIS[k].rot : aberto ? 'Com uma dúvida' : ''}</button>`;
   const outro = !pos && n.deQuem, irmao = !pos && !outro && irmaosDo(n.id).map(x => ({ ...x, n: noDe(x.id) })).find(x => x.n.pos > 1), rel = pos ? parentesco(pos) : maiuscula(relacaoCom(n.id)) + daRaiz();
   const vida = vivo ? [] : vidaDe(n, c), anosT = n.semNoticia ? maiuscula(SEM_NOTICIA) : n.vivo ? porSexo(n, 'Vivo', 'Viva') + (vida.length || !n.anos ? '' : ', ' + n.anos) : vida.length < 2 && n.anos ? maiuscula(n.anos) : '';
-  const cab = `<header class="pcab t${n.ramo ?? 0}">${retratoFicha(n)}<div class="nomeP"><h2 tabindex="-1">${tit ? `<span class="titulo">${T(tit)} </span>` : ''}${semPartir(T(nm))}</h2>${seloB ? ' ' + seloB : ''}</div>
+  const cab = `<header class="pcab t${n.ramo ?? 0}">${retratoFicha(n)}<div class="nomeP"><h2 tabindex="-1">${tit ? `<span class="titulo">${T(tit)} </span>` : ''}${semPartir(T(nm))}</h2>${seloB ? ' ' + seloB : ''}</div>${htmlCivis(n.id)}
     <p class="par">${outro ? `${T(maiuscula(outro.rel))} de ${T(nomeDe(outro.id))}.` : T(frase(rel))}${irmao ? ` ${T(maiuscula(c.rel || porSexo(n, 'irmão', 'irmã')))} de ${T(nome(irmao.n.pos))}${irmao.meio ? `, só por parte de ${irmao.meio === 'pai' ? 'pai' : 'mãe'}` : ''}.` : ''}</p>${anosT ? `<p class="anosP">${T(anosT)}</p>` : ''}</header>`;
-  const outros = (vivo ? [] : c.outros_nomes || []).map(troca), hs = vivo ? [] : pos ? histDe(n.pos || pos) : HIST.filter(h => (c.hist || []).includes(h.slug));
+  const outros = avulsosDe(n.id).map(troca), hs = vivo ? [] : pos ? histDe(n.pos || pos) : HIST.filter(h => (c.hist || []).includes(h.slug));
   const hist = c.historia?.length ? paras(c.historia) : n.nota ? `<p>${T(frase(n.nota))}</p>` : '';
   return cab + `<div class="corpo t${n.ramo ?? 0}">${htmlVida(vida)}${n.vivo ? '' : fichaOrigem(n.id)}${acoes(n, !vivo && lugaresDe(n, c, docs).length > 0)}
     ${vivo ? `<p class="notaP">${n.semNoticia ? 'Sem saber se a pessoa morreu' : 'De quem está vivo'}, a página só mostra o nome e a família.</p>` : ''}
@@ -316,6 +317,7 @@ function passa(velho, novo, [rx, ry], botao) {
 }
 
 function abrePessoa(pos, { traga = true, perto = false, espia = false } = {}) {
+  if (estado.juntar && !(estado.aba === 'arvore' && estado.modo === 'leque' && !leque.C?.has(canonDe(pos)))) pos = canonDe(pos);
   if (!PES.has(pos) || FORA.has(pos)) return;
   estado.sel = pos; estado.irm = estado.gente = null; abrePainel(htmlPessoa(pos), pos, { espia });
   if (estado.aba === 'arvore') {

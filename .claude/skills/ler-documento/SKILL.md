@@ -39,7 +39,7 @@ De gente viva, guarde só o recorte dos avós, sem nome e sem CPF.
 
 Transcreva (com o whisper.cpp, se houver: veja "Áudio de parente" em `metodos/06-leitura-de-documentos.md`) e separe três coisas: o que a pessoa **viu**, o que **ouviu contar** e o que ela **acha**. Compare com os papéis. O que não tem papel é "memória da família", com quem disse e o dia.
 
-Conversa inteira do WhatsApp? Peça para exportar com mídia e **avise antes**: as mensagens que o script mostrar entram na conversa com o Claude, e ali há assunto de gente viva. Com o sim dela, rode `python3 ferramentas/conversa.py ARQUIVO.zip`, com `--de` ou `--sobre` para mostrar menos. A lista termina com um código: leia com a pessoa, tire o que não é da pesquisa com `--tirar 3,8` e só então grave com `--guardar CÓDIGO`.
+Recebeu espontaneamente uma conversa exportada do WhatsApp? **Avise antes**: as mensagens que o script mostrar entram na conversa com o Claude, e ali há assunto de gente viva. Com o sim dela, rode `python3 ferramentas/conversa.py ARQUIVO.zip`, com `--de` ou `--sobre` para mostrar menos. A lista termina com um código: leia com a pessoa, tire o que não é da pesquisa com `--tirar 3,8` e só então grave com `--guardar CÓDIGO`.
 
 ## No fim
 

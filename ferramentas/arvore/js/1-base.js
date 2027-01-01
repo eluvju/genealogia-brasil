@@ -126,7 +126,7 @@ function monta2(d, novo, R, casal, menos) {
   }).filter(x => x.papeis.some(z => z.pos) || citados.has(x.slug) || texto.includes(`[[${x.slug}|`) || texto.includes(`"${x.slug}"`));
   const tem = new Set(documentos.map(x => x.slug)), descartados = (d.descartados || []).filter(x => (x.docs || []).some(k => tem.has(k)));
   const nomes_curtos = {}; for (const [k, v] of Object.entries(d.familia?.nomes_curtos || {})) if (novo(+k)) nomes_curtos[novo(+k)] = v;
-  return { pes, resto: { pessoas: pes, ...(d.parentes && { parentes }), documentos, historias, descartados, familia: { nomes_curtos, fora: (d.familia?.fora || []).map(novo).filter(Boolean) } } };
+  return { pes, resto: { pessoas: pes, ...(d.parentes && { parentes }), documentos, historias, descartados, pesquisa: null, familia: { nomes_curtos, fora: (d.familia?.fora || []).map(novo).filter(Boolean) } } };
 }
 const D = RECORTE ? RECORTE[0] === 'i' ? doIrmao(INTEIRA, +RECORTE.slice(1)) : recorta(INTEIRA, +RECORTE) : INTEIRA;
 
@@ -150,7 +150,7 @@ const estado = {
   modo: lembra('modo', MODOS, comecoEm()),
   tema: lembra('tema', ['auto', 'claro', 'escuro'], 'auto'), origem: lembra('origem', ['bandeira', 'bolinha', 'nao'], 'bandeira'),
   pistas: true, esconder: !!FAM.sem_vivos || guarda.le('esconder') === 'sim', geracoes: 10, sel: null, fechados: new Set(),
-  irmaos: guarda.le('irmaos') !== 'nao', irmX: new Set(), irm: null, gente: null, falta: 0 // irmX: os grupos que fogem da regra geral. gente: o parente de lado que está na ficha aberta. falta: a posição vazia, quando a ficha é a de uma pergunta
+  irmaos: guarda.le('irmaos') !== 'nao', juntar: guarda.le('juntar') ? guarda.le('juntar') === 'sim' : !!FAM.juntar_repetidos, irmX: new Set(), irm: null, gente: null, falta: 0 // irmX: os grupos que fogem da regra geral. gente: o parente de lado que está na ficha aberta. falta: a posição vazia, quando a ficha é a de uma pergunta
 };
 
 /* Claro, escuro ou igual ao aparelho. A escolha só troca a condição dos blocos "prefers-color-scheme:dark" da folha de estilo, de qualquer arquivo.
@@ -264,7 +264,7 @@ function parentesco(pos) {
 /* O caminho até a pessoa 1 */
 const caminho = pos => { const r = []; for (; pos > 1; pos >>>= 1) r.push(pos); return r; };
 const passoDe = pos => { const p = PES.get(pos); return (p && p.passo) || {}; };
-const pendurados = pos => [...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q) && q > pos && (q >>> (ger(q) - ger(pos))) === pos).length;
+const pendurados = pos => new Set([...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q) && q > pos && (q >>> (ger(q) - ger(pos))) === pos).map(q => estado.juntar ? canonDe(q) : q)).size;
 
 /* Documentos de uma pessoa: os que a citam e os que os fatos dela citam */
 function docsDe(pos) {

@@ -12,7 +12,7 @@ Leia `metodos/09-jornais.md`.
 
 1. **Liste o que buscar**: nome inteiro, só o sobrenome raro, nome com o cargo, nome do pai seguido de "e de" (editais de casamento), grafias antigas.
 2. **Comece pela contagem por estado** na Hemeroteca (`https://memoria.bn.gov.br/hdb/uf.aspx`), todos os períodos. Ela não pede código e já mostra em que jornal e ano há ocorrência.
-3. **Abra uma aba por jornal** e peça à pessoa que digite os códigos de uma vez. Depois leia. Passe páginas pela seta, não pelo endereço.
+3. **Abra uma aba por jornal** e leia o que estiver aberto. Se aparecer um código, registre o bloqueio e prossiga nas outras fontes. Passe páginas pela seta, não pelo endereço.
 4. **Ache o jornal da cidade**, mesmo pequeno. Poucas dezenas de páginas? Leia todas: a busca perde gente.
 5. **Diário oficial e da justiça** do estado: edital de casamento, nomeação, férias, aposentadoria, eleitor, inventário, recurso trabalhista.
 6. **Almanaque, relatório de província, anais da assembleia**: profissão, endereço, patente, escola.

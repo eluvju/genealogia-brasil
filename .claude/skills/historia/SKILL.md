@@ -22,7 +22,7 @@ Sobre: $ARGUMENTS
 - Cite uma ou duas frases do documento, com a grafia da época.
 - Diga o que não se sabe. "Não achamos por que ele foi embora" é melhor que inventar.
 - Escravidão: conte do ponto de vista das pessoas, com o nome delas. Se a família foi senhora de gente, diga com clareza.
-- Nada de gente viva. Doença, crime e filho sem pai citado: pergunte à família antes.
+- Nada de gente viva. Doença, crime e filho sem pai citado: omita da história compartilhada sem autorização específica.
 
 ## Confira
 

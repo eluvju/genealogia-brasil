@@ -66,7 +66,7 @@ const arvore = {
       const eu = { ch: 'p' + q, tipo: this.C.get(q).tipo, pos: q, w: pessoa(q) ? A_LARG : A_FALTA, h: A_ALTO }, ou = pessoa(q) ? this.outros(q) : [];
       if (ladoDe(q) < 0) M.push(...ou.reverse(), eu); else M.push(eu, ...ou);
     }
-    return this.enfileira({ n, g: ger(n) + 1, donos: tem.filter(pessoa) }, M, tem.map(q => 'p' + q), tem.filter(pessoa).flatMap(q => this.grupos(q).map(g => [g, ladoDe(q)])));
+    return this.enfileira({ n, g: this.juntas?.nivel.get(n) ?? ger(n) + 1, donos: tem.filter(pessoa) }, M, tem.map(q => 'p' + q), tem.filter(pessoa).flatMap(q => this.grupos(q).map(g => [g, ladoDe(q)])));
   },
   blocoRaiz() { // quem casou com a pessoa 1 fica à esquerda dela, e os irmãos, à direita. Os meios-irmãos por parte de pai ficam do lado do pai
     return this.enfileira({ n: 0, g: 1, donos: [1] }, [...this.outros(1).reverse(), { ch: 'p1', tipo: 'pessoa', pos: 1, w: A_RAIZ, h: A_ALTO }], ['p1'], this.grupos(1).map(g => [g, g.meio && g.dono % 2 === 0 ? -1 : 1]), gruposFilhos());
@@ -115,8 +115,8 @@ const arvore = {
   },
   calcula() {
     this.C = casas(MAXG, estado.pistas); this.postos.clear(); const filas = [], N = new Map(), xDe = new Map(), poe = (ch, q) => N.set(ch, { ...q, ch });
-    const raiz = this.blocoRaiz(), sobe = b => { b.canais = []; (filas[b.g] ||= []).push(b); for (const q of b.g > 1 ? b.donos : [1]) if (this.temPais(q) && this.aberto(q)) { const up = this.bloco(q); sobe(up); this.desceLonge(b, up, q > 1 && ladoDe(q)); } }; sobe(raiz);
-    raiz.x = 0; for (let g = 1; g < filas.length; g++) { if (g > 1) { filas[g].sort((a, b) => a.n - b.n); for (const b of filas[g]) b.quer = xDe.get(b.n); this.junta(filas[g]); } for (const b of filas[g]) for (const m of b.M) if (m.pos) xDe.set(m.pos, b.x + m.dx); }
+    this.juntas = juntasDe(this); const J = this.juntas, raiz = this.blocoRaiz(), sobe = b => { b.canais = []; (filas[b.g] ||= []).push(b); for (const q of b.g > 1 ? b.donos : [1]) if (this.temPais(q) && this.aberto(q) && !J.fora.has(q)) { const up = this.bloco(q); sobe(up); if (up.g === b.g + 1) this.desceLonge(b, up, q > 1 && ladoDe(q)); } }; sobe(raiz);
+    raiz.x = 0; for (let g = 1; g < filas.length; g++) { if (g > 1) { for (const b of filas[g]) { const f = [b.n, ...(J.principal.get(b.n) || [])]; b.quer = f.reduce((s, c) => s + xDe.get(c), 0) / f.length; } filas[g].sort((a, b) => (J.principal.size ? a.quer - b.quer : 0) || a.n - b.n); this.junta(filas[g]); } for (const b of filas[g]) for (const m of b.M) if (m.pos) xDe.set(m.pos, b.x + m.dx); }
 
     /* As famílias que descem para cada fileira, e a altura em que a linha vira */
     const porK = new Map(), fam = this.familias = [], poeF = (k, f) => { f.k = k; fam.push(f); if (!porK.has(k)) porK.set(k, []); porK.get(k).push(f); return f; };
@@ -125,8 +125,8 @@ const arvore = {
       for (const f of b.fam) poeF(f.kk, { ...f, o: f.o + b.x, t: f.t.map(v => v + b.x) });
       for (const f of b.canais) { const c = { ch: f.ch + '|c', o: f.de.x + f.x, t: [b.x + f.xc] }; poeF(b.k, c); poe('x' + f.ch, { tipo: 'num', x: b.x + f.xc, y: 0, w: 0, h: 0 }); poeF(f.kk, { ...f, tipo: 'filhos2', canal: c.ch, kc: b.k, xc: b.x + f.xc, o: b.x + f.xc, t: f.t.map(v => v + b.x) }); }
       if (b.g > 1) {
-        const c = filas[b.g - 1].find(q => q.donos.includes(b.n)), dele = c.G.filter(p => p.g.c === b.n), xg = p => c.x + p.dx + p.x, casal = dele.find(p => p.g.tipo === 'casal');
-        poeF(c.k, { ch: 'n' + b.n, tipo: 'tronco', n: b.n, bloco: b, o: b.x, t: [xDe.get(b.n), ...(casal ? [xg(casal)] : [])], casal });
+        const dona = n => filas.flat().find(q => q.donos.includes(n)), c = dona(b.n), dele = c.G.filter(p => p.g.c === b.n), xg = p => c.x + p.dx + p.x, casal = dele.find(p => p.g.tipo === 'casal');
+        const junta = J.principal.has(b.n); for (const n of [b.n, ...(J.principal.get(b.n) || [])]) { const cn = dona(n), eu = n === b.n && casal, pontes = pontesDe(filas, b, cn, xDe.get(n), n, poe, poeF); poeF(cn.k, { ch: 'n' + n, tipo: 'tronco', n, bloco: b, junta, pontes, o: pontes.length ? pontes[pontes.length - 1].x : b.x, t: [xDe.get(n), ...(eu ? [xg(eu)] : [])], casal: eu || undefined }); }
         for (const p of dele) if (p.g.tipo === 'par' || p.g.tipo === 'so') poeF(c.k, { ch: p.g.chave, tipo: p.g.tipo, bloco: b, o: b.x + this.saiEm(b, p.g), t: [xg(p)], g: p.g, entra: p.entra });
       }
     }
@@ -304,7 +304,7 @@ const arvore = {
     for (const b of this.blocos) {
       if (b.capsula) capsula(b.n, b.M.map(m => m.ch), A_ALTO + 2 * A_PAD);
       if (b.donos.length === 2) { // o casal que está na árvore: o número é de quem casou mais de uma vez
-        const q = b.donos.find(q => vezes(idDe(q)) > 1) || b.donos[0], u = unioesDe(idDe(q)).find(u => u.par === idDe(q ^ 1)), tx = u ? rotUniao(idDe(q), u) : ''; if (tx) selo(b.n, b.meio, X(b), tx, `${nome(b.donos[0])} e ${nome(b.donos[1])}`);
+        const q = b.donos.find(q => vezes(idDe(q)) > 1) || b.donos[0], u = unioesDe(idDe(q)).find(u => u.par === idDe(q ^ 1)), tx = [u ? rotUniao(idDe(q), u) : '', caminhosAte(b.donos)].filter(Boolean).join(', '); if (tx) selo(b.n, b.meio, X(b), tx, `${nome(b.donos[0])} e ${nome(b.donos[1])}`);
       }
       for (const m of b.M) if (m.u) { const tx = rotUniao(idDe(m.dono), m.u), [usa, x] = saiDe(b, { par: m.id, dono: m.dono }); if (tx) selo(m.ch, usa, x, tx, `${nome(m.dono)} e ${nomeDe(m.id)}`); }
     }
@@ -313,8 +313,8 @@ const arvore = {
     for (const f of this.familias) {
       if (!f.tipo) continue; const b = f.bloco, l = 'l' + f.ch, y = 'y' + f.k, cor = f.n || f.g?.c || 1, y0 = P => P(b.M[0].ch).y + A_ALTO / 2 + (b.capsula ? A_PAD : 0), ym = P => P(y).y - (f.k % 2 ? 20 : 27) - P(l).x;
       if (f.tipo === 'tronco') {
-        const n = 'p' + f.n, x = X(b); poe('f' + f.n, 'fios', `fio t${ramo(f.n)} f-${nivelDe(forte(b))}`, [n, l, y, ...b.meio], (e, P) => { const a = P(n); d(e, desceLinha(x(P), y0(P), ym(P), a.x, topo(a))); });
-        if (f.casal) { const g = f.casal.entra; poe('h' + f.ch, 'finos', `fino t${ramo(f.n)}${pista(f.casal.g.itens) ? ' pista' : ''}`, [g, n, l, y, ...b.meio], (e, P) => { const a = P(n), z = P(g); d(e, galho(x(P), ym(P), a.x, z.x, topo(z))); }); }
+        const n = 'p' + f.n, X0 = X(b), pt = f.pontes || [], usaP = pt.flatMap(q => ['x' + q.ch, 'l' + q.ch, 'y' + q.k]), x = pt.length ? P => P('x' + pt[pt.length - 1].ch).x : X0; poe('f' + f.n, 'fios', `fio t${ramo(f.n)} f-${nivelDe(forte(b))}`, [n, l, y, ...b.meio, ...usaP], (e, P) => { const a = P(n); let s = '', xx = X0(P), yy = y0(P); for (const q of pt) { const xc = P('x' + q.ch).x, v = P('y' + q.k).y - 27 - P('l' + q.ch).x; s += desceLinha(xx, yy, v, xc, v + A_CURVA); xx = xc; yy = v + A_CURVA; } d(e, s + desceLinha(xx, yy, ym(P), a.x, topo(a))); });
+        if (f.casal) { const g = f.casal.entra; poe('h' + f.ch, 'finos', `fino t${ramo(f.n)}${pista(f.casal.g.itens) ? ' pista' : ''}`, [g, n, l, y, ...b.meio, ...usaP], (e, P) => { const a = P(n), z = P(g); d(e, galho(x(P), ym(P), a.x, z.x, topo(z))); }); }
       } else if (f.tipo === 'solto') { const n = 'p' + f.g.c; poe('h' + f.ch, 'finos', `fino t${ramo(cor)}${f.g.outro ? ' pista' : ''}`, [f.entra, n, l, y], (e, P) => { const a = P(n), z = P(f.entra), v = ym(P), s = Math.sign(z.x - a.x), r = A_CURVA; d(e, `M${n2(a.x)} ${n2(topo(a))}V${n2(v + r)}Q${n2(a.x)} ${n2(v)} ${n2(a.x + s * r)} ${n2(v)}H${n2(z.x - s * r)}Q${n2(z.x)} ${n2(v)} ${n2(z.x)} ${n2(v + r)}V${n2(topo(z))}`); }); }
       else if (f.tipo === 'filhos2') { // dos filhos de um parente: a linha sai de baixo do casal dele e chega a cada coluna. Com canal, passa antes entre os casais da faixa
         const [usa, x] = entre(f.usa), cols = f.set.cols.map(colunaDe), can = f.canal && [`x${f.ch}`, 'l' + f.canal, 'y' + f.kc];

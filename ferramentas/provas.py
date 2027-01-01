@@ -35,7 +35,7 @@ CASAL = "noiv|nubent|contraent|espos|conjug|marid"
 # O que a pessoa é no papel, pelo começo do que está em "papeis". Vale a primeira que bater: "filha batizada" é a dona do papel
 CLASSES = (
     ("pais", r"(?:pai|mae)s?\b"), ("avos", r"avos?\b"), ("filho", r"filh[oa]s?\b(?! (?:batizad|registrad|nascid))"), ("casal", CASAL),
-    ("dono", "batizad|registrad|nascid|recem|bebe|crianc|menin|menor|filh|falecid|defunt|mort|enterrad|sepultad|inventariad|testador|chefe|cabeca"),
+    ("dono", "quem (?:(?:ja )?(?:morreu|faleceu)|nasceu|foi (?:batizad|registrad|enterrad|sepultad))|finad|batizad|registrad|nascid|recem|bebe|crianc|menin|menor|filh|falecid|defunt|mort|enterrad|sepultad|inventariad|testador|chefe|cabeca"),
     ("outro", r"padr|madr|testemunh|declarant|quem|escriv|vigari|viuv|mulher|companheir|irma|ti[oa]s?\b|sobrinh|net[oa]s?\b|bisnet|prim[oa]s?\b|genr|nora|sogr|cunhad|entead|agregad"
               r"|tutor|curador|procurador|inventariant|herdeir|vizinh|don[oa]\b|proprietari|senhor|escrav|medic|juiz|citad|afilhad"),
 )

@@ -25,6 +25,16 @@ class Entrevista(unittest.TestCase):
                 self.assertIn("sem entrevista por padrão", texto)
                 self.assertNotRegex(texto, "prepare o texto de pedido|apresente na conversa o documento prioritário")
 
+    def test_sem_delegar_pesquisa(self):
+        for arquivo in [*RAIZ.glob(".claude/skills/*/SKILL.md"), RAIZ / "metodos/01-caminhos.md",
+                        RAIZ / "metodos/23-rodadas-e-economia.md"]:
+            with self.subTest(arquivo=arquivo):
+                texto = arquivo.read_text(encoding="utf8").lower()
+                self.assertNotRegex(texto, r"perguntar na família|pergunte à família|peça para exportar|"
+                                    r"peça à pessoa que digite|chame a pessoa uma vez|"
+                                    r"que papéis há em casa|a primeira resposta já é pergunta|"
+                                    r"deixar pronto o pedido ao arquivo|pedir a certidão literal")
+
     def test_destino_do_aluno(self):
         texto = (RAIZ / "README.md").read_text(encoding="utf8")
         fork = "https://github.com/eluvju/genealogia-brasil"

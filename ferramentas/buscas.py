@@ -21,6 +21,10 @@ Leu o resto depois? Anote de novo com o mesmo livro, nome, anos e modo, sem
 --falta. A linha nova fecha a velha. Busca sem número de filme só fecha
 outra do mesmo --lugar.
 
+O filme tem vários livros? Diga o item em --onde, como "filme 004700000,
+item 2". Cada item fecha só o dele. Sem item, a anotação vale para o filme
+inteiro e fecha também as dos itens.
+
 O site falhou? Ponha em --resultado o que ele disse, como "429", "sessão vencida"
 ou "Faça sua busca novamente". A busca não conta como feita e fica em "refazer".
 
@@ -43,12 +47,14 @@ from tabela_csv import detectar, em_texto, trava  # noqa: E402
 DIARIO = Path(__file__).resolve().parent.parent / "minha-familia" / "buscas.csv"
 COLUNAS = ["dia", "onde", "lugar", "anos", "procurei", "como", "li", "falta", "teste", "resultado", "link", "quem"]
 COMO = ("imagem", "transcrição", "busca", "índice", "livro")
-ZERO = re.compile(r"(nada|zero|0+(?!\d)|nao (ha|achei|achou|achado|encontr|aparece|consta|tem)|nenhum|ninguem|sem resultado)")
+ZERO = re.compile(r"(nada|zero|0+(?!\d)|nao (ha|achei|achou|achado|encontr|aparece|consta|tem)|nenhum|ninguem|sem resultado|(so|apenas|somente) (um |uma |dois |duas )?homonim)")
 FALHA = re.compile(r"\b(erro|falh|nao abri|nao carreg|fora do ar|nao pesquisad|nao respond|nao funcion|em manutencao|tempo esgotado|captcha|"
                    r"faca sua busca novamente|tente (novamente )?mais tarde|sessao (venc|expir)|(site|busca|acesso) (\w+ )?(bloque|caiu|travou))")
 # "429", "deu 503" e "403, acesso negado" são o site recusando. "403 fichas" é resultado de busca.
 CODIGO_DO_SITE = re.compile(r"(^|\b(http|deu|veio|codigo|resposta) )(401|403|429|50[234])(?=$|[,.;:)]| (do|da|no|na|e|por)\b)")
 SOLTAS = PARTICULAS | {"n", "s", "nossa", "senhora"}  # "N. S. do Monte" e "Nossa Senhora do Monte"
+# "item 2", "Item n.º 02", "itens 3 e 4", "items 3-5": o livro dentro do filme. Até três algarismos, para não pegar um ano
+ITEM = re.compile(r"\bite(?:ms?|ns)(?![a-z])\D{0,6}?(\d{1,3}(?:\s*(?:,|e|a|-|\u2013)\s*\d{1,3})*)(?!\d)")
 SITES_CONHECIDOS = {
     "familysearch": "familysearch", "fs": "familysearch",
     "digitarq": "digitarq", "antt": "digitarq",
@@ -93,6 +99,7 @@ def acrescentar(caminho, linha):
 
 
 def pedacos(texto):
+    texto = re.sub(r"(?<=[0-9])-(?=[0-9])", " ", texto or "")  # "1598-2007" são dois anos. O limpo() tira o hífen, e sobraria um número de livro
     p = re.findall(r"[a-z0-9]+\*?", limpo(texto))
     return [x for x in p if x not in SOLTAS] or p
 
@@ -165,7 +172,13 @@ def outro_lugar(a, b):
     return bool(la and lb) and not (la <= lb or lb <= la)
 
 
-def mesmo_alvo(a, b):
+def itens_do_filme(x):
+    """Os itens que a anotação diz: "filme 4700000, item 2", "itens 3 e 4". Um filme pode trazer vários livros. Sem item, vale o filme inteiro."""
+    m = ITEM.search((x["onde"] or "").lower())  # sem o limpo(), que junta "3-5" em "35"
+    return frozenset(map(int, re.findall(r"\d+", m[1]))) if m else frozenset()
+
+
+def mesmo_livro(a, b):
     """Mesma chave, separando quando ambos citam sites conhecidos e diferentes ou, sem número de livro, lugares diferentes."""
     if chave(a) != chave(b):
         return False
@@ -173,6 +186,16 @@ def mesmo_alvo(a, b):
         return False
     sa, sb = site_de(a["onde"]), site_de(b["onde"])
     return not sa or not sb or bool(set(sa) & set(sb))
+
+
+def mesmo_alvo(a, b):
+    """O mesmo livro e, num filme com vários, o mesmo item: ler o item 2 não fecha o item 1."""
+    return itens_do_filme(a) == itens_do_filme(b) and mesmo_livro(a, b)
+
+
+def cobre(inteiro, parte):
+    """A anotação do filme inteiro, sem item, vale também para cada item dele. A de um item não vale para o filme inteiro."""
+    return not itens_do_filme(inteiro) and bool(itens_do_filme(parte)) and mesmo_livro(inteiro, parte)
 
 
 def dia_ordenavel(texto):
@@ -195,11 +218,12 @@ def ultimas(linhas):
         iguais = por_chave.setdefault(chave(x), [])  # só compara com as do mesmo livro, nome, anos e modo
         achou = next((g for g in iguais if mesmo_alvo(g[1], x)), None)
         if achou is None:
-            grupos.append([tempo, x])
+            grupos.append([tempo, x, iguais])
             iguais.append(grupos[-1])
         elif tempo >= achou[0]:
             achou[0], achou[1] = tempo, x
-    return [x for _, x in grupos]
+    # a anotação do filme inteiro, feita depois, fecha a de cada item dele
+    return [x for tempo, x, iguais in grupos if not any(t > tempo and cobre(y, x) for t, y, _ in iguais)]
 
 
 def mostrar(x):
@@ -234,7 +258,7 @@ def cmd_anotar(args):
         sys.exit("Diga até onde leu, com --li (por exemplo: \"imagens 1 a 30\"). Aberto não é lido.")
     if linha["anos"] and not periodo(linha["anos"]):
         sys.exit("Escreva os anos com quatro números, como 1880-1885.")
-    antes = [x for x in ultimas(ler(args.diario)) if mesmo_alvo(x, linha) and (x["falta"] or sem_teste(x) or falhou(x))]
+    antes = [x for x in ultimas(ler(args.diario)) if (mesmo_alvo(x, linha) or cobre(linha, x)) and (x["falta"] or sem_teste(x) or falhou(x))]
     acrescentar(args.diario, linha)
     print("Anotado.")
     if antes and not linha["falta"] and not sem_teste(linha) and not falhou(linha):

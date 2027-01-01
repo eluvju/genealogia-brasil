@@ -73,8 +73,9 @@ def sigla_uf(texto):
 
 
 def separa(texto, uf=""):
-    """"Votorantim, SP", "Votorantim (São Paulo)" ou "Votorantim/SP" viram ("Votorantim", "SP")."""
+    """"Votorantim, SP", "Votorantim (São Paulo)", "Votorantim/SP" ou "Votorantim, São Paulo, Brasil" viram ("Votorantim", "SP")."""
     t = " ".join(str(texto or "").split())
+    t = re.sub(r"(?i)\s*(?:[,/(]|\s-)\s*bra[sz]il\)?$", "", t)  # o FamilySearch põe o país no fim. "Assis Brasil" e "Pau-Brasil" são nome de lugar
     uf_norm = sigla_uf(uf) or " ".join(str(uf or "").split()).upper()
     m = re.fullmatch(r"(.+?)\s*(?:[,/(]|\s-|-\s|\s–)\s*([^,/()]+?)\)?", t) or re.fullmatch(r"(.+?) ([A-Z]{2})", t)
     if m:

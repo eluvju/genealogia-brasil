@@ -3,6 +3,8 @@
        Também se pode dizer: pessoa ('p8' ou outro id de GENTE), historia ou documento (o slug)
      imagem.cartaz({ modelo, formato, escuro, sem, pessoa, historia, documento })  o mesmo cartaz, sem abrir nada: { arquivo, nome, w, h }
      imagem.faz()  a vista de agora, inteira e grande, para imprimir
+     imagem.faz({ formato: 'poster', ramo, caminho })  a Árvore toda aberta, ou só de quem está na posição ramo para cima, do tamanho que for preciso para ler todo nome.
+       Com caminho: true, o ramo vai com a descida até a pessoa 1
    Este arquivo tem cinco partes: a foto da vista, as peças do desenho, os cartazes, a folha e o papel. */
 const imagem = (() => {
   /* ==================== 1. A foto da vista ====================
@@ -98,33 +100,68 @@ const imagem = (() => {
   /* Colhe tudo que está na vista. escala(w, h) diz em que tamanho os desenhos precisam ficar prontos */
   /* A Árvore vista de longe só mostra o primeiro nome, para dar para ler na tela. Na imagem grande cabe o nome todo, e ela sai com ele. */
   const comNomeTodo = (perto, f) => { const l = perto && estado.modo === 'arvore' ? ['longe', 'bemLonge'].filter(c => arvore.svg.classList.contains(c)) : []; arvore.svg.classList.remove(...l); try { return f(); } finally { arvore.svg.classList.add(...l); } };
-  async function colhe(escala, { escuro = false, sem = estado.esconder, perto = false } = {}) {
-    await parou(); const quadro = $('#quadro'), leg = $('#legenda'), l = [], r = { l };
-    noTema(escuro, () => comNomes(sem, () => comNomeTodo(perto, () => {
-      const c = r.c = pedaco(); r.w = c.r - c.l; r.h = c.b - c.t; if (r.w < 2 || r.h < 2) throw new Error('a vista não está na tela'); r.k = escala(r.w, r.h);
-      r.tinta = getComputedStyle($('.topo h1')).color; r.papel = getComputedStyle(document.body).backgroundColor; anda(quadro, c, 1, r.k, l); if (leg.open && leg.offsetWidth) anda(leg, c, 1, r.k, l);
-    })));
+  /* O pôster: a Árvore com todos os ramos e parentes abertos, ou só de um antepassado (pos) para cima: ele embaixo, com os irmãos, e tudo o que está acima dele.
+     Com caminho, o ramo vai também com a descida até a pessoa 1, e os outros lados ficam fechados.
+     Não depende da janela nem do zoom: o quadro cresce até caber tudo no tamanho em que toda letra dá para ler, a foto é tirada e tudo volta ao que era, na mesma tarefa. Na tela, nada muda. */
+  const P_BORDA = { l: 236, r: 44, t: 64, b: 40 }; // à esquerda moram os nomes das gerações; em cima, as setas da última fileira
+  const ramoDe = op => op.formato === 'poster' && estado.modo === 'arvore' ? op.ramo > 1 ? op.ramo : 1 : 0;
+  function comPoster(pos, caminho, f) {
+    if (!pos) return f(); const some = [];
+    const q = $('#quadro'), V = arvore.vista, era = { f: [...estado.fechados], i: [...estado.irmX], abre: estado.abre, x: V.x, y: V.y, k: V.k, tocado: V.tocado, css: q.style.cssText, casca: { t: casca.t, b: casca.b, e: casca.e, d: casca.d }, mudou: arvore.mudou };
+    const poe = () => { arvore.chegou = false; V.med = null; arvore.desenha(); }, enche = (s, l) => { s.clear(); for (const x of l) s.add(x); };
+    const noRamo = p => { const d = ger(p) - ger(pos); return d >= 0 ? p >>> d === pos : pos >>> -d === p; }; // dentro do ramo, ou no caminho dele até a pessoa 1
+    try {
+      enche(estado.fechados, [...arvore.C.values()].filter(c => c.tipo === 'pessoa' && c.pos > 1 && arvore.temPais(c.pos) && !noRamo(c.pos)).map(c => c.pos)); if (estado.irmaos) { estado.irmX.clear(); estado.abre = true; }
+      poe(); let c = V.caixa; const B = P_BORDA;
+      if (pos > 1 && !caminho) { // some o que não é do ramo: cada peça é de quem ela nasceu (o cartão, o grupo de irmãos, o parente de lado), e a linha, das peças que ela liga
+        const dono = q => { for (let i = 0; q && i < 40; i++) { const m = /^p(\d+)$/.exec(q.ch); if (m) return +m[1]; q = arvore.geo.get(q.de); } return 0; }, dentro = p => { const d = ger(p) - ger(pos); return d >= 0 && p >>> d === pos; };
+        const fica = q => q.tipo === 'num' || dentro(dono(q)) && !(q.tipo === 'outro' && q.dono === pos), l = []; // o outro casamento de quem está embaixo desce para os filhos: não é "para cima"
+        for (const [ch, a] of arvore.vivos) { const q = arvore.geo.get(ch); if (!q || q.tipo === 'num') continue; if (fica(q)) l.push(q); else if (a.e) some.push(a.e); }
+        for (const r of arvore.riscos.values()) if (r.e && r.usa.some(ch => { const q = arvore.geo.get(ch); return q && !fica(q); })) some.push(r.e);
+        const gs = new Set(l.map(q => q.gr)); for (const g of arvore.linhasG || []) if (g.g < ger(pos) && !gs.has(g.g)) some.push(...[g.e, g.t].filter(Boolean)); // as faixas e os nomes das gerações de baixo também ficam de fora, a não ser que um primo do ramo more ali
+        for (const e of some) e.style.display = 'none';
+        if (l.length) c = { x0: Math.min(...l.map(q => q.x - q.w / 2)) - A_PAD, x1: Math.max(...l.map(q => q.x + q.w / 2)) + A_PAD, y0: Math.min(...l.map(q => q.y - q.h / 2)), y1: Math.max(...l.map(q => q.y + q.h / 2)) };
+      }
+      Object.assign(casca, { t: 0, b: 0, e: 0, d: 0 });
+      q.style.cssText += `;position:absolute;inset:0 auto auto 0;width:${Math.ceil(c.x1 - c.x0 + B.l + B.r)}px;height:${Math.ceil(c.y1 - c.y0 + B.t + B.b)}px`;
+      V.med = null; Object.assign(V, { x: B.l - c.x0, y: B.t - c.y0, k: 1 }); V.pinta(); return f();
+    } finally {
+      for (const e of some) e.style.display = ''; q.style.cssText = era.css; Object.assign(casca, era.casca); enche(estado.fechados, era.f); enche(estado.irmX, era.i); estado.abre = era.abre;
+      poe(); Object.assign(V, { x: era.x, y: era.y, k: era.k, tocado: era.tocado }); V.med = null; V.pinta(); arvore.mudou = era.mudou;
+    }
+  }
+  async function colhe(escala, { escuro = false, sem = estado.esconder, perto = false, poster = 0, caminho = false } = {}) {
+    await parou(); const quadro = $('#quadro'), leg = $('#legenda'), l = [], r = { l }; if (estado.modo !== 'arvore') poster = 0;
+    noTema(escuro, () => comNomes(sem, () => comPoster(poster, caminho, () => comNomeTodo(perto, () => {
+      const c = r.c = poster ? caixaDe(quadro) : pedaco(); r.w = c.r - c.l; r.h = c.b - c.t; if (r.w < 2 || r.h < 2) throw new Error('a vista não está na tela'); r.k = escala(r.w, r.h);
+      r.tinta = getComputedStyle($('.topo h1')).color; r.papel = getComputedStyle(document.body).backgroundColor; anda(quadro, c, 1, r.k, l); if (!poster && leg.open && leg.offsetWidth) anda(leg, c, 1, r.k, l);
+    }))));
     await Promise.all(l.map(t => t.pronta)); return r;
   }
   const revela = (r, x, k, dx, dy) => { for (const t of r.l) { x.save(); x.setTransform(k, 0, 0, k, (dx - r.c.l) * k, (dy - r.c.t) * k); x.beginPath(); x.rect(t.corte.l, t.corte.t, t.corte.r - t.corte.l, t.corte.b - t.corte.t); x.clip(); x.globalAlpha = t.alfa; t.pinta(x); x.restore(); } };
   const ALTO = 74; // a faixa do título, em cima da vista
-  function inteira(r, k) { // a vista com o título em cima, em papel do tamanho dela
-    const tela = document.createElement('canvas'), x = tela.getContext('2d'), tit = troca(FAM.titulo); tela.width = Math.round(r.w * k); tela.height = Math.round((r.h + ALTO) * k);
-    x.fillStyle = r.papel; x.fillRect(0, 0, tela.width, tela.height); let z = 34; x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = r.tinta; x.textBaseline = 'middle';
-    do { x.font = `600 ${z}px ${LETRA.nome}`; } while (x.measureText(tit).width > r.w - 2 * BORDA && --z > 12); x.fillText(tit, BORDA, ALTO / 2); revela(r, x, k, 0, ALTO); return tela;
+  const altoPoster = w => Math.round(Math.max(ALTO, Math.min(190, w / 24))); // no pôster o título cresce com a largura, para não sumir em cima de uma árvore de metros
+  function inteira(r, k, alto = ALTO) { // a vista com o título em cima, em papel do tamanho dela
+    const tela = document.createElement('canvas'), x = tela.getContext('2d'), tit = troca(FAM.titulo), b = BORDA * alto / ALTO; tela.width = Math.round(r.w * k); tela.height = Math.round((r.h + alto) * k);
+    x.fillStyle = r.papel; x.fillRect(0, 0, tela.width, tela.height); let z = Math.round(34 * alto / ALTO); x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = r.tinta; x.textBaseline = 'middle';
+    do { x.font = `600 ${z}px ${LETRA.nome}`; } while (x.measureText(tit).width > r.w - 2 * b && --z > 12); x.fillText(tit, b, alto / 2); revela(r, x, k, 0, alto); return tela;
   }
   const emPNG = tela => new Promise((sim, nao) => tela.toBlob(b => b ? sim(b) : nao(new Error('a imagem ficou grande demais')), 'image/png'));
   const slug = s => chato(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), hoje = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
   const nomeia = (sem, ...p) => [slug(semNomes(sem, tituloFam)) || 'arvore', ...p.map(slug), sem ? 'sem-vivos' : '', hoje()].filter(Boolean).join('-') + '.png';
   /* Sai em papel claro, a não ser que se peça o escuro. Grande o bastante para imprimir, sem passar do que o navegador aguenta (o celular aguenta menos).
      Com as caixas da árvore vistas de longe, a foto cresce até dar para ler os nomes. */
+  /* O pôster não tem o teto da foto da tela: sai com a menor letra em 30 pontos, e só encolhe para não passar do que o navegador consegue guardar em uma imagem. */
+  const P_LETRA = 2.5, tetoPoster = () => celular() ? { lado: 8000, area: 16e6 } : { lado: 16000, area: 1e8 };
   async function faz(op = {}) {
-    const longe = estado.modo === 'arvore' ? 2.4 / atual().vista.k : 0, r = await colhe((w, h) => Math.max(1, Math.min(Math.max(4, longe), 12000 / Math.max(w, h + ALTO), Math.sqrt((celular() ? 14e6 : 36e6) / (w * (h + ALTO))))), { ...op, perto: true });
-    const tela = inteira(r, r.k); return { arquivo: await emPNG(tela), nome: nomeia(op.sem ?? estado.esconder, estado.modo), w: tela.width, h: tela.height };
+    const poster = ramoDe(op), sem = op.sem ?? estado.esconder, T = tetoPoster(), longe = estado.modo === 'arvore' ? 2.4 / atual().vista.k : 0;
+    const r = await colhe((w, h) => poster ? Math.min(P_LETRA, T.lado / Math.max(w, h + altoPoster(w)), Math.sqrt(T.area / (w * (h + altoPoster(w))))) : Math.max(1, Math.min(Math.max(4, longe), 12000 / Math.max(w, h + ALTO), Math.sqrt((celular() ? 14e6 : 36e6) / (w * (h + ALTO))))), { ...op, perto: true, poster });
+    const tela = inteira(r, r.k, poster ? altoPoster(r.w) : ALTO); return { arquivo: await emPNG(tela), nome: nomeia(sem, estado.modo, ...(poster ? ['poster', poster > 1 ? semNomes(sem, () => nome(poster)) : ''] : [])), w: tela.width, h: tela.height };
   }
 
   /* ==================== 2. As peças do desenho ====================
      Tudo é medido em pontos do cartaz (1080 de largura no Status). x é o contexto do canvas, já na escala certa. */
+  const soDesenho = f => f === 'inteira' || f === 'poster'; // Tela e Pôster: só a vista, do tamanho dela
   const FORMATO = { status: [1080, 1920, 'Status'], quadrado: [1080, 1080, 'Quadrado'], deitado: [1920, 1080, 'Deitado'] };
   /* As cores saem da folha de estilo, das duas aparências, sem trocar a página de cor */
   const paletas = {};
@@ -208,7 +245,7 @@ const imagem = (() => {
   const formas = new Map(); document.addEventListener('gente', () => formas.clear());
   function forma(abre) {
     if (formas.has(abre)) return formas.get(abre);
-    const { fundo: G, lado } = sabe(), r0 = G < 5 ? .24 : G < 8 ? .19 : .155, passo = (1 - r0) / Math.max(1, G - 1), casa = passo * (lado.size ? .7 : .95), sobe = q => ePonteiro(q) ? [] : [2 * q, 2 * q + 1].filter(ANT), memo = new Map(), casas = [], pts = [], c = { l: -r0 * .6, r: r0 * .6, t: -r0 * .6, b: r0 * .6 };
+    const { fundo: G, lado } = sabe(), r0 = G < 5 ? .24 : G < 8 ? .19 : .155, passo = (1 - r0) / Math.max(1, G - 1), casa = passo * (lado.size ? .7 : .95), sobe = q => ePonteiro(q) ? [] : [2 * q, 2 * q + 1].filter(z => ANT(z) && !(estado.juntar && ePonteiro(z))), memo = new Map(), casas = [], pts = [], c = { l: -r0 * .6, r: r0 * .6, t: -r0 * .6, b: r0 * .6 };
     const peso = q => { if (!memo.has(q)) memo.set(q, sobe(q).reduce((s, p) => s + peso(p), 0) || 1); return memo.get(q); }, cerca = (r, z) => { const X = r * Math.sin(z), Y = -r * Math.cos(z); c.l = Math.min(c.l, X); c.r = Math.max(c.r, X); c.t = Math.min(c.t, Y); c.b = Math.max(c.b, Y); };
     const vai = (q, a, b) => {
       const g = ger(q), r1 = r0 + Math.max(0, g - 2) * passo, r2 = q === 1 ? r0 * .72 : r1 + casa, s = sobe(q);
@@ -379,21 +416,21 @@ const imagem = (() => {
   };
   /* A foto da vista para o cartaz: uma só para cada jeito, enquanto a folha está aberta */
   const fotos = new Map();
-  function fotoDe({ escuro, sem, formato }) {
-    const perto = formato === 'inteira', chave = `${estado.modo}|${escuro}|${sem}|${perto}`; if (fotos.has(chave)) return fotos.get(chave);
-    const p = colhe((w, h) => Math.min(3, Math.max(1, 1900 / w, 1500 / h)), { escuro, sem, perto }).then(r => {
+  function fotoDe(o) {
+    const { escuro, sem, formato } = o, poster = ramoDe(o), perto = soDesenho(formato), chave = `${estado.modo}|${escuro}|${sem}|${perto}|${poster}|${!!o.caminho}`; if (fotos.has(chave)) return fotos.get(chave);
+    const p = colhe((w, h) => poster ? Math.min(2, 2600 / Math.max(w, h)) : Math.min(3, Math.max(1, 1900 / w, 1500 / h)), { escuro, sem, perto, poster, caminho: !!o.caminho }).then(r => {
       const tela = document.createElement('canvas'), k = Math.min(r.k, Math.sqrt(9e6 / r.w / r.h)), x = tela.getContext('2d'); tela.width = Math.round(r.w * k); tela.height = Math.round(r.h * k); x.fillStyle = r.papel; x.fillRect(0, 0, tela.width, tela.height); revela(r, x, k, 0, 0); return { tela, w: r.w, h: r.h, papel: r.papel, tinta: r.tinta };
     }); fotos.set(chave, p); p.catch(() => fotos.delete(chave)); return p;
   }
   /* Busca o que o desenho precisa e devolve { W, H, pinta(x, k) }. pinta não espera nada: a prévia pequena e a imagem grande saem da mesma conta. */
   async function prepara(op) {
     const m = MODELO[op.modelo], C = paleta(op.escuro), mais = {}; if (m.flamas) mais.flamas = new Map(await Promise.all(m.flamas(op).map(async c => [c, await bandeiraEm(c, C)]))); if (op.modelo === 'vista') mais.vista = await fotoDe(op); const d = m.img?.(op); if (d) mais.img = await carrega(d);
-    if (op.formato === 'inteira') { const v = mais.vista, W = v.w, H = v.h + ALTO; return { W, H, pinta(x, k) { x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = v.papel; x.fillRect(0, 0, W, H); const t = titulo(x, troca(FAM.titulo), { larg: W - 2 * BORDA, alto: 40, max: 34, linhas: 1, cor: v.tinta, vao: 0 }); t.pinta(BORDA, (ALTO - t.h) / 2); x.imageSmoothingQuality = 'high'; x.drawImage(v.tela, 0, ALTO, v.w, v.h); } }; }
+    if (soDesenho(op.formato)) { const v = mais.vista, A = ramoDe(op) ? altoPoster(v.w) : ALTO, e = A / ALTO, W = v.w, H = v.h + A; return { W, H, pinta(x, k) { x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = v.papel; x.fillRect(0, 0, W, H); const t = titulo(x, troca(FAM.titulo), { larg: W - 2 * BORDA * e, alto: 40 * e, max: 34 * e, linhas: 1, cor: v.tinta, vao: 0 }); t.pinta(BORDA * e, (A - t.h) / 2); x.imageSmoothingQuality = 'high'; x.drawImage(v.tela, 0, A, v.w, v.h); } }; }
     const [W, H] = FORMATO[op.formato]; return { W, H, pinta(x, k) { x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = C.fundo; x.fillRect(0, 0, W, H); semNomes(op.sem, () => m.pinta(x, W, H, C, { ...op, ...mais })); } };
   }
   const tituloDe = o => (o.modelo === 'historia' ? historia(o.historia) : o.modelo === 'documento' ? DOCS.get(o.documento) : null)?.titulo || MODELO[o.modelo].n;
   async function cartaz(op = {}) {
-    op = { modelo: 'leque', formato: 'status', escuro: false, sem: true, pessoa: 'p1', ...op }; if (estado.esconder) op.sem = true; if (op.formato === 'inteira') return faz(op);
+    op = { modelo: 'leque', formato: 'status', escuro: false, sem: true, pessoa: 'p1', ...op }; if (estado.esconder) op.sem = true; if (soDesenho(op.formato)) return faz(op);
     const { W, H, pinta } = await prepara(op), tela = document.createElement('canvas'); tela.width = W; tela.height = H; pinta(tela.getContext('2d'), 1); const n = noDe(op.pessoa);
     return { arquivo: await emPNG(tela), nome: nomeia(op.sem, op.modelo === 'pessoa' ? n.vivo && op.sem ? 'pessoa' : nomeDe(n.id) : op.modelo === 'vista' ? estado.modo : semNomes(op.sem, () => troca(tituloDe(op))), op.formato), w: W, h: H };
   }
@@ -406,20 +443,21 @@ const imagem = (() => {
   folha.innerHTML = `<div class="veuI"></div><div class="fI" tabindex="-1" autofocus>
     <header class="topoI"><i class="alcaI" aria-hidden="true"></i><h2>Compartilhar</h2><button type="button" class="fechaI" data-i="fecha" aria-label="Fechar">${icone('fecha')}</button></header>
     <div class="palcoI"><div class="trilhoI">${Object.keys(MODELO).map(k => `<div class="cartaI" data-carta="${k}" role="img"></div>`).join('')}</div>
-      <div class="legI"><p class="dizI"></p><div class="quemI" hidden><select aria-label="Quem vai no cartaz"></select><button type="button" class="bt" data-i="frase">Outra frase</button></div><button type="button" class="bt textoI" data-i="texto" hidden>${icone('copiar')}<span>Copiar o texto</span></button></div><p class="avisoI" role="status"></p></div>
+      <div class="legI"><p class="dizI"></p><div class="quemI" hidden><select aria-label="Quem vai no cartaz"></select><button type="button" class="bt" data-i="frase">Outra frase</button></div><div class="quemI ramoI" hidden><select aria-label="O que vai no pôster"></select><button type="button" class="bt" data-i="caminho" aria-pressed="false">Com o caminho até embaixo</button></div><button type="button" class="bt textoI" data-i="texto" hidden>${icone('copiar')}<span>Copiar o texto</span></button></div><p class="avisoI" role="status"></p></div>
     <div class="roloI"><div class="modI" role="group" aria-label="Modelo">${Object.entries(MODELO).map(([k, m]) => `<button type="button" data-modelo="${k}" aria-pressed="false"><span class="miniI"><canvas width="0" height="0" aria-hidden="true"></canvas></span><span>${m.n}</span></button>`).join('')}</div>
-      <div class="duasI">${seg('rotForI', 'Formato', Object.entries(FORMATO).map(([k, f]) => `<button type="button" data-formato="${k}"><i class="f-${k}" aria-hidden="true"></i>${f[2]}</button>`).join('') + '<button type="button" data-formato="inteira" hidden>Tela</button>')}
+      <div class="duasI">${seg('rotForI', 'Formato', Object.entries(FORMATO).map(([k, f]) => `<button type="button" data-formato="${k}"><i class="f-${k}" aria-hidden="true"></i>${f[2]}</button>`).join('') + '<button type="button" data-formato="inteira" hidden>Tela</button><button type="button" data-formato="poster" hidden>Pôster</button>')}
       ${seg('rotCorI', 'Aparência', '<button type="button" data-cor="claro">Clara</button><button type="button" data-cor="escuro">Escura</button>')}</div></div>
     <footer class="peI"><button type="button" class="chave" data-i="vivos" role="switch" aria-checked="true"><span>Sem nome de quem está vivo<small></small></span><i aria-hidden="true"></i></button><button type="button" class="bt forte" data-i="manda">${icone('enviar')}<span>Compartilhar</span></button><button type="button" class="bt" data-i="salva">${icone('imagem')}<span>Salvar imagem</span></button><button type="button" class="bt" data-i="copia">${icone('copiar')}<span>Copiar imagem</span></button><button type="button" class="papelI" data-i="papel">${icone('imprimir')}<span></span></button></footer></div>`;
   document.body.append(folha);
-  const fI = $('.fI', folha), veuI = $('.veuI', folha), palcoI = $('.palcoI', folha), avisoI = $('.avisoI', folha), quemI = $('.quemI', folha), escolha = $('select', quemI), CARTAS = Object.fromEntries($$('.cartaI', folha).map(e => [e.dataset.carta, e])), BT = Object.fromEntries($$('[data-i]', folha).map(b => [b.dataset.i, b]));
+  const fI = $('.fI', folha), veuI = $('.veuI', folha), palcoI = $('.palcoI', folha), avisoI = $('.avisoI', folha), quemI = $('.quemI', folha), escolha = $('select', quemI), ramoI = $('.ramoI', folha), ramoS = $('select', ramoI), CARTAS = Object.fromEntries($$('.cartaI', folha).map(e => [e.dataset.carta, e])), BT = Object.fromEntries($$('[data-i]', folha).map(b => [b.dataset.i, b]));
   const podeMandar = (() => { try { return !!navigator.canShare?.({ files: [new File([new Blob(['i'], { type: 'image/png' })], 'i.png', { type: 'image/png' })] }); } catch { return false; } })(), podeCopiar = typeof ClipboardItem === 'function' && !!navigator.clipboard?.write && isSecureContext;
   BT.manda.hidden = !podeMandar; BT.copia.hidden = !podeCopiar; BT.salva.classList.toggle('forte', !podeMandar);
 
-  const op = { modelo: 'leque', formato: ['status', 'quadrado', 'deitado'].includes(guarda.le('cartaz')) ? guarda.le('cartaz') : celular() ? 'status' : 'quadrado', inteira: false, escuro: false, sem: true, pessoa: null, historia: null, documento: null, vez: 0 };
+  const op = { modelo: 'leque', formato: ['status', 'quadrado', 'deitado'].includes(guarda.le('cartaz')) ? guarda.le('cartaz') : celular() ? 'status' : 'quadrado', inteira: false, poster: false, ramo: 1, caminho: false, escuro: false, sem: true, pessoa: null, historia: null, documento: null, vez: 0 };
   let ordem = [], botaoI = null, voltas = 0, tecla = false, abrindo = Promise.resolve(), arrasto = null; // voltas: qual desenho é o de agora
   addEventListener('keydown', () => { tecla = true; }, true); addEventListener('pointerdown', () => { tecla = false; }, true);
-  const opDe = m => ({ modelo: m, formato: m === 'vista' && op.inteira ? 'inteira' : op.formato, escuro: op.escuro, sem: op.sem, ...(m === 'pessoa' ? { pessoa: op.pessoa, vez: op.vez } : m === 'historia' || m === 'documento' ? { [m]: op[m] } : {}) }), respira = ms => new Promise(f => setTimeout(f, ms || 0));
+  const fmtDe = m => m !== 'vista' ? op.formato : op.poster && estado.modo === 'arvore' ? 'poster' : op.inteira ? 'inteira' : op.formato;
+  const opDe = m => ({ modelo: m, formato: fmtDe(m), escuro: op.escuro, sem: op.sem, ...(fmtDe(m) === 'poster' ? { ramo: op.ramo, caminho: op.ramo > 1 && op.caminho } : {}), ...(m === 'pessoa' ? { pessoa: op.pessoa, vez: op.vez } : m === 'historia' || m === 'documento' ? { [m]: op[m] } : {}) }), respira = ms => new Promise(f => setTimeout(f, ms || 0));
 
   /* ---------- Os cartazes lado a lado ---------- */
   const tamanhos = {}, meios = []; // o tamanho de cada cartaz e onde fica o meio dele, na fila
@@ -430,7 +468,7 @@ const imagem = (() => {
   }
   function mede(prontos) {
     const W = palcoI.clientWidth, cel = celular(), H = palcoI.clientHeight - $('.legI', folha).offsetHeight, bx = cel ? 20 : 44, by = cel ? 6 : 30; let x = 0;
-    ordem.forEach((m, i) => { const o = opDe(m), [w, h] = o.formato === 'inteira' ? prontos?.inteira || tamanhos[m]?.cru || [16, 9] : FORMATO[o.formato], k = Math.max(.02, Math.min((W - 2 * bx) / w, (H - by - (cel ? 4 : 10)) / h)), t = tamanhos[m] = { w: Math.round(w * k), h: Math.round(h * k), cru: [w, h] }; if (i) x += (tamanhos[ordem[i - 1]].w + t.w) / 2 * .95 + (cel ? 18 : 30); meios[i] = x; Object.assign(CARTAS[m].style, { width: t.w + 'px', height: t.h + 'px' }); });
+    ordem.forEach((m, i) => { const o = opDe(m), [w, h] = soDesenho(o.formato) ? prontos?.inteira || tamanhos[m]?.cru || [16, 9] : FORMATO[o.formato], k = Math.max(.02, Math.min((W - 2 * bx) / w, (H - by - (cel ? 4 : 10)) / h)), t = tamanhos[m] = { w: Math.round(w * k), h: Math.round(h * k), cru: [w, h] }; if (i) x += (tamanhos[ordem[i - 1]].w + t.w) / 2 * .95 + (cel ? 18 : 30); meios[i] = x; Object.assign(CARTAS[m].style, { width: t.w + 'px', height: t.h + 'px' }); });
     palcoI.style.setProperty('--ym', Math.round(by + (H - by) / 2 - (cel ? 2 : 5)) + 'px'); poeFila(passa.valor);
   }
   /* Põe o desenho novo por cima do velho. Quando o formato muda, os dois crescem juntos do tamanho velho ao novo */
@@ -449,11 +487,11 @@ const imagem = (() => {
       const chave = () => JSON.stringify([opDe(m), tamanhos[m].w, tamanhos[m].h]); if (CARTAS[m]._k === chave()) continue; // já está desenhado assim
       const o = opDe(m), pesado = m === 'vista' && !fotos.size; if (m !== op.modelo || pesado) { await abrindo; await respira(); await quieto(eu); } if (eu !== voltas || !folha.open) return;
       try {
-        CARTAS[m].classList.toggle('esperaI', !CARTAS[m].firstChild); const p = await prepara(o); if (eu !== voltas || !folha.open) return; if (o.formato === 'inteira') mede({ inteira: [p.W, p.H] }); const t = tamanhos[m], tela = document.createElement('canvas'), dpr = Math.min(3, devicePixelRatio || 1);
+        CARTAS[m].classList.toggle('esperaI', !CARTAS[m].firstChild); const p = await prepara(o); if (eu !== voltas || !folha.open) return; if (soDesenho(o.formato)) mede({ inteira: [p.W, p.H] }); const t = tamanhos[m], tela = document.createElement('canvas'), dpr = Math.min(3, devicePixelRatio || 1);
         tela.width = Math.round(t.w * dpr); tela.height = Math.round(t.h * dpr); p.pinta(tela.getContext('2d'), tela.width / p.W); CARTAS[m].classList.remove('esperaI'); CARTAS[m]._k = chave(); troca2(CARTAS[m], tela, antes[m], suave); CARTAS[m].setAttribute('aria-label', falaDe(o)); mini(m, tela);
       } catch (e) { console.warn('Cartaz:', e); if (m === op.modelo) avisaI('Este cartaz não saiu. Escolha outro modelo.'); }
     }
-    await respira(450); await quieto(eu); if (eu === voltas && folha.open && !op.inteira) arquivoDe().catch(() => {}); // a imagem fica pronta antes do toque: mandar tem que ser na hora
+    await respira(450); await quieto(eu); if (eu === voltas && folha.open && !op.inteira && !op.poster) arquivoDe().catch(() => {}); // a imagem fica pronta antes do toque: mandar tem que ser na hora
   }
   /* Os cartazes do lado só são desenhados depois que a janela abriu. Até lá, cada um já tem a folha em branco, no formato certo */
   const folhaMini = (m, w, h) => { const c = $(`[data-modelo=${m}] canvas`, folha), L = 44 * Math.min(3, devicePixelRatio || 1), k = Math.min(L / w, L / h); c.width = Math.round(w * k); c.height = Math.round(h * k); c.style.width = c.width / L * 44 + 'px'; return c; };
@@ -463,12 +501,12 @@ const imagem = (() => {
 
   /* ---------- Os comandos ---------- */
   function marcaI() {
-    $$('[data-modelo]', folha).forEach(b => { b.hidden = !ordem.includes(b.dataset.modelo); b.setAttribute('aria-pressed', b.dataset.modelo === op.modelo); }); const vista = op.modelo === 'vista', tudo = vista && op.inteira;
-    $$('[data-formato]', folha).forEach(b => { const k = b.dataset.formato; if (k === 'inteira') b.hidden = !vista; b.setAttribute('aria-pressed', k === 'inteira' ? tudo : !tudo && k === op.formato); }); folha.classList.toggle('comInteira', vista);
+    $$('[data-modelo]', folha).forEach(b => { b.hidden = !ordem.includes(b.dataset.modelo); b.setAttribute('aria-pressed', b.dataset.modelo === op.modelo); }); const vista = op.modelo === 'vista', poster = vista && fmtDe('vista') === 'poster', tela = vista && !poster && op.inteira, tudo = poster || tela;
+    $$('[data-formato]', folha).forEach(b => { const k = b.dataset.formato; if (k === 'inteira') b.hidden = !vista; if (k === 'poster') b.hidden = !vista || estado.modo !== 'arvore'; b.setAttribute('aria-pressed', k === 'inteira' ? tela : k === 'poster' ? poster : !tudo && k === op.formato); }); ramoI.hidden = !poster; BT.caminho.hidden = op.ramo < 2; BT.caminho.setAttribute('aria-pressed', op.caminho); folha.classList.toggle('comPoster', vista && estado.modo === 'arvore'); folha.classList.toggle('comInteira', vista);
     $$('[data-cor]', folha).forEach(b => b.setAttribute('aria-pressed', (b.dataset.cor === 'escuro') === op.escuro));
     const preso = estado.esconder, b = BT.vivos, s = $('small', b); b.hidden = !!FAM.sem_vivos; b.setAttribute('aria-checked', op.sem); b.disabled = preso; b.classList.toggle('mostraI', !op.sem);
     s.textContent = preso ? 'A imagem vai sem os nomes. O arquivo da página ainda os tem.' : !op.sem ? 'Atenção: os nomes vão aparecer.' : op.modelo === 'origens' ? 'Aqui não aparece nome de ninguém.' : 'Pode mandar para qualquer grupo. O arquivo da página, não.';
-    quemI.hidden = op.modelo !== 'pessoa'; BT.texto.hidden = op.modelo !== 'historia'; const d = $('.dizI', folha), diz = MODELO[op.modelo].d; d.hidden = !quemI.hidden || !BT.texto.hidden; d.textContent = tudo ? 'Só o desenho, do tamanho da tela e bem nítido.' : typeof diz === 'function' ? diz(op) : diz;
+    quemI.hidden = op.modelo !== 'pessoa'; BT.texto.hidden = op.modelo !== 'historia'; const d = $('.dizI', folha), diz = MODELO[op.modelo].d; d.hidden = !quemI.hidden || !BT.texto.hidden || poster; d.textContent = tela ? 'Só o desenho, do tamanho da tela e bem nítido.' : typeof diz === 'function' ? diz(op) : diz;
     if (!quemI.hidden && op.pessoa) BT.frase.hidden = semNomes(op.sem, () => frasesDe(op.pessoa).length < 2);
   }
   function vaiPara(m, v = 0) {
@@ -478,6 +516,11 @@ const imagem = (() => {
   function listaGente() { // só quem já morreu. Quem está vivo entra se a ficha dele pediu
     const nm = id => `<option value="${esc(id)}">${esc([limpo(nomeDe(id)), noDe(id).vivo ? '' : troca(anosDe(id))].filter(Boolean).join(', '))}</option>`, l = sabe().mortos, a = l.filter(n => n.pos).sort((p, q) => p.pos - q.pos), b = l.filter(n => !n.pos).sort((p, q) => p.nome.localeCompare(q.nome, 'pt')), v = noDe(op.pessoa);
     escolha.innerHTML = semNomes(op.sem, () => (v?.vivo ? nm(v.id) : '') + (a.length ? `<optgroup label="Antepassados">${a.map(n => nm(n.id)).join('')}</optgroup>` : '') + (b.length ? `<optgroup label="Outros parentes">${b.map(n => nm(n.id)).join('')}</optgroup>` : '')); escolha.value = v ? v.id : '';
+  }
+  /* O pôster pode levar a árvore inteira ou só o ramo de um antepassado que tenha pais na árvore. Abre em quem está escolhido na tela. */
+  function listaRamos() {
+    const l = estado.modo === 'arvore' ? [...arvore.C.values()].filter(c => c.tipo === 'pessoa' && c.pos > 1 && arvore.temPais(c.pos)).map(c => c.pos).sort((a, b) => a - b) : [], G = new Map(); for (const p of l) G.set(ger(p), [...(G.get(ger(p)) || []), p]); if (!l.includes(op.ramo)) op.ramo = 1;
+    ramoS.innerHTML = semNomes(op.sem, () => '<option value="1">A árvore inteira, toda aberta</option>' + [...G].map(([g, ps]) => `<optgroup label="A partir de um dos ${esc(GRUPO[g - 1] || 'antepassados')}">${ps.map(p => `<option value="${p}">De ${esc(limpo(nome(p)))} para cima</option>`).join('')}</optgroup>`).join('')); ramoS.value = op.ramo;
   }
   function quemNaTela() { // a ficha aberta ou, na Família, quem está no meio. De quem está vivo não há cartaz sem pedir
     const id = !painel.hidden ? estado.gente || estado.irm || (estado.sel ? 'p' + estado.sel : null) : estado.aba === 'arvore' && estado.modo === 'familia' ? familia.foco : null, n = id && noDe(id); return n && !n.vivo ? n.id : null;
@@ -502,10 +545,10 @@ const imagem = (() => {
   /* abre({ pessoa: 'p8', botao }) ou, como a ficha chama, abre('p8', botao) */
   function abre(a = {}, b) {
     if (typeof a !== 'object') a = { pessoa: a }; const { pessoa, botao = b } = a || {}, n = pessoa != null && noDe(pessoa); if (folha.open && !folha.classList.contains('saindo')) return; botaoI = botao || null;
-    escondeDica(); someRecado(); menu.fecha(true, false); Object.assign(op, { sem: true, inteira: false, vez: 0, escuro: tema.escuro }); avisoI.classList.remove('vale');
+    escondeDica(); someRecado(); menu.fecha(true, false); Object.assign(op, { sem: true, inteira: false, poster: false, ramo: estado.sel || 1, caminho: false, vez: 0, escuro: tema.escuro }); avisoI.classList.remove('vale');
     const so = !!(n || a?.historia || a?.documento), k = a?.documento || !so && visor.open && visor.dataset.slug, h = a?.historia || !so && !visor.open && estado.aba === 'historias' && histSel, q = so || k || h ? null : quemNaTela();
     op.documento = DOCS.has(k) ? k : null; op.historia = h && historia(h) ? h : null; op.pessoa = n ? n.id : q || quemPrimeiro(); op.modelo = n || q ? 'pessoa' : op.documento ? 'documento' : op.historia ? 'historia' : /^(?:pessoa|documento|historia)$/.test(op.modelo) ? '' : op.modelo; arruma(); // abre no que está na tela
-    $('span', BT.papel).textContent = visor.open ? 'Imprimir este documento' : !painel.hidden ? 'Imprimir esta ficha' : estado.aba === 'arvore' ? 'Imprimir a vista' : 'Imprimir esta página'; limpaCartas(); folha.classList.remove('saindo'); if (!folha.open) folha.showModal(); passa.poe(ordem.indexOf(op.modelo)); listaGente(); marcaI(); mede(); esperaTudo();
+    $('span', BT.papel).textContent = visor.open ? 'Imprimir este documento' : !painel.hidden ? 'Imprimir esta ficha' : estado.aba === 'arvore' ? 'Imprimir a vista' : 'Imprimir esta página'; limpaCartas(); folha.classList.remove('saindo'); if (!folha.open) folha.showModal(); passa.poe(ordem.indexOf(op.modelo)); listaGente(); listaRamos(); marcaI(); mede(); esperaTudo();
     const naHora = tecla; if (celular()) { alto = fI.offsetHeight; veuM.para(); if (naHora) desce.poe(0); else { desce.poe(alto); abrindo = new Promise(f => { desce.fim2 = f; desce.vai(0, { velocidade: 0, resposta: .42 }); }); } } else { desce.poe(0); if (naHora) veuM.poe(1); else { veuM.poe(0); veuM.vai(1); abrindo = abreDe(fI, deOnde()); } }
     (naHora ? $(`[data-modelo=${op.modelo}]`, folha) : fI).focus({ preventScroll: true }); desenha({ suave: false });
   }
@@ -529,8 +572,8 @@ const imagem = (() => {
     delete b.dataset.vai; b._t = setTimeout(() => { s.textContent = era; b.classList.remove('foiI'); }, 2400);
   }
   const FAZ = {
-    fecha: () => fecha(), frase: () => { op.vez++; desenha(); },
-    vivos: () => { op.sem = !op.sem; op.vez = 0; const i = ordem.indexOf(op.modelo); arruma(); if (ordem.indexOf(op.modelo) !== i) passa.poe(ordem.indexOf(op.modelo)); listaGente(); marcaI(); desenha(); },
+    fecha: () => fecha(), frase: () => { op.vez++; desenha(); }, caminho: () => { op.caminho = !op.caminho; marcaI(); desenha(); },
+    vivos: () => { op.sem = !op.sem; op.vez = 0; const i = ordem.indexOf(op.modelo); arruma(); if (ordem.indexOf(op.modelo) !== i) passa.poe(ordem.indexOf(op.modelo)); listaGente(); listaRamos(); marcaI(); desenha(); },
     texto: b => fazCom(b, async () => { if (!await copiaTexto(semNomes(op.sem, () => textoZap(historia(op.historia))), folha)) throw Object.assign(new Error('não copiou'), { fala: 'Não deu para copiar o texto. Salve a imagem.' }); }, 'Copiado. Cole na conversa'),
     manda: b => fazCom(b, async () => { const x = await arquivoDe(); try { await navigator.share({ files: [new File([x.arquivo], x.nome, { type: 'image/png' })] }); } catch (e) { if (e.name !== 'AbortError') e.fala = e.name === 'NotAllowedError' ? 'A imagem está pronta. Toque em Compartilhar de novo.' : 'Não deu para compartilhar por aqui. Salve a imagem e mande pelo aplicativo.'; throw e; } }),
     salva: b => fazCom(b, async () => baixa(await arquivoDe()), 'Imagem salva'),
@@ -539,9 +582,10 @@ const imagem = (() => {
   };
   folha.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.i) { FAZ[d.i](b); return; } if (d.modelo) { vaiPara(d.modelo); return; }
-    if (d.formato) { if (d.formato === 'inteira') op.inteira = true; else { op.inteira = false; op.formato = d.formato; guarda.poe('cartaz', d.formato); } marcaI(); desenha(); } else if (d.cor) { op.escuro = d.cor === 'escuro'; marcaI(); desenha(); }
+    if (d.formato) { if (d.formato === 'poster') op.poster = true; else if (d.formato === 'inteira') { op.inteira = true; op.poster = false; } else { op.inteira = op.poster = false; op.formato = d.formato; guarda.poe('cartaz', d.formato); } marcaI(); desenha(); } else if (d.cor) { op.escuro = d.cor === 'escuro'; marcaI(); desenha(); }
   });
   escolha.addEventListener('change', () => { op.pessoa = escolha.value; op.vez = 0; marcaI(); desenha(); });
+  ramoS.addEventListener('change', () => { op.ramo = +ramoS.value || 1; marcaI(); desenha(); });
   folha.addEventListener('keydown', e => { // nada do que se tecla aqui mexe na árvore que está atrás
     e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); fecha({ naHora: true }); return; }
     if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key) || !e.target.matches('[data-modelo]')) return; const i = ordem.indexOf(op.modelo) + (/Left|Up/.test(e.key) ? -1 : 1); e.preventDefault(); if (ordem[i]) { vaiPara(ordem[i]); $(`[data-modelo=${ordem[i]}]`, folha).focus(); }

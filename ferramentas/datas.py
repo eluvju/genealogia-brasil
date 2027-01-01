@@ -310,10 +310,11 @@ def pelo_papel(t, base, usadas):
             while j < len(p) and j - i < 9 and p[j][0] in MEIO | MESMO | PASSADO | {"e", "anno", "ano"}:
                 j += 1
             ditas = set(palavras(i + 1, j))
+            deste = ditas & MESMO or {"d", "este"} <= ditas  # "d'este mez" chega em duas palavras
             while p[j - 1][0] in ("e", "de", "do", "da", "o", "em", "no") and j > i + 1:  # não leva a sobra: "do corrente, e de sua mulher"
                 j -= 1
-            if ditas & {"proximo", "passado", "findo", "preterito"} or ditas & MESMO:
-                mes = recua(base.replace(day=1), meses=0 if ditas & MESMO and not ditas & PASSADO else 1)
+            if ditas & {"proximo", "passado", "findo", "preterito"} or deste:
+                mes = recua(base.replace(day=1), meses=0 if deste and not ditas & PASSADO else 1)
                 d = valida(x, mes.month, mes.year)
                 poe(i, j - 1, d, d, "pela data do papel" if d else f"{x} de {MESES[mes.month - 1]} de {mes.year} não existe. Releia o dia na foto")
         i = max(j, i + 1)

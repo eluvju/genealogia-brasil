@@ -94,6 +94,9 @@ def _converter_ansel(texto):
     return "".join(saida)
 
 
+TIPO_NOME = {"married": "casad", "maiden": "solteir"}
+
+
 def _limpar_nome_ged(valor):
     return " ".join((valor or "").replace("/", " ").split())
 
@@ -248,7 +251,11 @@ def _anos_para_ged(texto_anos):
             return f"{p}{dg}" if dg else ""
         return f"{p}{data_str}"
 
-    n_ged, m_ged, sem_data = "", "", False
+    def entre(verbos):
+        m = re.search(rf"\b(?:{verbos})\s+entre\s+(\d{{4}})\s+e\s+(\d{{4}})\b", low)
+        return f"BET {m.group(1)} AND {m.group(2)}" if m else ""
+
+    n_ged, m_ged, sem_data = entre("nasceu|nascid[oa]|batizad[oa]"), entre("morreu|faleceu|já falecid[oa]"), False
     m_n = re.search(
         r"\b(?:nasceu|nascid[oa]|batizad[oa])\s+(?:em\s+)?((?:(?:por volta|cerca|antes|depois)\s+de\s+|após\s+|c\.\s+)?)((?:\d{1,2}/)?(?:\d{1,2}/)?\d{4})\b",
         low,
@@ -261,7 +268,7 @@ def _anos_para_ged(texto_anos):
     )
     if m_m:
         m_ged = formatar_parte(m_m.group(1), m_m.group(2))
-    elif re.search(r"\b(?:morreu|faleceu|já falecid[oa])\b", low):
+    elif not m_ged and re.search(r"\b(?:morreu|faleceu|já falecid[oa])\b", low):
         sem_data = True
 
     if not n_ged and not sem_data:  # "cerca de 1859", sozinho ou antes de ", morreu antes de 1921"
@@ -333,11 +340,14 @@ def parse_gedcom(texto):
             continue
         nomes_raw = [_limpar_nome_ged(n["val"]) for n in todos(r, "NAME") if _limpar_nome_ged(n["val"])]
         nome = nomes_raw[0] if nomes_raw else r["xref"].strip("@")
-        outros = nomes_raw[1:]
         sexo_no = primeiro(r, "SEX")
         sexo = sexo_no["val"].strip().upper()[:1] if sexo_no else ""
         if sexo not in ("M", "F"):
             sexo = ""
+        outros = []
+        for n in [n for n in todos(r, "NAME") if _limpar_nome_ged(n["val"])][1:]:  # "2 TYPE married" diz que é o nome de casada
+            tipo = TIPO_NOME.get((primeiro(n, "TYPE") or {}).get("val", "").strip().lower())
+            outros.append(_limpar_nome_ged(n["val"]) + (f" (de {tipo}{'o' if sexo == 'M' else 'a'})" if tipo else ""))
 
         def ler_evento(tags):
             candidatos = []
@@ -467,23 +477,34 @@ def _verbo_evento(ev, sexo):
     return verbo and verbo + ("a" if sexo == "F" else "o")
 
 
+def _ano_em_duvida(ev):
+    """ "antes de 1921", "depois de 1915", "entre 1910 e 1920" ou "por volta de 1859", só com o ano. Data certa: ""."""
+    texto, ano = str(ev.get("texto") or ""), ev.get("ano")
+    if re.fullmatch(r"entre \d{4} e \d{4}", texto):
+        return texto
+    m = re.match(r"(antes de|depois de|por volta de) (.+)", texto)
+    if not m or not ano:
+        return ""
+    if m[2] != str(ano):  # "antes de 12/11/1921" pode ser em 1921: só com o ano, o certo é "antes de 1922". "Depois de", ao contrário
+        ano += {"antes de": 1, "depois de": -1}.get(m[1], 0)
+    return f"{m[1]} {ano}"
+
+
 def _anos_resumo(p):
     """O texto embaixo do nome. Data em dúvida continua em dúvida: "cerca de 1859, morreu antes de 1921"."""
     nasc, morte = p.get("nasc") or {}, p.get("morte") or {}
     n = nasc.get("ano")
     m = morte.get("ano") if _tem_obito_confirmado(morte) else None
-    cerca = str(nasc.get("texto") or "").startswith("por volta de ")
-    duvida = re.match(r"(antes de|por volta de) (.+)", str(morte.get("texto") or "")) if m else None
+    nasceu, morreu = _ano_em_duvida(nasc), _ano_em_duvida(morte)
+    cerca = nasceu.startswith("por volta de ")
     batismo = nasc.get("tag") in ("CHR", "BAPM")
-    if n and m and not duvida and not batismo:
+    if n and m and not morreu and not batismo and (cerca or not nasceu):
         return f"{'cerca de ' if cerca else ''}{n} a {m}"
-    if duvida and duvida.group(1) == "antes de" and duvida.group(2) != str(m):
-        m += 1  # "antes de 12/11/1921" pode ser em 1921: só com o ano, o certo é "antes de 1922"
-    if batismo:
-        inicio = f"{_verbo_evento(nasc, p['sexo'])} {'por volta de' if cerca else 'em'} {n}"
+    if cerca and not batismo:
+        inicio = f"cerca de {n}"
     else:
-        inicio = f"{'cerca de' if cerca else 'nasceu em'} {n}"
-    fim = f"morreu {duvida.group(1) if duvida else 'em'} {m}"
+        inicio = f"{_verbo_evento(nasc, p['sexo']) if batismo else 'nasceu'} {nasceu or f'em {n}'}"
+    fim = f"morreu {morreu or f'em {m}'}"
     return ", ".join(texto for ano, texto in ((n, inicio), (m, fim)) if ano) or None
 
 
@@ -512,11 +533,11 @@ def _cita_vivo(pessoas, vivos_ids):
     def partes(nome):
         return [w for w in re.split(r"[\W_]+", monta.dobra(nome).lower()) if w]
 
-    mortos = {tuple(partes(n)) for i, p in pessoas.items() if i not in vivos_ids for n in (p["nome"], *p["outros_nomes"])}
+    mortos = {tuple(partes(n)) for i, p in pessoas.items() if i not in vivos_ids for n in (p["nome"], *monta.ditos_assim(p["outros_nomes"]))}
     primeiros_mortos = {m[0] for m in mortos if m}
     vivos, sobrenomes, tamanhos = {}, {}, {}
     for i in vivos_ids:
-        for n in (pessoas[i]["nome"], *pessoas[i]["outros_nomes"]):
+        for n in (pessoas[i]["nome"], *monta.ditos_assim(pessoas[i]["outros_nomes"])):
             t = tuple(partes(n))
             if t:
                 vivos.setdefault(t[0], set()).add(t)
@@ -1086,7 +1107,10 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
         out.append(f"0 {iid} INDI")
         out.append(f"1 NAME {_nome_ged(p['nome'])}")
         for outro in p.get("outros_nomes") or []:
-            out.append(f"1 NAME {_nome_ged(outro)}")
+            tipo = monta.DE_REGISTRO.search(str(outro))
+            out.append(f"1 NAME {_nome_ged(monta.DE_REGISTRO.sub('', str(outro)))}")
+            if tipo:
+                out.append(f"2 TYPE {'married' if tipo[1].lower().startswith('casad') else 'maiden'}")
         if p.get("sexo") in ("M", "F"):
             out.append(f"1 SEX {p['sexo']}")
         if not p.get("vivo"):
@@ -1226,11 +1250,11 @@ def _nomes_da_arvore(pasta_dados, hoje):
             return
         if x.get("vivo"):
             vivos[str(x["nome"])] = x.get("sexo")
-            for n in x.get("outros_nomes") or []:
-                vivos[str(n)] = x.get("sexo")
+            for n in monta.ditos_assim(x.get("outros_nomes")):
+                vivos[n] = x.get("sexo")
         else:
             mortos.add(str(x["nome"]))
-            mortos.update(str(n) for n in x.get("outros_nomes") or [])
+            mortos.update(monta.ditos_assim(x.get("outros_nomes")))
 
     for p in pacote["pessoas"]:
         junta(p)
@@ -1254,7 +1278,7 @@ def _nomes_do_gedcom(caminho, hoje):
         raise ValueError("Nenhuma pessoa (INDI) encontrada no GEDCOM completo.")
     vivos, mortos, ids_vivos = {}, set(), set()
     for pid, p in pessoas.items():
-        nomes_p = [n for n in (p["nome"], *p["outros_nomes"]) if n]
+        nomes_p = [n for n in (p["nome"], *monta.ditos_assim(p["outros_nomes"])) if n]
         if _pessoa_viva(p, pessoas, familias, hoje):
             ids_vivos.add(pid)
             for n in nomes_p:

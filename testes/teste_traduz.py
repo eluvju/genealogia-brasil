@@ -36,6 +36,14 @@ class Traduz(unittest.TestCase):
                 self.assertIn("Giovanni", roda(escrito))
         self.assertIn("Therese", roda("Thereza", "--para", "alemão"))
 
+    def test_letra_dobrada_gn_e_chr_da_grafia_antiga(self):
+        for antigo, novo in (("Affonso", "Afonso"), ("Felippe", "Felipe"), ("Ignez", "Inês"), ("Ignacio", "Inácio"), ("Christovão", "Cristóvão"), ("Christovam", "Cristóvão")):
+            with self.subTest(antigo):
+                primeira, *formas = roda(antigo).splitlines()
+                self.assertEqual(primeira, antigo)
+                self.assertEqual(formas, roda(novo).splitlines()[1:])
+        self.assertIn('"Giovanni Alfonso Jatobá"', roda("João Affonso Jatobá", "--para", "italiano", "--busca"))
+
     def test_so_uma_lingua_e_busca_com_sobrenome(self):
         s = roda("José Jatobá", "--para", "polonês", "--busca")
         self.assertIn('"Józef Jatobá"', s)

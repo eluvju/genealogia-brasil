@@ -85,6 +85,12 @@ class Auditar(unittest.TestCase):
         self.assertIn("apenas 92 dias de diferença", avisos)
         self.assertIn("difere 10 anos de batismo-ruim", avisos)
 
+    def test_quem_nasceu_e_quem_morreu_sao_o_dono_do_papel(self):
+        for papel, tipo, ano in (("quem nasceu", "nascimento", 1912), ("quem foi batizado", "batismo", 1912), ("quem morreu", "óbito", 1990), ("quem já faleceu", "óbito", 1990)):
+            self.grava(pessoas={"pessoas": [{"pos": 1, "nome": "Clara Sabiá", "vivo": True}, {"pos": 2, "nome": "Bento Sabiá", "nasc": {"ano": 1900}, "morte": {"ano": 1970}, "nivel": "certo"}]},
+                       documentos={"documentos": [{"slug": "papel", "titulo": "Papel", "tipo": tipo, "ano": ano, "papeis": [{"pos": 2, "papel": papel}]}]})
+            self.assertTrue(any("anos de papel" in x for x in auditar.auditar(self.dados, hoje=2026)["avisos"]), papel)
+
     def test_mae_acima_de_55_e_pai_morto_mais_de_um_ano_antes(self):
         self.grava(pessoas={"pessoas": [
             {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
@@ -177,6 +183,24 @@ class Auditar(unittest.TestCase):
         self.assertEqual(r["erros"], [])
         self.assertEqual(r["avisos"], [])
 
+    def test_apos_ou_e_decada_tambem_sao_limites(self):
+        def limites(texto):
+            return auditar._limites_data({"texto": texto})[3:]
+        for texto, certo in (("após 1883", (1883, None)), ("Após 12/05/1883", (1883, None)), ("a partir de março de 1883", (1883, None)), ("1883 ou 1892", (1883, 1892)),
+                             ("12/05/1883 ou 12/05/1884", (1883, 1884)), ("década de 1880", (1880, 1889)), ("fim da década de 1880, em Campinas", (1880, 1889)),
+                             ("12/05/1883, registrado após 1890", (1883, 1883)), ("12/05/1883, sepultado após a missa", (1883, 1883)), ("12/05/1883, casa aberta na década de 1850", (1883, 1883))):
+            self.assertEqual(limites(texto), certo, texto)
+        self.assertEqual(auditar._limites_data(None, "1850, morreu após 1883", "morte")[3:], (1883, None))
+        self.assertEqual(auditar._limites_data(None, "1850, morreu após 1883", "nasc")[3:], (1850, 1850))
+        self.assertEqual(auditar._limites_data(None, "1860 ou 1865 a 1930", "nasc")[3:], (1860, 1865))
+        for morte, erros in (("após 1883", 0), ("1883 ou 1892", 0), ("década de 1880", 0), ("1883 ou 1885", 1), ("década de 1870", 1)):
+            self.grava(pessoas={"pessoas": [
+                {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                {"pos": 2, "nome": "Bento Jatobá", "anos": "1889 a 1950", "nivel": "certo"},
+                {"pos": 5, "nome": "Rita Curió", "nasc": {"ano": 1856}, "morte": {"texto": morte}, "nivel": "familia"},
+            ]})
+            self.assertEqual(len(auditar.auditar(self.dados, hoje=2026)["erros"]), erros, morte)
+
     def test_resumo_com_morte_depois_de_e_nasc_entre_separa_as_metades(self):
         self.grava(pessoas={"pessoas": [
             {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
@@ -205,6 +229,34 @@ class Auditar(unittest.TestCase):
         erros = "\n".join(r["erros"])
         self.assertIn("pos 4 (Tomé Jatobá): morte (1870) antes do nascimento (1880)", erros)
         self.assertIn("pos 5 (Ana Ipê, mãe de Bento Jatobá): morreu em 1880, antes do nascimento do filho (1890)", erros)
+
+    def citada_depois(self, papel, tipo="batismo"):
+        self.grava(
+            pessoas={"pessoas": [
+                {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                {"pos": 2, "nome": "Bento Jatobá", "anos": "1908 a 1970", "nivel": "certo"},
+                {"pos": 5, "nome": "Ana Ipê", "anos": "1850 a 1883", "nivel": "familia"},
+            ]},
+            documentos={"documentos": [{"slug": "papel", "titulo": "Papel", "ano": 1908, "tipo": tipo, "papeis": [{"pos": 5, "papel": papel}]}]},
+        )
+        return [x for x in auditar.auditar(self.dados, hoje=2026)["avisos"] if "citado em" in x]
+
+    def test_avo_ja_morto_no_registro_do_neto_nao_e_contradicao(self):
+        for papel in ("avó materna", "avô paterno", "Avó", "a avó materna", "avós maternos", "bisavó materna", "trisavó", "tataravó", "tetravó materna", "avo materna", "avó da noiva", "avó materna do batizando"):
+            for tipo in ("batismo", "nascimento", "certidão", "casamento"):
+                self.assertEqual(self.citada_depois(papel, tipo), [], (papel, tipo))
+
+    def test_avo_que_estava_la_depois_de_morta_continua_no_aviso(self):
+        for papel in ("avó materna e madrinha", "avó, testemunha", "avó materna, declarante", "avó materna, registrante", "avó materna, viva", "tia-avó"):
+            self.assertEqual(len(self.citada_depois(papel)), 1, papel)
+
+    def test_avo_em_papel_que_nao_e_registro_do_neto_continua_no_aviso(self):
+        for tipo in ("escritura", "jornal", "imigração"):
+            self.assertEqual(len(self.citada_depois("avó materna", tipo)), 1, tipo)
+
+    def test_outros_papeis_depois_da_morte_continuam_no_aviso(self):
+        for papel in ("mãe", "madrinha", "testemunha"):
+            self.assertEqual(len(self.citada_depois(papel)), 1, papel)
 
     def sexos(self, *pessoas):
         self.grava(pessoas={"pessoas": [{"pos": 1, "nome": "Zelda Ximbica", "vivo": True}, *pessoas]})

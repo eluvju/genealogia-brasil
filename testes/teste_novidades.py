@@ -228,6 +228,17 @@ class Novidades(unittest.TestCase):
             s,
         )
 
+    def test_texto_pega_nome_com_letra_alema_ou_polonesa(self) -> None:
+        nomes.gravar([nomes.linha("Rita Weiss"), nomes.linha("Bento Jatobal")], self.lista)
+        for frase, quem in (
+            ("Rita Weiß", "Rita Weiss"),
+            ("Bento Jatobał", "Bento Jatobal"),
+        ):
+            self.guia.write_text(f"# Bahia\n\nVimos {frase} no livro\n", "utf-8")
+            codigo, s = self.roda("texto", self.guia)
+            self.assertEqual(codigo, 1, frase)
+            self.assertIn(f"bahia.md:3: pode ser da sua família: {quem}", s, frase)
+
     def test_texto_pega_nome_partido_por_hifen(self) -> None:
         self.guia.write_text(
             (

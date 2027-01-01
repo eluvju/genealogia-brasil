@@ -73,6 +73,14 @@ O gasto maior não está na busca, está em reler. Três hábitos cortam a conta
 
 **Guarde o zero.** "Não achei" com o caminho anotado vale tanto quanto um achado, porque ninguém paga para descobrir o mesmo vazio duas vezes. Isso vale para busca na internet, livro folheado e cartório que respondeu que não tem.
 
+**Junte os cliques da pessoa num pedido só.** Opcional, para quando há muitas portas que só ela abre: código, login, imagem fechada. Em vez de chamar a cada uma, anote e siga em outra fonte.
+1. Uma linha por porta: endereço, o que ela faz ali, o que será lido depois e que antepassado ganha com isso. Cabe em "Portas que a pessoa abre", na proposta do ramo. Há portas em vários ramos? Junte todas em `minha-familia/PORTAS.md`.
+2. Agrupe por site e ponha no alto a que ajuda mais gente da árvore.
+3. Mantenha a lista privada enquanto houver alternativa permitida. Só diante de um impedimento geral, peça o acesso prioritário, uma pergunta por vez.
+4. Depois do clique, leia o livro dos anos certos antes de sair, uma página por vez, e não só o resultado de uma busca.
+
+Exemplo inventado: um livro de batismos de Vila do Ipê, um jornal e uma ficha de cemitério. A pessoa resolve os três depois do almoço. *Engana* com código que vence em minutos: esse fica para quando ela está por perto. Visto numa pesquisa de dois dias, em dezembro de 2026: eram dezenas de pedidos soltos, e ler o livro a cada clique rendeu mais do que voltar a cada busca. O arquivo `PORTAS.md`, ainda não testamos. Dica de [leoporto15](https://github.com/leoporto15), na issue [1174](https://github.com/jotage0410/genealogia-brasil/issues/1174).
+
 ## Exemplo inventado
 
 Bento Jatobá sabe o nome dos quatro avós e a cidade de cada um, mas não tem data nenhuma. No modo sem teto, a primeira sessão tentaria os quatro ramos de uma vez e morreria no limite com tudo pela metade.

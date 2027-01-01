@@ -14,6 +14,8 @@ Quando você troca de vista, cada pessoa voa para o lugar novo dela. Tem também
 
 Em **Ano a ano**, o botão **No Brasil, nesses anos** põe no meio da história da família o que mudou no país e nos papéis: a Lei do Ventre Livre, o começo do registro civil, o casamento civil, o fim do mil-réis. Cada um tem a fonte. Começa desligado.
 
+No alto do **Ano a ano** fica o **Ache a sua data**. A pessoa escolhe o dia e o mês do aniversário e vê o que aconteceu na família nesse dia: quem nasceu, casou, morreu ou aparece num papel. Se não houver nada, a página mostra os dois dias mais perto. Um botão copia a resposta para o grupo da família. Não precisa de arquivo novo: ele lê as fichas, os parentes de lado e os papéis, e só de quem já morreu. O dia escolhido não é gravado nem sai do aparelho.
+
 A busca acha por nome, por parentesco ("bisavó", "vó Dalva"), por papel e por lugar. Letra trocada não atrapalha: "Manoel" acha Manuel.
 
 No computador, a tecla Ctrl (ou ⌘) com K abre a busca, as setas andam de pessoa em pessoa e Esc fecha. O **Voltar** do celular e do navegador fecha o que está aberto, uma coisa por vez, antes de sair da página.
@@ -103,6 +105,7 @@ Antes de mandar o arquivo a alguém, confira o que o programa não sabe ver:
 O botão com três pontos abre o menu **Como mostrar**. O que você escolhe fica guardado no aparelho, menos **Pistas**, que volta ao começo quando a página abre de novo.
 
 - **Quem aparece**: a família inteira, só o lado do pai, só o lado da mãe ou a família de um meio-irmão. Veja [Família inteira ou um lado só](#família-inteira-ou-um-lado-só).
+- **Juntar repetidos**: só aparece quando há casamento entre parentes. Começa desligado, e cada ramo mostra todos os seus antepassados. Ligado, o casal que vem por dois ramos é desenhado uma vez: na Árvore, a linha de cada filho desce dele; no Leque, o segundo lugar diz em que ramo o casal já está; em Datas, Documentos, Resumo e na imagem salva, cada pessoa conta uma vez.
 - **Pistas**: mostra ou esconde quem ainda é só possibilidade.
 - **Irmãos**: na Árvore, põe os irmãos de cada antepassado.
 - **Esconder vivos**: tira da tela e das imagens o nome de quem está vivo.
@@ -160,6 +163,8 @@ Cada pessoa tem uma posição. A pessoa de onde a árvore parte é a 1. O pai de
 | `familia` | a família conta, e ainda falta registro |
 | `pista` | é só uma possibilidade, e não conta como antepassado |
 
+Parente de lado sem `nivel` entra como `certo` até a altura dos avós. Mais para trás, entra como `familia`.
+
 ## Os arquivos
 
 ### pessoas.json
@@ -211,6 +216,7 @@ Cada pessoa tem uma posição. A pessoa de onde a árvore parte é a 1. O pai de
 O que cada campo quer dizer:
 
 - `titulo`: vem antes do nome, como "Padre" ou "Capitão".
+- `outros_nomes`: os outros jeitos como o nome aparece nos papéis. O nome de casado e o de solteiro também vão aqui, com a palavra entre parênteses no fim: `"Rita Curió Jatobá (de casada)"`, `"Rita Curió (de solteira)"`. Pode dizer mais: `"Rita Curió Jatobá (de casada, desde 1890)"`. A página mostra esses dois logo abaixo do nome, e a busca acha a pessoa por qualquer um. No `nome`, prefira o de solteira. Só conhece o de casada? Ponha esse em `nome` e, quando descobrir, troque os dois de lugar. Em quem está vivo, vale o mesmo: ficam só os nomes marcados assim, sem a data. Com "Esconder vivos" e com `--sem-vivos`, eles somem junto com o nome.
 - `id`: o código da pessoa no FamilySearch, se houver. Vira um link na ficha.
 - `lugar` e `docs`: usam o `slug` do lugar e do documento. Slug é um apelido curto, sem espaço e sem acento.
 - `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `batizado em 1868, morreu em 1940`, `citado em 1900`, `1901, morreu bebê`. A data tem dúvida? Escreva a dúvida: `cerca de 1901`, `morreu antes de 1950`, `nasceu em 1901, morreu antes de 1950`, `cerca de 1901, morreu por volta de 1950`.
@@ -350,6 +356,7 @@ Em `irmaos_e_filhos`, a `relacao` pode ser "filha", "filho, provável", "filho, 
 - `regiao`: o estado, no Brasil, ou o país, fora dele. É por ela que o mapa junta as cidades.
 - `lat` e `lon`: a posição no mapa. Sul e oeste levam sinal de menos.
 - `nota`: se tiver a palavra "aproximado", o mapa mostra o lugar com um círculo tracejado.
+- O Mapa só lê os campos `lugar` de `nasc`, `morte` e `fatos`. Lugar escrito só no texto da `historia` não aparece. Quando alguém que já morreu não tem lugar em nenhum desses campos, o programa avisa na tela quem ficou fora do Mapa.
 
 ### historias.json
 
@@ -364,6 +371,7 @@ Opcional. Sem ele, a aba Histórias não aparece.
       "resumo": "Uma frase sobre a história.",
       "anos": "1908 a 1927",
       "lugar": "Vicenza e Caxias do Sul",
+      "tema": "Viagens",
       "quem": [[14, "o menino"], [28, "o pai"]],
       "liga": [14, 28],
       "blocos": [
@@ -378,6 +386,8 @@ Opcional. Sem ele, a aba Histórias não aparece.
   ]
 }
 ```
+
+`tema` é opcional. Com dois temas ou mais, a aba ganha um botão para cada tema e um campo que procura por título, nome, lugar ou palavra do texto. Acento não faz diferença. Serve para quem já tem muitas histórias.
 
 O botão "Copiar o texto" leva a história inteira como texto, com negrito e itálico do WhatsApp, o que ainda não é certo e as fontes. Os links viram texto comum e as fotos ficam de fora. Com "Esconder vivos" ligado, o texto copiado também sai sem os nomes.
 
@@ -405,6 +415,28 @@ Tipos de bloco:
  "fontes": ["Batismo de 1868"]}
 ```
 
+### pesquisa.json
+
+Opcional. Sem ele, a aba **Pesquisa** não aparece. É o acompanhamento do trabalho: o que falta fazer, o que se acha, o que já foi aberto e onde já se procurou. Serve para o parente que quer ajudar e para quem volta depois de meses.
+
+```json
+{
+  "passos": [{"titulo": "Batismo de Bento Jatobá", "texto": "Diz o nome dos avós.", "onde": "Livro de 1880, em Vila do Ipê", "quem": "familia"}],
+  "hipoteses": [{"titulo": "Bento é irmão de Rita Curió", "texto": "Mesmos pais em dois papéis.", "contra": "As idades não batem.", "falta": "O batismo dos dois.", "grau": "provavel"}],
+  "registros": [{"titulo": "Casamento de Bento", "texto": "Cita os pais dele.", "ano": 1902, "lugar": "Vila do Ipê", "tipo": "casamento", "situacao": "usado", "lido": "imagem", "link": "https://..."}],
+  "buscas": true,
+  "listas": [{"titulo": "Folhas para ler", "texto": "Já se sabe que existem.", "itens": [{"titulo": "Livro 3, folha 12", "texto": "", "link": "https://..."}]}],
+  "mudancas": [{"quando": "2026-12-31", "itens": ["Novo papel: casamento de Bento"]}]
+}
+```
+
+- Toda parte é opcional. O que não tem `titulo` fica de fora, com aviso.
+- `passos`: com `"quem": "familia"`, vai para **Só a família consegue**.
+- `hipoteses`: o `grau` é `quase`, `provavel`, `pode` ou `caiu`. Guarde também as que caíram: evitam que alguém siga o mesmo engano.
+- `registros`: a `situacao` é `usado`, `descartado`, `aberto` ou `pista`.
+- `buscas`: com `true`, a página lê o diário do `ferramentas/buscas.py`, que fica em `minha-familia/buscas.csv`. Quem procurou não vai para a página. Também aceita uma lista, com os mesmos nomes de coluna.
+- **Gente viva:** não escreva data, lugar nem documento de ninguém vivo aqui. O `monta.py` avisa quando o nome de alguém vivo aparece. Com `--sem-vivos`, e quando a página mostra um lado só da família, a aba inteira fica de fora.
+
 ### familia.json
 
 Opcional. Sem ele, valem os padrões.
@@ -422,6 +454,7 @@ Opcional. Sem ele, valem os padrões.
 
 - `titulo`: o nome da página. O padrão é "Nossa família".
 - `ramos`: o nome de cada um dos quatro lados, nas posições 4, 5, 6 e 7. O padrão é o sobrenome. Para as avós vale o do pai delas, porque o nome costuma ser o de casada. Se dois lados ficam com o mesmo nome, os dois ganham a explicação, como "Aroeira (avó, mãe da mãe)".
+- `juntar_repetidos`: com `true`, a página já abre com **Juntar repetidos** ligado. O padrão é `false`. Quem abre a página pode mudar.
 - `fora`: posições que a família pediu para não pesquisar. Elas ficam em branco, e quem viria acima delas também não entra.
 - `nomes_curtos`: um nome menor, para quando o espaço é pouco.
 - `mesma_pessoa`: lista de grupos de posições (como `[[176, 180]]`) que são a mesma pessoa falecida, quando ainda faltam dados para o `monta.py` perceber sozinho.
@@ -493,11 +526,11 @@ O retrato aparece no cartão do antepassado na vista Árvore, no alto da ficha e
 - `corte`: o pedaço da foto, em `[x, y, largura]`, de 0 a 1. A altura sai sozinha, no formato 3 por 4. Só vale em foto que já está na página como documento, e por isso não aumenta o arquivo. Sem `corte`, vale o meio da foto.
 - `por`: quem diz que é aquela pessoa. Quem é quem vem da legenda ou da família, nunca do rosto.
 
-**De quem está vivo o retrato não entra, nem com `--com-vivos`.** O retrato que sai de um documento some junto com a foto dele: com **Esconder vivos** ligado, na imagem salva sem os nomes e na versão `--sem-vivos`. Já a foto que é só do retrato vai inteira para dentro da página, em todas as versões: se for de um grupo, recorte antes e guarde só o rosto de quem interessa.
+**O retrato de quem está vivo só entra com `--com-vivos`.** Ele some da tela com **Esconder vivos** ligado e não aparece na imagem salva sem os vivos. A foto continua dentro do HTML: guarde esse arquivo em casa, fora de sites abertos. O retrato que sai de um documento só aparece quando a foto desse documento pode aparecer. Uma foto usada só como retrato entra inteira no HTML: se for de um grupo, recorte antes e guarde só o rosto de quem interessa.
 
 ## Tamanho do arquivo
 
-As fotos vão dentro da página, sem o que o celular guarda junto com elas: o lugar com latitude e longitude, a hora e o modelo do aparelho. A imagem fica igual, e o seu arquivo não muda. Se o arquivo passar de 15 MB, o programa encolhe as mais pesadas, só até caber, e diz quantas foram. As leves e os seus arquivos ficam como estão. Para isso ele usa o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick) ou `ffmpeg`. Se nada disso existir, ou se mesmo assim não couber, ele grava a página, diz o tamanho dela e mostra quais são as maiores fotos.
+As fotos vão dentro da página, sem o que o celular guarda junto com elas: o lugar com latitude e longitude, a hora e o modelo do aparelho. A imagem fica igual, e o seu arquivo não muda. Se o arquivo passar de 15 MB, o programa encolhe as mais pesadas, só até caber, e diz quantas foram. As leves e os seus arquivos ficam como estão. Para isso ele usa o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick), `ffmpeg` ou, no Windows, o PowerShell que já vem nele. Se nada disso existir, ou se mesmo assim não couber, ele grava a página, diz o tamanho dela e mostra quais são as maiores fotos.
 
 ## Compartilhar e salvar como imagem
 
@@ -511,11 +544,25 @@ O botão **Compartilhar**, no alto da página, faz uma imagem pronta para mandar
 
 Escolha o formato (**Status**, **Quadrado** ou **Deitado**) e a aparência (**Clara** ou **Escura**). **A vista de agora** tem também **Tela**, do tamanho da tela e grande o bastante para imprimir.
 
+### Pôster: a árvore inteira, com todo nome legível
+
+Na vista **Árvore**, **A vista de agora** tem mais um formato: **Pôster**. A **Tela** fotografa só o que cabe na janela. Com a árvore grande e o zoom lá embaixo, sobra pouco lugar para cada cartão. O **Pôster** não depende da janela nem do zoom: abre todos os ramos e todos os parentes de lado e faz a imagem do tamanho que for preciso, com o nome inteiro e os anos de cada um.
+
+Embaixo da prévia, escolha o que vai nele:
+
+- **A árvore inteira, toda aberta**.
+- **De** um antepassado **para cima**: ele embaixo, com os irmãos, e tudo o que está acima dele. É o jeito de imprimir só o lado da mãe, ou só o de uma bisavó. Se alguém estava escolhido na árvore, a janela já abre nele.
+- O botão **Com o caminho até embaixo**, ao lado, junta a descida dele até a pessoa de baixo. Os outros lados ficam fechados, com a conta de quantos há ali.
+
+A imagem pode passar de 10.000 pontos de largura. É para imprimir grande ou para abrir no computador e ir chegando perto. No computador ela vai até 16.000 pontos de lado e 100 milhões de pontos; no celular, até 16 milhões. Passou disso, a letra diminui para caber. Na tela, nada muda: os ramos fechados e o zoom ficam como estavam.
+
 **Sem nome de quem está vivo** vem ligado toda vez que a janela abre. Desligar é uma escolha de cada vez, e com **Esconder vivos** ligado na página ele não desliga. O nome do arquivo ganha `sem-vivos`.
 
 A imagem é feita no próprio navegador, sem internet. Quando o navegador não deixa mandar direto para o WhatsApp, use **Salvar imagem** e mande pelo aplicativo.
 
 ## Impressão e PDF
+
+Quando há casamento entre parentes, o **Resumo** ganha a parte **Quando a família se cruza**, e a ficha de cada um diz o que os dois eram: irmãos, tio e sobrinha, primos de qualquer grau. A mesma parte mostra dois irmãos casados com duas irmãs, e quem formou família com dois irmãos. A página acha sozinha, também nos parentes de lado. Não é preciso escrever nada: basta o `mesmo_que`, ou os pais de cada um.
 
 Para imprimir a vista que está na tela, abra **Compartilhar** e escolha **Imprimir a vista**, ou use o imprimir do navegador. Ela sai deitada, do maior tamanho que couber na folha. A Família pode passar para a segunda folha, para a letra não ficar miúda. Há também um botão de imprimir na ficha da pessoa, no documento aberto e nas abas Histórias, Dúvidas e Resumo, que saem em pé. O papel sai sempre claro. Para um caderno em PDF, escolha "Salvar como PDF" na janela de impressão.
 

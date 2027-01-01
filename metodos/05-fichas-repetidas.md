@@ -78,6 +78,19 @@ Exemplo inventado: a ficha de Rita Curió esconde o nome "Ritinha Coriol", posto
 
 Testado em 29/12/2026, em cinco fichas e três históricos: apareceram quatro nomes alternativos que a leitura da ficha não tinha mostrado. *Engana:* quem criou a ficha pode ter copiado de outra árvore. Vale como memória da família, não como registro. Dica de [marcosteixeira](https://github.com/marcosteixeira).
 
+## A ficha está com o nome de outra pessoa: ache o papel que causou a troca
+Serve quando o código é do seu antepassado, com as datas e o cônjuge certos, mas o nome ou os pais são de gente que você nunca viu. Antes de concluir que a ficha é de outra pessoa, ou que você errou, procure de onde veio o nome estranho.
+
+1. Na ficha, abra a aba **Fontes** e ache o título que traz o nome estranho. Os outros títulos costumam trazer o nome certo.
+2. Abra essa fonte e copie todas as pessoas, com o papel de cada uma. Se for o batismo de um neto, compare as duas avós: a fonte pode estar presa à avó paterna com o nome da avó materna, ou ao contrário.
+3. Data que não combina com os seus papéis? Faça o mesmo: procure entre as fontes da pessoa, da mãe e do pai um registro com o dia que não bate. Veja o lugar e os pais. Pode ser um homônimo de outro lugar.
+4. Em `familysearch.org/pt/tree/person/changelog/CÓDIGO`, com o código desta ficha, que aparece no endereço dela, veja o dia de cada troca e, quando alguém escreveu, o motivo. Nome trocado puxa outros erros: alguém pode ter tirado os pais certos porque "o sobrenome não combina".
+5. Guarde o papel que prova o nome certo e anote, com o dia, cada troca. Corrigir nome, pais ou fonte dos outros pede o seu sim. Muitas vezes o melhor é [escrever para quem fez](#escrever-para-quem-fez).
+
+Exemplo inventado: a ficha de Rita Curió, mulher de Bento Jatobá, aparece como "Ana Ipê". Uma das fontes é o batismo do neto Simão Jatobá: avós paternos, Bento Jatobá e Rita Curió; avós maternos, Tomé Sabiá e Ana Ipê. O nome da outra avó foi parar na ficha da Rita. Meses depois, outra pessoa tirou os pais Curió e pôs os pais que achou na ficha da Ana Ipê.
+
+Testado em 31/12/2026, em uma ficha com 22 fontes: o nome estranho era o da outra avó, no batismo de um neto, e uma data que não batia era a de um homônimo batizado longe dali, num índice preso à mesma ficha. O histórico mostrou o dia de cada troca e os pais que foram tirados. *Engana:* se a única fonte da pessoa é um índice, ele também pode ter trocado as avós. Abra a imagem, ou ache outro neto. E uma mulher pode ter dois sobrenomes de verdade, o de solteira e o de um casamento anterior.
+
 ## Ao juntar dois arquivos GEDCOM, confira as fontes pelo evento
 
 Uma fonte pode continuar na lista de documentos e perder a ligação com o nascimento que ela comprova. Para descobrir se isso aconteceu, abra o nascimento na árvore que saiu da união e veja se consegue chegar aos dois documentos por ali.

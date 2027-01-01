@@ -51,6 +51,18 @@ class Planilha(unittest.TestCase):
         texto = (self.dados / "pessoas.json").read_text("utf-8")
         self.assertNotRegex(texto, "1990|segredo")
 
+    def test_coluna_da_morte_que_diz_que_a_pessoa_vive(self):
+        def ver(morte):
+            self.tabela.write_text(f"nome;sexo;nascimento;lugar de nascimento;morte\nRita Curió;F;12/03/1950;Vila do Ipê;{morte}\n", "utf-8")
+            return self.roda("ver", self.tabela)
+
+        for morte in ("ainda viva", "Está vivo", "Viva!", "viva em 2024", "não morreu, estava viva em 2024", "não sei", "Não morreu", "?", "não", "-", ""):
+            s = ver(morte)
+            self.assertIn("Rita Curió (pode estar viva", s, morte)
+            self.assertNotRegex(s, "1950|2024|não entendi", morte)
+        for morte in ("sim", "faleceu jovem", "não está mais viva", "viveu até 2020", "morreu em 2020, deixou viva a irmã"):
+            self.assertIn("Rita Curió (nasceu 12/03/1950", ver(morte), morte)
+
     def test_montar_da_a_posicao_certa(self):
         self.roda("montar", self.tabela)
         por = {p["pos"]: p for p in json.loads((self.dados / "pessoas.json").read_text("utf-8"))["pessoas"]}
@@ -68,6 +80,16 @@ class Planilha(unittest.TestCase):
         self.assertEqual(planilha.data_ged("1597 ou 15/05/1904"), ("15 MAY 1904", False))
         self.assertEqual(planilha.data_ged("1880 ou 22/02/1905"), ("1880", False))
 
+    def test_faixa_de_anos_continua_faixa(self):
+        for texto in ("entre 1910 e 1920", "1910-1920", "1910 - 1920", "1910 \u2013 1920", "1910 a 1920", "De 1910 até 1920", "1910/1920", "1910 ou 1920", "1920-1910"):
+            self.assertEqual(planilha.data_ged(texto), ("BET 1910 AND 1920", True), texto)
+        self.assertEqual(planilha.data_ged("12/03/1910"), ("12 MAR 1910", True))
+        self.tabela.write_text("nome;sexo;nascimento;lugar de nascimento;pai\nRita Curió;F;entre 1910 e 1920;Vila do Ipê;Bento Jatobá\nBento Jatobá;M;1880-1885;Vila do Ipê;\n", "utf-8")
+        s = self.roda("ver", self.tabela)
+        self.assertIn("Rita Curió (pode estar viva", s, "com 1920, Rita tem menos de 110 anos em 2026")
+        self.assertIn("pai: Bento Jatobá (nasceu entre 1880 e 1885)", s)
+        self.assertNotIn("não entendi", s)
+
     def test_duas_avos_com_o_mesmo_nome_avisa(self):
         self.tabela.write_text("nome;sexo;nascimento;morte;pai;mãe\nBento Jatobá;M;1850;1900;Simão Jatobá;Maria de Jesus\nRita Curió;F;1855;1910;Lucas Curió;Maria de Jesus\n", "utf-8")
         self.assertIn("São duas?", self.roda("ver", self.tabela, "--raiz", "Bento Jatobá"))
@@ -76,6 +98,17 @@ class Planilha(unittest.TestCase):
         self.assertTrue(self.roda("ver", self.tabela, "--raiz", "Bento Jatobá").startswith("Bento Jatobá"))
         with self.assertRaises(SystemExit):
             self.roda("ver", self.tabela, "--raiz", "Quirino")
+
+    def test_data_com_hifen(self):
+        for texto in ("1880-03-12", "1880-03-12 00:00:00", "1880-03-12T00:00:00", "12-03-1880"):
+            self.assertEqual(planilha.data_ged(texto), ("12 MAR 1880", True), texto)
+        self.assertEqual(planilha.data_ged("03-1880"), ("MAR 1880", True))
+        self.assertEqual(planilha.data_ged("cerca de 03-1880"), ("ABT MAR 1880", True))
+        self.assertEqual(planilha.data_ged("1880-02-30"), ("", False), "30 de fevereiro não existe")
+        self.tabela.write_text("nome;sexo;nascimento;morte\nBento Jatobá;M;1880-03-12;1950-07-01\n", "utf-8")
+        s = self.roda("ver", self.tabela)
+        self.assertIn("Bento Jatobá (nasceu 12/03/1880, morreu 01/07/1950)", s)
+        self.assertNotIn("não entendi", s)
 
     def test_o_modelo_abre_como_planilha_e_volta(self):
         x = self.pasta / "modelo.xlsx"

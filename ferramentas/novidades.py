@@ -187,7 +187,7 @@ def _tokens_com_linha(texto: str) -> list[tuple[str, int]]:
             c
             for c in nomes.unicodedata.normalize("NFD", ln)
             if not nomes.unicodedata.combining(c)
-        )
+        ).translate(grafias.LETRAS)
         sem = re.sub(r"\b([dD])'(?=\w)", r"\1 ", sem)
         sem = re.sub(r"\b([Ss])ant[ao]?[ ']+[Aa]nn?a\b", r"\1antana", sem)
         sem = re.sub(r"(?<=\w)['-](?=\w)", "", sem)

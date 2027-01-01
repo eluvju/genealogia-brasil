@@ -127,9 +127,9 @@ def liso(texto):
 
 
 def som_do_brasil(texto):
-    """Grafia antiga do português: Joam, Jozé, Luiz, Thereza, Izabel, Antonio, Manoel."""
+    """Grafia antiga do português: Joam, Jozé, Luiz, Thereza, Izabel, Antonio, Manoel, Affonso, Felippe, Ignez, Christovão."""
     t = liso(texto)
-    for a, b in (("ph", "f"), ("th", "t"), ("z", "s"), ("manoel", "manuel"), ("y", "i"), ("nn", "n"), ("mm", "m"), ("ll", "l")):
+    for a, b in (("ph", "f"), ("th", "t"), ("z", "s"), ("manoel", "manuel"), ("y", "i"), ("nn", "n"), ("mm", "m"), ("ll", "l"), ("ff", "f"), ("pp", "p"), ("gn", "n"), ("chr", "cr")):
         t = t.replace(a, b)
     return t[:-2] + "ao" if t.endswith("am") and len(t) > 3 and t not in ("adam",) else t
 

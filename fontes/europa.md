@@ -36,7 +36,7 @@ Testou um deles com um nome? Conte em uma issue o que voltou. É o que mais falt
 | [Censo de 1918, Universidade de Graz](https://albanischevolkszaehlung.uni-graz.at/de/quellen-und-daten/) | Explicação e dados do mesmo censo | abriu |
 
 ## Alemanha
-Passo a passo: [Renânia do Norte-Vestfália](../metodos/11-imigrantes.md#alemanha-renânia-do-norte-vestfália), [Hesse Renano](../metodos/11-imigrantes.md#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), [Mosela e Sarre](../metodos/11-imigrantes.md#alemanha-mosela-e-sarre-listas-de-quem-emigrou) e [o resto do país](../metodos/11-imigrantes.md#alemanha-o-resto-do-país).
+Passo a passo: [Renânia do Norte-Vestfália](../metodos/11-imigrantes.md#alemanha-renânia-do-norte-vestfália), [Hesse Renano](../metodos/11-imigrantes.md#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), [Mosela e Sarre](../metodos/11-imigrantes.md#alemanha-mosela-e-sarre-listas-de-quem-emigrou), [livros de famílias da região de Trier](../metodos/11-imigrantes.md#alemanha-região-de-trier-os-índices-dos-livros-de-famílias-das-aldeias) e [o resto do país](../metodos/11-imigrantes.md#alemanha-o-resto-do-país).
 
 | Fonte | O que tem | 30/12/2026 |
 |---|---|---|
@@ -237,6 +237,7 @@ Passo a passo: [quem morreu no porto](../metodos/11-imigrantes.md#holanda-quem-m
 | [WieWasWie](https://www.wiewaswie.nl/) | Índice nacional de pessoas | navegador |
 | [CBG](https://cbg.nl/) | Centro de história da família | abriu |
 | [Delpher](https://www.delpher.nl/) | 130 milhões de páginas de jornais, livros e revistas | abriu |
+| [MarHisData](https://www.marhisdata.nl/), Fundação de Dados Históricos Marítimos | Navios mercantes do Benelux desde 1813, nomes anteriores, capitães, propriedade, bandeira e notícias de viagens | [Passo a passo](../metodos/11-imigrantes.md#holanda-como-separar-navios-com-nomes-parecidos) |
 | [Arquivo de Amsterdã](https://www.amsterdam.nl/stadsarchief/) | A cidade | navegador |
 | [Arquivo da Holanda do Norte](https://noord-hollandsarchief.nl/english/family-history) | A província | navegador |
 | [AlleFriezen](https://allefriezen.nl/) | Gente da Frísia | navegador |

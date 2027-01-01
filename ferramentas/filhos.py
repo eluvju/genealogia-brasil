@@ -22,6 +22,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
+import auditar  # noqa: E402
 import faltam  # noqa: E402
 import monta  # noqa: E402
 import nomes  # noqa: E402
@@ -61,15 +62,18 @@ def casal(a, filho):
     tem = [q for q in (pai, mae) if q in a.p]
     if not crias or not tem or any(q in a.vivas for q in tem):
         return None
-    def fato(q, k, morte=False):
-        return faltam.ano(a.p[q].get(k), a.p[q].get("anos"), morte) if q in a.p else (None, False)
+    def morte(q):
+        """(primeiro, último) ano em que pode ter morrido. "Depois de 1883" não tem o último."""
+        return auditar._limites_data(a.p[q].get("morte"), a.p[q].get("anos"), "morte")[3:] if q in a.p else (None, None)
 
-    (n_mae, aprox), (m_mae, _), (m_pai, _) = fato(mae, "nasc"), fato(mae, "morte", True), fato(pai, "morte", True)
+    n_mae, aprox = faltam.ano(a.p[mae].get("nasc"), a.p[mae].get("anos")) if mae in a.p else (None, False)
+    (mae_vivia, m_mae), (pai_vivia, m_pai) = morte(mae), morte(pai)
     de, ate, _, _ = faltam.janela(a, 2 * filho, "casamento") if pai in a.p else faltam.janela(a, mae, "casamento")
     casou = de if de and de == ate else None
     folga = 5 if aprox else 0
     comeco = [x for x in (casou, n_mae and n_mae + MAE[0] - folga) if x]
     fim = [x for x in (n_mae and n_mae + MAE[1] + folga, m_mae, m_pai and m_pai + 1) if x]
+    fim = fim or [x for x in (mae_vivia, pai_vivia) if x]  # só há "depois de": vai até o ano em que ainda viviam
     lugar = next((a.lugar(x["nasc"]["lugar"]) for x in [a.p[filho]] if isinstance(x.get("nasc"), dict) and x["nasc"].get("lugar")), None)
     return {"filho": filho, "pais": tem, "crias": crias, "sem_ano": sem_ano, "vivos": vivos, "casou": casou, "lugar": lugar,
             "comeco": max(comeco) if comeco else None, "fim": min(fim) if fim else None}

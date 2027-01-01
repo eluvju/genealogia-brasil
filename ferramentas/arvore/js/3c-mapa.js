@@ -52,7 +52,7 @@ const mapa = (() => {
   const aprox = l => /aproximad/i.test(l.nota || '');
   const MESMO = .02; // em graus, uns 2 km: lugares mais juntos que isso dividem o mesmo ponto
   let pares = [], lugs = new Map(), regs = new Map(), ordem = [], viagens = [], fora = [], porPos = new Map(), anoMin = 9999, anoMax = 0, feito = '';
-  let memoO = null; const origens = () => memoO ||= new Map((r => [...r.estados, ...r.paises].map(x => [x.nome, x]))(resumoOrigens())), siglaDe = n => origens().get(n)?.codigo || SIGLA[n];
+  let memoO = null; const origens = () => memoO ||= new Map((r => [...r.estados, ...r.paises].map(x => [x.nome, x]))(resumoOrigens())), siglaDe = n => origens().get(n)?.codigo || SIGLA[n] || codigoDe(n);
   function junta() {
     lugs = new Map(); regs = new Map(); pares = []; viagens = []; fora = []; porPos = new Map();
     const novo = x => Object.assign(x, { gente: [], n: 0, nc: 0, alvo: 0, a: mola(.46), s: mola(.4, 1), some: mola(.3, 1) }), reg = n => { if (!regs.has(n)) regs.set(n, novo({ nome: n, chave: n, reg: null, lugs: [] })); return regs.get(n); };

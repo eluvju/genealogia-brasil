@@ -26,7 +26,7 @@ Presuma que a pessoa já esgotou os recursos pessoais. Pesquise sem entrevista p
 3. **O livro existe?** Veja no catálogo e em Imagens que livros daquela cidade há, e de que ano a que ano. Anote os buracos.
 4. **Do mais novo para o mais velho.** Certidão e registro civil primeiro. Nascimento civil traz os quatro avós.
 5. **A pessoa**: batismo, casamento, óbito, na igreja e no cartório. Casou com parente? `python3 ferramentas/parentesco.py casais` mostra quem, e o processo de dispensa costuma trazer a árvore dos noivos.
-6. **Os outros**: irmãos, filhos, padrinhos, testemunhas. Quando a pessoa trava, quem destrava é o irmão. A pessoa travou e a busca direta acabou? **Pergunte** se quem pesquisa quer tentar pelos lados: irmãos, cunhados, tios e primos, para achar os pais dela. É opcional e gasta mais. Com o sim, siga `metodos/22-pessoa-travou-lados.md`.
+6. **Os outros**: irmãos, filhos, padrinhos, testemunhas. Quando a pessoa trava, quem destrava é o irmão. A pessoa travou e a busca direta acabou? Registre a busca lateral como opção interna. Continue nas fontes permitidas. Só com autorização para essa busca opcional, siga `metodos/22-pessoa-travou-lados.md`.
 7. **Fora da igreja**: inventário, escritura, jornal, diário oficial, relatório, patente.
 8. **Cidades vizinhas**, com a mesma lista de nomes.
 
