@@ -48,6 +48,19 @@ Exemplo inventado: Bento Jatobá é dono de um sítio no recenseamento de 1920. 
 
 *Engana* porque é livro, feito de memória e de papéis que nem sempre cita: vale como pista até achar o registro. Traz também gente viva, e esses dados não se copiam. Nem todo município tem livro. Testado em 30/12/2026: quatro PDFs baixados, sem cadastro, todos com texto que se pesquisa. Um dono de sítio de 1920 apareceu no de Meruoca com nascimento, casamento e morte.
 
+### Coreaú, antiga Palma: cem anos de notícias de jornal, de 1858 a 1958
+Serve para achar gente de Coreaú em edital, lista de donos de terra, nomeação e notícia, e para saber onde estão os processos da comarca.
+
+O livro é *100 anos de registros jornalísticos de Coreaú-Ceará, 1858-1958*, de Mavignier, Marcondes e Mardone França, 604 páginas, em PDF, grátis e sem login. Está no acervo aberto do [BrasilisGen](brasilisgen.md#ceará), na pasta Coreaú, Biblioteca.
+
+1. Baixe o PDF e use Ctrl+F com o sobrenome. Antes de 1944 a cidade se chamava Palma: a notícia pode dizer só esse nome.
+2. Veja também o índice de nomes, no fim. Ele não dá a página: volte ao Ctrl+F.
+3. A notícia fala de um processo, como divisão de fazenda ou inventário? O livro diz que os originais estão no Fórum de Coreaú e que há cópia digital na Associação Memória Salva Vale do Coreaú.
+
+Exemplo inventado: Bento Jatobá aparece num edital como dono de parte de uma fazenda. O processo da divisão, no fórum, pode dizer de quem ele herdou.
+
+*Engana* porque o nome foi copiado do jornal pelos autores: confira no original. Lista de donos não diz idade nem pais. Os autores reservam os direitos: consulte, não republique. Testado em 31/12/2026: o texto das 604 páginas se pesquisa, e um sobrenome da cidade deu 33 resultados. Não falamos com o fórum nem com a associação, e não achamos o site dela.
+
 ### Revista do Instituto do Ceará: a página de cada ano
 A revista sai desde 1887, e cada artigo é um PDF separado, grátis. Alguns volumes trazem genealogias de famílias do estado, com filhos, cônjuges e anos de morte. O de 1946 tem "Minha Árvore de Família", do padre Azarias Sobreira, sobre famílias do Cariri, e um estudo dos Bezerra de Menezes.
 
@@ -59,6 +72,18 @@ Exemplo inventado: o índice dá "Jatobá, família" no volume de 1946. A págin
 
 *Engana* porque é memória de família publicada, sem documento ao lado. O autor escreve "de tal" quando não sabe um sobrenome. Use como pista e confira no registro. O endereço antigo do banco de imagens por ano está quebrado. Testado em 30/12/2026, só no ano de 1946: a página e o PDF abriram sem código, e foram lidas 22 das 32 páginas de um artigo. Os índices não foram testados. Dica de [IgorCifer](https://github.com/IgorCifer), no [PR 656](https://github.com/jotage0410/genealogia-brasil/pull/656).
 
+### Memórias de um professor da zona de Sobral, na revista de 1913
+O volume de 1913 traz as memórias de um professor nascido em Sobral em 1807: [PDF de 109 páginas](https://www.institutodoceara.org.br/revista/Rev-apresentacao/RevPorAno/1913/1913-MemoriasdoProfessorManoelXimenessdeAragao.pdf), grátis e sem conta. Ele conta a genealogia da própria família e o que viveu: secas, escolas, a revolta de 1824. Serve para quem tem gente em Sobral, Groaíras e arredores entre 1750 e 1850, e para entender como se vivia ali.
+
+1. Abra o PDF. Ele é só imagem: Ctrl+F não funciona, é preciso ler com os olhos ou passar por leitura automática.
+2. Comece pela genealogia, nas primeiras páginas. Depois leia o resto, porque aparecem vizinhos, padres e donos de terra.
+3. Anote o que ele viu e o que só ouviu contar.
+4. Procure cada parentesco nos livros de igreja.
+
+Exemplo inventado: ele diz que Rita Curió era filha de um mascate português. O casamento dela, no livro da igreja, confirma o pai e dá a terra dele.
+
+*Engana* porque é memória, escrita muito tempo depois: datas e parentescos podem estar errados. Faltam no PDF as páginas 87 e 88. Testado em 31/12/2026: lemos o PDF inteiro, na imagem.
+
 ### Revista da Academia Cearense de Letras
 A [coleção digital da revista](https://academiacearensedeletras.org.br/revista/) está aberta desde o primeiro volume (1896), sem cadastro e sem código de verificação, com um PDF separado para cada artigo. Além de estudos históricos, memórias de cidades e necrológios, os primeiros tomos trazem resenhas bibliográficas de livros e folhetos impressos em tipografias do interior que desapareceram, e volumes posteriores transcrevem ofícios oitocentistas do Arquivo Público do Estado do Ceará (APEC).
 
@@ -69,6 +94,19 @@ A [coleção digital da revista](https://academiacearensedeletras.org.br/revista
 Exemplo inventado: procurando um tio-bisavô que morreu em 1901, o volume de 1902 traz na "Resenha bibliográfica do ano" a notícia de uma brochura biográfica impressa no interior sobre Anselmo Ipê, confirmando os episódios da vida dele e apontando que o folheto entrou no acervo da Academia.
 
 *Engana* porque não há busca única dentro do site para todos os anos de uma vez (a busca por palavra depende de buscador externo ou de abrir os volumes do período), a camada de texto automático dos tomos mais antigos troca muitas letras, e resenhas ou memórias acadêmicas são fontes secundárias até conferir o documento original citado. Testado em 30/12/2026: abrimos e lemos na imagem fascículos de 1902 (11 páginas inteiras) e de 1961, localizando uma resenha contemporânea de biografia impressa no interior e um ofício camarário de 1837 transcrito da APEC.
+
+### Datas de Sesmarias do Ceará: os 14 volumes com texto
+Sesmaria era a terra que o governo da colônia dava a quem pedia. O estado publicou as cartas do Ceará em livro a partir dos anos 1920, e os volumes estão no Internet Archive. Cada carta costuma dizer onde a pessoa morava, por que queria a terra, os vizinhos e se tinha gado. Serve para pôr o antepassado num lugar e numa data, nos anos 1600 e 1700, quando faltam livros de igreja.
+
+1. Abra a coleção [Sesmarias do Ceará, com leitura melhorada](https://archive.org/details/sesmarias-do-ceara-vol-11-ocred). O endereço fala do volume 11, mas ela junta os outros.
+2. Em *Download Options*, clique em **SHOW ALL** e abra os arquivos que terminam em `_djvu.txt`.
+3. Procure com Ctrl+F um pedaço do sobrenome e as grafias da época: Mathias, Joseph, "pra." por Pereira, Acaracu, Curuayu.
+4. Achou? Leia a carta inteira e confira no PDF do mesmo volume, porque o texto troca letras.
+5. Compare lugar, ano e vizinhos com o que você já sabe, antes de dizer que é a mesma pessoa.
+
+Exemplo inventado: Simão Jatobá pede em 1730 duas léguas num riacho, "morador na ribeira do Acaracu", porque tem gado e não tem terra. O casamento da filha dele, em 1741, foi no mesmo sítio.
+
+*Engana* porque há muito nome igual, e pai e filho pediam terra com o mesmo nome. A carta quase nunca diz os pais. Quem comprou ou herdou a terra pode não ter carta nenhuma. O texto automático erra nomes, então busca vazia não prova nada. Testado em 31/12/2026: procuramos treze pessoas que constam em livros da região e achamos cartas de dois, de 1727 a 1743. Foram lidas no texto automático, sem abrir a imagem nem o manuscrito.
 
 ## Contatos dos cartórios do Ceará
 
@@ -99,6 +137,25 @@ Exemplo inventado: Bento Jatobá nasceu em 1905 num sítio de Ubaúna, em Corea�
 
 ### BrasilisGen: 76 cidades do Ceará
 O acervo aberto do BrasilisGen tem índices do Arquivo Público, inventários fotografados, registros de terras, livros de igreja e de cartório. Veja [a lista por cidade, com os anos e o modo de usar](brasilisgen.md#ceará).
+
+### Aracati no BrasilisGen: casamentos pela margem, e o buraco nos óbitos
+Os livros da matriz de Aracati estão fotografados no BrasilisGen, grátis e sem login. Não há índice, mas nos casamentos o nome dos noivos está escrito na margem. Serve para achar um casamento lendo só essa coluna, sem ler o texto.
+
+| O que procurar | Pastas | O que saber |
+|---|---|---|
+| Casamentos de 1909 a 1930 | [1909 a 1916](https://drive.google.com/drive/folders/1rcTOfCK1eA8q-sCUIqh4TDTCNkInK8Qt), [1916 a 1918](https://drive.google.com/drive/folders/1hRznDAMgFOwJS-eL-VmMI2k7PxQEsyhk), [1918 a 1920](https://drive.google.com/drive/folders/1hanvwubcf8pYuLrRkk6QMyH5pLeCMC2P) e [1920 a 1924](https://drive.google.com/drive/folders/1hR57NvS9LohZuOgiGzIE-IcXP05VUeuE). Mais três, até 1930, na [pasta da cidade](https://drive.google.com/drive/folders/1jBjlIv7ANuzIjnWBG3MVDRl4gNEtx0L_) | Margens lidas de fins de 1913 a 1930 |
+| Casamentos de 1930 a 1938 | Não há | Falta o livro |
+| Casamentos de 1938 a 1954 | [1938 a 1945](https://drive.google.com/drive/folders/1ceaZT-vFtDHga8HKbU_J2laO-W8NAUoi), e mais duas na pasta da cidade | Só duas páginas vistas. Há noivos que podem estar vivos: use só para quem já morreu |
+| Óbitos de 1909 a 1942 | [Uma pasta só](https://drive.google.com/drive/folders/1qNquYNvIDLptoxX_DhABrM0V3DUr1guZ) | O nome engana: **pula de 1919 para 1930** |
+
+1. Abra a pasta do ano e entre na primeira foto.
+2. Olhe só a margem de cada página e passe com a seta. O mês e o ano estão no texto do termo.
+3. Achou o nome? Aí sim leia o termo: ele costuma dizer idade, lugar e pais dos noivos.
+4. Anote o número da foto, para voltar nela.
+
+Exemplo inventado: Bento Curió casou por volta de 1919. Leia as margens de 1917 a 1921. A mulher dele morreu em 1927? Esse óbito não está na pasta, mesmo com o nome dizendo 1909 a 1942.
+
+*Engana* porque quem morava em Areias ou Icapuí casava na paróquia de lá e não aparece na matriz. Alguns nomes estão cobertos por fita colada: nesses, leia o texto. E há fotos repetidas da mesma página. Testado em 31/12/2026: as margens de fins de 1913 a 1930 foram lidas na imagem, e outros noivos com o prenome procurado apareceram.
 
 ### Habilitações de casamento do Arquivo Público
 Parte desses papéis já está no FamilySearch, fora da busca por nome. Servem quando o casamento na igreja não diz quem eram os pais, o que é comum com noivo viúvo.
@@ -134,6 +191,39 @@ Engana quando:
 - **As imagens estão fora de ordem.** O próprio título avisa, em quase todas as caixas de Acaraú.
 - **Idade e lugar de batismo são ditos pela família.** Num processo que lemos, os dois não batiam com o livro da igreja.
 
+### Aracoiaba: caixas de casamento civil, de 1890 em diante
+
+Serve para achar o casamento civil e, dentro do processo, o que ele diz da família dos noivos. O livro da igreja muitas vezes não diz os pais. São [35 grupos de imagens](https://www.familysearch.org/pt/records/images/search-results?creator=Arquivo%20Publico%20do%20Estado%20do%20Cear%C3%A1&keyword=Aracoiaba&place=5739&pageSize=100) com o título "Cartório Aracoiaba - Matrimonios", da sede e do distrito de Vazantes, quase todos de 1890 a 1950.
+
+**Três caixas de Vazantes começam com um índice à mão**, feito nos anos 1980, com o ano e o nome dos noivos:
+
+| Grupo de imagens | Anos do índice | Imagens do índice |
+|---|---|---|
+| 106226588 | 1890 a 1904 | 1 a 5 |
+| 106226591 | 1905 a 1913 | 2 a 6 |
+| 106226815 | 1931 a 1938 | 2 a 5 |
+
+1. Abra a caixa em miniaturas. Página bem branca, no começo, é o índice: leia inteiro antes de folhear.
+2. Não há índice, ou ele tem cadeado? Procure as capas. A capa tem o ano no alto, "Justificação para casamento", os nomes dos noivos no meio e "Autuação" embaixo. As de 1910 têm o brasão, que se vê até na miniatura.
+3. Abra só as capas da sua época. Nas primeiras trezentas imagens da caixa da sede havia uma capa a cada dez ou doze.
+4. Vá devagar. Abrindo muitas imagens seguidas, o site respondeu com o erro 429, de excesso de pedidos.
+
+Exemplo inventado: o índice diz "1912, março, Bento Jatobá, Rita Curió, 20". O casal está no processo 20 daquela caixa.
+
+Testado em 31/12/2026: os três índices lidos inteiros na imagem, e 30 capas da sede, de 1908 e 1910, no grupo 106226592. As outras caixas não foram folheadas. *Engana:* a busca por texto não cobre as duas caixas que testamos, 106226591 e 106226592; até "Silva" deu zero. O catálogo erra a data: a caixa dita "até 1931" tem casamentos de 1931 a 1938. Em 106226593, 106226594 e 106226595, as primeiras imagens têm cadeado, e pode ser que o índice esteja ali.
+
+### Habilitações de casamento de Aracati: o índice de 1896 a 1923
+O BrasilisGen tem o [índice manuscrito dos processos de casamento civil de Aracati](https://drive.google.com/file/d/1lq-yCLdUAiE7_gMJ-Wnc7jYbfoi8w0bu/view), do Arquivo Público, em um PDF de 26 páginas. Traz o ano, o número do processo e o nome do noivo e da noiva. O processo costuma dizer idade, lugar e pais dos noivos, e com o número dá para pedir ao arquivo.
+
+1. Abra o PDF na tela. É escrito à mão, sem busca por palavra, em ordem de ano, com uns 30 casais por página.
+2. Vá direto à página: 1914 está na 17, 1916 na 18, 1918 na 20, 1920 na 23, 1922 na 25 e 1923 na 26.
+3. Leia as duas colunas. A noiva também pode ter o sobrenome que você procura.
+4. Anote o ano e o número do processo.
+
+Exemplo inventado: Bento Curió casou no civil por volta de 1915. Leia as páginas 17 e 18 e anote o número ao lado do nome dele.
+
+*Engana* porque há casos antigos, de 1890 a 1898, no meio das páginas de 1914 e de 1918, e a numeração pula. Sobrenome comprido vem abreviado. Distrito com cartório próprio pode não estar ali. Testado em 31/12/2026: as páginas 17 a 26 foram lidas, com a imagem legível. Nenhum processo foi pedido.
+
 ### Arrolamentos de bens de Tauá, de 1917 a 1921
 O FamilySearch tem um grupo com 1.246 imagens desses processos, e a busca por texto lê as folhas. Eles podem trazer o dia da morte, a viúva ou o viúvo, os herdeiros, a avaliação dos bens e o imposto. Servem quando não se acha o óbito. Há também processo de Arneiroz.
 
@@ -147,8 +237,58 @@ Exemplo inventado: ninguém acha o óbito de Bento Jatobá. No arrolamento de 19
 
 *Engana* porque a leitura automática erra nomes e o título diz só Tauá, mesmo com processo de outra vila. O filtro de lugar também deixa passar outros livros. Testado em 30/12/2026: a busca por um sobrenome trouxe seis folhas do grupo. Quatro foram lidas na transcrição, todas do mesmo processo. O grupo não foi folheado inteiro.
 
+## Óbitos de Fortaleza: que anos estão on-line
+Serve para saber em um minuto se vale folhear ou se é caso de pedir a certidão ao cartório. A lista de imagens do FamilySearch tem 214 grupos de óbitos de Fortaleza:
+
+| Livros | Anos |
+|---|---|
+| Igreja | Até 1959 |
+| Cartório Jaime Araripe | A partir de maio de 1968 |
+| Cartório Norões Milfont | Em volume, a partir de 1973 |
+| Sem livro na lista | De 1960 a abril de 1968, e 1971 |
+
+1. Entre na conta grátis e abra os [óbitos de Fortaleza](https://www.familysearch.org/pt/records/images/search-results?place=3056391&lifeEvent=102899).
+2. Para ver só um período, acrescente ao endereço `&startDate=1975-01-01&endDate=1975-12-31`, com as suas datas.
+3. Quer outro tipo de livro? Troque o número depois de `lifeEvent=`: `102899` é falecimento, `102860` é casamento e `102243` é nascimento.
+4. Não veio livro do ano? Peça a certidão em inteiro teor ao cartório.
+
+Exemplo inventado: Rita Curió morreu em Fortaleza em 1962. O filtro não traz livro de óbito desse ano. A família pede a certidão ao cartório, e não perde a tarde folheando.
+
+*Engana* porque a data vem do catálogo e pode estar errada. Quem filtra 1963 recebe um grupo marcado "1905—1980", mas o título dele diz óbitos de abril a julho de 1981. E caixa de documentos diversos pode ter outros anos. Nos livros novos há dado de gente viva, como filhos e quem declarou a morte: não copie. Testado em 31/12/2026: a lista inteira foi lida, e um óbito dos anos 1980 do Norões Milfont abriu.
+
 ## Secretarias paroquiais da Arquidiocese de Fortaleza
 A [lista oficial por região episcopal](https://www.arquidiocesedefortaleza.org.br/arquidiocese/regioes/) (capital, região metropolitana, litoral e serra) traz endereço, telefone, WhatsApp e e-mail das secretarias das paróquias. Serve para pedir certidão ou conferência direta nos livros físicos de batismo, casamento e óbito que continuam guardados na matriz quando o microfilme do FamilySearch tem lacuna, folha apagada ou imagem fechada. Conferido em 28/12/2026: abrimos a ficha de uma matriz do século 19 na região serrana, com telefone e WhatsApp da secretaria; não enviamos pedido. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 180](https://github.com/jotage0410/genealogia-brasil/pull/180).
+
+## Licenças para primo casar com primo, da Arquidiocese de Fortaleza
+Parente só casava na igreja com licença do bispo, a dispensa. Os livros dessas licenças, de 1862 a 1948, com falhas, estão no FamilySearch. São listas curtas: o dia, a freguesia, os dois noivos, o grau de parentesco e o valor pago. Servem quando o casamento não diz os pais, não tem índice ou só abre em um centro do FamilySearch. O grau mostra em que geração estão os avós em comum.
+
+| Anos | Número do filme | Item |
+|---|---|---|
+| 1880 | 004815773 | 15 |
+| 1882 | 004815773 | 16, por data |
+| 1884 a 1886 | 004815772 | 17 |
+| 1887 a 1889 | 004815772 | 18, com o pé das páginas comido pela água |
+| 1890 a 1892 | 004815773 | 11 |
+| 1893 e 1894 | 004815774 | 7 |
+| 1898 a 1901 | 004815772 e 004815773 | 19 do primeiro, com o começo do alfabeto; 1 do segundo, onde vimos Cachoeira |
+| 1902 a 1906 | 004815774 | 8 |
+| 1907 a 1910 | 004815774 | 10 |
+| 1910 a 1914 | 004815774 | 11, rasgado e com folhas fotografadas duas vezes |
+| 1909 a 1921 | 004815774 | 9, só licenças dadas em visita do bispo |
+
+Para ver os anos dos outros livros, abra a [coleção da Igreja no Ceará](https://www.familysearch.org/pt/search/collection/2175764), clique em **Ver todas as imagens**, depois em **Fortaleza** e em **Arquidiocese de Fortaleza**. Use essa lista só para os anos: abrindo o livro por ela, a primeira imagem costuma dar "Image Restricted", e dali não se vê o resto.
+
+1. Entre com a conta grátis e abra [Explorar imagens](https://www.familysearch.org/pt/records/images/). Em **Visualizar a pesquisa avançada**, escreva o número do filme em **Número do grupo de imagens** e clique em **Atualizar**.
+2. Clique no item da tabela. Ele abre em quadrinhos, com um cadeado em cada página fechada. O cadeado é por página, não do livro. Abra só as livres.
+3. Ache a freguesia, escrita no alto da página. Quase todos os livros seguem o alfabeto, mas só pela primeira letra: Aracati pode vir antes de Acaraú. Para pular, escreva o número no campo **Imagem** e aperte Enter.
+4. Leia a freguesia inteira na imagem. Comece antes da data do casamento no cartório, porque o da igreja pode ter sido anos antes.
+5. Veja o que o grau quer dizer em [Parentesco na dispensa de casamento](../metodos/06-leitura-de-documentos.md#parentesco-na-dispensa-de-casamento).
+
+Exemplo inventado: Bento Jatobá e Rita Curió casaram em 1880, e o livro não diz os pais. A licença traz "2º grau igual da linha lateral", então eram primos-irmãos. Se os pais dele já são conhecidos, um deles é irmão do pai ou da mãe de Rita.
+
+*Engana* porque só pede licença quem é parente ou tem outro impedimento: não achar não prova que não houve casamento. O livro não diz os pais de ninguém. A busca por texto falha: não trouxe uma licença de 1893 que está escrita na página. A continuação de uma freguesia pode estar em página vaga de outra letra: vimos Missão Velha no meio do A. O item 12 do filme 004815773, de 1893 a 1901, não é de parentesco: são licenças de lugar, por data. E a lista não traz livro comum de 1915 a 1921.
+
+Testado em 31/12/2026, de casa, com conta grátis: lemos na imagem a mesma freguesia em nove livros, de 1880 a 1914, e vieram quatro casais procurados. Um quinto, de perto de 1915, não apareceu. Dos livros antes de 1880 e depois de 1921, só vimos o nome na lista.
 
 ## Paróquias da Diocese de Sobral
 
@@ -159,6 +299,25 @@ No menu **Paróquias**, escolha a região. Na página **Araras**, procure a cida
 Exemplo inventado: Bento Jatobá foi batizado em Varjota em 1905. A paróquia de lá é de 2008, então o batismo está no livro de outra. Pergunte qual.
 
 *Engana* porque a data de criação não diz o ano do primeiro livro nem onde os volumes estão hoje. Conferido em 29/12/2026 na região Araras: Varjota (09/02/2008) e Reriutaba (03/11/1936). Ninguém escreveu para as secretarias. Dica de [lucassoaresol](https://github.com/lucassoaresol), no [PR 223](https://github.com/jotage0410/genealogia-brasil/pull/223).
+
+## Serra da Ibiapaba: livros de igreja do século 18, na Cúria de Tianguá
+A antiga freguesia de Viçosa, na serra da Ibiapaba, pegava também São Pedro de Ibiapina, hoje a cidade de Ibiapina. Uma [tese de história da UFF, de 2010](https://www.historia.uff.br/stricto/td/1232.pdf), lista na página 315 do PDF os livros que o autor consultou no Arquivo da Cúria Diocesana de Tianguá:
+
+| Livro | Anos |
+|---|---|
+| Batismos, nº 59 | 1766 a 1770 |
+| Batismos, nº 60 | 1780 a 1784 |
+| Batismos, nº 61 | 1781 a 1787 |
+| Batismos, nº 62 | 1787 a 1789 |
+| Batismos de São Pedro de Ibiapina, sem número | 1789 a 1802 |
+| Casamentos, nº 130 | 1775 a 1779 |
+| Casamentos, nº 131 | 1790 a 1806 |
+
+Serve quando um assento de Sobral ou de outra vila diz que a pessoa era "natural de Viçosa" ou "de São Pedro de Baiapina". Peça à cúria pelo número do livro, com o nome, os pais e os anos.
+
+Exemplo inventado: Simão Jatobá casou em Sobral em 1808 e o assento diz que nasceu em São Pedro de Baiapina. O batismo dele pode estar no nº 62 ou no livro de Ibiapina, e o casamento dos pais no nº 130.
+
+*Engana* porque a lista mostra só o que o autor da tese citou: pode haver outros livros, e entre 1779 e 1790 ela não traz casamento. Ela é de 2010. Testado em 31/12/2026: lemos a lista no texto da tese. Não falamos com a cúria, não sabemos se ela abre os livros ao público e não achamos as imagens na internet.
 
 ## Prefeitos e vereadores: resultados das eleições de 1947 a 1992
 
@@ -190,6 +349,21 @@ Exemplo inventado: Rita Curió casou em 1955 na Vila do Ipê. A paróquia da Vil
 
 *Engana* porque a data de criação não diz onde os livros estão hoje: alguns foram para a cúria, em Crato. O próprio site troca o nome de uma paróquia na mesma notícia ("Imaculado Coração" e "Imaculada Conceição"). Conferido em 29/12/2026: [Abaiara](https://diocesedecrato.org/abaiarenses-celebram-o-jubileu-de-prata-da-igreja-matriz-na-festa-da-pascoa/) tem paróquia só desde 06/01/1990. A cidade saiu de Milagres (IBGE), cuja paróquia é de 1850: é lá que se procura o que é de antes. Que os livros antigos estejam mesmo lá é dedução, ainda não conferida com a secretaria. Dica de [dyauss](https://github.com/dyauss), no [PR 568](https://github.com/jotage0410/genealogia-brasil/pull/568).
 
+## Quixeramobim: casamentos da igreja de 1755 a 1895, com busca por palavra
+Os casamentos da paróquia de Santo Antônio de Quixeramobim estão quase seguidos em um filme só do FamilySearch, o 004683136, com busca por palavra e imagem aberta. Servem para achar casal do sertão central. O registro costuma dizer os pais dos noivos e a freguesia onde cada um nasceu, como Icó, Baturité ou Canindé.
+
+Livros vistos: 1755 a 1800, 1800 a 1818, 1818 a 1831, 1831 a 1843, 1844 a 1859, 1859 a 1865, 1863 a 1871, 1871 a 1884 e 1884 a 1895. No mesmo filme há batismos de 1872 a 1879.
+
+1. Entre na conta grátis e abra a [busca presa no filme](https://www.familysearch.org/pt/search/full-text/results?q.text=%2BLima&q.groupName=004683136&count=100).
+2. No endereço, troque `Lima` pelo sobrenome. O `%2B` é o sinal de mais, que obriga a palavra a aparecer.
+3. Olhe os anos no título de cada resultado, para saber de que livro ele é.
+4. Abra a imagem antes de aceitar. O nome dos noivos está na margem.
+5. Leia de onde cada noivo era. O passo seguinte é o livro daquela freguesia.
+
+Exemplo inventado: Bento Curió casou em Quixeramobim em 1868. O termo diz que ele era "natural da freguesia de Canindé" e traz o nome dos pais. O batismo se procura em Canindé.
+
+*Engana* porque a transcrição troca nome de gente e de lugar: confira os dois na imagem. No livro de 1818 a 1831, as imagens 182 a 193, mais ou menos de junho de 1830 a janeiro de 1831, têm a tinta vazada e não dão leitura. A partir de meados dos anos 1830, o sobrenome do vigário enche a busca: veja se o nome achado é do noivo ou só a assinatura. A busca com duas palavras às vezes dá erro, que não vale como zero. Testado em 31/12/2026, com conta grátis, em casa: a transcrição de umas 200 imagens, de 1827 a 1838, foi lida, e um sobrenome comum trouxe 1.474 resultados, dos nove livros.
+
 ## Filmes de Sobral e de Santana do Acaraú: em que imagem cai cada ano
 
 No FamilySearch, os livros antigos de Sobral estão juntos em poucos filmes, fora de ordem. O site lista os 12 livros de batismo do filme 005190603 com a mesma descrição, "Sobral, 1834 a 1868", sem dizer o ano de cada um. Com este mapa você vai direto ao mês.
@@ -212,6 +386,47 @@ Onde está escrito o item, fique em **Ver somente o item**: o número é o de de
 Exemplo inventado: Rita Curió nasceu em Sobral por volta de junho de 1860. No filme 005190603, leia da imagem 2110 à 2140.
 
 *Engana* porque há assento copiado meses ou anos depois: não achou no mês, siga em frente. A máquina erra muito nome, então confira na imagem. E a busca por texto só com o número do filme deu zero no 005190620 para um prenome que está escrito na página. Páginas abertas em 29/12/2026; as datas vieram da transcrição automática, quase sempre de uma página só em cada trecho. Dica de [tsirlucas](https://github.com/tsirlucas), no [PR 572](https://github.com/jotage0410/genealogia-brasil/pull/572).
+
+## Vale do Acaraú: livros de igreja já transcritos, no Internet Archive
+
+Diego Carneiro pôs no Internet Archive a leitura automática dos livros de paróquias do vale do Acaraú. Cada livro é um arquivo com texto, e cada página traz o link da imagem no FamilySearch. Serve para procurar um nome em dezenas de livros antigos que nem sempre têm índice, e chegar à folha certa.
+
+| Coleção | Livros | O que tem |
+|---|---|---|
+| [Sobral](https://archive.org/details/s-049-batismos-de-sobral-1889-1900) | 81 | Batismos de 1725 a 1900, casamentos de 1762 a 1906, óbitos de 1752 a 1902, inventários de 1820 a 1917 |
+| [Santana do Acaraú](https://archive.org/details/s-11-batismos-de-santana-do-acarau-1884-1892) | 48 | Batismos de 1839 a 1949, casamentos de 1839 a 1960, óbitos de 1852 a 1874 |
+| [Acaraú](https://archive.org/details/l-018-batismos-de-acarau-1897-1902) | 52 | Batismos de 1843 a 1952, casamentos de 1843 a 1954, óbitos de 1854 a 1884 |
+| [Amontada e Uruburetama](https://archive.org/details/am-1-20-batismos-de-amontada-1897-1906) | 53 | Batismos de 1760 a 1927, casamentos de 1812 a 1954, óbitos de 1781 a 1813 |
+
+1. Abra a coleção. O endereço fala de um livro só, mas dentro há dezenas: clique em **SHOW ALL**, em *Download Options*, para ver a lista.
+2. Escolha o livro pelo tipo e pelos anos e abra o arquivo que termina em `_djvu.txt`.
+3. Procure com Ctrl+F um pedaço do nome, de várias formas. Não achou o filho? Procure o pai ou a mãe.
+4. Achou? Siga o link da página e leia a imagem no FamilySearch, com conta grátis.
+
+Exemplo inventado: Rita Curió, filha de Reginaldo Jatobá, não aparece com esse nome. Procurando só "jatob" e depois "reginal", surge um batismo com o pai escrito "Riginaldo Jatobá". A imagem mostra que é ela.
+
+*Engana* porque a máquina erra muito nome, junta palavras e corta linhas: não achar ali não prova que o registro não exista. Os anos são os do nome do arquivo e podem ter buracos ou estar errados. Há folha fotografada duas vezes, com leituras diferentes: compare. Os livros mais novos podem citar gente viva, e esses dados não se copiam. Testado em 31/12/2026: um batismo dos anos 1850 que já tínhamos lido na imagem estava no texto. Anos e quantidades vêm dos nomes dos arquivos; os livros não foram abertos um a um.
+
+## Icapuí e Areias (Ibicuitaba): que livros existem e quais não têm índice
+Serve para não confiar num zero do índice e para chegar ao centro do FamilySearch sabendo que livro pedir. Os anos são os do catálogo: [igreja de Icapuí](https://www.familysearch.org/pt/search/catalog/koha:762441) e [registro civil de Icapuí](https://www.familysearch.org/pt/search/catalog/koha:970108). O registro civil inclui Areias, hoje Ibicuitaba.
+
+| Livros | Anos | Grupo de imagens |
+|---|---|---|
+| Igreja, batismos | 1875 a 1883 e 1892 a 1895 | 007719868 |
+| Igreja, batismos | 1895 a 1934 | 008162209, itens 1 a 7 |
+| Igreja, batismos | 1936 a 1939 e 1944 a 1951 | 008163609 |
+| Igreja, casamentos | 1877 a 1883, **1883 a 1918**, 1935 a 1939 e 1943 a 1952 | 008162209, itens 8 a 13 |
+| Cartório, nascimentos | 1890 a 1932 | 008158410, itens 6 a 9 |
+| Cartório, casamentos | 1890 a 1957 | 008158410, itens 10 a 13 |
+| Cartório, óbitos | 1889 a 1959 | 008158410, item 14 |
+
+1. **Casamento na igreja de 1883 a 1918:** o livro existe e quase não tem índice. Não busque pelo nome. Anote o grupo e folheie num [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator), que é grátis.
+2. **Casamento de 1919 a 1934:** não há livro da igreja nessa lista. Vá ao cartório. O índice dele quase para em 1921, então depois disso também é preciso folhear.
+3. **Travou nos avós?** Procure no cartório o nascimento de um filho, até 1932. Nos dois registros de 1924 que abrimos, o índice traz os avós.
+
+Exemplo inventado: ninguém acha os pais de Bento Curió. A filha dele, Rita, já falecida, foi registrada em Areias em 1922. O registro dela pode dizer os pais de Bento.
+
+*Engana* porque nem todo mundo registrou o filho. O índice dos nascimentos é pequeno, com 24 registros em 1924, e às vezes junta nomes de mais de um registro. Testado em 31/12/2026, com conta grátis, de casa: lemos as duas listas do catálogo e contamos o índice. Nos casamentos da igreja, vieram 266 registros de 1870 a 1882 e só 6 de 1884 a 1899. As imagens não foram vistas, porque de casa elas não abrem.
 
 ## Livros da igreja de Itapipoca
 
@@ -246,6 +461,93 @@ Serve para saber, antes de começar, se vale procurar on-line ou se é melhor pe
 Exemplo inventado: Bento Jatobá Curió batizou filhos por volta de 1910. Com o sobrenome Curió vêm dois batismos. Com Jatobá, no lugar Imperatriz, vem mais um, num livro de Itapajé. Já uma filha casada em 1970 não está nos filmes: peça a certidão em inteiro teor.
 
 *Engana* porque a transcrição erra muito nome, e zero não prova ausência. O padre também trocava o sobrenome da mãe de um filho para outro. Não testamos os batismos de 1928 a 1937, de junho a dezembro de 1942, de 1944 a 1945 e de 1946 a 1950. Nos livros mais novos há gente viva: use só para quem já morreu. Testado em 29 e 30/12/2026, com conta grátis, em casa. Como controle, dois batismos já conhecidos voltaram na mesma busca. Dica de [gabeldev](https://github.com/gabeldev).
+
+### Itapipoca antiga: batismos de 1779 a 1871, casamentos com o lugar errado e óbitos sem o primeiro nome
+
+Serve para subir famílias de Itapipoca antes de 1890. São três coisas que o catálogo e o índice do FamilySearch escondem.
+
+**Os batismos antigos estão em outro filme.** Quem só usa o filme 004682961 vê quase tudo a partir de 1861 e acha que não há livro mais velho. O 004682960 tem batismos de 1779 a 1789, 1811, 1821 a 1832 e 1839 a 1871, em 3.235 imagens.
+1. Na [busca de texto completo](https://www.familysearch.org/pt/search/full-text), ponha o sobrenome e `q.groupName=004682960` no endereço, sem o lugar.
+2. Abra as folhas dos anos que faltam e confira na imagem.
+
+Exemplo inventado: o batismo de Rita, filha de Bento Jatobá, em 1845, está nesse filme. Testado em 31/12/2026: vieram 91 folhas para um sobrenome, dez foram abertas e quatro lidas na imagem. *Engana* nas folhas de tinta fraca, em que a transcrição erra muito.
+
+**Os casamentos de 1877 a 1886 estão como "Imperatriz, Maranhão".** Itapipoca se chamava Imperatriz, e o [filme 004682963](https://www.familysearch.org/pt/search/full-text/results?q.groupName=004682963) trocou o estado nas partes de 1877 a 1886 e de 1882. Nesses livros o casamento diz os pais dos noivos, mas quem filtra por Itapipoca não vê esses anos.
+1. Busque com `q.groupName=004682963`, sem o lugar.
+2. Ponha `q.surname=Lima`, sobrenome do vigário, que assina quase toda página.
+3. Em `q.text=`, ponha "com" e o nome da noiva entre aspas: o padre escrevia "Fulano, filho de..., com Fulana".
+
+Exemplo inventado: `+"com Rita Maria" +Bento` traz as folhas em que uma Rita Maria é a noiva. Testado em 30/12/2026: vieram 27 folhas e 15 foram abertas. *Engana* porque a máquina lê mal a letra desse vigário: zero não quer dizer que o casamento não está lá.
+
+**Muitos óbitos do cartório estão sem o primeiro nome.** Na coleção do [registro civil](https://www.familysearch.org/pt/search/collection/4157393), óbitos de Itapipoca vistos de 1946 a 1981 estão só com o sobrenome, como "da Conceição" ou "de Sousa". Pais e filhos também perdem o nome.
+1. Busque só o sobrenome, com `q.deathLikePlace=Itapipoca, Itapipoca, Ceará, Brasil` e `q.deathLikePlace.exact=on`.
+2. Aperte pelo ano de nascimento, não pelo nome.
+3. Compare os pais e os filhos do registro.
+
+Exemplo inventado: "Rita Jatobá" dá zero, e "Jatobá", nascida entre 1890 e 1900, traz a ficha sem o nome. Testado em 30/12/2026, em quatro buscas. *Engana* porque, sem o nome, é só pista até ver a imagem ou a certidão. E há gente recente: não procure quem está vivo. Dica de [IgorCifer](https://github.com/IgorCifer).
+
+### Itapipoca no BrasilisGen: cartório, terras e Guarda Nacional
+
+A pasta de Itapipoca no [BrasilisGen](brasilisgen.md#ceará) tem três conjuntos que cobrem o que falta no FamilySearch. São fotos, grátis e sem conta, mas sem busca por palavra.
+
+**[Registro civil](https://drive.google.com/drive/folders/1iRQ7TacPBMxdywo45oq1oX4cdpm19mEc):** cópia aberta de livros que, no FamilySearch, só abrem em centro. Nascimentos de 1892 a 1897 (199 fotos), 1898 a 1903 (206), 1905 a 1918 (240) e 1918 a 1931 (206); casamentos de 1890 a 1892, incompleto (134). O nascimento diz os quatro avós.
+1. Abra a pasta do período. Cada foto traz no nome o código da imagem no FamilySearch.
+2. Achou a pessoa no índice do FamilySearch? Procure a foto com o mesmo código.
+3. Sem código, leia a margem, que traz o nome da criança.
+
+Exemplo inventado: Bento Jatobá nasceu em 1913, e o registro dele está entre os de outubro de 1917. *Engana* porque muita criança foi registrada anos depois, e várias páginas de 1918 a 1931 estão comidas por inseto. Traz gente que pode estar viva: use só para quem já morreu. Testado em 30 e 31/12/2026, passando pelas fotos dos cinco conjuntos.
+
+**[Registro de terras, 1857 a 1858](https://drive.google.com/drive/folders/10t_O6JPFMPBEzWQDoN72LHVQGbH7F5Rj):** o livro, uma transcrição de 298 páginas e um índice à mão de 29 páginas. Mostra quem tinha terra num sítio e com quem fazia divisa.
+1. Comece pelo índice. Ele está em ordem de letra do lugar, não do dono, e deixa donos de fora: veja [o que falta nele](brasilisgen.md#itapipoca-ce-terras-de-1857-e-1858-não-confie-só-no-índice).
+2. Anote a folha e o número.
+3. Vá à transcrição e some 599 ou 600 ao número: o nº 9 do índice é o 608.
+
+Exemplo inventado: Bento Jatobá vivia no sítio Cedro, e a letra C traz os donos do Cedro. *Engana* porque só aparece quem declarou terra, e a declaração não diz parentesco. A transcrição tem 1,2 GB, só abre baixando, e falta nela um trecho, mais ou menos do número 1332 ao 1344. Testado em 31/12/2026: índice inteiro e sete páginas da transcrição.
+
+**[Guarda Nacional](https://drive.google.com/drive/folders/1d3tRYUlj0YQH4Bl1ZVkAviJeNfL0CStv):** duas listas com nome, idade, estado civil, profissão e renda. A pasta "1866 - B" tem cerca de 2.140 homens do serviço ativo; a "1869 - B", cerca de 840, de 50 anos ou mais nas folhas vistas. Servem para achar a idade e o quarteirão de um homem quando o livro da igreja está apagado.
+1. A folha da esquerda tem os nomes; a da direita, a profissão e o lugar do quarteirão.
+2. Dentro do quarteirão, os nomes vão quase em ordem alfabética.
+3. Abreviaturas: "Fr.co" é Francisco, "M.el" é Manoel, "S.a" é Silva, "Per.a" é Pereira, "Roiz" é Rodrigues, "C.ta" é Costa.
+
+Exemplo inventado: Bento Jatobá aparece na lista de 1866 com 30 anos, solteiro, lavrador. Nasceu perto de 1836. *Engana* porque não diz os pais, e nome comum pode ser outro homem. As pastas de 1867 e 1868 são só ofícios. Testado em 31/12/2026: nomes das duas listas lidos na imagem, em leitura rápida. Dica de [IgorCifer](https://github.com/IgorCifer).
+
+## Mundaú (Trairi) e Areias (Icapuí): ler a lista inteira do cartório
+Os cartórios de duas vilas de praia estão no índice do FamilySearch: Mundaú, em Trairi, e Areias, hoje Ibicuitaba, em Icapuí. A imagem só abre em centro do FamilySearch ou biblioteca afiliada. Serve para ler o nome de todos os mortos de uma vila pequena, em vez de procurar um nome que pode estar escrito errado.
+
+| Vila | Grupo de imagens | O que vimos no índice |
+|---|---|---|
+| Mundaú | 008162365 | Casamentos de 1943 no item 14, óbitos de 1947 no 16 e de 1976 no 17 |
+| Areias | 008158410 | Casamentos civis de cerca de 1913 a 1921 no item 11 |
+
+1. Entre na conta grátis e abra os [óbitos de Mundaú, de 1938 a 2017](https://www.familysearch.org/pt/search/record/results?q.surname=*&q.deathLikePlace=Mundau%2C%20Trairi%2C%20Cear%C3%A1%2C%20Brasil&q.deathLikePlace.exact=on&q.deathLikeDate.from=1938&q.deathLikeDate.to=2017&q.deathLikeDate.exact=on&count=100). O `*` no sobrenome traz todo mundo, e o `exact=on` prende na vila e nos anos. São 249 nomes.
+2. Para as páginas seguintes, acrescente ao endereço `&offset=100` e depois `&offset=200`.
+3. Leia também os pais de cada um. Quem você procura pode aparecer só como pai ou mãe.
+4. Achou? Na ficha, abra "Informações do documento" e anote grupo, item e imagem.
+5. Leve esses números a um [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator), que é grátis, ou peça a certidão ao cartório.
+
+Exemplo inventado: não há óbito de Bento Curió em Mundaú. Mas uma Rita Curió, sobrenome raro na vila, aparece como mãe num óbito de 1962. Vale ver se é parente dele.
+
+*Engana* porque o lugar precisa estar escrito como o site escreve: "Mundau, Trairi, Ceará, Brasil", sem acento em Mundau. O índice também troca Areias por "Areias, Quixadá". Só aparece o que foi indexado: não achar não prova que a pessoa não morreu ali. Os óbitos mais novos citam filhos e viúvos que podem estar vivos: não copie dado deles. Testado em 31/12/2026, com conta grátis, em casa: os 249 nomes foram lidos no índice, e as imagens que tentamos só abrem em centro.
+
+## Cascavel: óbitos da igreja abertos, do cartório fechados
+
+Serve para quem procura um óbito em Cascavel. Os livros de óbito da igreja de 1881 a 1946 estão abertos e com transcrição, num filme só. Os óbitos do cartório também foram filmados, mas têm cadeado em casa.
+
+| Livros | Onde | O que vimos |
+|---|---|---|
+| Óbitos da igreja de Cascavel, 1881 a 1946 | Filme 004815788, um item por livro (1881-1885, 1885-1889, 1889-1893, 1893-1898, ..., 1913-1916, 1918-1920, 1920-1923, 1923-1929, 1929-1946) | Páginas abertas e com transcrição |
+| [Registro civil de Cascavel](https://www.familysearch.org/pt/search/catalog/koha:467164), óbitos 1889 a 1922 | Filme 8107025, itens 5 a 12 | Cadeado nas imagens 1 e 1800 |
+| Idem, óbitos 1889 a mar/1927 | Filme 8162136 | Cadeado nas imagens 1 e 2500 |
+| Idem, óbitos 1922 a 1925 | Filme 8157685, itens 23 a 25 | Cadeado na imagem 1 |
+
+1. Comece pela igreja. Na [busca de texto completo](https://www.familysearch.org/pt/search/full-text), use o nome com `+` e restrinja ao filme 004815788. Nos resultados, o nome da coleção diz os anos de cada livro ("Religious Death Records 1913-1916").
+2. A busca não achou? Abra o livro dos anos certos e leia página por página: a transcrição erra nomes.
+3. Só se a igreja falhar, vá ao cartório. Anote o filme e o item da linha de óbitos do ano e veja as imagens num centro de FamilySearch (há um em Fortaleza) ou numa biblioteca afiliada. Ou peça a certidão ao cartório, com o ano aproximado.
+
+Exemplo inventado: Rita Curió morreu antes de 1925. A busca por "Curió" no filme da igreja não acha, mas ela aparece lendo o livro de 1913-1916 página por página, escrita "Corió".
+
+*Engana* porque nem a lista do filme nem a primeira busca mostram todos os livros: nós mesmos achamos primeiro só o de 1923-1929 e pensamos que era o começo. Confira o catálogo da paróquia de Cascavel (koha:1006129), que lista "Óbitos 1872-1883, 1885-1946". O catálogo koha:1006122, com os mesmos filmes de batismo, é de Aquiraz, não de Cascavel. A busca de texto dá zero nos filmes do cartório, até para "Silva": eles não têm transcrição. Testado em 01/01/2027, com conta grátis, em casa.
+
 ## Várzea Alegre: casamentos de 1902 a 1917 em livro de batismo
 Serve para quem procura um casamento em Várzea Alegre, ou no antigo povoado do Junco, e acha que o livro não existe. Os livros com título de casamento vistos na busca vão de 1882 a 1902 e recomeçam em 1917. Muitos casamentos desse intervalo estão em dois livros que o FamilySearch chama de "Registros de Batismo": 1902 a 1905 e 1909 a 1917.
 
@@ -258,14 +560,85 @@ Exemplo inventado: Bento Jatobá casou em 1910 na capela do Junco. O termo está
 
 *Engana* porque a leitura automática erra muito nesses dois livros: zero não prova nada. E o título não cobre todos os anos que estão dentro: há termos de 1907 no livro de 1902 a 1905, e de 1902 no de 1909 a 1917. Testado em 30/12/2026: mais de 20 páginas de casamento abertas pela transcrição, com termos de 1902 a 1916. O casamento procurado não apareceu, e não se sabe se todos os anos estão completos. Do cartório de Caririaçu, um registro foi lido na imagem. Dica de [stormofsteel](https://github.com/stormofsteel), na issue [864](https://github.com/jotage0410/genealogia-brasil/issues/864).
 
+## Crateús: livros da paróquia, e casamentos só a partir de 1847
+Serve para quem procura batismo, casamento ou óbito antigo da paróquia Senhor do Bonfim de Crateús. O [catálogo](https://www.familysearch.org/pt/search/catalog/koha:1174398) "Registros paroquiais, 1834-1958" tem 5 filmes: batismos desde 1834 (filme 004816030), casamentos desde abril de 1847 (004816033) e óbitos de 1835 a 1852 e depois (004816034). **Antes de abril de 1847 não há livro de casamento de Crateús no FamilySearch.**
+
+1. Aberto pelo número do filme, tudo aparece com cadeado. Abra uma imagem qualquer do filme pelo índice ou pela [busca de Imagens](https://www.familysearch.org/pt/records/images/), com conta grátis.
+2. No painel **Informações**, use "Voltar ao item anterior" e "Ir para o próximo item". Cada livro abre como um item. Os casamentos de abril de 1847 a agosto de 1867 são o item 4 do filme 004816033, com 242 imagens.
+3. A primeira imagem do item tem cadeado? Digite um número maior no campo **Imagem**: as seguintes abrem.
+4. O nome dos noivos está na margem de cada termo. Leia a margem primeiro e o termo só quando o nome bater.
+5. O casamento é de antes de 1847? Procure o batismo do primeiro filho do casal, que costuma dar o nome dos avós. Veja também os casamentos de 1843 e 1844 no [BrasilisGen](brasilisgen.md#ceará) e os livros das paróquias vizinhas.
+
+Exemplo inventado: Bento Jatobá casou em Crateús por volta de 1842. Nos casamentos ele não aparece, porque o livro começa em 1847. O batismo do filho, de 1845, está nos batismos de 1834 a 1852 e dá os avós dos dois lados.
+
+*Engana* porque dois padres escreviam no mesmo livro, o vigário e o coadjutor, e as datas vão e voltam algumas páginas. Há páginas fotografadas duas vezes: as imagens 48 e 49 do item 4 são iguais. Esses livros não estão no índice, então é preciso folhear. Testado em 31/12/2026, com conta grátis, em casa: lidos os nomes da margem das imagens 4 a 49 do item 4, de abril de 1847 a novembro de 1851, com uns 9 termos por imagem. Dica de [gabrielmarrocos](https://github.com/gabrielmarrocos).
+
+## Trairi e Mundaú: livros da igreja que abrem de casa
+Os livros da paróquia de Nossa Senhora do Livramento, de Trairi, têm busca por palavra no FamilySearch, e as imagens abrem em casa. Servem para achar gente da praia de Mundaú e quem veio de outra praia para lá. O casamento dos anos 1940 diz onde cada noivo nasceu e foi batizado.
+
+| Filme | O que tem |
+|---|---|
+| 004682976 | Batismos de 1920 a 1930, casamentos de 1872 a 1891, de 1906 a 1922 e de 1931 a 1955, óbitos de 1942 a 1957, e um livro só da vila de Mundaú, de 1948 a 1953 |
+| 004682975 e 004682974 | Outros livros da mesma paróquia. O 004682974 traz também casamentos de Pentecoste, de 1900 a 1914 e de 1945 a 1955 |
+
+1. Entre na conta grátis e abra a [busca presa no filme 004682976](https://www.familysearch.org/pt/search/full-text/results?q.text=%2BLima&q.groupName=004682976&count=100).
+2. No endereço, troque `Lima` pelo sobrenome. O `%2B` é o sinal de mais, que obriga a palavra a aparecer.
+3. Para outro filme, troque o número depois de `q.groupName=`. Serve para qualquer filme do FamilySearch que tenha texto.
+4. Olhe os anos no título de cada resultado e abra a imagem antes de aceitar.
+
+Exemplo inventado: Bento Curió casou em Trairi em 1936, e o termo diz "natural de Itapipoca". O batismo dele está nos livros de lá, e não nos de Trairi.
+
+*Engana* porque a transcrição erra muito nome. Faltam os casamentos de novembro de 1922 a novembro de 1931. Nos óbitos, o sobrenome do vigário aparece em toda página: veja se o nome achado é do morto ou só a assinatura. Nos livros mais novos há gente que pode estar viva: use só para quem já morreu. Testado em 31/12/2026, com conta grátis, em casa: um sobrenome comum trouxe 1.027 resultados no primeiro filme, e páginas de casamento e o livro de óbitos de Mundaú foram abertos na imagem.
+
+## Sorteio militar de 1927 no jornal, com o nome do pai
+
+Serve para achar o pai de um homem que estava em idade de servir em 1927, quando não há batismo nem registro. Em setembro e outubro daquele ano, o *Correio do Ceará* publicou, com o título "A Junta de Sorteio Militar", os rapazes sorteados para o Exército em cada município. Quase todos vêm com o nome do pai, ou o da mãe.
+
+1. Abra o [Correio do Ceará na Hemeroteca](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=028290). É grátis. O site pede um código de tempos em tempos, e quem digita é a pessoa.
+2. Na lista de pastas, à esquerda, escolha a edição da tabela e vá à página indicada.
+3. Leia a cidade inteira. Muitos aparecem só com o primeiro nome.
+
+| Edição e página | Municípios |
+|---|---|
+| 3744 | Fortaleza (fim da lista) |
+| 3745, p. 3 | Acaraú, Aquiraz, Aracati, Aracoiaba, Araripe, Barbalha, Baturité |
+| 3746 a 3749 | não abrimos; pela ordem do alfabeto, devem trazer as cidades seguintes |
+| 3752, p. 3 | Lavras e o começo de Limoeiro |
+| 3753, p. 4 | o resto de Limoeiro |
+| 3757, p. 4 | fim de Maranguape, Maria Pereira, Maurity |
+| 3759, p. 3 | Morada Nova, Nova Russas, Pacatuba |
+| 3760, p. 4 | Palma, Pedra Branca, Pereiro e o começo de Quixadá |
+| 3761, p. 3 | o resto de Quixadá, Quixeramobim, Redenção, Riacho do Sangue, Saboeiro e o começo de São João de Uruburetama |
+| 3762, p. 4 | o resto de São João de Uruburetama, Santana, Santa Quitéria, São Benedito, Russas, São Francisco de Uruburetama, São Mateus, Senador Pompeu e o começo de Sobral |
+| 3764, p. 5 | o resto de Sobral, Soure, Tamboril, Tianguá, Trairi, Ubajara |
+
+A cidade não está na tabela? Busque no jornal `"resultado dos sorteios em varios"`, com as aspas. A busca mostra quase todas as páginas da lista, mas não trouxe a 3760 nem a 3761.
+
+Há outros sorteios no mesmo jornal. A edição 1980, de 1921, página 4, traz os de Fortaleza da classe de 1900, com o pai. As listas do interior que vimos em 1918 dão só nome, número e cidade.
+
+Exemplo inventado: falta o pai de Bento, nascido por volta de 1905 em Aracoiaba. Na edição 3745 está "Bento, filho de Simão Jatobá". É a pista para procurar o casamento de Simão.
+
+Testado em 31/12/2026: lidas na imagem as cidades de Aracoiaba, Baturité, Lavras, Limoeiro, Quixadá, Quixeramobim e Redenção; as outras, só o título. *Engana:* só entra quem foi sorteado, não todos os alistados. A lista não diz idade nem povoado, então pai de nome comum é só pista.
+
 ## Cuidados daqui
 
 - **O nome da cidade sai torto no índice.** Já vimos "Acaracu", "Acara - u" e até "Nicara - ú" para Acaraú. Deu zero com o lugar? Tire o lugar, ou procure por um pedaço do nome. O zero pode ser falso: em 12/2026, um prenome raro buscado com o lugar "Acaraú" deu zero, e a pessoa estava em dois nascimentos de lá, como mãe. Ela só apareceu na busca pelo marido, sem lugar.
+- **Família do litoral leste que some antes de 1880.** Icapuí, Areias (hoje Ibicuitaba) e Aracati ficam perto da divisa. Procure o batismo também em Mossoró, no Rio Grande do Norte: [passo a passo](rio-grande-do-norte.md#mossoró-batismos-e-casamentos-com-busca-por-palavra-e-a-família-do-litoral-leste-do-ceará).
 - **Cidade que mudou de nome ou de município.** Bela Cruz era Santa Cruz, distrito de Acaraú: registro antigo pode estar como Acaraú ou Santa Cruz. Marco aparece como "Marco, Santana", porque pertencia a Santana do Acaraú.
 - **Milagres tem xará na Paraíba.** Os livros "Nossa Senhora dos Milagres" fotografados pela [Biblioteca Britânica (EAP627)](https://eap.bl.uk/collection/EAP627-1-2/search) e pela Vanderbilt são de São João do Cariri, na Paraíba, e não de Milagres, no Ceará. A pista é "Cariri de Fora" no título. Visto em 29/12/2026. Dica de [dyauss](https://github.com/dyauss), no [PR 568](https://github.com/jotage0410/genealogia-brasil/pull/568).
 - **Coreaú se chamava Palma até 30/12/1943**, ou Palmas: a [ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/ceara/coreau.pdf) usa os dois. Ficou dentro de Granja de 1920 a 1921 e de novo a partir de 1931, e aparece em Massapê de 1933 a 1935. Exemplo inventado: Bento Jatobá nasceu em Coreaú em 1932. Procure em Palma, Palmas, Granja e Massapê. *Engana:* há outras cidades chamadas Palma e Palmas, e mudar de município não quer dizer que o livro mudou de cartório. Ficha lida em 29/12/2026. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR), na issue [341](https://github.com/jotage0410/genealogia-brasil/issues/341).
+- **Icapuí: parte dos livros da igreja está no índice, e a imagem só abre em centro.** Os casamentos de 1883 a 1918 quase não têm índice: veja [que livros existem](#icapuí-e-areias-ibicuitaba-que-livros-existem-e-quais-não-têm-índice). A sede da paróquia era Areias, hoje Ibicuitaba, até 1942, e tudo era Aracati. Para achar gente de lá, procure pelo número do filme, e não pelo lugar.
+  1. Entre na conta grátis e abra a busca no [filme 1998277](https://www.familysearch.org/pt/search/record/results?q.filmNumber=1998277&q.surname=Lima), com batismos dos anos 1890, ou no [grupo 008162209](https://www.familysearch.org/pt/search/record/results?q.filmNumber=008162209&q.surname=Lima), com batismos e casamentos de 1880 a 1940, misturados com os de outras cidades.
+  2. No endereço, troque `Lima` pelo sobrenome. No grupo 008162209, procure também só pelo sobrenome: muitos registros estão sem o primeiro nome.
+  3. Anote o número do livro e a data, e veja a imagem num [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator).
+
+  Exemplo inventado: Rita Curió nasceu em Icapuí em 1911. O índice do grupo 008162209 dá os pais, e a imagem, no centro, pode dar os avós. *Engana:* o índice do registro civil escreve "Areias, Quixadá", e deve ser esta Areias. No grupo 008162209 há datas erradas, como "1725". Testado em 31/12/2026, com conta grátis: um sobrenome comum trouxe 23 registros no primeiro e 1.804 no segundo. Em um registro de cada, o botão da imagem respondeu que ela só abre em centro ou biblioteca afiliada.
 - **Livro de Arneiroz guardado como Baturité.** No FamilySearch, Arneiroz só aparece com um livro de batismos, de 1800 a 1802. Outro está no filme 004815758, item 7, com 94 imagens, e o site o chama de "Baturité, batismos, junho de 1814 a janeiro de 1835". O termo de abertura, na imagem 3, diz "freguezia de N. Senhora da Pas" e "Arneiros 25 de 7br.º de 1838". Nossa Senhora da Paz é a padroeira de Arneiroz; a de Baturité é Nossa Senhora da Palma. Nas páginas que abrimos há batismos de 1835 e 1837, lançados depois. Abra pelo número do filme, como no [mapa de Sobral](#filmes-de-sobral-e-de-santana-do-acaraú-em-que-imagem-cai-cada-ano). *Engana:* os outros itens do mesmo filme podem ser mesmo de Baturité. Termo lido na imagem em 29/12/2026; o livro não foi folheado inteiro. Dica de [tsirlucas](https://github.com/tsirlucas), no [PR 572](https://github.com/jotage0410/genealogia-brasil/pull/572).
-- **Casamentos de Baturité dos anos 1880 não estão on-line.** No [catálogo do FamilySearch](https://www.familysearch.org/search/catalog/1007306), os registros paroquiais de Nossa Senhora da Palma, Baturité, trazem a linha "Casamentos 1876, 1880-1893" no filme 004815761, itens 3 a 7. Nas imagens, esses itens são batismos: a imagem 520 é de outubro de 1880 a agosto de 1881, a 700 vai de agosto de 1881 a junho de 1884 e a 900 de janeiro de 1885 a maio de 1886 (o título aparece no topo do visualizador). Na lista da coleção "Brasil, Ceará, Registros da Igreja Católica", em Baturité, Nossa Senhora da Palma, os matrimônios pulam de 1844-1854 para "1890, fev. a 1908, jul.", no filme 004815759. Para um casamento de 1855 a 1889, use o batismo dos filhos, que diz "filho legítimo de", e passe pelos [caminhos](../metodos/01-caminhos.md): paróquias vizinhas, dispensas matrimoniais na Arquidiocese de Fortaleza ou pedido à própria paróquia (não testamos esses). Exemplo inventado: Bento Jatobá e Rita Curió batizam filhas "legítimas" em Baturité em 1891 e 1896; o casamento deles, de 1888, não aparece em nenhum livro on-line. *Engana:* conferimos quatro pontos do filme e a lista da coleção, não todas as imagens; um pedaço de livro de casamentos pode estar perdido no meio dos batismos. Visto em 30/12/2026, com conta grátis. Dica de [clivoa](https://github.com/clivoa).
+- **Os óbitos "de Catarina" de 1933 a 1939 são de Santa Catarina.** O filme 107753418 do FamilySearch diz "Catarina, Saboeiro, Ceará", mas é de [Joinville](santa-catarina.md#joinville-óbitos-do-distrito-de-pedreira-guardados-como-maranhão-e-ceará). Visto na imagem em 31/12/2026.
+- **Casamentos de Baturité dos anos 1880 não estão on-line.** No [catálogo do FamilySearch](https://www.familysearch.org/search/catalog/1007306), os registros paroquiais de Nossa Senhora da Palma, Baturité, trazem a linha "Casamentos 1876, 1880-1893" no filme 004815761, itens 3 a 7. Nas imagens, esses itens são batismos: a imagem 520 é de outubro de 1880 a agosto de 1881, a 700 vai de agosto de 1881 a junho de 1884 e a 900 de janeiro de 1885 a maio de 1886 (o título aparece no topo do visualizador). Na lista da coleção "Brasil, Ceará, Registros da Igreja Católica", em Baturité, Nossa Senhora da Palma, os matrimônios pulam de 1844-1854 para "1890, fev. a 1908, jul.", no filme 004815759. Para um casamento de 1865 a 1889, use o batismo dos filhos, que diz "filho legítimo de", e passe pelos [caminhos](../metodos/01-caminhos.md): paróquias vizinhas, dispensas matrimoniais na Arquidiocese de Fortaleza ou pedido à própria paróquia (não testamos esses). Exemplo inventado: Bento Jatobá e Rita Curió batizam filhas "legítimas" em Baturité em 1891 e 1896; o casamento deles, de 1888, não aparece em nenhum livro on-line. *Engana:* conferimos quatro pontos do filme e a lista da coleção, não todas as imagens; um pedaço de livro de casamentos pode estar perdido no meio dos batismos. Visto em 30/12/2026, com conta grátis. Dica de [clivoa](https://github.com/clivoa).
+- **Capelas do sul de Aracoiaba batizavam nos livros de Acarape e de Redenção, não nos de Baturité.** Até 1890, Aracoiaba era distrito de Baturité, e o `lugar.py` manda procurar lá. Mas capelas como a de Vazantes eram de outra freguesia. (1) Até 1890, abra os batismos de **Acarape** ("Registros de Batismo: Acarape, Ceará", 1871 a 1890). (2) De 1890 a 1915, abra o filme de batismos de **Redenção** (1890 a 1915, mais de 3 mil imagens, com transcrição automática). (3) Na [busca de texto completo](https://www.familysearch.org/pt/search/full-text), ponha o nome entre aspas e a capela solta, `"Bento Jatobá" Vazantes`, ou leia o filme página por página no painel "Transcrição". (4) Depois de 1914, procure também nos livros de Aracoiaba. Os casamentos de quem morava na divisa podem estar em **Cascavel**. Exemplo inventado: Bento Jatobá nasceu em Vazantes em 1888 e não está nos batismos de Baturité. Está no livro de Acarape, "baptizado na Povoação de Vazantes". O irmão dele, de 1896, está no de Redenção, "na Capella das Vazantes". *Engana:* não vimos o ato que mudou os limites das freguesias, e as datas de corte vêm só de onde os registros aparecem. Outras capelas de Aracoiaba podem ter ficado com Baturité ou Cascavel. Testado em 31/12/2026: batismos feitos em Vazantes no livro de Acarape (1887) e no de Redenção (1891 a 1904), lidos na transcrição e um deles também na imagem. Os casamentos das mesmas famílias saíram nos livros de Cascavel (1918 a 1935). Dica de [clivoa](https://github.com/clivoa).
+- **Casamentos de Baturité de 1890 a 1952 abrem com busca por palavra.** Estão no filme 004815759, de Nossa Senhora da Palma, que traz também os de 1852 a 1864, embora a lista da coleção só anuncie até 1854. Serve para achar um casamento sem folhear o livro. (1) Abra a [busca de texto completo presa ao filme](https://www.familysearch.org/pt/search/full-text/results?q.groupName=004815759&q.text=%2BJATOBÁ) e troque Jatobá pelo sobrenome, com o `+` na frente. Não ponha lugar. (2) Repita com outras grafias, como Teresa e Thereza. (3) A primeira imagem do livro diz "restrita"? Entre por um resultado da busca: as páginas que abrimos assim apareceram. Os batismos de 1914 a 1923 estão no filme 004815762. Exemplo inventado: `+Jatobá` lista as páginas em que Bento Jatobá é noivo ou testemunha. *Engana:* numa página de 1911, os termos diziam a idade e as testemunhas, mas não os pais dos noivos. E a leitura automática erra nomes. Testado em 31/12/2026, com quatro palavras.
+- **Aracoiaba: a paróquia começa em 1914, e há índice no fim do livro.** No filme 004815755, de Nossa Senhora da Conceição, os batismos e casamentos começam em julho de 1914 e os óbitos em junho. Serve para não procurar ali um batismo mais antigo, e para achar um nome sem folhear tudo. (1) Antes de 1914, procure nas paróquias vizinhas: Baturité e, para capelas como a de Vazantes, Acarape e Redenção (veja acima). (2) De 1914 em diante, abra o livro do ano e vá às últimas imagens. (3) O índice é pela primeira letra do nome da criança, com o nome do pai e um número. (4) O número é o do termo, não o da folha: vá a ele e confira a mãe. Exemplo inventado: na letra R está "Rita, Bento Jatobá, 90"; o termo 90 diz a mãe e os padrinhos. *Engana:* o índice não traz a mãe, e o termo que abrimos era de um xará. Índice testado em 31/12/2026, só no livro de batismos de 1919 a 1922. Que os registros anteriores estejam em Baturité é dedução, não foi conferido.
 - **Registro de nascimento feito adulto.** Muita gente nascida depois de 1889 só foi registrada em 1931 ou 1932, sem multa, pelo [Decreto nº 19.710](https://legis.senado.leg.br/norma/437557/publicacao/15619002). Sinais: irmãos de idades diferentes registrados com o mesmo oficial e o mesmo escrivão, e uma irmã já com o nome de casada entre as pessoas do registro. A data de nascimento foi dita pela família. Veja [a data não bate](../metodos/02-prova.md#a-data-não-bate-ainda-pode-ser-a-pessoa).
 - **Data esquisita no índice da Igreja.** Já vimos batismo indexado com ano de 1725 para criança nascida em 1909. Confie na data que faz sentido com os pais e abra a ficha de cada pessoa do registro.
 - **O escrivão e as testemunhas entram no índice** como outras pessoas do registro. Num nascimento de 1913, o índice listava o oficial, o escrivão e testemunhas. Não confunda com parente, mas passe todos pela lista da família: no interior, o escrivão podia ser primo.

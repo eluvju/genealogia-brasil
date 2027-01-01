@@ -95,13 +95,13 @@ const datas = (() => {
     const s = x.papel || '';
     if (/não aparece|não é el[ea]\b|não se sabe/i.test(s)) return 'outro';
     if (/já falecid/i.test(s)) return 'post';
-    const morto = d.tipo === 'óbito' && /^(?:[oa] )?falecid/i.test(s);
+    const morto = d.tipo === 'óbito' && /^(?:(?:[oa] )?(?:falecid|finad)|quem (?:já )?(?:morreu|faleceu))/i.test(s);
     if (/pode ser|provável|se for|deve ser|sem prova/i.test(s)) return morto ? 'mduvida' : /\bav[ôó](?!\p{L})|(?:pai|mãe) d[oa] noiv|\bfilh[oa]|irmã/iu.test(s) ? 'cduvida' : /batizad|registrad/i.test(s) && !/d[oa] (?:batizad|registrad)/i.test(s) ? 'nduvida' : 'duvida';
     if (morto) return 'morte';
     if (/^(?:[oa] )?(?:batizad|registrad|noiv|padrinho|madrinha|testemunha|candidat|profess|quem |nomead|juiz|don[oa]\b|oficial|mestre|funcion|aposentad|trabalhador|um dos|parte )/i.test(s)) return 'vida';
     // pai e mãe provam vida no registro de um bebê, não no de um adulto
     if (['batismo', 'nascimento', 'certidão'].includes(d.tipo) && /^(?:[oa] )?(?:pai|mãe)(?: d[oa]s? (?:batizad|registrad|criança|dois).*)?$/i.test(s)) {
-      const f = (d.papeis || []).find(y => y.pos && /^(?:[oa] )?(?:batizad|registrad)/i.test(y.papel || '')), n = f && PES.get(f.pos)?.nasc?.ano;
+      const f = (d.papeis || []).find(y => y.pos && /^(?:(?:[oa] |quem foi )?(?:batizad|registrad)|quem nasceu)/i.test(y.papel || '')), n = f && PES.get(f.pos)?.nasc?.ano;
       return n && d.ano - n > 2 ? 'cita' : 'vida';
     }
     return 'cita';
@@ -236,7 +236,7 @@ const datas = (() => {
   /* ---------- 4. As linhas, em ordem ----------
      Cada casal fica junto, e logo abaixo vêm os pais dele e depois os pais dela: quem desce a página volta no tempo. */
   const op = { ramo: 0, parentes: false };
-  const usa = q => PES.has(q) && !FORA.has(q) && !acimaDePonteiro(q) && (estado.pistas || !ePista(q));
+  const usa = q => PES.has(q) && !FORA.has(q) && !(estado.juntar && ePonteiro(q)) && !acimaDePonteiro(q) && (estado.pistas || !ePista(q));
   function casais(r) {
     if (!r) return [[1], [2, 3].filter(usa)].filter(c => c.length);
     const l = [[r].filter(usa)], desce = a => { const c = [2 * a, 2 * a + 1].filter(usa); if (c.length) { l.push(c); c.forEach(desce); } };

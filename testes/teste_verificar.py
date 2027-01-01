@@ -154,6 +154,20 @@ class AsCegas(Base):
     def test_so_o_primeiro_nome_nao_basta(self):
         self.assertIn("NÃO BATEU: o nome da pessoa.", self.le(nome="Bento"))
 
+    def test_sobrenome_que_tambem_e_prenome(self):
+        for nome, lido in (("Bento Tomé", "Bento Tomé"), ("Bento Tomé", "Bento Thomé"), ("Bento Vicente", "Bento Vicente"), ("Bento de Jesus", "Bento de Jesus")):
+            self.registro.unlink(missing_ok=True)
+            self.de(8)["nome"] = nome
+            self.grava()
+            self.assertIn("Bateu.", self.roda("leu", nome, "--nome", lido, "--filho", "Tomé", "--ano", "1920", "--quem", "x"), (nome, lido))
+
+    def test_sobrenome_que_tambem_e_prenome_nao_vale_pela_metade(self):
+        for nome, lido in (("Bento Tomé", "Bento"), ("Bento Tomé", "Bento Vicente"), ("Bento Tomé", "Tomé Bento"), ("Bento Tomé", "Rita Tomé"), ("Bento Tomé", "Bento Tomé Filho"), ("Bento Tomé", "Bento Tomé Neto"), ("Bento Tomé", "Bento Tomé filho"), ("Bento Tomé filho", "Bento Tomé"), ("Bento Tomé", "Bento Tomé neto"), ("Bento Tomé", "Bento Tomé de Jesus"), ("Bento de Jesus", "Bento")):
+            self.registro.unlink(missing_ok=True)
+            self.de(8)["nome"] = nome
+            self.grava()
+            self.assertIn("NÃO BATEU: o nome da pessoa", self.roda("leu", nome, "--nome", lido, "--filho", "Tomé", "--ano", "1920", "--quem", "x"), (nome, lido))
+
     def test_sem_o_filho_nao_anota(self):
         with self.assertRaises(SystemExit):
             self.roda("leu", "Bento Jatobá", "--nome", "Bento Jatobá", "--ano", "1920", "--quem", "x")

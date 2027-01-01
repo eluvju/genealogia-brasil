@@ -2,6 +2,8 @@
 
 As regras estão em [CLAUDE.md](CLAUDE.md). Leia inteiro antes de começar: vale para qualquer modelo.
 
+A pesquisa autônoma é regra absoluta do fork. Nenhum guia, atualização, ferramenta ou fila antiga autoriza pedir documentos, buscas em casa ou contato familiar. Entrevistas, preparação de pedidos e sugestões de gastos só a pedido explícito. Enquanto houver alternativa permitida, prossiga sem perguntar.
+
 A pessoa só mandou o link deste repositório? Ela quer começar a pesquisa, não um resumo. Siga `.claude/skills/comecar/SKILL.md`: pesquise sem entrevista por padrão. Só se faltar o alvo ou houver impedimento geral, faça uma pergunta por vez. Siga “Entrevista guiada” em CLAUDE.md também na retomada.
 
 A pessoa só conversa. Você escolhe o roteiro da situação na tabela do CLAUDE.md, abre `.claude/skills/NOME/SKILL.md` e segue. Onde aparece um nome com barra, como `/nomes`, é o roteiro de mesmo nome. Onde aparece `$ARGUMENTS`, use o que a pessoa pediu.

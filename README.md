@@ -65,8 +65,8 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 |---|---|
 | Manda foto de uma certidão | Lê, guarda com nome e data, põe todo mundo na lista e procura os pais que aparecem ali |
 | "Minha avó falava de um tio que era padre" | Anota como lembrança e vai atrás do processo de ordenação, que costuma trazer os avós |
-| "Quem eram os pais da minha bisavó?" | Procura por mais de 150 caminhos, até acabar, e mostra a prova |
-| Manda o áudio da tia | Escreve o que ela disse, cruza com os papéis e prepara a próxima pergunta |
+| "Quem eram os pais da minha bisavó?" | Procura por 176 caminhos, até acabar, e mostra a prova |
+| Manda o áudio da tia | Escreve o que ela disse, cruza com os papéis e segue pesquisando |
 | "O que posso perguntar à minha tia?" | Sugere uma pergunta sobre a lacuna mais importante |
 | "Isso está certo mesmo?" | Reabre o documento e tenta derrubar a própria conclusão |
 | "Pode pôr na árvore" | Vê se outro parente já fez a ficha, lança no FamilySearch o que você aprovou e anota como desfazer |
@@ -159,7 +159,7 @@ Dá para usar sem IA: os guias são para gente.
 
 | Você quer | Abra |
 |---|---|
-| Sair do lugar quando a busca travou | [O roteiro, com mais de 150 caminhos](metodos/01-caminhos.md), e [andar para os lados](metodos/22-pessoa-travou-lados.md): irmãos, tios e primos |
+| Sair do lugar quando a busca travou | [O roteiro, com 176 caminhos](metodos/01-caminhos.md), e [andar para os lados](metodos/22-pessoa-travou-lados.md): irmãos, tios e primos |
 | Saber se aquela pessoa é mesmo da família | [Prova](metodos/02-prova.md) |
 | Usar o FamilySearch | [Buscar](metodos/03-familysearch-buscar.md), [lançar com prova](metodos/04-familysearch-lancar.md) e [juntar ficha repetida](metodos/05-fichas-repetidas.md) |
 | Ler um papel antigo | [Letra antiga](metodos/06-leitura-de-documentos.md) |

@@ -84,7 +84,7 @@ Exemplo inventado: Bento Jatobá morreu em 1936, em Cedro. O óbito cita o casam
 
 *Engana* porque a lei mandava, mas quem falava era o declarante: vizinho não sabe os avós, e o escrivão deixava em branco ou punha "ignorado". O pai de filho nascido fora do casamento civil podia ficar de fora. E a certidão comum corta quase tudo isso: peça o **inteiro teor**. Lemos as leis nos sites oficiais em 29/12/2026 e comparamos com papéis de uma pesquisa: num nascimento e num óbito do século 20 estavam lá os avós, os filhos e a cidade do casamento; noutro óbito, a certidão comum dizia só "deixou filhos". Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 306](https://github.com/jotage0410/genealogia-brasil/pull/306).
 
-**Enquanto a certidão não vem, veja se há um passaporte guardado em casa.** O passaporte brasileiro traz data de nascimento, cidade e **filiação**, com o nome dos pais. Serve para saber em que cartório pedir a certidão. Compare a data com a do rodapé, que vem como ano, mês e dia: 700203 é 3 de fevereiro de 1970. Exemplo inventado: o passaporte antigo de Rita Curió diz que ela nasceu em Goiânia, filha de Simão Curió e Clara Sabiá. Peça a certidão em Goiânia. *Engana* porque repete os erros da certidão de onde foi copiado, e não diz os avós. Não mande a foto a ninguém: o número e o rodapé servem para fraude. Documento de gente viva fica só na pasta da família. Usado em um caso, em 12/2026. Dica de [armand1m](https://github.com/armand1m).
+**Se o passaporte já estiver disponível, confira a filiação.** O passaporte brasileiro traz data de nascimento, cidade e **filiação**, com o nome dos pais. Serve para saber em que cartório pedir a certidão. Compare a data com a do rodapé, que vem como ano, mês e dia: 700203 é 3 de fevereiro de 1970. Exemplo inventado: o passaporte antigo de Rita Curió diz que ela nasceu em Goiânia, filha de Simão Curió e Clara Sabiá. Peça a certidão em Goiânia. *Engana* porque repete os erros da certidão de onde foi copiado, e não diz os avós. Não mande a foto a ninguém: o número e o rodapé servem para fraude. Documento de gente viva fica só na pasta da família. Usado em um caso, em 12/2026. Dica de [armand1m](https://github.com/armand1m).
 
 ## Quem pode pedir
 Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026, e artigos 120 e 121, em 29/12/2026.
@@ -106,13 +106,26 @@ A assinatura do requerimento pode ser pelo gov.br. Modelo em `modelos/PEDIDO-CER
 ## Onde pedir
 Vai pessoalmente? `python3 ferramentas/viagem.py "CIDADE"` junta em uma folha todos os papéis da família que faltam ali.
 
-- [registrocivil.org.br](https://www.registrocivil.org.br): portal oficial, com pagamento na hora.
-- No próprio cartório. A lista fica no [Portal da Transparência](https://transparencia.registrocivil.org.br/cartorios).
+- [registrocivil.org.br](https://www.registrocivil.org.br): portal oficial, com pagamento na hora. Vende a 2ª via, também em **inteiro teor**. Para a 2ª via, é preciso saber em que cartório está o registro. Não sabe? Há uma [busca paga no portal](#não-sabe-a-cidade-a-busca-do-portal-e-seus-limites). O inteiro teor só sai em arquivo digital, em até 5 dias úteis depois do pagamento, segundo as perguntas frequentes do portal, lidas em 30/12/2026. Não fizemos pedido.
+- No próprio cartório. O endereço e o telefone de cada um ficam no [Portal da Transparência](https://transparencia.registrocivil.org.br/cartorios), grátis e sem cadastro: clique no estado, escreva a cidade no campo de busca, espere a lista filtrar e clique nela. Prefira ele às listas particulares: em quatro cidades conferidas em 30/12/2026, uma lista particular trazia outro telefone em uma delas. Exemplo inventado: Bento Jatobá morreu numa cidade com dois cartórios, o da sede e o do distrito. O portal mostra os dois. Ligue, pergunte se o registro está lá, e só depois pague. *Engana:* não mostra e-mail, e um dos telefones veio com um número a menos.
 - O preço muda por estado e por ano. Veja a tabela do tribunal de justiça antes.
 - **Por e-mail, a busca antes da certidão.** Liste de três a cinco registros, com todas as grafias, e pergunte quais o cartório tem, se trazem os avós e quanto custam. O texto pronto está em `modelos/PEDIDO-CERTIDAO.md`. Em dezembro de 2026, cinco cartórios de São Paulo responderam com livro, folha e número antes de qualquer pagamento, e dois disseram também que o registro trazia os avós. O inteiro teor foi orçado entre R$ 95 e R$ 127. *Engana:* um cartório de Mato Grosso do Sul cobrava R$ 17,50 por busca. Pergunte primeiro. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 317](https://github.com/jotage0410/genealogia-brasil/pull/317).
 - **Já tem a árvore?** `python3 ferramentas/pedido.py` diz de que cidades dá para pedir, e `--lugar "Campinas"` escreve o e-mail com os nomes, os anos e as grafias. Nada é enviado: quem confere e manda é você.
 
 Quem pede e paga é a pessoa. O Claude deixa o texto pronto.
+
+### Não sabe a cidade: a busca do portal, e seus limites
+
+Serve quando o óbito ou o nascimento não tem cidade conhecida. A busca do [registrocivil.org.br](https://www.registrocivil.org.br) deixa a cidade em branco e procura no estado.
+
+1. Antes, preencha o endereço no cadastro da conta. Sem ele, o pagamento dá "Erro Interno: problema ao recuperar as informações do cadastro".
+2. Entre em "Busca de certidão", escolha o ato e o estado e salve. Preencha o nome, a filiação se quiser, e o intervalo de datas do registro.
+3. O intervalo vai até 10 anos. Maior que isso, o botão "Salvar" não libera. Para mais tempo, faça outra busca.
+4. Pague. O código Pix vale 24 horas. O resultado sai em "Minhas buscas", minutos depois.
+
+**Exemplo inventado:** Bento Jatobá estava vivo em 05/1960. Busque o óbito de 05/1960 a 04/1970 e, se não vier nada, o bloco seguinte.
+
+**O que testei, em 31/12/2026:** busca de óbito em Minas Gerais, R$ 5,00 por busca de 10 anos, Pix sem taxa (cartão tem). A minha voltou sem resultado; não vi como aparece um registro achado. *Engana:* o próprio portal avisa que há cartórios sem todos os registros na base. Zero não prova que o registro não existe.
 
 ## A matrícula diz onde está o livro
 A certidão nova traz 32 números. Eles são o endereço do registro:
@@ -134,6 +147,20 @@ python3 ferramentas/matricula.py "000000 01 55 1935 1 00012 034 0000567 17"
 ```
 
 Cuidado: matrícula de pessoa viva é dado pessoal. Não ponha em lugar público.
+
+## A carteira de identidade também diz o livro e a folha
+Serve para pedir a certidão certa sem pagar busca, e para descobrir em que cidade a pessoa casou quando a família não lembra. A [Lei 7.116, de 1983](https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7116.htm), art. 3º, manda a identidade trazer o cartório, o livro, a folha e o número do registro de nascimento. Quem a tirou com a certidão de casamento pode ter ali os dados do casamento.
+
+1. Só examine uma identidade já fornecida espontaneamente. Mantenha dados de vivos no dossiê privado, sem copiar a identidade inteira ou o CPF.
+2. Leia o campo "Doc. origem". "C.Cas." é certidão de casamento, e "C.Nasc.", de nascimento. Depois vêm o número, "Fls." (folha), "Liv." (livro) e a cidade.
+3. É de casamento? Então o nome da identidade já é o de depois de casar, e o de solteira pode ser outro.
+4. Guarde os três números e o cartório no dossiê privado. Continue pelas fontes abertas.
+
+**Exemplo inventado:** a identidade de Rita Curió Jatobá diz "C.Cas. Nº 1500, Fls. 90, Liv. B-7, Vila do Ipê". A família achava que ela tinha casado na capital. A certidão está na Vila do Ipê.
+
+*Engana:* a letra da máquina confunde 8 com B. A identidade não diz o nome do marido nem o dia do casamento. As feitas antes da lei de 1983 podem não ter o campo. Identidade de gente viva não se guarda inteira.
+
+Testado em 31/12/2026, em duas identidades lidas na imagem: a de depois de 1983 tinha o campo, com livro, folha, número e cidade, e a de antes não tinha. A certidão ainda não foi pedida.
 
 ## Filho adotivo: onde está o papel, em cada época
 "Foi criado por outra família" muitas vezes nunca virou papel. Quando virou, o lugar depende do ano:

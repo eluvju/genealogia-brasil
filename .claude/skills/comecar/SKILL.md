@@ -37,6 +37,8 @@ Grave as respostas em `minha-familia/DOSSIE.md` **antes de responder**, e cada p
 
 Depois, `python3 ferramentas/copia.py guardar`: o git não guarda `minha-familia/`, e sem cópia não há de onde trazer. A primeira vai para `Copias-da-familia`, na pasta do usuário. Conte isso em uma linha e, quando houver foto guardada, ofereça fazer outra em um pendrive (`--em`).
 
+A conversa roda na nuvem? A máquina pode ser apagada, com a pasta dentro: veja o fim de `metodos/15-nomes-e-arquivos.md`.
+
 Não consegue gravar? Trabalhe na conversa. No fim de cada parte, entregue o dossiê em um bloco para ela copiar, e diga que no Claude Code ele fica guardado no computador.
 
 A pessoa tem fotos de documento, certidões ou áudios? Ela pode mandar na conversa ou soltar tudo em `minha-familia/entrada/`. Separar, dar nome e guardar é com você (roteiro `organizar`).
@@ -53,6 +55,8 @@ Quando o acesso ajudar, confira os recursos disponíveis. Se a sessão estiver f
 - **Modo links.** Se escolhido, ofereça um link por vez, só para dados de falecidos. `python3 ferramentas/links.py --nome "NOME" --nasceu ANO --lugar "CIDADE, ESTADO"` dá as buscas com o endereço já preenchido. Com a árvore montada, `--pagina` faz uma página com um botão para cada uma. Ela abre, salva a imagem em `minha-familia/evidencias/` e você lê.
 
 Anote a escolha no dossiê. Não pergunte de novo.
+
+Ela disse outra regra, como "não quero gastar com certidão" ou "primeiro o lado da minha mãe"? Vai para "Como combinamos", no dossiê, com as palavras dela e o dia, em até dez linhas. Mudou de ideia? Troque a linha velha. Preferência não derruba as cinco travas.
 
 Nos dois modos: a pessoa faz o login, você nunca pede senha, nunca baixa em massa e nunca resolve código de verificação.
 

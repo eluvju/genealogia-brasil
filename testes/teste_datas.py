@@ -112,6 +112,13 @@ class PelaDataDoPapel(unittest.TestCase):
         self.assertEqual(self.segunda("nascido a trinta do mez passado", "Aos dois de janeiro de 1880 baptizei a Bento, ")["de"], dia("30/12/1879"))
         self.assertIn("não existe", datas.mostra(self.segunda("nascido a trinta e um do mez passado")))
 
+    def test_d_este_mez_com_apostrofo(self):
+        for resto in ("nascido a cinco d'este mez", "nascido aos cinco d\u2019este mez e anno", "nascido aos cinco dias d'este mez", "nascido a 5 d'este, filho"):
+            with self.subTest(resto=resto):
+                x = self.segunda(resto)
+                self.assertEqual((x["de"], x["ate"], x["como"]), (dia("05/05/1880"), dia("05/05/1880"), "pela data do papel"))
+        self.assertEqual(len(datas.ler("Aos vinte de maio de 1880 baptizei a Bento, e com os cinco este assento assignei")), 1)  # "este" sozinho não é o mês
+
     def test_idade_vira_nascimento(self):
         for resto, de, ate in (("de idade de dous mezes", "21/02/1880", "20/03/1880"), ("com quinze dias de nascido", "05/05/1880", "06/05/1880"), ("de um anno e tres mezes", "21/01/1879", "20/02/1879"),
                                ("de trinta annos", "21/05/1849", "20/05/1850"), ("nascido ha uma semana", "13/05/1880", "14/05/1880")):

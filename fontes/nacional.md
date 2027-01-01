@@ -10,13 +10,13 @@ Livros, almanaques, jornais e índices, um por um: [lista.md](lista.md).
 |---|---|---|---|
 | [FamilySearch](https://www.familysearch.org/pt/) | Igreja, cartório, imagens, árvore coletiva | Conta grátis. Parte só em [centro FamilySearch](https://www.familysearch.org/pt/centers/locator) | usado |
 | [Hemeroteca Digital](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais de todo o país | Grátis, com código de verificação | usado |
-| [Registro Civil](https://www.registrocivil.org.br) | Pedir certidão | Pago | usado só para pedido |
-| [Cartórios do Brasil](https://transparencia.registrocivil.org.br/cartorios) | Achar o cartório da cidade | Grátis | conferido |
+| [Registro Civil](https://www.registrocivil.org.br) | Pedir certidão, também em inteiro teor | Pago | usado só para pedido |
+| [Cartórios do Brasil](https://transparencia.registrocivil.org.br/cartorios) | Achar o cartório da cidade, com endereço e telefone. [Como usar](../metodos/07-certidoes.md#onde-pedir) | Grátis, sem cadastro | conferido |
 | [Nomes no Brasil, IBGE](https://censo2022.ibge.gov.br/nomes/) | Escolher onde começar a busca quando se conhece o sobrenome, mas há dúvida sobre o município. No Censo de 2022, escolha **Sobrenome**, digite uma grafia por vez e compare a frequência em cada município com o tamanho da população. | Grátis. [Dados públicos do IBGE](https://servicodados.ibge.gov.br/api/v3/nomes/2022/localidade/0/ranking/sobrenome) sem cadastro nem código | Em 29/12/2026, conferimos a mesma grafia nas tabelas do país, do estado e de municípios. O censo indica residência em 2022. A família pode ter vindo de outro lugar e as frequências baixas podem ficar de fora. Dica de [lucasguerras](https://github.com/lucasguerras), no [PR 562](https://github.com/jotage0410/genealogia-brasil/pull/562) |
-| [CNF Brasil](https://www.falecidosnobrasil.org.br/) | Achar o óbito de quem morreu nos últimos anos, quando o FamilySearch ainda não indexou. Devolve cidade e UF do óbito, a data e o **primeiro nome da mãe**: uma geração acima, de graça | Grátis. Pede verificação humana, que é a pessoa quem faz. "Ver Cartório" vem desabilitado. **Só cobre óbito do ano 2000 para cá**, e a cobertura **muda muito de município para município**: antes de concluir algo de uma busca vazia, procure um primeiro nome muito comum na mesma cidade e veja quantos voltam. [Cuidado: são dois formulários](#cnf-brasil-cuidado-ele-tem-dois-formulários) | usado |
+| [CNF Brasil](https://www.falecidosnobrasil.org.br/) | Achar o óbito de quem morreu nos últimos anos, quando o FamilySearch ainda não indexou. Devolve cidade e UF do óbito, a data e o **primeiro nome da mãe**: uma geração acima, de graça | Grátis. Pede verificação humana, que é a pessoa quem faz. "Ver Cartório" vem desabilitado. **Quase tudo é do ano 2000 para cá**, com poucos casos de antes, e a cobertura **muda muito de município para município**: antes de concluir algo de uma busca vazia, procure um primeiro nome muito comum na mesma cidade e veja quantos voltam. [Cuidado: são dois formulários](#cnf-brasil-cuidado-ele-tem-dois-formulários) | usado |
 
 ### CNF Brasil: cuidado, ele tem dois formulários
-O Cadastro Nacional de Falecidos cobre óbitos **de 2000 em diante**, e a cobertura muda de município para município. Quando acha, devolve a cidade, a data do falecimento e **o primeiro nome da mãe**, que costuma ser um nome novo na árvore. O botão "Ver Cartório" é pago e fica desabilitado, mas com a cidade e a data o cartório já localiza a certidão pelo índice.
+O Cadastro Nacional de Falecidos cobre quase só óbitos **de 2000 em diante**, e a cobertura muda de município para município. Há alguns de antes: em 31/12/2026, dois nomes comuns de mulher, na busca exata, deram 22 resultados. Um era de 1990, um de 1999, e os outros 20, de 2003 em diante. Morreu nos anos 1990? Vale buscar, mas o zero não diz nada. Quando acha, devolve a cidade, a data do falecimento e **o primeiro nome da mãe**, que costuma ser um nome novo na árvore. O botão "Ver Cartório" é pago e fica desabilitado, mas com a cidade e a data o cartório já localiza a certidão pelo índice.
 
 O site tem dois campos de busca, e eles não se comportam igual:
 
@@ -29,7 +29,7 @@ O site tem dois campos de busca, e eles não se comportam igual:
 
 **O que voltou no teste, em 28/12/2026:** três nomes, dois existindo na base e um não. O zero falso antes da verificação apareceu em todos os três; a ficha grudada da busca anterior, em um.
 
-**Quando engana:** a contagem no alto pode estar certa enquanto a ficha mostrada está errada, então não confie na contagem sozinha. E, como o site começa em 2000, zero não quer dizer que a pessoa esteja viva: pode ter morrido antes. Antes de concluir, teste o zero com um primeiro nome comum na mesma cidade. Dica de [araujogbs](https://github.com/araujogbs), no [PR 97](https://github.com/jotage0410/genealogia-brasil/pull/97).
+**Quando engana:** a contagem no alto pode estar certa enquanto a ficha mostrada está errada, então não confie na contagem sozinha. E, como o site tem muito pouco de antes de 2000, zero não quer dizer que a pessoa esteja viva: pode ter morrido antes. Antes de concluir, teste o zero com um primeiro nome comum na mesma cidade. Dica de [araujogbs](https://github.com/araujogbs), no [PR 97](https://github.com/jotage0410/genealogia-brasil/pull/97).
 
 ### CNF Brasil: ele procura pelo começo do nome
 Esta armadilha faz perder gente na base, e nada na tela avisa.
@@ -57,12 +57,38 @@ Serve para achar o dia da morte de quem morreu há pouco tempo e pedir a segunda
 
 1. Busque o nome completo do falecido.
 2. Abra a ficha e copie da anotação o cartório, o livro, a folha e o termo.
-3. Busque só o sobrenome da família, com o primeiro nome da mãe. Podem aparecer os irmãos.
+3. Busque só o sobrenome da família, com o primeiro nome da mãe. Podem aparecer os irmãos. O nome dos pais pode mudar uma letra de uma ficha para outra: compare pai, mãe e lugar juntos.
 4. Confira a data com outro papel.
+
+Quando o pai aparece, ele também serve de busca: sobrenome mais o primeiro nome do pai acha os filhos dele, inclusive os de outra união. No endereço, para ficar só nesta coleção: `q.surname=Jatoba&q.fatherGivenName=Bento&f.collectionId=5000754`. Só o nome do pai, sem nome nenhum do falecido, o site recusa. Testado em 31/12/2026: vieram três filhos de um mesmo pai, um deles falecido em cidade sem livro filmado. A lista mistura outros pais de mesmo primeiro nome: leia o nome inteiro em cada ficha.
+
+**Não achou pelo nome dele? Busque o pai como se fosse o falecido, com a mãe no campo do cônjuge** (o [caminho 154](../metodos/01-caminhos.md), preso a esta coleção): `familysearch.org/pt/search/record/results?q.givenName=PAI&q.surname=SOBRENOME&q.spouseGivenName=MÃE&f.collectionId=5000754`. Vêm linhas "Father", com "Filhos: Fulano". Depois troque: a mãe como principal e o pai como cônjuge. Acha o óbito que a busca pelo próprio nome não mostrou, e às vezes um filho que a família não tinha contado. Exemplo inventado: "Joaquim Jatobá" dá zero ali; "Bento Jatobá", cônjuge "Rita", mostra "Father, filhos: Joaquim", e a ficha dele traz cartório, livro, folha e termo. Testado em 31/12/2026: vieram óbitos que a busca pelo nome próprio não tinha mostrado, e um filho que faltava na lista da família; com casais mais antigos, a primeira página não trouxe ninguém. Engana porque mistura casais de mesmo nome: confira o nome inteiro dos dois e o nascimento. É resumo sem imagem, então peça a certidão com o livro e a folha.
 
 **Exemplo inventado:** sobrenome "Jatobá", mãe "Benta". Aparecem três irmãos, cada um com o seu cartório.
 
-**Quando engana:** não tem imagem, o pai quase nunca aparece e o nome da mãe vem com erro. Às vezes falta o dia da morte, ou o sexo vem trocado. Muita gente não está nela. A ficha pode citar gente viva: use só para quem já morreu. Testado em 30/12/2026, com cinco pessoas: uma data bateu com outro papel oficial, e outra ficou dois dias antes.
+**Quando engana:** não tem imagem, o pai quase nunca aparece e o nome da mãe vem com erro. Quando o pai aparece, o nome dele vem com erro tão grande quanto o da mãe, e **muda de ficha para ficha entre os próprios irmãos**: num grupo de três, o mesmo pai estava escrito de três jeitos, trocando uma letra no meio do nome em cada uma. Por isso, uma letra diferente no nome do pai não separa irmãos. E sobrenome igual, sozinho, não junta: confira também a mãe, o lugar e as datas. Testado em 31/12/2026, num grupo de três irmãos com óbito entre 2015 e 2017, mesmo estado e mesma mãe. Às vezes falta o dia da morte, ou o sexo vem trocado. Muita gente não está nela. A ficha pode citar gente viva: use só para quem já morreu. Testado em 30/12/2026, com cinco pessoas: uma data bateu com outro papel oficial, e outra ficou dois dias antes.
+
+**A cidade do óbito pode estar errada.** Ela vem do cadastro do cartório, e o cadastro pode estar trocado. Não descarte um parente só porque a cidade não bate, nem conclua que a família era de lá.
+
+1. Copie o CNPJ da anotação e veja a cidade dele na [consulta da Receita Federal](https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp).
+2. Abra outros óbitos com o mesmo CNPJ e ponha os termos em ordem de data. O número diminui com o passar dos anos? Pode haver mais de um cartório misturado.
+3. Desconfia de um cartório? Abra um óbito dele do mesmo ano: livro e termo têm de ficar perto.
+
+**Exemplo inventado:** a ficha de Rita Jatobá diz uma cidade de Minas, e a família diz que ela morreu em São Paulo. O CNPJ é de um cartório paulista: a cidade da ficha não serve para descartar.
+
+**Quando engana:** o CNPJ também não prova a cidade, porque pode haver cartórios misturados. Quem resolve é a certidão. Testado em 31/12/2026: três óbitos de "Onça de Pitangui, Minas Gerais" traziam o CNPJ 50.717.529/0001-07, que no cadastro é do cartório de Santa Rosa de Viterbo, SP, e os termos não seguiam a ordem dos anos. Não sei quantas cidades têm o problema.
+
+**O lugar na busca e o cartório podem divergir.** Comparar os dois campos ajuda a localizar o cartório antes de pagar por uma segunda via.
+
+1. Copie o lugar exibido na busca. Abra a ficha e leia a anotação do cartório.
+2. Guarde em separado o município e a UF da anotação, com livro, folha e termo. Se houver apenas a UF, procure uma anotação de óbito à margem do casamento.
+3. Repita a busca sem o município, usando o nome da mãe e o ano de nascimento. Confirme com o cartório se ele guarda o termo.
+
+**Exemplo inventado.** A busca mostra Vila das Pedras e a anotação cita o cartório de Vila do Cedro. Consulte o cartório de Vila do Cedro e deixe o lugar da morte em aberto até ler a certidão.
+
+O registro pode ter sido feito em outra cidade. A divergência, por si só, não identifica um erro nem prova onde ocorreu a morte. Em 31/12/2026, conferi três fichas. Uma trazia municípios diferentes, outra mostrava uma diocese na busca e um município na anotação, e a terceira informava só a UF na anotação.
+
+**Faltou o cartório na ficha do falecido? Abra também a ficha do pai ou da mãe dele.** Cada óbito gera fichas separadas para o morto e para os pais, e às vezes o livro, a folha e o termo só aparecem na anotação de uma delas. Com esses números dá para pedir também a certidão de um filho já falecido, que ajuda a chegar aos avós. Exemplo inventado: a ficha de Otomar Jatobá só traz o dia, e a da mãe, Rita Curió, no mesmo óbito, traz o livro e a folha. Engana porque o nascimento pode repetir o dia da morte, com um ano absurdo. Testado em 31/12/2026, com cinco pessoas do Rio Grande do Sul. Dica de [bruschu](https://github.com/bruschu).
 
 ### Diário de Justiça Eletrônico Nacional: o falecido que foi servidor ou parte em processo
 As publicações dos tribunais do país têm busca pelo nome da parte, no [site do CNJ](https://comunica.pje.jus.br). Ação coletiva de servidores lista os autores pelo nome completo, e o texto costuma dizer o cargo e a época. Também aparecem inventário e habilitação de herdeiros.
@@ -74,6 +100,21 @@ As publicações dos tribunais do país têm busca pelo nome da parte, no [site 
 **Exemplo inventado:** Bento Jatobá, que foi técnico de um ministério, aparece como autor numa ação dos anos 1990. A decisão diz o cargo dos autores.
 
 **Quando engana:** há homônimo, e o diário não diz se a pessoa morreu. A lista traz muita gente viva: não anote os outros nomes. Na busca que fiz, a publicação mais antiga era de 2025, mas de processos bem mais velhos. Testado em 30/12/2026 pelo segundo endereço, sem login. A página, não testei.
+
+### Pensionistas do governo federal: o servidor, a viúva e o mês em que a pensão parou
+Serve para quem teve parente servidor civil federal, como professor de universidade, fiscal ou funcionário de ministério. O governo publica todo mês a [lista de quem recebe a pensão](https://portaldatransparencia.gov.br/download-de-dados/servidores), grátis e sem login. Ela traz o nome da pensionista, o nome, o cargo e o órgão do servidor morto, o dia em que ele entrou no órgão e o **dia em que a pensão começou**, que costuma ser o da morte dele. Em 31/12/2026, ia de janeiro de 2020 a novembro de 2026.
+
+1. Na página, escolha a origem "Pensionistas_SIAPE", o ano de 2020 e o mês de janeiro, e baixe.
+2. Abra o arquivo que termina em "Cadastro". São uns 300 mil nomes: peça ao Claude para procurar só o da sua família.
+3. Procure o servidor na coluna `NOME_INSTITUIDOR_PENSAO`, em maiúsculas e sem acento. Confira o órgão e a data.
+4. Só siga se a família já sabe que a viúva morreu: gente viva não se pesquisa. Baixe o mês mais novo. Ela ainda está lá? Pare. Sumiu? Baixe um mês do meio e vá dividindo, até achar o último em que ela aparece. Bastam uns nove arquivos.
+5. Peça a certidão de óbito dela por volta desse mês.
+
+**Exemplo inventado:** Bento Jatobá, professor de uma universidade federal, morreu em 2012. A lista de janeiro de 2020 mostra Rita Curió, viúva dele, com pensão desde o dia da morte. Ela aparece até agosto de 2021. O óbito dela se procura a partir de julho de 2021.
+
+**Quando engana:** a pensão também para por falta de prova de vida, e o aviso da morte pode demorar. Então o mês é pista, e só a certidão prova. Há servidor com o mesmo nome em outro órgão: vi um caso. Não vale para INSS, estado nem prefeitura. Quem parou de receber antes de 2020 não aparece. Militares e Banco Central têm listas próprias, que não testei. **A lista tem muita gente viva:** procure só quem já morreu, não copie os outros nomes nem os valores, e apague os arquivos no fim.
+
+Testado em 31/12/2026, com um casal: o começo da pensão bateu no dia com um índice de óbito, e com dez arquivos apareceu o último mês da viúva. A certidão dela ainda não veio.
 
 ## Arquivos e bibliotecas
 
@@ -235,9 +276,22 @@ Lista própria em [metodos/11-imigrantes.md](../metodos/11-imigrantes.md).
 | Quem | O que oferece | Situação |
 |---|---|---|
 | [Colégio Brasileiro de Genealogia](https://cbg.org.br) | A melhor [lista de links](https://cbg.org.br/links-uteis) que achamos, com cemitérios de dezenas de cidades | conferido |
-| [ASBRAP](https://www.asbrap.org.br) | Associação de pesquisadores, revista | conferido |
+| [ASBRAP](https://www.asbrap.org.br) | Associação de pesquisadores. Revista desde 1994, com os artigos em PDF, grátis: [como achar](#asbrap-o-artigo-em-pdf-e-o-endereço-que-mudou) | conferido |
 | [Projeto Compartilhar](http://www.projetocompartilhar.org/) | Inventários e testamentos transcritos, São Paulo e Minas | conferido |
 | [IHGB](https://www.ihgb.org.br) | Revista desde 1839, arquivo | conferido |
+
+### ASBRAP: o artigo em PDF, e o endereço que mudou
+A revista publica estudos de família, muitos de Minas e de São Paulo. Os bons dizem de onde saiu cada passo: arquivo, códice, auto e página. Serve para ver se alguém já estudou a família e para pegar o número do inventário antes de pedir a cópia. Grátis, sem login.
+
+1. Num buscador, escreva o sobrenome, o nome antigo da cidade e `ASBRAP`.
+2. O link deu erro 404? No endereço, troque `/artigos/` por `/revista/artigos/` e abra de novo.
+3. Ou abra o [acervo da revista](https://www.asbrap.org.br/index.php?mpg=09.00.00), clique no número e em "ler o artigo em PDF".
+4. No PDF, use Ctrl+F com o sobrenome, as formas antigas e o nome do lugar. Leia as notas de rodapé: é nelas que está o arquivo.
+5. Abra o papel citado no FamilySearch, ou peça ao arquivo, antes de contar como provado.
+
+Exemplo inventado: o buscador mostra `asbrap.org.br/artigos/rev99_jatoba.pdf`, que dá 404. Em `asbrap.org.br/revista/artigos/rev99_jatoba.pdf` o artigo abre, e a nota diz "inventário de Gaspar Jatobá, códice 12, auto 345, 1º ofício, 1790".
+
+*Engana* porque é estudo, e não registro: "provavelmente" é pista. Num artigo, a data de abertura do inventário não era a do processo. Testado em 31/12/2026 e 01/01/2027 com dois artigos, dos números 26 e 27: os dois abriram no endereço novo, e dois papéis citados estavam no FamilySearch. Dica de [gustoleao](https://github.com/gustoleao), na issue [1212](https://github.com/jotage0410/genealogia-brasil/issues/1212).
 
 ## Donos de fábrica e oficina em 1920
 
@@ -343,3 +397,11 @@ Exemplo inventado: o Ancestry mostra "Rita Curió, Spouse: Bento Jatobá, Child:
 3. O Claude procura o papel em outra fonte.
 
 Exemplo inventado: uma árvore no Geni diz os pais de Bento Jatobá. A pessoa lê os nomes, e o Claude procura o batismo no FamilySearch. *Engana* porque termos mudam: confira a data. Lidos em 29/12/2026; do MyHeritage, só as seções 3 e 5. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 565](https://github.com/jotage0410/genealogia-brasil/pull/565).
+
+**MyHeritage: ligar o filho à mãe que já está na árvore, sem criar pessoa repetida.** Serve quando o filho foi posto só com o pai e depois se descobre que a mãe já tem ficha. O site mostra "meio-irmão" por causa disso. Quem clica é a pessoa; o Claude só explica:
+1. Na árvore, clique no filho. Vá em **Mais** > **Remova a conexão**, escolha o pai e confirme.
+2. No mesmo filho, vá em **Mais** > **Conecte a pessoa existente** > **Conecte a uma mãe**.
+3. Escreva o nome da mãe, escolha na lista e confirme. Se ela já é casada com o pai na árvore, o filho volta ligado aos dois.
+4. Anote o total de pessoas da árvore antes e depois: tem que ser o mesmo.
+
+Exemplo inventado: Rita Curió estava só com o pai, Bento Jatobá. A mãe, Olívia, já era mulher de Bento na árvore. Solta de Bento e ligada a Olívia, Rita ficou filha do casal, e "meia-irmã" virou "irmã". *Engana:* o quadro "Adic. mãe" e a tela "Gerenciar pais" criam uma pessoa nova, com o mesmo nome. Com o pai ainda ligado, "Conecte a pessoa existente" só oferece mãe adotiva. E se o casal não estiver ligado entre si, o pai pode não voltar: confira. Testado em 31/12/2026, em quatro filhos de uma árvore; do lado do pai, não foi testado. Dica de [rckmath](https://github.com/rckmath).

@@ -21,7 +21,7 @@
 - [paraiba.md](paraiba.md): guia curto, feito por [ednancosta](https://github.com/ednancosta). Traz livros de terra, relatórios e as igrejas do sertão.
 - [parana.md](parana.md): guia completo, feito por [brunodalarosa](https://github.com/brunodalarosa). Diz o que testou, o que falhou e como cada site se comporta.
 - [piaui.md](piaui.md): guia curto. Registro de terras no INTERPI, genealogias publicadas, acervos de Barras e jornais, e o que há (e não há) de registro civil de três cidades do sul no FamilySearch.
-- [rio-grande-do-norte.md](rio-grande-do-norte.md): guia curto, de issues de [luancavalcanti11](https://github.com/luancavalcanti11). Livros de igreja de Goianinha desde 1823, e o que está com o título errado ou falta em Natal, São José de Mipibu e vizinhança.
+- [rio-grande-do-norte.md](rio-grande-do-norte.md): guia curto, de issues de [luancavalcanti11](https://github.com/luancavalcanti11). Livros de igreja de Goianinha desde 1823, os de cinco paróquias na Biblioteca Britânica, e o que está com o título errado ou falta em Natal, São José de Mipibu e vizinhança.
 - [rondonia.md](rondonia.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). O jornal de Porto Velho de 1917 a 1989, as famílias que vieram do Caribe para a ferrovia Madeira-Mamoré e em que estado o papel ficou.
 - [santa-catarina.md](santa-catarina.md): guia curto, feito por [Takasss](https://github.com/Takasss). Registro civil e de igreja no FamilySearch, o acervo do Arquivo Público, inventários do Tribunal de Justiça e os donos de terra de 1920.
 - [tocantins.md](tocantins.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). Donos de terra de 1920 com a página de cada município, batismos de Porto Nacional, um jornal de Pium e o que ficou em Goiás.

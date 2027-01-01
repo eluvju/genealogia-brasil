@@ -16,6 +16,7 @@ Não muda nenhum arquivo e não acessa a internet.
 import argparse
 import datetime
 import functools
+import math
 import re
 import sys
 import tempfile
@@ -169,9 +170,25 @@ def ano(ev):
     return (ev or {}).get("ano")
 
 
+def limites(ev):
+    """(de, até): os anos em que o evento cabe. Só "antes de", "depois de" e "entre" abrem a conta: "por volta de" vale o ano escrito."""
+    texto, n = ev["texto"], ano(ev)
+    if texto.startswith("entre"):
+        anos = [int(x) for x in re.findall(r"\d{4}", texto)]
+        return min(anos), max(anos)
+    return -math.inf if texto.startswith("antes") else n, math.inf if texto.startswith("depois") else n
+
+
 def longe(a, b):
-    """Quantos anos separam dois eventos. None quando um dos dois não tem data."""
-    return abs(ano(a) - ano(b)) if ano(a) and ano(b) else None
+    """Quantos anos separam dois eventos. None quando um dos dois não tem data, ou quando um cabe no limite do outro: 1850 não desmente "antes de 1880"."""
+    if not ano(a) or not ano(b):
+        return None
+    d = abs(ano(a) - ano(b))
+    if d <= 1:
+        return d
+    (de_a, ate_a), (de_b, ate_b) = limites(a), limites(b)
+    vao = max(de_a - ate_b, de_b - ate_a)  # entre dois anos sem limite, é a distância de sempre
+    return max(vao, 2) if vao > 0 else None  # ficar a um ano da beira da faixa não é ter o mesmo ano
 
 
 def razoes(a, x, b, y):
@@ -286,7 +303,7 @@ def mesma_data(p, q):
         return "mais" if ano(q) else "menos" if ano(p) else "igual"
     solta = [bool(re.search(r"volta|antes|depois|entre", e["texto"])) for e in (p, q)]
     if any(solta):
-        return "não" if longe(p, q) > 5 else "igual" if all(solta) else "menos" if solta[1] else "mais"
+        return "não" if (longe(p, q) or 0) > 5 else "igual" if all(solta) else "menos" if solta[1] else "mais"
     a, b = p["data"] or "", q["data"] or ""  # "" quando só há o ano; "05/1850" quando falta o dia
     if ano(p) != ano(q) or not (a.endswith(b) or b.endswith(a)):
         return "não"

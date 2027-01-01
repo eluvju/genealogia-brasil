@@ -9,6 +9,9 @@ Serve para a planilha que a tia já tem, também em .csv. Só a coluna "nome" é
 de nascimento, casamento, morte, lugar da morte, pai, mãe, cônjuge e observações. A data pode ser "12/03/1880", "março de
 1880", "1880" ou "cerca de 1880". Pai e mãe vão pelo nome, igual ao da linha deles; quem não tem linha própria também entra.
 
+Na coluna da morte, "sim" quer dizer que a pessoa morreu e não se sabe quando. "Viva", "ainda vivo", "vivo em 2024", "não
+sei" e "?" querem dizer que não há notícia de morte: a pessoa não entra como falecida.
+
 A árvore sai da primeira pessoa da planilha para trás, ou de quem você disser em --raiz. Quem pode estar vivo fica só com o
 nome, sem data nem lugar. Se já existe árvore, nada é gravado. Não instala nada e não acessa a internet.
 """
@@ -40,13 +43,18 @@ TITULOS = ["nome", "sexo", "nascimento", "lugar de nascimento", "casamento", "mo
 LARGURAS = [30, 7, 18, 24, 18, 18, 24, 30, 30, 30, 50]
 AJUDA = ["Como preencher", "Uma linha por pessoa. Comece por você e vá para trás: pais, avós, bisavós. O que não souber fica em branco.",
          "Pai, mãe e cônjuge: escreva o nome igual ao da linha dele. Se ele ainda não tem linha, tudo bem.",
-         "Datas: 12/03/1880, março de 1880, 1880 ou cerca de 1880.", "Sexo: M ou F.",
+         "Datas: 12/03/1880, março de 1880, 1880, cerca de 1880 ou entre 1880 e 1885.", "Sexo: M ou F.",
          "Morte: se a pessoa morreu e você não sabe quando, escreva sim. Sem isso, quem nasceu há menos de 110 anos conta como vivo e só o nome entra na árvore.",
          "Duas pessoas com o mesmo nome? Ponha o ano depois do nome, também nas linhas dos filhos: Bento Jatobá (1850)."]
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 GRANDE = 50_000_000  # planilha maior que isto, aberta, não é uma lista de família
 EPOCA = datetime.date(1899, 12, 30)
+# A coluna da morte, já sem acento. "viveu até 1950" e "viúva" não entram aqui
+VIVE = re.compile(r"\bviv(?:[oa]|e|endo)\b")
+# "não está mais viva" e "morreu e deixou viva a irmã" são morte. "não morreu, está viva" não é
+MORREU = re.compile(r"\bnao(?: \w+){0,2} viv(?:[oa]|e|endo)\b|(?<!nao )(?<!sem )\b(?:morr|falec|obito)")
+NAO_SE_SABE = re.compile(r"[\s?\u2013\u2014-]*|n|nao(?: (?:sei|sabemos|se sabe|lembro|ha noticia|morreu|faleceu)\b.*)?|sem noticia.*")
 
 
 # ---------- ler ----------
@@ -160,11 +168,15 @@ def data_ged(texto):
     t = nomes.limpo(texto)
     if not t:
         return "", True
+    # "entre 1910 e 1920", "1910-1920": a dúvida continua, e a idade de quem pode estar vivo se conta pelo ano mais novo
+    faixa = re.fullmatch(r"(?:entre |de )?(1[4-9]\d\d|20\d\d) ?(?:-|\u2013|/|a|ate|e|ou) ?(1[4-9]\d\d|20\d\d)", nomes.limpo(re.sub(r"(?<=\d)-(?=\d)", " - ", texto)))
+    if faixa:
+        return "BET {} AND {}".format(*sorted(faixa.groups())), True
     duas = re.fullmatch(r"(\d{4}) ou (\d\d/\d\d/\d{4})", t)
     if duas:  # célula de data do Excel: em 1597 é mais fácil ser 15/05/1904
         return data_ged(duas[2] if int(duas[1]) < 1700 else duas[1])[0], False
     antes = next((g for rx, g in ((r"^(?:cerca de|c\.|ca\.?|por volta de|aprox\w*\.?|uns|~)\s*", "ABT "), (r"^antes de\s*", "BEF "), (r"^(?:depois de|apos)\s*", "AFT ")) if re.match(rx, t)), "")
-    m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)(?:[ t].*)?", t)
+    m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)(?:[ t].*)?", texto.strip().lower())  # no texto como veio: o limpo() junta "1880-03-12" em "18800312"
     lidas = [] if m else [x for x in datas.ler(texto) if x["de"]]
     try:
         d = datetime.date(*map(int, m.groups())) if m else lidas[0]["de"] if lidas and lidas[0]["de"] == lidas[0]["ate"] else None
@@ -172,7 +184,7 @@ def data_ged(texto):
         return "", False
     if d:
         return f"{antes}{d.day} {gedcom.NUM_MES_GED[d.month]} {d.year}", True
-    m = re.search(rf"\b({'|'.join(gedcom.MESES_PT[1:])}|marco)\b\D+(\d{{4}})\b", t) or re.search(r"\b(\d{1,2})[/.-](\d{4})\b", t)
+    m = re.search(rf"\b({'|'.join(gedcom.MESES_PT[1:])}|marco)\b\D+(\d{{4}})\b", t) or re.search(r"\b(\d{1,2})[/.-](\d{4})\b", texto)  # "03-1880": também no texto como veio
     if m:
         meses = [nomes.limpo(x) for x in gedcom.MESES_PT]
         n = int(m[1]) if m[1].isdigit() else meses.index(m[1])
@@ -181,6 +193,14 @@ def data_ged(texto):
     if ano and re.search(r"\d\?|\?\s*$", t):
         antes = antes or "ABT "
     return (f"{antes}{ano}", bool(re.sub(r"[^\d]", "", t) == str(ano))) if ano else ("", False)
+
+
+def sem_morte(texto):
+    """A coluna da morte diz que a pessoa vive, ou que ninguém sabe: "ainda viva", "vivo em 2024", "não sei", "?"."""
+    t = nomes.limpo(texto).strip(" .!")
+    if VIVE.search(t):
+        return not MORREU.search(t)
+    return not nomes.ano_de(t) and bool(NAO_SE_SABE.fullmatch(t))
 
 
 def chave(nome):
@@ -218,7 +238,7 @@ def entender(linhas):
             if c == "morreu" and nomes.limpo(v) in ("sim", "s", "x", "falecido", "falecida", "morto", "morta", "morreu"):
                 p[c] = "Y"
                 continue
-            if c == "morreu" and nomes.limpo(v) in ("nao", "n", "vivo", "viva", "-"):
+            if c == "morreu" and sem_morte(v):
                 continue
             p[c], entendeu = data_ged(v)
             if not entendeu:

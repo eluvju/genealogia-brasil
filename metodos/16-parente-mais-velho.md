@@ -30,15 +30,15 @@ A resposta muda o cartório, o ano ou o sobrenome da busca. Quem sabe pode não 
 2. **"Alguém foi criado por outra família?"** Os pais que a família conta podem não ser os do papel. Pergunte com jeito, e só sobre quem já morreu.
 3. **"Alguém mudou de nome ou de sobrenome?"** Por casamento, por erro do cartório, por apelido que virou nome, para juntar com o do irmão.
 
-Pergunte antes da primeira busca, ou assim que ela der zero no lugar e no ano em que devia achar. Se a resposta for "não sei", anote também: assim ninguém pergunta de novo.
+Use essas perguntas somente se a pessoa solicitar um roteiro de entrevista. Se a resposta for "não sei", anote também: assim ninguém pergunta de novo.
 
 Exemplo inventado: ninguém achava o nascimento de Simão Jatobá na Vila do Ipê, em 1907. A sobrinha contou que ele "se registrou para casar". O casamento foi em Cedro, em 1939. O nascimento pode estar em Cedro, nesse ano ou um pouco antes. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 328](https://github.com/jotage0410/genealogia-brasil/pull/328).
 
-## Peça o papel pelo nome: certificado de reservista
+## Certificado de reservista
 Quando se pede "algum documento", as pessoas pensam em certidão. O **certificado de reservista**, de quem passou pelo alistamento militar, costuma ficar esquecido na gaveta. Ele pode trazer foto, dia e lugar de nascimento e o **nome do pai e da mãe**. Serve quando não se acha nascimento, casamento nem óbito.
 
-1. Peça assim: "alguém guardou o certificado de reservista ou a carteira de trabalho dele?".
-2. Peça foto de tudo: frente, verso e as partes dobradas. A data de emissão, a profissão e o endereço podem ter ficado fora da primeira foto.
+1. Use o certificado ou a carteira de trabalho se já estiverem disponíveis.
+2. Confira o que foi recebido espontaneamente, incluindo frente, verso e as partes dobradas. A data de emissão, a profissão e o endereço podem ter ficado fora da primeira foto.
 3. Compare os pais com os óbitos dos irmãos, e a data com o registro de nascimento.
 4. Anote quem guardava o papel. Isso ajuda a mostrar que é da pessoa certa, e não de alguém de mesmo nome.
 

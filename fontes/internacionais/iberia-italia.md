@@ -74,6 +74,28 @@ Use a naturalidade de um casamento no Brasil para identificar o município. No c
 | [Repositório Genealógico Nacional (Portugal)](https://porgener.csarmento.uminho.pt/c1602) | batismos, casamentos, óbitos, livros religiosos | português | respondeu |
 | [Tombo.pt](https://tombo.pt/) | índices, livros religiosos, livros e estudos | português | respondeu — [Guia do projeto](../lista.md) |
 
+### Digitarq: o rótulo do livro pode não bater com o que está dentro
+
+Nos arquivos distritais de Portugal, um livro catalogado na série "Registos de casamentos" pode ser um livro misto, com batismos no começo e casamentos só no fim. Quem confia no rótulo desiste de um período ("o livro de casamentos não cobre esses anos") ou deixa de ver batismos que estão ali.
+
+1. Abra o livro e olhe o nome do arquivo no rodapé do visor. O código da série aparece no nome: num livro catalogado como casamentos (série 002), as imagens se chamavam `...-001-0004_m0832.jpg`, e 001 era a série de batismos da paróquia.
+2. Salte para quatro ou cinco imagens espalhadas (começo, meio, três quartos, fim). Leia a primeira linha de um termo em cada uma: "batizei" é batismo, "recebi in facie ecclesiae" é casamento.
+3. Anote em que imagem o livro muda de batismo para casamento e os anos de cada parte.
+4. Olhe as últimas folhas. Podem ter termos tardios, como justificações de batismo feitas décadas depois.
+
+Exemplo inventado: procura-se o casamento de Bento Jatobá, por volta de 1720. A série de casamentos tem o livro 0005, de 1726 a 1769, e o 0004, sem datas na descrição. O 0004 tem 900 imagens: batismos até a imagem 760 e casamentos de 1715 a 1726 no fim. O casamento estava na imagem 832.
+
+Testado em 31/12/2026, num livro de uma paróquia do Arquivo Distrital de Beja, em https://digitarq.arquivos.pt/. Foi um livro só: em outras paróquias o rótulo pode estar certo. Dica de [knorrium](https://github.com/knorrium).
+
+### Leiria: fechado no FamilySearch, aberto no arquivo do distrito
+Muitos livros de igreja do distrito de Leiria, do fim do século 19 a 1911, só abrem em centro no FamilySearch. Os mesmos livros, do Arquivo Distrital de Leiria, abrem de casa, grátis e sem login. O caminho é o [passo a passo de Portugal](../../metodos/11-imigrantes.md#portugal-chegar-na-foto-do-livro-da-igreja): ache a freguesia no [tombo.pt](https://tombo.pt), escolha o tipo de livro e o ano, e o link abre a foto no Digitarq.
+
+Atalhos: [Marinha Grande](https://tombo.pt/f/mgr01) e [Vieira de Leiria](https://tombo.pt/f/mgr02). Na margem de cada batismo vêm o nome da criança e o lugar: corra o livro só por ela.
+
+Exemplo inventado: Bento Jatobá nasceu em Vieira de Leiria em 1905. Abra os batismos de 1905 e procure "Bento" na margem. O assento costuma dar os quatro avós.
+
+*Engana* porque o número da imagem não é o do assento: o arquivo pode juntar o original e a cópia, fora de ordem. E até 1917 a Marinha Grande era do concelho de Leiria: o papel traz o concelho da época. Testado em 31/12/2026: um livro de batismos de 1909 da Marinha Grande, fechado no FamilySearch, abriu e foi lido.
+
 ## Fontes e créditos
 
 Seleção a partir do [diretório de danmunz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2/d9f8a81a595d7141c19dbc19c9978a19e7c2e9cf). O [arquivo de origem](https://gist.githubusercontent.com/danmunz/85b7725536aed8730d5b7f25018d78c2/raw/d9f8a81a595d7141c19dbc19c9978a19e7c2e9cf/genealogy-sources-by-country.json) indica os créditos de cada entrada. As orientações e os testes de acesso são desta contribuição.

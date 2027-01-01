@@ -61,6 +61,12 @@ class Diario(unittest.TestCase):
         self.assertIn("Fechou", self.anotar(onde="filme 4700000", li="imagens 31 a 50"))
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
+    def test_so_homonimo_e_zero(self):
+        for i, zero in enumerate(("Só homônimos", "só um homônimo, de outra vila", "Apenas homônimas")):
+            self.assertIn("sem teste", self.anotar(onde=f"filme 470000{i}", como="busca", li="", resultado=zero), zero)
+        for i, achou in enumerate(("homônimo descartado; achei o batismo", "só o casamento de 1880")):
+            self.assertNotIn("sem teste", self.anotar(onde=f"filme 471000{i}", como="busca", li="", resultado=achou), achou)
+
     def test_zero_sem_teste(self):
         for i, zero in enumerate(("não achei", "0", "00", "não encontrado", "sem resultado", "não apareceu", "ninguém")):
             self.assertIn("sem teste", self.anotar(onde=f"filme 480000{i}", como="busca", li="", resultado=zero), zero)
@@ -160,10 +166,45 @@ class Diario(unittest.TestCase):
         self.assertIn("Fechou", self.anotar(**solta, lugar="Villa do Ipê, BA", teste="Rita Curió"))
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
+    def test_anos_da_colecao_nao_sao_numero_de_livro(self):
+        colecao = dict(onde="FamilySearch, Registros da Igreja Católica, 1598-2007", como="busca", li="")
+        self.anotar(**colecao)
+        self.assertNotIn("Fechou", self.anotar(**colecao, lugar="Vila do Cedro", resultado="achei o batismo"))
+        self.assertIn("ZERO SEM TESTE: 1", self.roda("faltando"), "a busca em outra vila não fecha esta")
+        self.assertIn("1598-2007", self.roda("ver", "Igreja 1598"))
+        self.assertIn("Fechou", self.anotar(**colecao, teste="Rita Curió"))
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+        self.anotar(onde="FamilySearch, Registro Civil, 1850-1999, filme 4800000", li="imagens 1 a 10", falta="11 a 50")
+        self.assertIn("Fechou", self.anotar(onde="FS, filme 4800000", li="imagens 11 a 50"), "o filme é o mesmo, com ou sem o nome da coleção")
+
     def test_numero_do_filme_vale_mais_que_o_lugar(self):
         self.anotar(li="imagens 1 a 30", falta="31 a 50")
         self.assertIn("Fechou", self.anotar(lugar="Matriz de Santa Rita", li="imagens 31 a 50"))
         self.assertIn("Nada pela metade", self.roda("faltando"))
+
+    def test_item_do_filme_fecha_so_o_dele(self):
+        self.anotar(onde="FamilySearch, filme 4700000, item 1", li="imagens 1 a 10", falta="11 a 90")
+        self.assertNotIn("Fechou", self.anotar(onde="FamilySearch, filme 4700000, item 2", li="imagens 91 a 140"))
+        self.assertIn("FICOU PELA METADE: 1", self.roda("faltando"), "ler o item 2 não fecha o item 1")
+        self.assertIn("Fechou", self.anotar(onde="FS, filme 004700000, Item n.º 01", li="imagens 11 a 90"))
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+        self.assertIn("2 busca(s)", self.roda("placar"))
+
+    def test_filme_inteiro_fecha_os_itens_e_o_item_nao_fecha_o_filme(self):
+        self.anotar(onde="FamilySearch, filme 4700000, item 1", li="imagens 1 a 90")
+        self.anotar(onde="FamilySearch, filme 4700000, itens 2 e 3", li="imagens 91 a 140", falta="141 a 200")
+        self.assertIn("FICOU PELA METADE: 1", self.roda("faltando"))
+        self.assertIn("Fechou", self.anotar(li="imagens 1 a 200"))
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+        self.assertIn("1 busca(s)", self.roda("placar"))
+        self.anotar(li="imagens 1 a 200", falta="201 a 412")
+        self.assertNotIn("Fechou", self.anotar(onde="FamilySearch, filme 4700000, item 4", li="imagens 201 a 412"))
+        self.assertIn("FICOU PELA METADE: 1", self.roda("faltando"), "só a anotação do filme inteiro fecha a do filme inteiro")
+
+    def test_itens_do_filme_entende_os_jeitos_de_anotar(self):
+        for onde, certo in (("FamilySearch, filme 4700000, item 2", {2}), ("filme 4700000, Item n.º 02", {2}), ("filme 4700000, itens 3 e 4", {3, 4}), ("DGS 4700000, items 3-5", {3, 5}),
+                            ("FamilySearch, filme 4700000", set()), ("filme 4700000 (3 itens)", set()), ("filme 4700000, item de 1880", set())):
+            self.assertEqual(buscas.itens_do_filme({"onde": onde}), certo, onde)
 
     def test_anotacao_sem_site_fecha_a_primeira_e_nao_muda_a_ordem(self):
         def busca(onde, dia):

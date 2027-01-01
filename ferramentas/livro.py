@@ -4,6 +4,7 @@
   python3 ferramentas/livro.py                         grava minha-familia/livro.html
   python3 ferramentas/livro.py --sem-vivos             sem o nome de quem está vivo, para mandar para fora da família
   python3 ferramentas/livro.py --titulo "Os Jatobá do Ipê" --autor "Contado por Rita"
+  python3 ferramentas/livro.py --fotos-max 1100        fotos com até 1100 pontos no lado maior, para o arquivo ficar leve
   python3 ferramentas/livro.py --dados exemplo/arvore/dados --fotos exemplo/arvore/fotos --saida livro.html
 
 Abra o arquivo no navegador e toque em "Imprimir ou salvar em PDF". Sai em folha A4, pronto para a gráfica rápida ou para dar de
@@ -34,6 +35,7 @@ NIVEIS = {"provado": ("Provado", "Um registro da época diz o parentesco."), "ce
           "pista": ("Pista", "Só uma possibilidade. Não conta como antepassado enquanto não houver prova.")}
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 VIVA = "Pessoa viva"
+PESADO = 25 * 1024 * 1024  # daqui para cima custa a abrir, e muito e-mail não aceita
 CSS = """
 :root{--tinta:#23201b;--leve:#6b645a;--fio:#d8d0c3;--papel:#fffdf8;--fundo:#ece7dd;--c:#7a3b22;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 .t4{--c:#2b5a94}.t5{--c:#2f6d4f}.t6{--c:#93611a}.t7{--c:#6d4590}
@@ -97,8 +99,8 @@ def grau(pos):
 
 
 class Livro:
-    def __init__(self, dados, fotos, sem_vivos, hoje=None):
-        pagina, self.avisos, _ = monta.monta(dados, fotos, sem_vivos, hoje=hoje)
+    def __init__(self, dados, fotos, sem_vivos, hoje=None, fotos_max=None):
+        pagina, self.avisos, _ = monta.monta(dados, fotos, sem_vivos, hoje=hoje, fotos_max=fotos_max)
         self.d = json.loads(re.search(r'<script type="application/json" id="dados">(.*?)</script>', pagina, re.S)[1])
         fora = set(self.d["familia"].get("fora") or [])
         self.p = {p["pos"]: p for p in self.d["pessoas"] if not any(p["pos"] >> k in fora for k in range(p["pos"].bit_length()))}
@@ -322,6 +324,23 @@ class Livro:
 '''
 
 
+def peso(texto, fotos, fotos_max):
+    """O tamanho do arquivo e, se ele ficou pesado, o que dá para fazer."""
+    n = len(texto.encode())
+    l = [f"Tamanho: {n / 1048576:.1f} MB.".replace(".", ",", 1)]
+    if fotos and (fotos_max or n > PESADO) and not monta.redimensionador():
+        l.append("As fotos entraram no tamanho original: não achei programa para encolher. Instale o ImageMagick ou o ffmpeg e rode de novo.")
+    elif fotos and n > PESADO:
+        l.append(f"Ficou pesado para mandar. Tente com fotos menores: --fotos-max {max(300, fotos_max * 3 // 4) if fotos_max else 1100}")
+    return l
+
+
+def lado(x):
+    if not x.isdigit() or not 300 <= int(x) <= 10000:
+        raise argparse.ArgumentTypeError("use um número de 300 a 10000, como 1100")
+    return int(x)
+
+
 def main(argv=None, hoje=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados")
@@ -330,10 +349,11 @@ def main(argv=None, hoje=None):
     ap.add_argument("--titulo", help="o nome na capa (o normal é o da página da árvore)")
     ap.add_argument("--autor", help="uma linha embaixo do título, como \"Pesquisa de Rita Curió\"")
     ap.add_argument("--sem-vivos", action="store_true", help='quem está vivo vira "Pessoa viva"')
+    ap.add_argument("--fotos-max", type=lado, metavar="PONTOS", help="o lado maior de cada foto, como 1100. As suas fotos não mudam, só a cópia que vai no livro")
     o = ap.parse_args(argv)
     if not (o.dados / "pessoas.json").is_file():
         sys.exit(f"Não achei a árvore em {o.dados}. Comece por ferramentas/arvore/README.md")
-    livro = Livro(o.dados, o.fotos or o.dados.parent / "fotos", o.sem_vivos, hoje)
+    livro = Livro(o.dados, o.fotos or o.dados.parent / "fotos", o.sem_vivos, hoje, o.fotos_max)
     if not livro.p:
         sys.exit("A árvore ainda não tem ninguém.")
     texto = livro.monta(o.titulo, o.autor)
@@ -341,6 +361,7 @@ def main(argv=None, hoje=None):
     o.saida.parent.mkdir(parents=True, exist_ok=True)
     o.saida.write_text(texto, "utf-8")
     print(f"Livro com {len(livro.p)} antepassados em {o.saida}")
+    print(*peso(texto, livro.d["fotos"], o.fotos_max), sep="\n")
     print('Abra no navegador e toque em "Imprimir ou salvar em PDF".')
     if not o.sem_vivos and any(p.get("vivo") for p in livro.p.values()):
         print("Ele tem o nome de quem está vivo. Para mandar para fora da família, use --sem-vivos.")

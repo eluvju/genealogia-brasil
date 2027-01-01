@@ -118,6 +118,16 @@ Exemplo inventado: a família sabe que Bento Jatobá nasceu em 5 de março de 19
 
 *Engana* porque o índice erra os sobrenomes: a busca pelo nome completo deu zero, e o registro existia. Ele pode ter sido feito mais de um ano depois do parto. De 1930 não apareceu nascimento nas buscas feitas, e isso não prova que o livro não exista. Testado em 30/12/2026, com conta grátis: as imagens abriram em casa, e um nascimento da década de 1920 deu os pais e os avós, confirmados por outros papéis. Dica de [IgorCifer](https://github.com/IgorCifer), no [PR 657](https://github.com/jotage0410/genealogia-brasil/pull/657).
 
+### Sousa e a região de Uiraúna: batismos de 1876 a 1898 em um filme só
+
+O [filme 004016089](https://www.familysearch.org/pt/search/full-text/results?q.groupName=004016089), do FamilySearch, tem 830 imagens, com batismos de Sousa de 1876 a 1888 e de 1892 a 1898. Entram também capelas e altares da região de Uiraúna, então Belém. Diz os pais, os padrinhos e se eram solteiros ou casados.
+
+1. Na busca de texto completo, use `q.groupName=004016089`, sem o lugar.
+2. Busque pela mãe, se o nome dela for raro. O do pai muda de um filho para outro.
+3. Abra cada folha e leia os padrinhos: costumam ser parentes.
+
+Exemplo inventado: "Rita Curió" traz os batismos de três filhos, e o pai aparece com dois sobrenomes. *Engana* porque a folha é escura e a máquina troca muito, e o padre que batiza pode ter o mesmo nome do pai. Testado em 30/12/2026, com conta grátis: as imagens abriram em casa, e três assentos foram lidos na imagem. Dica de [IgorCifer](https://github.com/IgorCifer).
+
 ### Piancó e Coremas: qual filme abrir, e o livro que está fechado
 Serve para ir direto ao livro certo, sem depender da busca por nome. Abra a [lista de Piancó](https://www.familysearch.org/pt/records/images/search-results?page=1&place=3053287), com conta grátis, e escolha pelo filme.
 

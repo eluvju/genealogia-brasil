@@ -20,6 +20,16 @@ Exemplo inventado: falta o batismo de Rita Curió. No resumo do inventário de S
 - Cidade fora da lista não prova que não haja documento: só foi fotografado o que alguém levou para lá.
 - Há papéis recentes, que podem citar gente viva. Não copie dado de quem está vivo.
 
+### A pasta ou o índice não carrega? Abra a versão leve
+Serve para ler e buscar em índice guardado no Google sem baixar nada, quando a página fica em branco ou trava. Funciona no BrasilisGen e em qualquer arquivo público do Google.
+
+1. **É um documento de texto?** O endereço é assim: `docs.google.com/document/d/CÓDIGO/edit`. Troque tudo o que vem depois do código por `/mobilebasic`. O texto inteiro abre em uma página só, e o Ctrl+F acha o sobrenome.
+2. **É uma pasta?** O endereço é assim: `drive.google.com/drive/folders/CÓDIGO`. Copie o código para o fim deste: `https://drive.google.com/embeddedfolderview?id=CÓDIGO#list`. Vem a lista de arquivos e pastas, com os nomes inteiros.
+
+Exemplo inventado: o índice de inventários da cidade de Rita Curió não abre. Com `/mobilebasic` ele vira uma página de texto, e a busca por "Curió" mostra o ano e o número do processo.
+
+*Engana* porque só vale para arquivo público, e PDF ou foto dentro da pasta aparece só pelo nome. Índice grande demora a abrir: espere a página terminar antes de buscar, para não tomar por zero. Testado em 31/12/2026, sem login: quatro índices de Aracati abriram em texto, e as pastas do Ceará, em lista.
+
 ## Ceará
 **Do estado todo:** listas do que o Arquivo Público (APEC) guarda, com o acervo de cartórios (2023 e 2026) e os livros de terras; índices do cartório de órfãos (1717 a 1943); índice da Guarda Nacional (1850 a 1897); listas de inventários de várias cidades (1709 a 1964) e índice de testamentos (1825 a 1975) do NEDHIS; sesmarias; Acervo Studart; mapa das freguesias; índice da Diocese de Iguatu; donos de terra em 1920.
 
@@ -37,14 +47,14 @@ Exemplo inventado: falta o batismo de Rita Curió. No resumo do inventário de S
 | Aurora | nascimentos (1910 a 1925), casamentos (1905 a 1911) |
 | Barbalha | inventários (índice, relação ou livro) (1828 a 1960), terras (1856 a 1857), nascimentos (1889 a 1933), casamentos (1889 a 1908) |
 | Barreira | óbitos (1945 a 1997) |
-| Baturité | inventários (índice, relação ou livro) (1771 a 1940), terras (1856), nascimentos (1933 a 1937), casamentos (1902 a 1914), óbitos (1907), eleitores e censo (1902), outros documentos (1897), livros e textos sobre o lugar |
+| Baturité | inventários (índice, relação ou livro) (1771 a 1940), terras (1856 e 1857), nascimentos (1888 a 1939, muitos registrados já adultos), casamentos (1902 a 1914), óbitos (1907), eleitores e censo (1902), outros documentos (1897), livros e textos sobre o lugar. [O que há dentro](#dentro-dos-índices-de-baturité-e-capistrano) |
 | Boa Viagem | inventários (índice, relação ou livro) (1833 a 1921), notas e escrituras (1859 a 1904) |
 | Brejo Santo | livros e textos sobre o lugar |
 | Camocim | inventários (índice, relação ou livro) (1834 a 1922), livros e textos sobre o lugar |
 | Campo Grande | inventários (índice, relação ou livro), casamentos (1925 a 1927) |
 | Campos Sales | nascimentos (1876 a 1934), casamentos (1889 a 1939), óbitos (1876 a 1940) |
 | Canindé | terras (1855) |
-| Capistrano | casamentos (1907 a 1941), outros documentos (1926 a 1940) |
+| Capistrano | casamentos (1907 a 1941), outros documentos (1926 a 1940). [O que há dentro](#dentro-dos-índices-de-baturité-e-capistrano) |
 | Caririaçu | inventários (índice, relação ou livro) (1904 a 1939), outros documentos (1904 a 1941), livros e textos sobre o lugar |
 | Cascavel | livros e textos sobre o lugar |
 | Cedro | processos de inventário ou testamento (1939) |
@@ -57,7 +67,7 @@ Exemplo inventado: falta o batismo de Rita Curió. No resumo do inventário de S
 | Guaramiranga | livros e textos sobre o lugar |
 | Ibaretama | outros documentos |
 | Ibiapina | inventários (índice, relação ou livro), casamentos |
-| Icapuí | óbitos (1877 a 1907) |
+| Icapuí | óbitos (1877 a 1916; a pasta diz 1907). [O que há dentro](#icapuí-o-livro-de-óbitos-vai-até-1916-e-não-1907) |
 | Icó | inventários (índice, relação ou livro) (1824 a 1899), processos de inventário ou testamento (1798 a 1872), terras (1854), batismos (1728 a 1775), Guarda Nacional (1886), outros documentos (1760 a 1899) |
 | Iguatu | inventários (índice, relação ou livro) (1767 a 1939), processos de inventário ou testamento (1906 a 1930), terras (1856), nascimentos (1917 a 1926), casamentos (1890 a 1892), eleitores e censo (1897), livros e textos sobre o lugar |
 | Independência | inventários (índice, relação ou livro), eleitores e censo (1898) |
@@ -87,7 +97,7 @@ Exemplo inventado: falta o batismo de Rita Curió. No resumo do inventário de S
 | Potengi | óbitos (1975 a 1996) |
 | Quixadá | inventários (índice, relação ou livro) (1877 a 1917), casamentos (1877 a 1917), livros e textos sobre o lugar |
 | Quixeramobim | inventários (índice, relação ou livro) (1722 a 1949), processos de inventário ou testamento (1844 a 1858), terras (1855 a 1857) |
-| Redenção | inventários (índice, relação ou livro), outros documentos |
+| Redenção | inventários (índice, relação ou livro), outros documentos (1863 a 1940), casamentos (1890 a 1939). [A lista de noivos fica escondida](#redenção-a-lista-de-noivos-escondida-nos-autos-do-cartório) |
 | Reriutaba | inventários (índice, relação ou livro) |
 | Russas | inventários (índice, relação ou livro) (1719 a 1970), terras (1855), batismos (1730 a 1951), casamentos (1742 a 1955), óbitos (1737 a 1973), Guarda Nacional (1851 a 1891), outros documentos (1761 a 1764), livros e textos sobre o lugar |
 | Saboeiro | inventários (índice, relação ou livro) (1772 a 1943), processos de inventário ou testamento (1912), nascimentos (1889 a 1937), eleitores e censo (1897), livros e textos sobre o lugar |
@@ -103,6 +113,50 @@ Exemplo inventado: falta o batismo de Rita Curió. No resumo do inventário de S
 | Uruburetama | terras (1855) |
 | Várzea Alegre | inventários (índice, relação ou livro), processos de inventário ou testamento (1881), nascimentos (1800 a 1939), casamentos (1918 a 1998) |
 | Viçosa do Ceará | casamentos (1918 a 1938) |
+
+### Dentro dos índices de Baturité e Capistrano
+
+Serve para achar o pai de um adulto e o número do papel antes de pedir ao cartório ou ao Arquivo Público do Ceará. O nome do arquivo diz menos do que há nele.
+
+- **Nascimentos de Baturité:** são dois PDFs, "Liv. 10 (1933)" e "Liv. 14 e 15 (1937)", com 131 páginas. O primeiro junta vários livros, do 3 ao 17, e um de Nova Floresta. Traz ano e mês do nascimento, nome, pai, mãe, registro e folha. Os registros são de 1932 a 1939, mas há adultos nascidos desde 1888.
+- **Eleitores de Baturité, 1902:** 729 nomes, com idade, pai, estado civil, profissão e lugar.
+- **Inventários de Baturité, 1771 a 1940:** ano, pacote e processo. Há um índice suplementar nas últimas páginas.
+- **Terras de Baturité, 1856 e 1857:** índice e transcrição do volume 2.
+- **Casamentos de Capistrano, 1907 a 1941:** duas listas dos mesmos processos.
+
+1. Nos nascimentos e nos eleitores, leia todas as páginas: a ordem é a do livro, não a do alfabeto.
+2. Procure também pelo nome do pai e da mãe. Irmãos costumam estar em registros seguidos.
+3. Achou? Anote livro, registro e folha, e peça a certidão em inteiro teor ao cartório. O índice não diz os avós.
+4. Nas terras, ache o nome no índice e procure o número do registro na transcrição.
+
+Exemplo inventado: Rita Curió nasceu em 1909 e não tem batismo na internet. O índice de 1933 a mostra registrada aos 24 anos, com o pai, Simão Curió, a mãe, o registro e a folha.
+
+Testado em 31/12/2026: nascimentos e eleitores lidos inteiros na imagem; os outros procurados por palavra, no texto lido por máquina, com três páginas conferidas na imagem. *Engana:* no livro 3 de nascimentos, quase tudo do registro 118 ao 157 está como "ilegível". Os eleitores não trazem Aracoiaba, que já era município, nem quem não sabia ler. A transcrição das terras pula os registros 1092 a 1146. Numa habilitação de Capistrano, as duas listas dão noivas diferentes. E há registros de crianças dos anos 1930, que podem estar vivas: não copie.
+
+### Redenção: a lista de noivos escondida nos autos do cartório
+
+Serve para saber se um casal casou no civil em Redenção, e em que ano, antes de pedir o processo no Arquivo Público do Ceará. A habilitação costuma dar os pais dos noivos.
+
+O arquivo se chama [APEC - Autos do cartório do registro civil de Redenção - Diversos](https://drive.google.com/file/d/1adPCGumvpq2oJkYNm41hcxBO1wW5OBof). O nome não avisa que há casamentos. São 49 páginas datilografadas: as primeiras listam processos de crime, inventários e petições de 1863 a 1940, e as últimas 20 são a relação das habilitações de casamento do Cartório Cassiano, de 1890 a 1939, com o nome dos dois noivos.
+
+1. Vá direto à página 30 do PDF.
+2. A lista segue o ano, não o nome. Leia os anos em volta do nascimento do primeiro filho.
+3. Anote o ano e o número. São eles que identificam o processo no pedido ao arquivo.
+
+Exemplo inventado: o primeiro filho de Bento Jatobá e Rita Curió nasceu em 1913. Na lista, os dois aparecem no ano de 1912, com o número 9.
+
+Testado em 31/12/2026: as 49 páginas lidas na imagem. Não pedimos nenhum processo. *Engana:* a busca por palavra falha, porque a letra está torta e apagada na margem. Faltam os anos de 1908, 1915, 1919, 1928 e 1930. Quem casou só na igreja não entra.
+
+### Icapuí: o livro de óbitos vai até 1916, e não 1907
+A [pasta](https://drive.google.com/embeddedfolderview?id=1UczLJzRedl3XrCOpePJ-1CH_01YUWoXx#list) se chama "Óbitos (1877 a 1907)", mas as 204 fotos vão de janeiro de 1877 a agosto de 1916. É a paróquia de Areias, hoje Ibicuitaba. O óbito de criança diz os pais, e o de adulto casado diz o cônjuge.
+
+1. Abra a pasta e entre na foto. Cada uma mostra duas páginas.
+2. Leia o nome do morto na margem, e os pais ou o cônjuge no texto.
+3. As fotos estão em ordem de data. De 1908 em diante, vá para as últimas cinquenta.
+
+Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desistiria. O óbito está entre as últimas trinta fotos.
+
+*Engana* porque a tinta está fraca em 1877 a 1880 e em 1894 a 1896, e muito apagada de 1886 a 1892. Nesses anos muito adulto tem só o primeiro nome, e não achar ali vale pouco. Há umas dez fotos repetidas. Testado em 31/12/2026, sem login: as 204 fotos foram vistas na tela.
 
 ## Outros estados
 "Do estado" é a pasta de documentos gerais. Depois vêm as cidades.
@@ -140,7 +194,18 @@ Exemplo inventado: falta o batismo de Rita Curió. No resumo do inventário de S
 - **Feira de Santana:** inventários (índice, relação ou livro)
 - **Ilhéus:** livros e textos sobre o lugar
 - **Itajuípe:** livros e textos sobre o lugar
-- **Jacobina:** batismos (1814 a 1920), casamentos (1814 a 1930), óbitos (1814 a 1870)
+- **Jacobina:** 20 livros da matriz de Santo Antônio, em fotos, sem transcrição nem índice. Os anos **não** são seguidos:
+  - Batismos: janeiro de 1815 a dezembro de 1818, dezembro de 1818 a dezembro de 1828, maio de 1834 a janeiro de 1841 (com salto de abril de 1838 a junho de 1840), 1872 a janeiro de 1875, junho de 1884 a agosto de 1886, agosto de 1886 a novembro de 1888, 1917 a 1920. Não há de 1829 a abril de 1834, de fevereiro de 1841 a 1871, de 1875 a 1883, de 1889 a 1916, nem depois de 1920.
+  - Casamentos: 1814 a junho de 1825, junho de 1825 a novembro de 1835, 1841 a março de 1859, 1872 a 1877, 1877 a 1883, 1883 a 1889, 1889 a 1892, 1896 a 1915, 1915 a 1925, 1926 a maio de 1930. Não há de dezembro de 1835 a 1840, nem de abril de 1859 a 1871.
+  - **O livro de batismos "1834 a 1841" é de outra paróquia.** O termo de abertura diz "Matriz velha de Santo Antonio da Jacobina", e os assentos falam em "Jacobina Velha" e tratam a "Jacobina Nova" como outro lugar. Não achou ali alguém da vila? Isso não prova nada: os batismos da vila nesses anos não estão no acervo.
+  - O livro de casamentos "1825 a 1842" só tem foto até a folha 106, de 22 de novembro de 1835. Em 1828, de junho a novembro, a tinta quase sumiu.
+  - Óbitos: julho de 1814 a março de 1817, março de 1826 a julho de 1858, 1872 a junho de 1881. Não há de abril de 1817 a fevereiro de 1826, nem de agosto de 1858 a 1871.
+  - O livro de óbitos "1814 a 1826" só tem foto até a folha 28, de 96. No seguinte faltam 1829 e 1830 quase inteiros: o vigário anotou que não recebeu os assentos.
+  - O livro de batismos "1818 a 1836" acaba em 31 de dezembro de 1828. Depois há só dois assentos soltos, de 1831 e de 1836, que esticam a data da capa.
+  - A pasta de óbitos "1870" engana: o livro vai de janeiro de 1872 a 15 de junho de 1881. Na de casamentos "1841 a 1859", as fotos 124 a 135 são de outro livro, de 1815 a 1824.
+  - O livro de casamentos "1889 a 1896" só foi fotografado até a folha 39v, de fevereiro de 1892. O "1916 a 1925" começa em 1915.
+  - Folhas sem foto: batismos de 1814, 77v a 78 (e 42v a 43 ilegíveis); de 1818, 163v a 164; de 1834, 80v a 81; de 1872, 23v a 24 e 29v a 30; de 1884, 27v a 28 e 96v a 97; casamentos de 1814, 4v a 5 e 40v a 41; de 1825, 23v a 24, 97v a 98 e da 106v em diante; de 1841, 85v a 86; de 1872, 41v a 42; de 1896, 148v a 149 (julho de 1911); de 1926, 52v a 53 (outubro a dezembro de 1928); óbitos de 1826, 80v a 81, 84v a 85 e 91v a 92; de 1872, 15v a 16, 60v a 61 e 83v a 84. No de batismos de 1917, as folhas 198 a 206 estão rasgadas.
+  - Vários livros têm carimbo da Cúria de Bonfim: para o que falta, pergunte lá e na paróquia. Testado até 01/01/2027: os 20 livros foram lidos página a página, com ajuda de IA.
 - **Santo Amaro:** inventários (índice, relação ou livro), livros e textos sobre o lugar
 - **Serrinha:** livros e textos sobre o lugar
 
@@ -262,7 +327,7 @@ Exemplo inventado: falta o batismo de Rita Curió. No resumo do inventário de S
 ### Piauí
 **Do estado:** donos de terra em 1762; mapa de sesmarias de 1674.
 
-- **Campo Maior:** batismos (1839 a 1848), óbitos (1824 a 1871)
+- **Campo Maior:** 4 PDFs de imagem da Freguesia de Santo Antonio, sem transcrição nem índice: batismos rotulados 1839 a 1843 (100 páginas, fora de ordem: 1835 a 1837 e 1842 a 1844) e 1846 a 1848 (72 páginas, desde a folha 207, julho de 1846; entre um e outro, faltam 1845 e o começo de 1846); óbitos 1824 a 1838 (99 páginas, misto: páginas 1 a 11 são óbitos de 1831 a 1838 e 12 a 99 são batismos de 1824 a 1827) e óbitos 1835 a 1871 (401 páginas). O maior, de 157 MB, não abre na prévia do Drive ("arquivo grande demais"): baixe e leia no seu computador. Ctrl+F não funciona, é imagem pura de manuscrito. Testado em 31/12/2026: os quatro livros foram lidos página a página
 - **Castelo do Piauí:** casamentos (1798 a 1811), eleitores e censo (1876 a 1890)
 - **Jaicós:** processos de inventário ou testamento (1862 a 1889), terras (1854), batismos (1704 a 1907), nascimentos (1864), casamentos (1850 a 1967), eleitores e censo (1876), outros documentos (1883 a 1886)
 - **Oeiras:** batismos (1704 a 1835)
@@ -376,6 +441,41 @@ Ficam em **Drives de Pesquisa**, fora da pasta do estado:
 - **Portugal:** Projeto Passaportes Portugueses, memórias paroquiais de 1758, nobiliários e genealogias das ilhas.
 - **Espanha:** guia dos arquivos da Igreja e mudanças de nome dos municípios desde 1842.
 - **Itália:** nascidos no Trentino (1815 a 1923) e guias de arquivos.
+
+## Por dentro de alguns arquivos
+Serve para não perder tempo com índice que a busca do PDF não lê, e para não confundir buraco do arquivo com "não existe".
+
+### Centro-sul do Ceará: índices com casamento e nascimento do século 20
+| Arquivo | O que traz | Cuidado |
+|---|---|---|
+| [Várzea Alegre, nascimentos até 1939](https://drive.google.com/file/d/1O8UBKExjfNhXMr7tMX7Hm21aX_ykHhy5/view) | 183 páginas impressas, com os pais | É foto: Ctrl+F não acha nada |
+| [Várzea Alegre, habilitações de casamento, 1918 a 1998](https://drive.google.com/file/d/1O0gn-kdgwdDrYiJHblUAHWLoL5ObMam5/view) | 96 páginas impressas, com os noivos | É foto também |
+| Jucás, habilitações, [1890 a 1928](https://drive.google.com/file/d/1PZ3xgRcJzTvsVoedu1uj-LxbBJJFoDoY/view) e [1928 a 1939](https://drive.google.com/file/d/1P_-md5NUN7Lr_6OYQcomVDX5VgDdelKQ/view) | Noivos, pacote e processo | Quase tudo à mão. Faltam os pacotes 5 (1923-24) e 9 (1928-29) |
+| [Iguatu, nascimentos, 1917 a 1926](https://drive.google.com/drive/folders/1Kg6_6aO84zuOlaxugbY6FsKka72bIzD1) | 166 fotos, com os pais | A segunda metade das fotos repete a primeira |
+| [Índice da Diocese de Iguatu](https://drive.google.com/file/d/1lRtTZYg5jEUnFD614MeWJ5ew9SAC5I54/view) | Lista de livros de paróquia | Não tem nome de pessoa |
+
+1. Abra o índice e procure pelo noivo, pela noiva ou pelos pais.
+2. No impresso em foto, passe um leitor de texto. No manuscrito, leia com os olhos: o leitor não serve.
+3. Achou? Anote pacote e processo para pedir ao Arquivo Público.
+
+Exemplo inventado: Bento Jatobá e Rosa Curió aparecem em 1927, no pacote 8, processo 40. *Engana:* leitor de texto erra nome, e zero nele não prova ausência. Há registros recentes, com gente viva: use só para quem já morreu. Testado em 31/12/2026: Jucás lido inteiro na imagem; Várzea Alegre e Iguatu, por leitor de texto.
+
+### Sousa e Cajazeiras (PB): folhas soltas e fora de ordem
+Servem também para Uiraúna e São João do Rio do Peixe, lugares que aparecem nesses livros.
+- [Casamentos de Sousa](https://drive.google.com/file/d/1WqA4VvLt0rwNGYsR4b0U9mRIyf4-MRGj/view), 80 folhas. O título diz 1864 a 1867, mas há folhas de 1853 a 1855 e de 1859. Dizem os pais dos noivos.
+- [Óbitos de Sousa](https://drive.google.com/file/d/1Wr-0cF6k7PBK3WZQhojRAjsJ_PzsXTBT/view), 92 folhas, dos anos 1850. Algumas são mais velhas do que o título diz.
+- [Notificações de casamento, 1933 a 1947](https://drive.google.com/file/d/1oXvrnRrCdXFRsC5OdLMzDv-c4GrWUrPL/view), 120 folhas. Quase todas são avisos à paróquia de Sousa sobre quem foi batizado lá e casou em outro lugar.
+
+Leia todas as folhas, e não só as do ano que procura. Exemplo inventado: Rita Curió, batizada em Sousa, casou em Cajazeiras em 1936; o aviso diz os pais e as testemunhas. *Engana:* há folhas rasgadas ou repetidas, e parte das notificações foi fotografada sem o alto da página. Testado em 31/12/2026: as três vistas na imagem, os óbitos em leitura rápida.
+
+### Itapipoca (CE), terras de 1857 e 1858: não confie só no índice
+O índice à mão deixa donos de fora. Um declarante do nº 849 e os dos nº 1495 e 1496 não foram vistos nele e estão na [transcrição de 298 páginas](https://drive.google.com/file/d/1ZG_AxeXYwoMp_rqy0rSFICXKEvzP_4Eh/view).
+
+1. Achou o lugar no índice? Some 599 ao número para chegar ao número do livro. A soma foi conferida em três casos e falhou por dois num quarto, no fim do índice.
+2. Não achou? Leia a transcrição inteira. Só as páginas 2 a 17 e 293 a 298 são datilografadas; o resto é letra de mão clara, que leitor de texto não lê.
+3. Achou um dono? Procure os vizinhos que ele cita. A declaração deles confirma o lugar.
+
+Exemplo inventado: Bento Jatobá não está no índice, mas declara um sítio no nº 900, e o vizinho Simão Curió cita as terras dele no nº 912. *Engana:* o papel não diz mulher, pais nem idade, e homônimo é comum. Testado em 31/12/2026: a transcrição foi lida inteira, em tamanho reduzido; o livro original não foi conferido.
 
 ## O que foi testado
 Em 30/12/2026, a lista de pastas foi lida quase inteira; faltaram as internas de alguns livros já citados. Só nas listas de Tauá e Mombaça houve busca por sobrenome, com algumas folhas conferidas na imagem.

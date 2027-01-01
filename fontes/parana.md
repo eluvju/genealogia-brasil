@@ -53,6 +53,23 @@ Exemplo inventado: se Bento Jatobá aparece num juramento e num título de natur
 
 Testado em 30/12/2026: foram localizadas referências de juramento, título e requerimento; o original ainda não foi consultado. Os índices podem duplicar o mesmo ato e não demonstram filiação por si sós.
 
+### Londrina: o jazigo no mapa dos cemitérios
+O [Buscador ACESF](https://geo.londrina.pr.gov.br/portal/apps/webappviewer/index.html?id=3a3a3d326b6c40ea8b52ec248451456b), da prefeitura, acha a sepultura pelo nome e mostra no mapa. É grátis e não pede conta. São umas 91 mil fichas de quatro cemitérios: São Pedro, Padre Anchieta, João XXIII e Jardim da Saudade. Cada ficha tem o nome, a data do sepultamento, a quadra, o jazigo e o concessionário, que é o responsável pelo jazigo e pode ser da família. Ele pode estar vivo: não guarde o nome dele. Muitos jazigos têm foto.
+
+1. Escreva parte do nome na barra de cima, **sem acento e sem cedilha**: `JOAO`, `CONCEICAO`. Escolha uma sugestão.
+2. Clique no ponto vermelho. A seta da janela passa pelas outras fichas do mesmo jazigo: anote todo mundo, porque costuma ser a mesma família. A foto fica na janela com anexo.
+3. Já sabe o número do jazigo? Use o botão cinza, na barra de baixo, e escolha primeiro o cemitério. O botão azul procura entre duas datas. O [tutorial](https://acesf.londrina.pr.gov.br/images/TutorialBuscadorV2.pdf) (PDF) mostra os botões.
+4. Com a data do sepultamento, procure o óbito no cartório.
+
+**Exemplo inventado:** a família só lembra de "seu Bento Jatobá", de Londrina. `BENTO JATOBA` mostra um sepultamento de 1962, e no mesmo jazigo está Rita Curió, de 1971. São duas datas para pedir os óbitos.
+
+**Quando engana:**
+- **Com acento dá zero.** Na base, `JOÃO` não traz ninguém, e `JOAO` traz 2.949 fichas.
+- Quase tudo é de 1940 em diante, e a base para em 2023. Umas 400 fichas têm data de antes de 1900, quase todas de dezembro de 1899: parece preenchimento automático, não use essa data.
+- O lugar do enterro pode não ser o da morte. E só estes quatro cemitérios estão aqui: zero não prova nada.
+
+Testado em 31/12/2026: contamos as fichas na base que o mapa usa, sem conta. "Silva" trouxe 10.088. Não procuramos alguém que se sabe que está lá, e não clicamos nos botões. O tutorial ainda fala em dois cemitérios só. Dica de [twkryan](https://github.com/twkryan), na [issue 1002](https://github.com/jotage0410/genealogia-brasil/issues/1002).
+
 ## Presencial
 
 **Arquivo Público do Paraná (DEAP), em Curitiba** — conferido em 26/12/2026 no [Portal DEAP](https://www.administracao.pr.gov.br/ArquivoPublico), [Atendimento](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Atendimento-do-Arquivo-Publico), [Sala de Pesquisa Presencial](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Sala-de-Pesquisa-Historica-Presencial), [Diários Oficiais](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Pesquisa-em-Diarios-Oficiais), [FAQ](https://www.administracao.pr.gov.br/ArquivoPublico/FAQ/Perguntas-Frequentes-Arquivo-Publico) e [ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-parana/departamento-estadual-de-arquivo-publico-do-parana) (CODEARQ `BR PRAPPR`):
@@ -94,6 +111,16 @@ No **Centro-Oeste do Paraná**, a sucessão eclesiástica (verificada no portal 
 Exemplo inventado: Bento Jatobá foi batizado em Castro em 1855. O livro não está na lista de Castro, Paraná. Está no grupo `005702147`.
 
 *Engana* porque o filme vizinho pode ser de outra cidade: leia na folha o nome da vila. Testado em 29/12/2026: no `005702147`, os assentos dizem "Matriz desta Villa de Castro" e citam bairros de lá, e a busca por um nome de mãe trouxe batismos que li na imagem. Dos outros dois números só vi o catálogo, não abri. Algumas imagens do começo do livro são restritas. Dica de [otavioxfran](https://github.com/otavioxfran), no [PR 449](https://github.com/jotage0410/genealogia-brasil/pull/449).
+
+**Piraí do Sul: livros de igreja que aparecem como "Piraí, Rio de Janeiro".** Serve para quem procura batismo ou casamento em Piraí do Sul e não acha os livros com o nome certo. Serve também para quem é do sul fluminense não tomar por seu um registro do Paraná.
+
+1. Na busca por texto do FamilySearch, procure o nome sem marcar o Paraná. O livro vem com o título "Piraí, Rio de Janeiro", entre 1860 e 1926.
+2. Abra a folha e clique em **Informações**, do lado direito. Leia a coleção e o guardião: é isso que vale, e não o título da busca.
+3. Para procurar dentro de uma pasta já conferida, prenda a busca ao número dela: `https://www.familysearch.org/pt/search/full-text/results?q.givenName=Rita&q.groupName=005700499&count=100`.
+
+Exemplo inventado: Bento Ipê, de Piraí, no Rio, parece estar num batismo de 1890. O painel diz "Paraná" e diocese de Ponta Grossa. É outro Bento.
+
+*Engana* porque só uma pasta foi conferida, a `005700499`: nas outras com o mesmo título, olhe o painel antes. No catálogo, o Piraí fluminense [só tem cartório](rio-de-janeiro.md#barra-do-piraí-e-piraí-no-familysearch-só-há-cartório). Testado em 31/12/2026.
 
 ### Inventários de arquivos nos anais da ANPUH
 

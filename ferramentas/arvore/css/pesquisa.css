@@ -1,0 +1,12 @@
+/* Pesquisa: o acompanhamento do trabalho (js/6e-pesquisa.js) */
+.pqP .buscaA{margin-bottom:14px}.pqP .dvG{margin-top:72px}.pqP .filtrosP+.dvG{margin-top:28px}
+.pqP .rsX b{font-weight:600;color:var(--tinta)}.pqP .rsX :is(h4,p){overflow-wrap:anywhere}
+.pqD{border-top:1px solid var(--fio)}.pqD:last-child{border-bottom:1px solid var(--fio)}
+.pqD summary{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none;font-size:18px;font-weight:600}
+.pqD summary::-webkit-details-marker{display:none}.pqD summary small{font-size:15px;font-weight:400;color:var(--tinta2)}
+.pqD summary .ic{width:16px;height:16px;margin-left:auto;color:var(--tinta2);transform:rotate(90deg);transition:transform .22s var(--sai)}.pqD[open] summary .ic{transform:rotate(-90deg)}
+.pqD .rsX{margin:12px 0 34px}.pqM{margin:0 0 22px;padding:0;list-style:none;font-size:16px;line-height:1.5;color:var(--tinta2)}.pqM li{padding:3px 0}
+.pqP [hidden]{display:none!important}
+/* Com sete abas, a barra encostava no zoom em janela estreita */
+@media (min-width:760px) and (max-width:1060px){.partes:has([data-aba=pesquisa]:not([hidden])) button{padding:0 6px;font-size:14px}}
+@media print{.pqP .buscaA{display:none}}

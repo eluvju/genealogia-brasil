@@ -21,7 +21,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grafias import expressao  # noqa: E402
+from grafias import LETRAS, expressao  # noqa: E402
 
 
 EXTENSOES = (".txt", ".md", ".tsv", ".csv")
@@ -41,12 +41,14 @@ def ler_texto(caminho):
     return texto.replace("\r\n", "\n").replace("\r", "\n")
 
 
-def limpar(texto):
+def limpar(texto, trocar=True):
+    """Sem acento, minúsculo, sem linha partida. trocar: ß vira ss, ł vira l; na expressão regular a letra fica como está."""
     texto = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", texto)  # palavra partida
     # letras separadas por um espaço só; dois espaços continuam separando palavras
     texto = re.sub(r"(?<!\w)(?:\w ){3,}\w(?!\w)", lambda m: m.group().replace(" ", ""), texto)
     if not texto.isascii():
         texto = "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
+        texto = texto.translate(LETRAS) if trocar else texto
     return re.sub(r"\s+", " ", texto).lower()
 
 
@@ -73,12 +75,13 @@ def limpar_regex(padrao):
     return "".join(saida)
 
 
-def procurar(texto, padroes, antes=80, depois=130):
-    """Devolve {termo: [(página, trecho)]}."""
+def procurar(texto, padroes, antes=80, depois=130, regex=()):
+    """Devolve {termo: [(página, trecho)]}. regex: os termos que são expressão regular, lidos com ß, ł e ø como no livro."""
     achados = {termo: [] for termo in padroes}
     for numero, corpo in paginas(texto):
-        corpo = limpar(corpo)
+        trocado, original = limpar(corpo), limpar(corpo, trocar=False) if regex else ""
         for termo, padrao in padroes.items():
+            corpo = original if termo in regex else trocado
             for m in padrao.finditer(corpo):
                 achados[termo].append((numero, corpo[max(0, m.start() - antes): m.end() + depois]))
     return achados
@@ -99,7 +102,7 @@ def main():
     ap.add_argument("arquivos_e_nomes", nargs="+", help="arquivos .txt, ou uma pasta com barra no fim, e nomes a procurar")
     ap.add_argument("--lista", help="arquivo com um nome por linha")
     ap.add_argument("--grafias", action="store_true", help="aceita as grafias antigas de cada nome")
-    ap.add_argument("--regex", action="append", default=[], help="expressão regular, sem acento")
+    ap.add_argument("--regex", action="append", default=[], help="expressão regular, sem acento. ß, ł e ø ficam como no livro: Wei(ß|ss)")
     ap.add_argument("--max", type=int, default=8, help="trechos por nome e arquivo (padrão: 8)")
     args = ap.parse_args()
 
@@ -127,8 +130,8 @@ def main():
     for nome in nomes:
         palavras = [expressao(p) if args.grafias else re.escape(limpar(p)) for p in nome.split()]
         padroes[nome] = re.compile(r"(?<!\w)" + r"\s+(?:d[aeo]s?\s+)?".join(palavras) + r"(?!\w)")
-    for r in args.regex:
-        padroes[r] = re.compile(limpar_regex(r), re.I)
+    regex = {(f"{r} (expressão)" if r in padroes else r): re.compile(limpar_regex(r), re.I) for r in args.regex}  # o mesmo termo pode ser nome e expressão
+    padroes.update(regex)
 
     for arquivo in arquivos:
         texto = ler_texto(arquivo)
@@ -136,7 +139,7 @@ def main():
         print(f"\n=== {arquivo}: {len(paginas(texto))} páginas, {letras} letras")
         if letras < 50 * len(paginas(texto)):
             print("  AVISO: quase sem texto. É foto? Rode pdf_texto.py com --ocr. Zero aqui não diz nada.")
-        for termo, lista in procurar(texto, padroes).items():
+        for termo, lista in procurar(texto, padroes, regex=regex).items():
             print(f"  {termo}: {len(lista)}")
             for numero, trecho in lista[: args.max]:
                 print(f"    p. {numero}: ...{trecho}...")

@@ -9,12 +9,24 @@ const { pagHistorias, vaiHist } = (() => {
 
   /* A capa: um pedaço de um papel da história, na cor do ramo. Sem foto, são as palavras de alguém que estava lá. */
   const docDaCapa = h => docsDaH(h).map(d => [Math.abs(Math.log(pagina.proporcao(d) / 1.7)) + Math.max(0, Math.log(1120 / pagina.largo(d))) / 2, d]).sort((a, b) => a[0] - b[0])[0]?.[1]; // perto do formato da capa e grande o bastante para não borrar
+  /* Sem citação, a capa leva o começo do texto: o resumo já está escrito embaixo dela */
+  const corrido = h => h.blocos.flatMap(b => b.t === 'p' ? b.x : []).join(' ').replace(/\[\[[\w-]+\|([^\]]+)\]\]/g, '$1'), comeco1 = h => { const t = corrido(h); return t.startsWith(h.resumo) ? '' : t; };
   function capa(h) {
-    const d = docDaCapa(h), c =h.blocos.find(b => b.t === 'cita')?.x[0] || h.resumo;
-    return `<span class="capaF ${corDe(h)}">${d ? `<span class="pap" data-foto="${esc(d.slug)}"></span>` : `<q>${T(c.length > 130 ? c.slice(0, 120).replace(/\s+\S*$/, '') + '\u2026' : c)}</q>`}</span>`;
+    const d = docDaCapa(h), cita = h.blocos.find(b => b.t === 'cita')?.x[0], c = cita || comeco1(h) || h.resumo;
+    return `<span class="capaF ${corDe(h)}">${d ? `<span class="pap" data-foto="${esc(d.slug)}"></span>` : `<q${cita ? '' : ' class="semA"'}>${T(c.length > 130 ? c.slice(0, 120).replace(/\s+\S*$/, '') + '\u2026' : c)}</q>`}</span>`;
   }
   const cartao = (h, forte) => `<li${forte ? ' class="forte"' : ''}><button type="button" data-hist="${esc(h.slug)}">${capa(h)}<span class="hsTx"><small>${esc(h.anos)}</small><b>${T(h.titulo)}</b><span>${T(h.resumo)}</span>${gente(h).length ? `<em class="${corDe(h)}"><i></i>${nomesDe(h)}</em>` : ''}</span></button></li>`;
-  const capas = () => `<div class="pg">${pagina.cabeca('Histórias', 'O que os papéis contam quando a gente lê até o fim.')}<ul class="hsL">${[HIST[0], ...HORD.filter(h => h !== HIST[0])].map((h, i) => cartao(h, !i)).join('')}</ul></div>`;
+  /* Muitas histórias: uma pílula por tema e a busca por palavra. Só com dois temas ou mais */
+  const temas = [...new Set(HIST.map(h => h.tema).filter(t => typeof t === 'string' && t))].sort((a, b) => a.localeCompare(b, 'pt')), filtroH = { tema: '', q: '' };
+  const pilT = (t, rot) => `<button type="button" class="pil" data-tema-h="${esc(t)}" aria-pressed="${filtroH.tema === t}"><span>${T(rot)}</span></button>`;
+  const barra = () => temas.length < 2 ? '' : `<div class="buscaA buscaH">${icone('busca')}<input type="text" id="hsBusca" value="${esc(filtroH.q)}" placeholder="Título, nome, lugar ou palavra" aria-label="Procurar nas histórias" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="search"></div><div class="filtrosP" role="group" aria-label="Filtrar as histórias"><div>${pilT('', 'Todas')}${temas.map(t => pilT(t, t)).join('')}</div></div>`;
+  function filtra(fala) { // procura no que está à vista: nome escondido não se acha
+    const pal = chato(filtroH.q).split(/\s+/).filter(Boolean); let n = 0;
+    for (const li of $$('.hsL>li', sec)) { const h = HIST.find(x => x.slug === $('[data-hist]', li).dataset.hist), tudo = chato([h.titulo, h.resumo, h.lugar, h.anos, corrido(h)].map(T).join(' ')); li.hidden = !((!filtroH.tema || h.tema === filtroH.tema) && pal.every(p => tudo.includes(p))); n += !li.hidden; }
+    $$('[data-tema-h]', sec).forEach(b => b.setAttribute('aria-pressed', b.dataset.temaH === filtroH.tema)); $('.hsL', sec).classList.toggle('soUma', n < HIST.length); $('.vazioP', sec).hidden = !!n; if (fala) avisa(n === HIST.length ? 'Todas as histórias.' : plu(n, 'história', 'histórias') + '.');
+  }
+  sec.addEventListener('input', e => { if (e.target.id === 'hsBusca') { filtroH.q = e.target.value; filtra(); } });
+  const capas = () => `<div class="pg">${pagina.cabeca('Histórias', 'O que os papéis contam quando a gente lê até o fim.')}${barra()}<ul class="hsL">${[HIST[0], ...HORD.filter(h => h !== HIST[0])].map((h, i) => cartao(h, !i)).join('')}</ul>${temas.length < 2 ? '' : '<p class="vazioP" hidden>Nenhuma história com essa escolha. <button type="button" class="lk" data-limpa-h>Ver todas</button></p>'}</div>`;
 
   /* ---------- A leitura ---------- */
   function fotos(ds) { // em fileiras da mesma altura, cada papel no seu formato
@@ -55,7 +67,7 @@ const { pagHistorias, vaiHist } = (() => {
   const partes = abre => { const n = $('.hsI', sec); if (!n) return; n.classList.toggle('hsAb', abre); $('[data-partes]', n).setAttribute('aria-expanded', abre); };
   function pinta() {
     const h = HIST.find(x => x.slug === histSel); if (!HIST.length) return; sec.innerHTML = h ? leitura(h) : capas(); sec.onscroll = null;
-    pagina.estreia(sec); pagina.olha(sec); if (!h) return; poeCapa();
+    if (!h && temas.length > 1) { filtra(); pagina.prende(sec); } pagina.estreia(sec); pagina.olha(sec); if (!h) return; poeCapa();
     const caps = h.blocos.filter(b => b.t === 'cap'), dito = $('[data-partes] span', sec), l = $$('.hsI [data-parte]', sec), alvos = $$('.hsC', sec), ol = $('.hsI ol', sec); if (!l.length) return;
     pagina.segue(sec, '.hsC', e => {
       const n = alvos.indexOf(e); if (ol.dataset.n === String(n)) return; ol.dataset.n = n; dito.textContent = n < 0 ? 'Partes desta história' : troca(caps[n].tit); l.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
@@ -69,6 +81,8 @@ const { pagHistorias, vaiHist } = (() => {
   }
   sec.volta = () => { if (!histSel || so1 || sec.scrollTop > 40) return false; const k = histSel; mostra(null, yCapas); $(`[data-hist="${CSS.escape(k)}"]`, sec)?.focus({ preventScroll: true }); return true; }; // tocar de novo na aba sobe; já no alto, volta para as capas
   sec.addEventListener('click', e => {
+    const f = e.target.closest('[data-tema-h],[data-limpa-h]');
+    if (f) { const limpa = f.dataset.limpaH !== undefined; filtroH.tema = limpa ? '' : f.dataset.temaH; if (limpa) { filtroH.q = $('#hsBusca', sec).value = ''; } filtra(true); if (limpa) $('#hsBusca', sec).focus({ preventScroll: true }); return; }
     const b = e.target.closest('[data-parte],[data-partes],[data-capas]'); if (!b) { partes(false); return; }
     if (b.dataset.capas !== undefined) { sec.scrollTop = 0; sec.volta(); } else if (b.dataset.partes !== undefined) partes(b.getAttribute('aria-expanded') !== 'true');
     else { partes(false); $$('.hsC', sec)[+b.dataset.parte].scrollIntoView({ block: 'start', behavior: pagina.rola() }); }

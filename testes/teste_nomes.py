@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -10,6 +11,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
 import arquivos  # noqa: E402
+import buscar_texto  # noqa: E402
+import grafias  # noqa: E402
 import nomes  # noqa: E402
 
 DADOS = RAIZ / "exemplo" / "arvore" / "dados"
@@ -78,6 +81,29 @@ class Lista(Base):
         self.assertIn(["rita", "jatoba"], p.formas)
         self.assertNotIn(["rita", "filho"], p.formas)
 
+    def test_montar_poe_a_mae_descoberta_depois_sem_repetir_a_pessoa(self):
+        dados = self.casa / "dados"
+        dados.mkdir()
+        bento = {"pos": 8, "nome": "Bento Jatobá", "sexo": "M", "anos": "1850 a 1910", "irmaos": [{"nome": "Tomé Jatobá", "sexo": "M", "anos": "1853 a 1920"}]}
+        pai, mae = {"pos": 16, "nome": "Simão Jatobá", "sexo": "M", "anos": "1820 a 1890"}, {"pos": 17, "nome": "Rita Curió", "sexo": "F", "anos": "1828 a 1899"}
+        for gente in ([bento, pai], [bento, pai, mae], [bento, pai, mae]):
+            (dados / "pessoas.json").write_text(json.dumps({"pessoas": gente}, ensure_ascii=False), "utf-8")
+            self.nomes("montar", dados)
+        filhos = [(x["nome"], x["pais"]) for x in nomes.ler(self.lista) if "Jatobá" in x["nome"] and x["pais"]]
+        self.assertEqual(filhos, [("Bento Jatobá", "Simão Jatobá|Rita Curió"), ("Tomé Jatobá", "Simão Jatobá|Rita Curió")])
+        self.assertNotIn("mais de uma", self.nomes("anotar", "Tomé Jatobá", "--forma", "Thomé Jatobá"))
+
+    def test_os_pais_dizem_se_e_a_mesma_pessoa(self):
+        linha = nomes.linha
+        for a, b, quer, fica in (("Simão Jatobá", "Simão Jatobá|Rita Curió", True, "Simão Jatobá|Rita Curió"), ("Simão Jatobá|Rita Curió", "Rita Curió", True, "Simão Jatobá|Rita Curió"),
+                                 ("Rita Curió|Simão Jatobá", "Simão Jatobá|Rita Curió", True, "Rita Curió|Simão Jatobá"), ("", "Simão Jatobá", True, "Simão Jatobá"),
+                                 ("Simão Jatobá|Rita Curió", "Simão Jatobá|Clara Ipê", False, "Simão Jatobá|Rita Curió"), ("Simão Jatobá", "Tomé Imbuia", False, "Simão Jatobá")):
+            with self.subTest(a=a, b=b):
+                velha, nova = linha("Bento Jatobá", pais=a), linha("Bento Jatobá", pais=b)
+                self.assertEqual(nomes.mesma(velha, nova), quer)
+                nomes.completar(velha, nova)
+                self.assertEqual(velha["pais"], fica)
+
     def test_montar_guarda_o_que_a_pessoa_escreveu(self):
         self.nomes("montar", DADOS)
         self.nomes("anotar", "Firmina Bem-te-vi", "--forma", "Firmina Bentevy")
@@ -106,7 +132,7 @@ class Lista(Base):
 
     def test_vivo_nao_entra_por_anotar_com_data_em_duvida(self):
         recente = nomes.HOJE - 40
-        for nasceu in (f"entre 1900 e {recente}", f"c{recente}", f"depois de {recente}"):
+        for nasceu in (f"entre 1900 e {recente}", f"1900 ou {recente}", f"c{recente}", f"depois de {recente}"):
             self.assertIn("não entra", self.nomes("anotar", "Bento Curió", "--nasceu", nasceu), nasceu)
         self.assertFalse(self.lista.exists())
         self.assertIn("Entrou", self.nomes("anotar", "Rita Curió", "--nasceu", "entre 1880 e 1890"))
@@ -207,6 +233,21 @@ class Lista(Base):
         self.assertNotIn("Vanda Ipê", texto)
         self.assertNotIn("Dora Imbuia", texto)  # nasceu em 1950 e ninguém disse que morreu
 
+    def test_da_arvore_le_data_escrita_como_texto_ou_como_ano(self):
+        dados = self.casa / "dados_texto"
+        dados.mkdir()
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 4, "nome": "Bento Jatobá", "sexo": "M", "nasc": "12/05/1850", "morte": "Já morreu", "irmaos": [
+                {"nome": "Tomé Jatobá", "nasc": 1855, "morte": "1901"},
+                {"nome": "Olívia Jatobá", "nasc": "entre 1900 e 1950"},
+                {"nome": "Nadir Jatobá", "morte": {"texto": "não se sabe se já morreu"}},
+            ]},
+        ]}, ensure_ascii=False), "utf-8")
+        self.nomes("montar", dados)
+        lista = {x["nome"]: (x["nasceu"], x["morreu"]) for x in nomes.ler(self.lista)}
+        self.assertEqual(lista, {"Bento Jatobá": ("1850", ""), "Tomé Jatobá": ("1855", "1901")})  # as outras duas podem estar vivas
+
     def test_da_arvore_protege_parente_que_pode_ter_nascido_ha_pouco(self):
         dados = self.casa / "dados_faixa"
         dados.mkdir()
@@ -259,6 +300,56 @@ class Lista(Base):
         self.assertIn("PODEM SER A MESMA PESSOA: 1", s)
         self.assertIn("combina: nascimento", s)
         self.assertEqual(self.lista.read_bytes(), antes, "só mostra, não muda a lista")
+
+
+class Letras(unittest.TestCase):
+    def test_letra_que_nao_e_acento_nao_parte_a_palavra(self):
+        for escrito, chave in (("Bento Weiß", ["bento", "weiss"]), ("Łucja Jatobał", ["lucja", "jatobal"]), ("Stanisław Curió", ["stanislaw", "curio"]), ("Søren Ipê", ["soren", "ipe"]), ("Bento Weiſs", ["bento", "weiss"])):
+            self.assertEqual(nomes.palavras(escrito), chave, escrito)
+
+    def test_toda_letra_da_tabela_vira_letra_simples(self):
+        for letra in map(chr, nomes.LETRAS):
+            self.assertRegex(nomes.sem_acento(letra), r"^[A-Za-z]{1,2}$", letra)
+
+    def test_busca_em_livro_acha_as_duas_escritas(self):
+        for busca, livro in (("Weiss", "Bento Weiß, colono"), ("Weiß", "Bento Weiss, colono"), ("Lucja", "Łucja Jatobá"), ("Søren", "Soren Curió")):
+            texto = buscar_texto.limpar(livro)
+            self.assertRegex(texto, nomes.expressao(busca), busca)
+
+    def test_letra_com_acento_em_cima_tambem_vale(self):
+        for escrito in ("H\u01ffst", "Ho\u0338\u0301st", "H\u00f8\u0301st"):  # a mesma letra, escrita de três jeitos no arquivo
+            self.assertEqual(nomes.palavras(escrito), ["host"], ascii(escrito))
+            self.assertEqual(buscar_texto.limpar(escrito), "host", ascii(escrito))
+            self.assertEqual(grafias.limpo(escrito), "host", ascii(escrito))
+
+    def test_expressao_regular_le_a_letra_como_esta_no_livro(self):
+        for busca, texto, acha in ((r"\bWei[ßs]\b", "Bento Weiß", True), (r"\bWei\u00df\b", "Bento Weiß", True), (r"\bWei[^ß]+\b", "Bento Weiß", False), (r"(?<=Wei[ß])mann", "Bento Weißmann", True), (r"\b[æ-ø]gir\b", "Bento Ægir", True), (r"\bWei(ß|ss)\b", "Bento Weiss", True), (r"\bJatob[áã]\b", "Bento Jatobá", True)):
+            achados = buscar_texto.procurar(texto, {busca: re.compile(buscar_texto.limpar_regex(busca), re.I)}, regex=[busca])
+            self.assertEqual(bool(achados[busca]), acha, (busca, texto))
+
+    def test_mesmo_termo_como_nome_e_como_expressao(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            livro = Path(pasta) / "livro.txt"
+            livro.write_text("Bento Weiß, colono", "utf-8")
+            r = subprocess.run([sys.executable, str(RAIZ / "ferramentas" / "buscar_texto.py"), str(livro), "Weiss", "--regex", "Weiss", "--regex", "Wei[ß]"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for linha in ("  Weiss: 1", "  Weiss (expressão): 0", "  Wei[ß]: 1"):
+            self.assertIn(linha, r.stdout.splitlines())
+
+    def test_a_expressao_do_grafias_acha_as_duas_escritas(self):
+        for nome, livros in (("Weiß", ("Weiß", "Weiss", "Veiß")), ("Łucja", ("Łucja", "Lucja")), ("Søren", ("Søren", "Soren")), ("Ægir", ("Ægir", "Aegir"))):
+            for livro in livros:
+                for trocar in (True, False):
+                    self.assertRegex(buscar_texto.limpar(livro, trocar), f"^{grafias.expressao(nome)}$", (nome, livro, trocar))
+
+    def test_curinga_guarda_tambem_a_letra_do_livro(self):
+        self.assertIn("łuc?a", grafias.curingas("Łucja"))
+        self.assertIn("luc?a", grafias.curingas("Łucja"))
+        self.assertEqual(len(grafias.curingas("Menezes")), len(set(grafias.curingas("Menezes"))))
+
+    def test_o_que_ja_funcionava_continua(self):
+        for escrito, chave in (("Rita Müller", ["rita", "muller"]), ("Tomé Jatobá", ["tome", "jatoba"]), ("Simão d'Ipê", ["simao", "ipe"])):
+            self.assertEqual(nomes.palavras(escrito), chave, escrito)
 
 
 class LivroGrande(unittest.TestCase):
@@ -366,6 +457,23 @@ class Aparece(Base):
         s = self.nomes("formas", "Manuel Jequitibá")
         for x in ("M.el", "Gequitiba", "Inácio Jequitibá"):
             self.assertIn(x, s)
+
+    def test_formas_antes_e_depois_do_casamento(self):
+        for nome, par, tem, nao in (("Rita Curió", "Bento da Costa Jatobá", ("Rita Jatobá, Rita Curió Jatobá",), ("Como solteira",)),
+                                    ("Olívia Imbuia do Ipê", "Zeferino Angico do Ipê", ("Olívia do Ipê", "Como solteira:       Olívia Imbuia "), ("Ipê do Ipê",)),
+                                    ("Nair Ipê", "Raul Umbu Filho", ("Nair Umbu, Nair Ipê Umbu",), ("Nair Filho",)),
+                                    ("Dalva da Silva", "Raul da Silva", (), ("Como casada", "Como solteira"))):
+            self.nomes("anotar", nome, "--sexo", "F", "--conjuge", par)
+            s = self.nomes("formas", nome)
+            for x in tem:
+                self.assertIn(x, s, nome)
+            for x in nao:
+                self.assertNotIn(x, s, nome)
+
+    def test_nome_de_casada_guardado_com_a_palavra_ao_lado(self):
+        self.nomes("anotar", "Rita Curió", "--sexo", "F", "--forma", "Rita Curió Jatobá (de casada)")
+        self.assertIn("Rita Curió", self.partes("compareceu Rita Curió Jatobá").get("QUEM DA LISTA APARECE", ""))
+        self.assertIn("Já visto como:       Rita Curió Jatobá (de casada)", self.nomes("formas", "Rita Curió"))
 
     def test_prenome_com_grafia_antiga(self):
         for hoje, antiga in (("Inês", "Ignez"), ("Madalena", "Magdalena"), ("Raquel", "Rachel"), ("Escolástica", "Escholastica"), ("Bárbara", "Barbora"),

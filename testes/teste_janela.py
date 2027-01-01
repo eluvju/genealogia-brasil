@@ -93,6 +93,20 @@ class Janela(Base):
         (self.pasta / "documentos.json").write_text(json.dumps({"documentos": [papel]}), "utf-8")
         self.assertIn("Rita Curió morreu entre 1900 e 1901", self.roda("--pessoa", "Rita Curió"))
 
+    def test_o_herdeiro_e_a_viuva_nao_sao_o_finado(self):
+        self.grava(gente(4, "Bento Jatobá", 1880), gente(8, "Simão Jatobá"), gente(9, "Rita Curió"))
+        for tipo, ano, pos, nome, papel, morte in (
+            ("inventário", 1901, 4, "Bento Jatobá", "filho do inventariado", "entre 1880 e 1985"),
+            ("escritura", 1905, 9, "Rita Curió", "viúva do finado Simão", "entre 1905 e 1973"),
+            ("escritura", 1905, 9, "Rita Curió", "viúva do já falecido Simão", "entre 1905 e 1973"),
+            ("inventário", 1901, 8, "Simão Jatobá", "o inventariado", "entre 1879 e 1901"),
+            ("casamento", 1890, 9, "Rita Curió", "mãe, já falecida", "entre 1880 e 1890"),
+        ):
+            with self.subTest(papel):
+                doc = {"slug": "d", "titulo": f"Papel de {ano}", "tipo": tipo, "ano": ano, "papeis": [{"pos": pos, "papel": papel}]}
+                (self.pasta / "documentos.json").write_text(json.dumps({"documentos": [doc]}), "utf-8")
+                self.assertIn(f"{nome} morreu {morte}", self.roda("--pessoa", nome))
+
 
 if __name__ == "__main__":
     unittest.main()

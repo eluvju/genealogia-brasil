@@ -9,6 +9,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. O recenseamento de 192
 | [Arquivo Público do Estado do Rio de Janeiro (APERJ)](https://www.aperj.rj.gov.br) | Acervos do governo estadual/provincial (Niterói e interior fluminense), polícias políticas, terras e fundos privados | Grátis. Lembre que o APERJ cobre a antiga Província/Estado do Rio; papéis da antiga Corte e Distrito Federal costumam estar no Arquivo Nacional ou no AGCRJ | endereço abriu em 27/12/2026; falta busca de controle |
 | [SIAN, Arquivo Nacional](https://sian.an.gov.br) | Entrada de estrangeiros (1875 a 1987), processos de naturalização, patentes, sesmarias e fundos federais e da Corte | Grátis, exige cadastro simples no site. Veja também o guia [imigrantes](../metodos/11-imigrantes.md) | endereço abriu em 27/12/2026; pede cadastro/verificação |
 | [Hospedaria da Ilha das Flores](https://www.familysearch.org/pt/search/catalog/379918), no FamilySearch, filme 4109539 | Entrada e saída de quem dormiu na hospedaria de imigrantes do Rio. São três livros no mesmo filme. O segundo acaba na imagem 362, com entradas que parecem de 1917 ou 1918. O terceiro começa na imagem 370, com saídas de janeiro de 1920, antes do que diz o catálogo | Conta grátis. Folheie pela imagem, sem contar com a busca por nome. Exemplo inventado: Bento Jatobá chegou em março de 1919. Nenhum dos três livros parece cobrir esse mês, então não o achar ali não quer dizer nada. Quem tinha parente à espera não dormia lá e não aparece | imagens 362, 363, 366, 367 e 370 a 382 vistas a olho em 28/12/2026. As folhas de janeiro de 1920 estão rasgadas e trazem quase só famílias do Nordeste. O resto não foi lido. Dica de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156) |
+| [Registros de imigrantes, 1808 a 1922](https://www.familysearch.org/pt/search/catalog/379918), no FamilySearch, filme 004109383 | Lista de quem entrou no porto do Rio, navio por navio, também de quem não passou pela hospedaria. O trecho lido vai de 24 de março a maio de 1893 | Conta grátis, só imagem. [Como usar](../metodos/11-imigrantes.md#navio-achar-a-lista-do-porto-do-rio-pela-data-de-1895-a-1898) | lido na imagem em dezembro de 2026. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [1060](https://github.com/jotage0410/genealogia-brasil/issues/1060) |
 | [Bases de Dados do Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases) | Acervo Judiciário do Rio (inventários, casamentos, coleção "Escravos"), Ofícios de Notas do Rio e "Movimentação de Portugueses no Brasil" (1808 a 1842, 64 mil registros) | Grátis, mas algumas bases ficam intermitentemente fora do ar. Se uma base não abrir, volte outro dia e anote no diário de buscas | página de lista abriu em 27/12/2026; falta controle individual nas bases |
 | FamilySearch, Igreja Católica (1616 a 2017) e Registro Civil do Rio de Janeiro (1804 a 2013) | Batismos, casamentos, óbitos paroquiais e livros de cartório da capital e de municípios fluminenses | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). Na capital, muitos cartórios antigos foram divididos em circunscrições (1ª a 14ª); busque também por freguesia (Candelária, Sacramento, Santana, São José, Glória, Engenho Velho, Inhaúma, Campo Grande) | exige login no navegador; não testado aqui |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | A maior coleção de jornais do país: *Jornal do Commercio*, *Gazeta de Notícias*, *Correio da Manhã*, *O Paiz*, *Diário do Rio de Janeiro* e folhas do interior (Campos, Niterói, Petrópolis, Vassouras, Barra Mansa) | Grátis no navegador; pede código de verificação ao abrir páginas. Jornais do Rio publicavam atos do governo imperial e federal para o Brasil inteiro | usado em pesquisas anteriores; exige navegador e código |
@@ -42,6 +43,63 @@ Serve quando a imagem do registro está trancada no FamilySearch. O Arquivo Naci
 Exemplo inventado: Rita Curió nasceu em 1930, termo 4000, mas o livro de 1930 acaba no 3500. Veja os anos seguintes: ela pode ter sido registrada mais tarde.
 
 *Engana* porque a busca por nome falha: na 7ª Pretoria, "silva" deu zero. A numeração recomeça a cada ano, faltam livros, e há folha destruída. Muita gente ali pode estar viva: não use nem guarde esses dados. Testado em 29/12/2026, em 40 livros de uma freguesia: o nascimento procurado estava no ano do registro tardio. Dica de [yan-provenzano](https://github.com/yan-provenzano), na issue [458](https://github.com/jotage0410/genealogia-brasil/issues/458).
+
+**A mesma segunda via, com busca por palavra.** O [texto completo do FamilySearch](https://www.familysearch.org/pt/search/full-text), com conta grátis, traz parte desses talões. Vi de Campo Grande, Guaratiba e Santa Cruz: nascimentos de 1934 e 1935 e óbitos de 1929 a 1961. O carimbo no alto da folha começa com "BR AN,RIO" ou "BR RJANRIO". Serve para achar pelo nome o que no SIAN só se acha folheando.
+
+**Que cartório é este?** Identidade e certidão antiga às vezes dizem só livro, folha e termo. Os talões ajudam a descobrir de onde é:
+
+1. No texto completo, procure talões da freguesia onde a pessoa pode ter nascido, no ano do registro.
+2. Leia o número do livro escrito no talão. É o mesmo do seu papel? Anote o termo e a folha.
+3. Ache mais um ou dois termos do mesmo livro. Divida os termos pelas folhas e veja se, nesse passo, o seu termo cai na sua folha.
+4. Fechou? O nome do cartório está impresso no talão. Peça a certidão ao cartório que guarda os livros dele hoje.
+
+Exemplo inventado: a identidade de Rita Curió diz livro 9-B, folha 200, termo 5.400. Um talão traz, no livro 9-B, o termo 5.200 na folha 100, e outro, o 5.300 na 150. São dois termos por folha: o 5.400 cai na 200.
+
+*Engana* de vários jeitos. Outro cartório pode ter livro com o mesmo número: confira também a data. A leitura automática erra nome e número, e zero não descarta. Há talão com restrição: nesse caso, tente o PDF no SIAN. A conta dá um cartório provável, não prova: só a certidão confirma. Testado em 31/12/2026, com um livro de nascimentos de 1934 e 1935: um termo lido na imagem e dois na leitura automática caíram no mesmo passo. Ainda não há certidão que confirme.
+
+### Cidade do Rio: os índices de nascimento dos cartórios
+Serve para achar um nascimento na capital quando a busca por nome dá zero. São cadernos à mão, por **primeiro nome**, com o pai e a folha. Estão entre os livros de cada circunscrição, e a busca do site pode não trazer quem está neles.
+
+| Circunscrição | Índices de nascimento, pelo título (há falhas no meio) |
+|---|---|
+| 1ª | outubro de 1903 a julho de 1929 |
+| 2ª | 1889 a julho de 1930 |
+| 3ª | 1889 a 1943 |
+| 4ª e 5ª | 1889 a março de 1931 |
+| 6ª | 1891 a 1907 e dezembro de 1923 a janeiro de 1929 |
+| 7ª | 1910 a abril de 1925 e outubro de 1930 a janeiro de 1931 |
+| 8ª | 1889 a junho de 1923 |
+| 9ª | só janeiro a abril de 1925 |
+| 10ª | 1889 a fevereiro de 1931 |
+| 11ª | 1889 a outubro de 1923 |
+| 12ª | 1889 a abril de 1923 |
+| 13ª | 1889 a maio de 1925 |
+
+1. Abra a [coleção do registro civil do Rio, por cidade](https://www.familysearch.org/pt/search/image/index?owc=https://www.familysearch.org/service/cds/recapi/collections/1582573/waypoints&cc=1582573). Escolha Rio de Janeiro e a circunscrição. A lista abre sem conta; a imagem pede conta grátis.
+2. Não sabe a circunscrição? Veja qual aparece no registro de um irmão ou no endereço da família na época.
+3. Abra o "Índice de Nascimentos" que cobre o ano. Um volume pode juntar vários índices pequenos, um para cada livro. A folha de rosto de cada um diz o número do livro e as datas: anote.
+4. Vá à letra do **primeiro nome** e procure pelo **pai**. A criança está sem sobrenome.
+5. Anote a folha. Volte à lista, abra o livro "Nascimentos" das mesmas datas e vá até ela.
+
+**Exemplo inventado:** Rita Curió nasceu em 1908 e dá zero na busca. No índice, letra R, está "Rita, filha de Bento Curió, folha 21v". O rosto diz "livro 40, março a maio de 1908". Abra os nascimentos desses meses, no verso da folha 21.
+
+*Engana* de quatro jeitos. Dentro da letra, a ordem é a do registro, não a alfabética: leia até o fim. O "v" de verso é um sinal pequeno e parece número; como as folhas sobem, a linha de cima e a de baixo tiram a dúvida. Os mesmos anos podem aparecer em dois volumes. E há índice com cadeado: na 6ª, na 8ª e na 10ª, cinco volumes de anos entre 1898 e 1909 mostraram "imagem com restrição" já na primeira imagem. Quem nasceu há menos de 110 anos e não tem óbito conta como vivo: não pesquise.
+
+Testado em 30/12/2026 na 8ª: o índice "1906, Ago-1908, Fev" trouxe um nascimento que a busca por nome não mostrava, e o termo foi lido no livro. Também na 8ª, parte do índice de 1904 abriu; ali o nome procurado não estava. Das outras circunscrições, só vi os títulos, em 31/12/2026. Cascadura e Olaria não mostram índice de nascimento. Há também índices de casamento e de óbito nas 13, que não testei. Dica de [raffasoares-a11y](https://github.com/raffasoares-a11y).
+
+### Cidade do Rio, freguesia de Santa Rita: dois índices de igreja
+Dão o livro e a folha em minutos, sem ler centenas de páginas. Conta grátis no FamilySearch, só imagem, sem busca por nome.
+
+| Índice | Onde | Como está |
+|---|---|---|
+| Casamentos, 1803 a 1850 | [filme 004004096](https://www.familysearch.org/pt/search/film/004004096), item 3 | Datilografado, por ano e primeiro nome do noivo, com noiva, data, livro e folha |
+| Batismos, século 18 ao 19, livros 2 a 13 | [filme 004626446](https://www.familysearch.org/pt/search/film/004626446), item 2 | À mão, por nome da criança e, dentro dele, o do pai. O catálogo diz 1751 a 1765, mas vai até o século 19. A primeira imagem está fechada: comece pelas seguintes |
+
+**Faltou uma página no índice de casamentos? Leia pelo verso.** Algumas folhas foram puladas na filmagem. Amplie a página da esquerda da imagem seguinte, que parece em branco: o texto do outro lado aparece fraco e ao contrário. Espelhe a foto num editor de imagem para ler.
+
+Exemplo inventado: Bento Jatobá casou em 1830, e a página da letra B não está lá. Na imagem seguinte, o verso mostra o nome dele ao contrário, com a data e a folha.
+
+*Engana* porque quem casou ou batizou ali com licença de outra freguesia pode ter o termo só na freguesia de casa: dois casos assim não estavam no índice. Testado em 30/12/2026: partes dos dois índices e as folhas puladas de vários anos, lidas na imagem. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [1058](https://github.com/jotage0410/genealogia-brasil/issues/1058).
 
 ### Petrópolis: os livros do site são dos outros distritos
 Serve para não concluir que a pessoa "não nasceu em Petrópolis". Na lista de nascimentos de 1899 a 1912, em Imagens, no FamilySearch, não achamos nenhum livro do 1º distrito, o Centro.
@@ -80,6 +138,21 @@ Exemplo inventado: `"Jatobá Curió"` com o lugar traz um inventário de 1937 co
 
 *Engana* porque a leitura automática erra muito em letra à mão, e nem todo livro da comarca foi fotografado. Testado em 28/12/2026: um sobrenome raro trouxe 22 resultados em cinco coleções, todos da comarca, e um inventário com dez herdeiros. Dica de [FellipeMAF](https://github.com/FellipeMAF), na issue [195](https://github.com/jotage0410/genealogia-brasil/issues/195).
 
+### São João da Barra e Campos: as famílias antigas, num livro de 1868 e num blog
+Serve para subir gerações quando os livros da igreja não estão na internet. Os dois são grátis e sem conta.
+
+- **O livro:** Fernando José Martins, história de São João da Barra e Campos dos Goytacazes, 1868, em [reedição da Essentia, a editora do IFF (PDF)](https://editoraessentia.iff.edu.br/index.php/livros/article/download/14250/11551/35901). O capítulo VII da terceira parte, a partir da página 245, traz a descendência dos fundadores, de 1640 a cerca de 1800. Há também listas de juízes, vereadores e escrivães.
+- **O blog:** [Cultura Sanjoanense](https://culturasanjoanense.blogspot.com/2012/05/uma-familia-quatrocentona.html), numa página só, muito longa, com descendentes até cerca de 1870. Cita batismos, casamentos, óbitos e inventários.
+
+1. Comece pelo blog. Procure com Ctrl+F o nome do marido e depois o da mulher.
+2. O número antes do nome, como 5-7, marca a geração. Suba a página até o número anterior: são os pais.
+3. Abra o livro, procure o mesmo casal no capítulo VII e compare os filhos.
+4. Procure o nome também nas listas de cargos. O ano do cargo diz quando a pessoa vivia.
+
+Exemplo inventado: Bento Jatobá aparece no blog como 6-2, filho do casal 5-4. No livro, o avô dele é vereador em 1740.
+
+*Engana* porque nenhum dos dois é registro. O livro quase não traz datas, repete nomes em gerações seguidas e usa grafia antiga (Izabel, Queiroz). O blog não mostra as imagens, tem datas impossíveis, e o autor avisa quando só supõe. Os dois juntos também não provam: um pode ter copiado do outro. Testado em 30 e 31/12/2026: os dois abriram, e a busca por palavra funcionou.
+
 ### Processos do Tribunal: a lista no começo do filme
 Os inventários e testamentos do Tribunal do Rio, de 1890 a 1937, estão no texto completo do FamilySearch como "Rio de Janeiro. Probate Records" e "Probate Estate Case Files". Nos filmes vistos, as primeiras imagens trazem a **lista datilografada da caixa**: tipo do processo, nome do morto e dos herdeiros.
 
@@ -91,6 +164,18 @@ Exemplo inventado: a busca traz a lista, com "Testamento, Bento Jatobá". No fil
 
 *Engana* porque a transcrição troca nomes, e há filme com data errada. Testado em 27 e 28/12/2026: a lista, o inventário e o testamento da mesma pessoa. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [266](https://github.com/jotage0410/genealogia-brasil/issues/266).
 
+### Inventário de outro estado, copiado dentro de um processo do Rio
+Serve para achar o inventário de quem tinha negócio no Rio e família em outro estado. Junto dos inventários do Tribunal há também ações de cobrança contra herdeiros. Para provar quem eram os herdeiros, o processo pode trazer a **certidão do inventário feito na outra cidade**, com o dia da morte, os filhos, o estado civil deles e os bens.
+
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text), com conta grátis, busque o nome do morto entre aspas, sem escolher lugar. O processo aparece como Rio de Janeiro, mesmo que o inventário seja de longe.
+2. Abra também o que não parece inventário: petição, execução, carta precatória, habilitação de herdeiros.
+3. Folheie o processo do começo ao fim. A cópia costuma abrir com uma frase como "Certifico que revendo em meu cartorio os autos de inventario".
+4. Anote a cidade, o cartório e o ano que a certidão diz. Com eles, procure o inventário original no arquivo do outro estado.
+
+Exemplo inventado: um fornecedor cobra no Rio a firma de Simão Jatobá, já morto. A viúva mora em Curitiba. No meio do processo está a certidão do inventário de lá, com os três filhos de Simão e a casa que ficou para cada um.
+
+*Engana* porque a certidão copia só as partes pedidas, e não o inventário inteiro. A leitura automática erra nome e valor: confira na imagem. Testado em 31/12/2026, em um processo do fim do século 19: a certidão trazia a morte, os herdeiros e a partilha. Li as folhas principais na imagem e o resto na transcrição. Foi um processo só, e não sei quantos trazem essa cópia.
+
 ### Niterói: índices de óbitos por livro, de 1930 a 1946
 Serve para achar um óbito que a busca por nome não traz, sem folhear o livro inteiro. São índices à mão de um dos cartórios de Niterói, de março de 1930 a outubro de 1946, com falha em 1945.
 
@@ -100,7 +185,30 @@ Serve para achar um óbito que a busca por nome não traz, sem folhear o livro i
 
 Exemplo inventado: Bento Jatobá morreu em 1931. No índice de 1931, letra B, está "folha 40".
 
-*Engana* porque a cidade tem outros cartórios, e a mesma letra pode continuar depois de outra. Há também um "Índice de Óbitos 1889-1988", datilografado, com parte das imagens fechada. Visto em 28/12/2026 na letra J de três índices; o nome procurado não estava, e falta testar com um óbito que se sabe estar lá. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [198](https://github.com/jotage0410/genealogia-brasil/issues/198).
+**Parte dos índices não abre de casa.** Visto um por um em 31/12/2026, com conta grátis: abrem os de março de 1930 a abril de 1935 e o de julho de 1945 a outubro de 1946. Os oito de abril de 1935 a março de 1945 estão restritos. Nesses anos:
+1. Use a busca por nome da coleção. Um óbito de 1943 abriu na imagem por esse caminho.
+2. Tente o próprio livro de óbitos. O de 1935 a 1936 abriu, mesmo com o índice fechado.
+3. Para ler os índices fechados, vá a um [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator). Isso não testamos.
+
+Num caso conferido, do índice ao livro, a imagem ficava poucos números depois do número da folha. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [1062](https://github.com/jotage0410/genealogia-brasil/issues/1062).
+
+*Engana* porque a cidade tem outros cartórios, [como o de Icaraí](#são-gonçalo-e-icaraí-outros-óbitos-de-quem-morava-em-niterói), e a mesma letra pode continuar depois de outra. Há também um "Índice de Óbitos 1889-1988", datilografado, com parte das imagens fechada. Visto em 28/12/2026 na letra J de três índices; o nome procurado não estava, e falta testar com um óbito que se sabe estar lá. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [198](https://github.com/jotage0410/genealogia-brasil/issues/198).
+
+### São Gonçalo e Icaraí: outros óbitos de quem morava em Niterói
+Quem morava em Niterói pode ter morrido em São Gonçalo, ou estar no cartório de Icaraí, e não no que se chama "Niterói". Tudo na [coleção do registro civil do Rio de Janeiro](https://www.familysearch.org/search/collection/1582573), com conta grátis, só em imagem.
+
+| Cartório | O que há |
+|---|---|
+| São Gonçalo > São Gonçalo | Índices de óbitos pela letra do primeiro nome. Abrem de casa os de 1918 a 1939, 1923 a 1933, 1933 a 1945 e 1945 a 1977. O de 1941 a 1947 é restrito |
+| Niterói > Icaraí | Livros de óbitos de 1897 a 1984, sem índice à parte. Alguns abrem e outros são restritos. Na lista, vêm depois dos nascimentos: role até o fim |
+
+1. No índice do período, vá à letra do primeiro nome. José, João e Joaquim ficam separados do resto do J.
+2. Leia o pé da página: "continua na página tal" manda para bem mais adiante.
+3. Anote o livro e a folha e abra o livro de óbitos do período.
+
+Exemplo inventado: Bento Jatobá morreu em 1932. No índice de 1923 a 1933, letra B, ele está no livro 14, folha 40.
+
+*Engana* o caderno de 1918 a 1939, que junta vários livros: cada letra aparece várias vezes. Testado em 31/12/2026: uma letra inteira lida nos índices abertos, de 1930 a 1954, sem seguir até o livro de óbitos. Em Icaraí, de sete livros de 1930 a 1948, dois abriram, três eram restritos e dois não carregaram. Os cartórios de Alcântara, Itaipu e Segundo Distrito, não abrimos. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [1075](https://github.com/jotage0410/genealogia-brasil/issues/1075).
 
 ### Niterói: batismos de 1854 a 1859, com índice em cada folha
 Serve para família livre de Niterói e arredores. É um livro da igreja de São João Batista. Traz os pais e, em muitos assentos, os avós e de onde eram. Tem também batismos feitos em São Gonçalo e copiados depois.
@@ -156,6 +264,23 @@ Exemplo inventado: a margem do nascimento de Rita Curió, no distrito de Vassour
 *Engana* porque a lista de livros pode crescer: confira de novo antes de pagar. Lido em 29/12/2026: o livro de nascimentos aberto é de Vassouras, e o de casamentos, de Itaguaí. De qual lado são os óbitos, falta ver. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [202](https://github.com/jotage0410/genealogia-brasil/issues/202).
 
 **Batismos: o livro "1930 a 1950" é de outra paróquia.** Na lista de Paracambi há um item com esses anos (filme 004594563, item 29), mas as páginas são de Santo Antônio de Jacutinga, da região de [Nova Iguaçu](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/novaiguacu.pdf), e acabam em abril de 1931 ([veja abaixo](#baixada-fluminense-até-que-ano-vão-os-batismos)). Os batismos de Paracambi que foram vistos param por volta de dezembro de 1927. Leia o começo de um assento antes de folhear: ele diz a paróquia. Exemplo inventado: Rita Curió nasceu em Paracambi em 1940 e não está nesse livro. Isso não prova nada: pergunte na paróquia. Vistos os itens 1, 3 e 29 em 29/12/2026. A lista do site pode mudar. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [229](https://github.com/jotage0410/genealogia-brasil/issues/229).
+
+### Barra do Piraí e Piraí: no FamilySearch só há cartório
+Serve para não gastar tempo procurando no site um batismo de antes de 1889 que não está lá, e para saber a quem pedir. No catálogo, as duas cidades só têm registro civil ([Piraí](https://www.familysearch.org/pt/search/catalog/results?q.place=Brazil%2C%20Rio%20de%20Janeiro%2C%20Pira%C3%AD), [Barra do Piraí](https://www.familysearch.org/pt/search/catalog/results?q.place=Brazil%2C%20Rio%20de%20Janeiro%2C%20Barra%20do%20Pira%C3%AD)). As vizinhas têm livros de igreja, filmados no Arquivo Diocesano de Valença:
+
+| Cidade | O que o catálogo lista |
+|---|---|
+| [Vassouras, Nossa Senhora da Conceição](https://www.familysearch.org/pt/search/catalog/koha:336458) | 1788 a 1922. Batismos de 1853 a 1902, com falhas, no filme 004005394; casamentos de escravos, de 1821 a 1888, no 004005396 |
+| [Valença, Nossa Senhora da Glória](https://www.familysearch.org/pt/search/catalog/koha:336328) | 1807 a 1939. Batismos de 1836 a 1880 no filme 004005389, com livro à parte para os filhos livres de mães escravizadas, de 1871 a 1880 |
+
+1. Veja o ano. A freguesia de São Benedito da Barra do Piraí é de 3 de novembro de 1885 ([IBGE](https://cidades.ibge.gov.br/brasil/rj/barra-do-pirai/historico)). Antes disso, comece por Sant'Ana, em Piraí.
+2. O município é de 1890, com terras de Piraí, Vassouras e Valença. Procure também nas duas vizinhas.
+3. Na busca de registros, ponha o sobrenome do pai ou da mãe e o número do filme: `https://www.familysearch.org/pt/search/record/results?q.surname=SOBRENOME&q.filmNumber=004005389`.
+4. Não apareceu? Pergunte à paróquia de Sant'Ana, em Piraí, e à cúria da [Diocese de Barra do Piraí-Volta Redonda](https://www.diocesevr.com.br/) onde estão os livros.
+
+Exemplo inventado: um casamento de fora do Estado diz que Bento Jatobá, nascido em 1868, era "natural de Barra do Pirahy". A igreja de São Benedito ainda não existia: o pedido vai para Piraí.
+
+*Engana* em três pontos. Livro de igreja com o título "Piraí, Rio de Janeiro" pode ser de [Piraí do Sul, no Paraná](parana.md#igreja). A busca de texto completo dá zero nos filmes 004005389 e 004005394 até para sobrenome que o índice mostra: esse zero não vale. E no filme de Vassouras, na busca que fiz, o índice só mostrou batismos de 1889 em diante, embora o catálogo liste de 1873 a 1888: esses anos, folheie. Visto em 31/12/2026. Não testei o pedido à paróquia nem à cúria. Dica de [LeAlencar](https://github.com/LeAlencar).
 
 ### Baixada Fluminense: até que ano vão os batismos
 Serve para não gastar tempo procurando no FamilySearch um batismo que só está na paróquia ou na cúria.
@@ -214,6 +339,7 @@ O pedido ao arquivo da Cúria do Rio é só pelo formulário de [catedral.com.br
 - **Vale do Paraíba e Baixada:** muitos municípios antigos do café (Vassouras, Valença, Barra Mansa, Paraíba do Sul, Campos, Cantagalo, Nova Friburgo) tiveram intensa imigração suíça, alemã, portuguesa e italiana, além de grande população escravizada nos inventários locais.
 - **Recenseamento de 1920:** só mostra quem era dono naquele dia. Quem vendeu antes, comprou depois, arrendava ou era empregado não aparece. Não traz pais nem idade. Confira de que município o distrito era em 1920 e leia também os vizinhos.
 - **Bom Jesus do Itabapoana não está no FamilySearch** (catálogo e imagens vistos em 27/12/2026). O lugar foi distrito de Itaperuna até [dezembro de 1938](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/bomjesusdoitabapoana.pdf), mas os 161 livros de cartório de [Itaperuna](https://www.familysearch.org/pt/search/catalog/963252), de 1889 a 2000, são da sede, de Penha, Itajara e Boaventura. O zero na busca não quer dizer que a pessoa não nasceu ali. Procure o óbito e o casamento dos filhos nas cidades para onde a família foi, que dizem os pais, e depois peça a certidão ao cartório de Bom Jesus.
+- **"Piraí, Rio de Janeiro" pode ser Piraí do Sul, no Paraná.** Na busca por texto do FamilySearch, ao menos uma pasta de livros de igreja está com o título trocado. Abra **Informações**, ao lado da folha, e leia a coleção antes de anotar. O passo a passo está no [guia do Paraná](parana.md#igreja).
 - **São José do Avahy** (ou Avaí) é [Itaperuna](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/itaperuna.pdf), e não Bom Jesus. O nome aparece em papel do fim do século 19.
 
 ## Não serviu

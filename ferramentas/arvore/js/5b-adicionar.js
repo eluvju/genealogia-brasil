@@ -274,7 +274,7 @@ const adicionar = FAM.sem_vivos || RECORTE ? null : (() => {
     <div class="miolo"><div class="perg"></div><div class="ligA" aria-hidden="true"></div><div class="resp"></div></div><footer class="peA"></footer></form>`;
   document.body.append(dlg);
   const fA = $('.fA', dlg), miolo = $('.miolo', dlg), perg = $('.perg', dlg), ligA = $('.ligA', dlg), resp = $('.resp', dlg), peA = $('.peA', dlg), veu = $('.veuA', dlg);
-  let s = null, trilha = [], agora = '', origem = null, rascunho = null, fechando = false;
+  let s = null, trilha = [], agora = '', origem = null, rascunho = null, fechando = false, larguraCena = 0;
 
   /* No celular a folha sobe de baixo e desce com o dedo, pelo alto. No computador nasce do botão. */
   const sobe = new Mola({ resposta: .4, aoMudar: y => { fA.style.transform = y ? `translateY(${n1(y)}px)` : ''; veu.style.opacity = Math.max(0, 1 - y / (fA.offsetHeight || 1)); }, aoParar: m => { if (m.alvo > 0) some(); } });
@@ -307,12 +307,13 @@ const adicionar = FAM.sem_vivos || RECORTE ? null : (() => {
   }
   /* O teclado do celular tampa o pé da página: a folha encolhe para o pedaço que sobra, e o campo em que se escreve continua inteiro à vista */
   const vv = window.visualViewport, teclado = () => {
-    if (!vv || !dlg.open) return; const h = vv.height, era = dlg.className; dlg.style.setProperty('--vv', n1(h) + 'px'); dlg.style.setProperty('--vt', n1(vv.offsetTop) + 'px');
-    dlg.classList.toggle('rasa', h < (vv.width < 560 ? 300 : 420)); dlg.classList.toggle('baixa', h < 600);
-    if (era !== dlg.className && s && agora && !ligA.hidden && ligA.clientWidth) TELAS[agora]().cena?.(); // o desenho estava escondido, ou mudou de largura
-    if (dlg.contains(document.activeElement) && document.activeElement.matches('input,textarea')) document.activeElement.scrollIntoView({ block: 'nearest' });
+    if (!dlg.open) return; const era = dlg.className;
+    if (vv) { const h = vv.height; dlg.style.setProperty('--vv', n1(h) + 'px'); dlg.style.setProperty('--vt', n1(vv.offsetTop) + 'px'); dlg.classList.toggle('rasa', h < (vv.width < 560 ? 300 : 420)); dlg.classList.toggle('baixa', h < 600); }
+    const w = ligA.clientWidth, mudouLargura = w > 0 && w !== larguraCena; if (w) larguraCena = w;
+    if ((era !== dlg.className || mudouLargura) && s && agora && !ligA.hidden && w) TELAS[agora]().cena?.();
+    if (vv && dlg.contains(document.activeElement) && document.activeElement.matches('input,textarea')) document.activeElement.scrollIntoView({ block: 'nearest' });
   };
-  vv?.addEventListener('resize', teclado); vv?.addEventListener('scroll', teclado);
+  vv?.addEventListener('resize', teclado); vv?.addEventListener('scroll', teclado); window.addEventListener('resize', teclado);
 
   /* ---------- o desenho da ligação ----------
      Os cartões têm lugar calculado e uma chave: de um passo para o outro, anda() leva cada um do lugar velho ao novo. */
@@ -322,16 +323,28 @@ const adicionar = FAM.sem_vivos || RECORTE ? null : (() => {
   const meio = o => o.x + o.w / 2, pe = o => o.y + o.h, linha = (a, b) => `M${n1(a.x + a.w)} ${n1(a.y + a.h / 2)}H${n1(b.x)}`;
   function poeCena(nos, fios, h, novos = '') {
     const w = ligA.clientWidth, html = `<svg width="${w}" height="${h}" class="t${noDe(s.de).ramo}"><path d="${fios.join('')}"/><path class="nv" d="${novos}"/></svg>${nos.map(o => o.html).join('')}`;
+    larguraCena = w;
     const troca = () => { ligA.style.height = h + 'px'; ligA.innerHTML = html; }; if (ligA.childElementCount && dlg.open && !fechando) anda(ligA, troca); else troca();
   }
   /* A família em volta, com os lugares vagos para tocar */
   function cenaLugares() {
-    const w = ligA.clientWidth, id = s.de, fone = w < 420, vao = fone ? 14 : 24, cw = fone ? Math.min(136, w * .37) : 172, h = 70, ry = fone ? 56 : 54, lw = (w - cw - 2 * vao) / 2, cx = w / 2, [p, m] = paisDo(id), pw = Math.min(172, (w - 30) / 2), n = noDe(id);
+    const w = ligA.clientWidth, id = s.de, fone = w < 420, vao = fone ? 8 : 24, cw = fone ? Math.min(136, w * .34) : 172, h = 70, ry = fone ? 56 : 54, passo = h + (fone ? 12 : 14), lw = (w - cw - 2 * vao) / 2, cx = w / 2, [p, m] = paisDo(id), pw = Math.min(172, (w - 30) / 2), n = noDe(id);
     const vago = (como, x, y, lw2, t) => no('v-' + como, x, y, lw2, h, `${icone('mais')}<span>${t}</span>`, 'vagoA t' + n.ramo, 'button', `type="button" data-como="${como}"`);
     const cima = [0, 1].map(i => { const x = i ? cx + 15 : cx - 15 - pw, q = [p, m][i]; return q ? pessoa(q, i ? 'mae' : 'pai', x, 0, pw, h, i ? 'Mãe' : 'Pai') : podePai(id, i) ? vago(i ? 'mae' : 'pai', x, 0, pw, i ? 'Mãe' : 'Pai') : null; });
-    const eu = pessoa(id, 'de', cx - cw / 2, h + ry, cw, h), ir = vago('irmao', 0, h + ry, lw, 'Irmão ou irmã'), par = vago('par', w - lw, h + ry, lw, 'Marido ou mulher'), fw = Math.max(cw, 150), fi = vago('filho', cx - fw / 2, 2 * (h + ry), fw, 'Filho ou filha');
+    const y = h + ry, eu = pessoa(id, 'de', cx - cw / 2, y, cw, h), irmaos = irmaosDo(id), conjuges = pares(id).map(u => u.par), filhos = filhosDe(id);
+    const nosIrmaos = [...irmaos.map((q, i) => pessoa(q.id, 'irmao-' + i, 0, y + i * passo, lw, h, pSexo(noDe(q.id).sexo, 'Irmão', 'Irmã', 'Irmão ou irmã'))), vago('irmao', 0, y + irmaos.length * passo, lw, 'Irmão ou irmã')];
+    const nosConjuges = [...conjuges.map((q, i) => pessoa(q, 'par-' + i, w - lw, y + i * passo, lw, h, pSexo(noDe(q).sexo, 'Marido', 'Mulher', 'Par'))), vago('par', w - lw, y + conjuges.length * passo, lw, 'Marido ou mulher')];
+    const lado = Math.max(nosIrmaos.length, nosConjuges.length), inicioFilhos = y + (lado - 1) * passo + h + ry, fw = Math.min(w, Math.max(cw, 150)), fx = cx - fw / 2;
+    const nosFilhos = [...filhos.map((q, i) => pessoa(q, 'filho-' + i, fx, inicioFilhos + i * passo, fw, h, pSexo(noDe(q).sexo, 'Filho', 'Filha', 'Filho ou filha'))), vago('filho', fx, inicioFilhos + filhos.length * passo, fw, 'Filho ou filha')];
     const [a, b] = cima, y0 = a && b ? h / 2 : h, x0 = a && b ? cx : a || b ? meio(a || b) : cx, ym = h + ry / 2;
-    poeCena([a, b, eu, ir, par, fi].filter(Boolean), [a && b ? linha(a, b) : '', a || b ? cotovelo(x0, y0, cx, eu.y, ym) : '', a || b ? cotovelo(x0, y0, meio(ir), ir.y, ym) : `M${n1(ir.x + ir.w)} ${n1(ir.y + h / 2)}H${n1(eu.x)}`, linha(eu, par), cotovelo(cx, pe(eu), cx, fi.y)], 3 * h + 2 * ry);
+    const ramifica = (nos, esquerda) => {
+      const eixo = esquerda ? eu.x - vao / 2 : eu.x + cw + vao / 2, proprio = esquerda ? eu.x : eu.x + cw, centro = eu.y + h / 2, ys = [...nos.map(q => q.y + h / 2), centro];
+      return `M${n1(eixo)} ${n1(Math.min(...ys))}V${n1(Math.max(...ys))}M${n1(eixo)} ${n1(centro)}H${n1(proprio)}${nos.map(q => `M${n1(esquerda ? q.x + q.w : q.x)} ${n1(q.y + h / 2)}H${n1(eixo)}`).join('')}`;
+    };
+    const troncoFilhos = fx + fw + 8, centroUltimoFilho = nosFilhos.at(-1).y + h / 2;
+    const fioFilhos = `M${n1(cx)} ${n1(pe(eu))}V${n1(inicioFilhos - ry / 2)}H${n1(troncoFilhos)}V${n1(centroUltimoFilho)}${nosFilhos.map(q => `M${n1(q.x + q.w)} ${n1(q.y + h / 2)}H${n1(troncoFilhos)}`).join('')}`;
+    const nos = [a, b, eu, ...nosIrmaos, ...nosConjuges, ...nosFilhos].filter(Boolean);
+    poeCena(nos, [a && b ? linha(a, b) : '', a || b ? cotovelo(x0, y0, cx, eu.y, ym) : '', ramifica(nosIrmaos, true), ramifica(nosConjuges, false), fioFilhos], nosFilhos.at(-1).y + h);
   }
   /* Só quem importa para a ligação, com a pessoa nova no lugar dela */
   function cenaLigacao() {

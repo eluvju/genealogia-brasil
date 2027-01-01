@@ -10,6 +10,18 @@ Guia curto, de 26/12/2026. O arquivo da Arquidiocese de Belém foi indicado por 
 | [Almanak do Pará de 1868](https://archive.org/details/almanak-do-para-para-o-anno-bissexto) e [de 1869](https://archive.org/details/almanach-do-para-de-1869), Internet Archive | Quem tinha cargo, comércio ou ofício na província | Leitura direta e busca por palavra, grátis | pesquisado |
 | Jornais do Pará, na [Hemeroteca](https://memoria.bn.gov.br/hdb/uf.aspx) | Os títulos que usamos estão na [lista](lista.md#jornais) | Busca por palavra. Pede código de verificação | pesquisado |
 
+### Bonito: índices de casamento
+
+O [catálogo do registro civil de Bonito, Pará](https://www.familysearch.org/pt/search/catalog/koha:697026) reúne casamentos de 1934 a 1955 e óbitos de 1923 a 1993. A consulta é gratuita, com conta do FamilySearch. O acesso varia por imagem. O índice manuscrito pode dar o número do termo e a folha para pedir uma certidão mesmo quando a busca pelo nome não encontra o casal.
+
+1. Abra o filme `008161510` pelo catálogo. No visualizador, selecione **Ver grupo de imagens** para usar a numeração do filme inteiro.
+2. No campo **Imagem**, vá à 6 para o índice do primeiro livro de casamentos ou à 135 para o do segundo. Procure primeiro pelo nome do noivo.
+3. Anote o livro, o termo, a folha e os nomes como aparecem. Se o termo estiver restrito, use esses dados para pedir a certidão ao cartório.
+
+**Exemplo inventado.** No segundo índice, Bento Jatobá e Rita Curió aparecem no termo 48, folha 26. Com esses dados, peça ao cartório que confira o casal e a data antes de emitir a certidão.
+
+O primeiro índice traz quase só os noivos. O índice pode omitir a data e os pais. A data de um termo vizinho serve apenas para estimar a época. Em 30/12/2026, abri os dois índices, li casamentos do primeiro livro e conferi uma página disponível do segundo. A maior parte do segundo livro estava restrita. Para os óbitos, consultei parte do índice de 1974 a 1984, sem verificar toda a série.
+
 ## Igreja: Arquidiocese de Belém
 
 [Setor de Arquivo e Documentação](https://arquidiocesedebelem.com.br/arquivo-e-doc/). Página e formulário conferidos em 26/12/2026. **Ninguém daqui fez um pedido ainda.**

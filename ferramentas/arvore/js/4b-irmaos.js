@@ -26,6 +26,38 @@ const rotUniao = (id, u) => [vezes(id) > 1 && u.ordem ? numeroUniao(u) : '', u.a
 
 /* De que lado do casal a pessoa fica: -1 esquerda, 1 direita. O homem e os antepassados dele ficam sempre à esquerda, como no leque. */
 const ladoDe = pos => pos === 1 || pos % 2 ? 1 : -1;
+/* ---------- Casal que vem por dois ramos ----------
+   Com "Juntar repetidos" ligado (estado.juntar), ele é desenhado uma vez só. Desligado, tudo aqui devolve vazio e a árvore é a de sempre. */
+/* principal: filho em que o casal fica desenhado -> os outros filhos. fora: filhos cujo casal já está desenhado noutro lugar. nivel: a faixa de cada casal */
+function juntasDe(A) {
+  const visto = [1], por = new Map(), principal = new Map(), fora = new Set(), nivel = new Map(); if (!estado.juntar) return { principal, fora, nivel };
+  for (let i = 0; i < visto.length; i++) { const n = visto[i]; if (A.temPais(n) && A.aberto(n)) for (const q of [2 * n, 2 * n + 1]) if (A.C.get(q)?.tipo === 'pessoa') visto.push(q); }
+  for (const n of visto) { if (!A.temPais(n) || !A.aberto(n)) continue; const l = [2 * n, 2 * n + 1].filter(q => A.C.get(q)?.tipo === 'pessoa'); if (l.length === 2 && canonDe(l[0]) + 1 === canonDe(l[1]) && canonDe(l[0]) % 2 === 0) { const c = canonDe(l[0]) >> 1; if (!por.has(c)) por.set(c, []); por.get(c).push(n); } }
+  for (const [c, l] of por) if (l.length > 1) { const p = l.includes(c) ? c : l[0], o = l.filter(n => n !== p); principal.set(p, o); o.forEach(n => fora.add(n)); }
+  const sobe = n => { if (n < 1) return 1; if (nivel.has(n)) return nivel.get(n); nivel.set(n, ger(n) + 1); const g = 1 + Math.max(...[n, ...(principal.get(n) || [])].map(c => sobe(c >> 1))); nivel.set(n, g); return g; };
+  if (principal.size) for (const n of visto) if (!fora.has(n)) sobe(n);
+  return { principal, fora, nivel };
+}
+/* Linha que passa por outras gerações: em cada faixa desce por um vão livre, para não cobrir ninguém */
+function pontesDe(filas, b, c, xf, n, poe, poeF) {
+  const r = []; let o = b.x;
+  for (let g = b.g - 1; g > c.g; g--) {
+    const l = filas[g].map(q => { const v = q.E.get(q.k); return [q.x + v[0], q.x + v[1]]; }).sort((p, q) => p[0] - q[0]), usa = filas[g].usa ||= [], op = [], F = 13;
+    for (let i = 0; i <= l.length; i++) { const lo = i ? l[i - 1][1] + F : -1e6, hi = i < l.length ? l[i][0] - F : 1e6; if (hi < lo) continue; for (const x of [Math.max(lo, Math.min(hi, xf)), (Math.max(lo, l[0][0] - 60) + Math.min(hi, l[l.length - 1][1] + 60)) / 2, lo, hi]) if (Math.abs(x) < 1e5 && usa.every(u => Math.abs(u - x) > 8)) op.push(x); }
+    const x = op.sort((p, q) => Math.abs(p - xf) + Math.abs(p - o) - Math.abs(q - xf) - Math.abs(q - o))[0] ?? xf, k = filas[g][0].k, ch = `ponte${n}/${g}`;
+    usa.push(x); poe('x' + ch, { tipo: 'num', x, y: 0, w: 0, h: 0 }); poeF(k, { ch, o, t: [x] }); r.push({ ch, k, x }); o = x;
+  }
+  return r;
+}
+/* Os filhos por onde se chega ao casal: um por ramo */
+const filhosDoCasal = pos => { const h = canonDe(pos) & ~1; return [...PES.keys()].filter(q => !(q % 2) && !FORA.has(q) && !acimaDePonteiro(q) && canonDe(q) === h).map(q => q >> 1).sort((a, b) => a - b); };
+const caminhosAte = donos => { const n = estado.juntar && donos.length === 2 ? filhosDoCasal(donos[0]).length : 0; return n > 1 ? `${n} caminhos` : ''; };
+const jaNoLeque = pos => estado.juntar && ePonteiro(pos) && leque.C?.has(canonDe(pos)) && !acimaDePonteiro(canonDe(pos));
+const jaEm = pos => { const r = ramo(canonDe(pos)); return r === ramo(pos) ? ['Já neste ramo', 'Já aqui'] : [`Já no ramo ${RAMOS[r].nome.replace(/\s*\(.*\)$/, '')}`, `Já em ${RAMOS[r].nome.replace(/\s*\(.*\)$/, '')}`]; };
+{ /* quem se procura pela posição repetida vai para o lugar em que está desenhado */
+  const certo = p => estado.juntar && typeof p === 'number' && !arvore.geo.has('p' + p) && arvore.geo.has('p' + canonDe(p)) ? canonDe(p) : p;
+  for (const k of ['onde', 'acende', 'mostra', 'marcaCaminho', 'vai']) { const f = arvore[k]; if (typeof f === 'function') arvore[k] = function (p, ...r) { return f.call(this, certo(p), ...r); }; }
+}
 
 const contaDe = (l, um, uma, uns, umas) => { const f = l.every(id => noDe(id).sexo === 'F'); return l.length > 1 ? `${l.length} ${f ? umas : uns}` : `1 ${f ? uma : um}`; };
 /* Os irmãos de quem está na posição c, em grupos, um por casal: primeiro os do mesmo pai e da mesma mãe, depois os de um só.

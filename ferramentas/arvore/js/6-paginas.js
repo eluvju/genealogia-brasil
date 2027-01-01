@@ -1,4 +1,4 @@
-/* As páginas de leitura: Resumo, Documentos, Ano a ano e Dúvidas. As Histórias moram em 6c-historias.js e usam as peças daqui.
+/* As páginas de leitura: Resumo, Documentos, Ano a ano e Dúvidas. As Histórias moram em 6c-historias.js, o "ache a sua data" do Ano a ano em 6e-data.js, e os dois usam as peças daqui.
    Cada página se refaz inteira por PAGINAS[nome](); os filtros só mexem no que mudou. */
 const filtro = { ramo: 0, tipo: '', tramo: 0, pessoa: 0, dec: 0, brasil: 0 };
 const PAGINAS = {};
@@ -33,7 +33,7 @@ const pagina = (() => {
   const FORMA = [.52, 4.2], TIRA = .74; // tira muito comprida é cortada: enquadra() escolhe o pedaço com escrita
   const forma = d => foto(d) ? Math.max(FORMA[0], Math.min(FORMA[1], proporcao(d))) : TIRA;
   /* A caixa vem sem a foto. Quem põe é olha(), quando ela chega perto da tela. --l e --a: lados de um papel de área 1. */
-  const papel = (d, classe = '') => { const p = forma(d), at = `style="--p:${n2(p)};--l:${n2(Math.sqrt(p))};--a:${n2(1 / Math.sqrt(p))}"`; return foto(d) ? `<span class="pap ${classe}" data-foto="${esc(d.slug)}" ${at}></span>` : `<span class="pap pap-t ${classe}" aria-hidden="true" ${at}><i>${esc(tipoNome(d.tipo))}</i>${d.transcricao ? `<span${d.transcricao.length < 130 ? ' class="curto"' : ''}>${T(d.transcricao.slice(0, 420))}</span>` : '<em>Ainda sem foto e sem texto</em>'}</span>`; };
+  const papel = (d, classe = '') => { const p = forma(d), at = `style="--p:${n2(p)};--l:${n2(Math.sqrt(p))};--a:${n2(1 / Math.sqrt(p))}"`; return foto(d) ? `<span class="pap ${classe}" data-foto="${esc(d.slug)}" ${at}></span>` : `<span class="pap pap-t ${classe}" aria-hidden="true" ${at}><i>${esc(tipoNome(d.tipo))}</i>${d.transcricao ? `<span${d.transcricao.length < 130 ? ' class="curto"' : ''}>${T(d.transcricao.slice(0, 420))}</span>` : (d.explicacao ? `<span class="diz">${T(d.explicacao.length > 260 ? d.explicacao.slice(0, 260).replace(/\s+\S*$/, '') + '…' : d.explicacao)}</span>` : '<em>Ainda sem foto e sem texto</em>')}</span>`; };
 
   /* Miniatura cortada mostra o pedaço com mais escrita, e não o canto vazio do papel */
   const lupa = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), cortes = new Map();
@@ -113,13 +113,14 @@ const contas = (() => {
 /* ==================== Resumo ==================== */
 PAGINAS.resumo = (() => {
   const sec = $('#aba-resumo'), { ANT, gente, quando } = contas;
+  sec.addEventListener('click', e => { const b = e.target.closest('[data-gente]'); if (b) { e.preventDefault(); abreGente(b.dataset.gente); } });
   let texto = '';
   const deQuem = n => n.pos ? parentesco(n.pos).replace(/\. São \d+ gerações acima$/, '') : maiuscula(relacaoCom(n.id)) + daRaiz();
   const ponto = (n, cl = '') => `<i class="pt t${n.ramo ?? 0} ${cl}" data-g="${esc(n.id)}"></i>`;
 
   /* A copa: cada geração é uma fila, da mais antiga, em cima, até a pessoa 1, embaixo */
   function copa(todos) {
-    const cs = [...casas(contas.fundo(), false).values()].filter(c => c.tipo !== 'vazia'), lado = new Map(); let h = '';
+    const cs = [...casas(contas.fundo(), false).values()].filter(c => c.tipo !== 'vazia' && !(estado.juntar && c.tipo === 'pessoa' && ePonteiro(c.pos))), lado = new Map(); let h = '';
     for (const n of todos) if (!n.pos) { const g = gerDe(n.id); if (!lado.has(g)) lado.set(g, []); lado.get(g).push(n); }
     for (let g = Math.max(contas.fundo() - 1, ...lado.keys()); g >= Math.min(0, ...lado.keys()); g--) {
       const c = cs.filter(x => ger(x.pos) === g + 1).sort((a, b) => a.pos - b.pos), l = lado.get(g) || [], sim = c.filter(x => x.tipo === 'pessoa'), nao = c.length - sim.length, n = sim.length + l.length;
@@ -133,6 +134,19 @@ PAGINAS.resumo = (() => {
     const l = RAMOS_SIM.map(r => { const q = q0.filter(x => ramo(x) === r), g = Math.max(...q.map(ger)); return { r, n: q.length, g, topo: q.filter(x => ger(x) === g) }; }).filter(x => x.n); if (!l.length) return '';
     return `<ul class="rsR">${l.map(x => `<li class="t${x.r}"><h3><i></i>${esc(RAMOS[x.r].nome)}</h3><p>${maiuscula(RAMOS[x.r].de)}. ${plu(x.n, 'antepassado', 'antepassados')}, até os ${GRUPO[x.g - 1] || 'mais antigos'}.</p>${x.topo.slice(0, 2).map(q => pagina.pessoa(q)).join('')}${x.topo.length > 2 ? `<p class="mais">e mais ${x.topo.length - 2} nesta altura</p>` : ''}</li>`).join('')}</ul>`;
   }
+  /* Quando a família se cruza: casamento entre parentes, dois irmãos com duas irmãs, e quem casou com dois irmãos. Vale para antepassado e para parente de lado */
+  const elosG = l => l.map(id => { const n = noDe(id); return `<a href="#" class="lk" ${n.pos ? `data-abre="${n.pos}"` : `data-gente="${esc(n.id)}"`}>${T(nomeDe(id))}</a>`; }), eE = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l[0] || '';
+  function cruzamentos() {
+    const some = id => { const n = noDe(id); return !n || !(estado.pistas || n.nivel !== 'pista') || n.vivo && estado.esconder; }, casais = new Map(), sangue = [], trocas = [], dois = [], cartao = (t, l) => `<li><h4>${t}</h4>${l.filter(Boolean).map(x => `<p>${x}</p>`).join('')}</li>`;
+    for (const n of GENTE.values()) if (!n.mesmo && !some(n.id)) for (const u of unioesDe(n.id)) if (u.par && !some(u.par)) { const p = noDe(u.par).id; casais.set([n.id, p].sort().join(), n.sexo === 'F' ? [p, n.id] : [n.id, p]); }
+    const l = [...casais.values()], irmaos = new Map(), eIrmao = (a, b) => { if (!irmaos.has(a)) irmaos.set(a, new Set(irmaosDo(a).map(x => x.id))); return irmaos.get(a).has(b); };
+    for (const [a, b] of l) { const r = eramParentes(a, b); if (r) sangue.push(cartao(eE(elosG([a, b])), [T(r.diz), r.comum.length && `${r.comum.length > 1 ? 'O casal de quem os dois descendem' : 'De quem os dois descendem'}: ${eE(elosG(r.comum))}.`, r.firme ? '' : 'Falta provar um dos passos.'])); }
+    l.forEach(([a, b], i) => { for (const [c, d] of l.slice(i + 1)) if (new Set([a, b, c, d]).size === 4) { const [x, y] = eIrmao(a, c) && eIrmao(b, d) ? [[a, c], [b, d]] : eIrmao(a, d) && eIrmao(b, c) ? [[a, d], [b, c]] : []; if (x) { const q = z => porSexo2(z, 'irmãos', 'irmãs'); trocas.push(cartao(`${eE(elosG([a, b]))}, ${eE(elosG([c, d]))}`, [`${eE(x.map(z => T(nomeDe(z))))} eram ${q(x)}, e ${eE(y.map(z => T(nomeDe(z))))} também eram ${q(y)}. Os filhos dos dois casais são primos pelos dois lados.`])); } } });
+    for (const n of GENTE.values()) if (!n.mesmo && !some(n.id)) { const ps = unioesDe(n.id).map(u => u.par && noDe(u.par).id).filter(p => p && !some(p)); ps.forEach((p, i) => { for (const q of ps.slice(i + 1)) if (eIrmao(p, q)) dois.push(cartao(elosG([n.id])[0], [`Formou família com ${eE(elosG([p, q]))}, que eram ${porSexo2([p, q], 'irmãos', 'irmãs')}.`])); }); }
+    const tudo = [...sangue, ...trocas, ...dois]; if (!tudo.length) return '';
+    return `<section class="rs" id="cruzaR"><h3>Quando a família se cruza</h3><p class="rsL">${eE([sangue.length && plu(sangue.length, 'casal que já era parente', 'casais que já eram parentes'), trocas.length && plu(trocas.length, 'par de irmãos casado com outro par de irmãos', 'pares de irmãos casados com outros pares de irmãos'), dois.length && plu(dois.length, 'pessoa que formou família com dois irmãos ou irmãs', 'pessoas que formaram família com dois irmãos ou irmãs')].filter(Boolean))}. Era comum onde as famílias moravam perto. Em casamento entre parentes, a Igreja pedia uma licença, a dispensa: o processo pode dizer quem são os avós dos dois.</p><ul class="rsX">${tudo.join('')}</ul></section>`;
+  }
+  const porSexo2 = (l, m, f) => l.every(id => noDe(id).sexo === 'F') ? f : m;
   function origens() {
     const r = resumoOrigens(), l = [...r.estados, ...r.paises]; if (!l.length) return '';
     const est = r.estados.filter(x => x.codigo !== 'BR'), fora = r.paises.map(x => esc(x.nome)), la = fora.length > 3 ? `${fora.length} países` : fora.join(', ').replace(/, ([^,]+)$/, ' e $1'), tit = est.length ? plu(est.length, 'estado do Brasil', 'estados do Brasil') + (la ? ` e, de fora, ${la}` : '') : la && `De fora do Brasil: ${la}`;
@@ -171,14 +185,14 @@ PAGINAS.resumo = (() => {
     return `Dos ${ant} antepassados, ${vivos === 1 ? '1 está vivo ou sem notícia da morte e fica' : `${vivos} estão vivos ou sem notícia da morte e ficam`} fora desta conta. ${n === 1 ? 'Do outro' : `Dos outros ${n}`}, conferimos a ligação com o filho ou a filha. <b>${quantos}</b>${bom}`;
   }
   function mostra() {
-    const todos = gente(), q0 = [...PES.keys()].filter(ANT), pistas = [...PES.keys()].filter(q => ePista(q) && !acimaDePonteiro(q)), passos = q0.filter(q => q > 1 && !VIVOS.has(q) && !ePonteiro(q)), G = contas.geracoes(), rep = q0.filter(ePonteiro).length, ev = eventos(), docs = ordemDocs(), n = todos.length, ant = q0.length - rep - 1, de = n - ant - 1, vivos = ant - passos.length;
+    const todos = gente(), q0 = [...PES.keys()].filter(ANT), pistas = [...PES.keys()].filter(q => ePista(q) && !acimaDePonteiro(q)), passos = q0.filter(q => q > 1 && !VIVOS.has(q) && !ePonteiro(q)), G = contas.geracoes(), rep = estado.juntar ? 0 : q0.filter(ePonteiro).length, ev = eventos(), docs = ordemDocs(), n = todos.length, ant = q0.length - rep - 1, de = n - ant - 1, vivos = ant - passos.length;
     const nv = ['provado', 'certo', 'provavel', 'familia'].map(k => [k, passos.filter(q => nivel(q) === k).length]), firmes = nv[0][1] + nv[1][1], pontas = q0.filter(q => !ePonteiro(q) && [2 * q, 2 * q + 1].some(x => !FORA.has(x) && (!PES.has(x) || ePista(x)))).length, duv = listaDuvidas(), desde = contas.desde(todos);
     const frase = n < 2 ? 'Uma pessoa, por enquanto' : `São ${n} pessoas em ${plu(G, 'geração', 'gerações').replace(' ', '\u00a0')}${desde ? `, desde\u00a0${desde}` : ''}`, r = resumoOrigens();
     const papeis = docs.length ? `${docs.length > 1 ? `de ${docs.length} papéis` : 'de um papel'} e da memória da família` : 'da memória da família';
     const tM = maiores(todos, ev), tN = nomes(todos); texto = [`*${semLinks(tituloFam())}*\n${frase.replace(/\u00a0/g, ' ')}.`, [...r.estados, ...r.paises].length && `De onde viemos: ${[...r.estados, ...r.paises].map(x => `${x.nome} (${x.total})`).join(', ')}.`, texto, 'O que se sabe vem ' + papeis + '.'].filter(Boolean).join('\n\n');
     sec.innerHTML = `<div class="pg rsP"><header class="rsC"><h2>${frase}</h2><p>${semRaiz() ? 'Uma pessoa viva' : esc(primeiro(1))}, ${plu(ant, 'antepassado', 'antepassados')}${de ? ` e ${plu(de, 'parente', 'parentes')} de lado: irmãos, tios e primos` : ''}. O que se sabe vem ${docs.length ? `de <a href="#" class="lk" data-ir="documentos">${plu(docs.length, 'papel', 'papéis')}</a> e ` : ''}da memória da família.</p></header>
       ${copa(todos)}<p class="rsG"><span><i class="pt mor"></i>Antepassado</span>${de ? '<span><i class="pt"></i>Irmão, tio ou primo</span>' : ''}<span><i class="pt nao"></i>Falta descobrir</span>${rep ? `<span>${plu(rep, 'ponto repete', 'pontos repetem')} alguém de outro ramo</span>` : ''}</p>
-      ${ramosR(q0)}${origens()}${tM}${tN}
+      ${ramosR(q0)}${origens()}${cruzamentos()}${tM}${tN}
       <section class="rs"><h3>O que está firme</h3><p class="rsL">${passos.length ? firmeza(ant, vivos, passos.length, firmes) : 'Ainda não há ligações para contar.'}</p>
         ${passos.length ? `<div class="rsF" aria-hidden="true">${nv.filter(x => x[1]).map(([k, x]) => `<i class="f-${k}" style="flex-grow:${x}"></i>`).join('')}</div>` : ''}
         <ul class="rsK">${[...nv, ['pista', pistas.length]].filter(x => x[1]).map(([k, x]) => `<li>${selo(k)}<strong>${x}</strong><h4>${NIVEIS[k].rot}</h4><p>${NIVEIS[k].diz}</p></li>`).join('')}</ul></section>
@@ -200,13 +214,13 @@ PAGINAS.resumo = (() => {
 /* ==================== Documentos ==================== */
 const pagDocumentos = PAGINAS.documentos = (() => {
   const sec = $('#aba-documentos'), papeis = new Map(), marcos = new Map(); let feito = -1, todos = [];
-  const comPapel = () => [...PES.keys()].filter(q => !acimaDePonteiro(q) && !FORA.has(q) && docsDe(q).length);
+  const comPapel = () => [...PES.keys()].filter(q => !(estado.juntar && ePonteiro(q)) && !acimaDePonteiro(q) && !FORA.has(q) && docsDe(q).length);
   const cartao = d => `<button type="button" class="dcP" data-doc="${esc(d.slug)}" data-chave="${esc(d.slug)}" style="--l:${n2(Math.sqrt(pagina.forma(d)))};--g:${n2(pagina.forma(d) ** .64)}">${pagina.papel(d)}<span class="dcL"><b>${T(d.titulo)}</b><small>${esc([d.ano, tipoNome(d.tipo)].filter(Boolean).join(', '))}${ramosDoDoc(d).map(r => `<i class="t${r}"></i>`).join('')}</small></span></button>`;
   const epoca = d => d.ano ? Math.floor(d.ano / 50) * 50 : 0, escolha = (id, rot) => `<label class="pil"><span></span>${icone('seta')}<select id="${id}" aria-label="${rot}"></select></label>`;
   const de = h => { const t = document.createElement('template'); t.innerHTML = h; return [...t.content.children]; };
   function oQueTem() { // quantos dá para ver, quantos dá para ler e quantos ainda não têm nada
     const f = todos.filter(foto).length, t = todos.filter(d => !foto(d) && d.transcricao).length, s = todos.length - f - t;
-    if (f === todos.length) return 'Toque em um para ver de perto.'; if (t === todos.length) return 'Ainda sem foto, mas dá para ler o texto.'; if (s === todos.length) return 'Ainda sem foto e sem texto.';
+    if (f === todos.length) return 'Toque em um para ver de perto.'; if (t === todos.length) return 'Ainda sem foto, mas dá para ler o texto.'; if (s === todos.length) return todos.every(d => d.explicacao) ? 'Ainda sem foto e sem texto. Toque para ler o resumo.' : 'Ainda sem foto e sem texto.';
     return [f && `${f} com foto`, t && `${t} só com o texto`, s && `${s} ainda sem ${f && t ? 'um nem outro' : 'foto e sem texto'}`].filter(Boolean).join(', ').replace(/, ([^,]+)$/, ' e $1') + '.';
   }
   function monta() {
@@ -262,7 +276,7 @@ function tituloDe(fato, quem) {
 }
 function eventos() {
   const ev = [];
-  for (const d of DOCS.values()) if (d.ano) ev.push({ ano: d.ano, data: d.data, doc: d, titulo: d.titulo, gente: [...new Set((d.papeis || []).map(x => x.pos))].filter(q => PES.has(q) && !FORA.has(q) && !acimaDePonteiro(q)), lugar: d.lugar });
+  for (const d of DOCS.values()) if (d.ano) ev.push({ ano: d.ano, data: d.data, doc: d, titulo: d.titulo, gente: [...new Set((d.papeis || []).map(x => estado.juntar ? canonDe(x.pos) : x.pos))].filter(q => PES.has(q) && !FORA.has(q) && !acimaDePonteiro(q)), lugar: d.lugar });
   const vistos = new Map();
   for (const p of D.pessoas) {
     if (oculto(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos)) continue;
@@ -273,7 +287,7 @@ function eventos() {
       e.gente.push(p.pos); e.titulo = tituloDe(f.texto, e.gente);
     }
     const tem = (ano, r) => (p.fatos || []).some(f => f.ano === ano && r.test(f.texto));
-    for (const [c, v, r1, r2] of [['nasc', 'Nasce', /nasc/i, /registrad/], ['morte', 'Morre', /morr|óbito|falec/i, /falecid/]]) {
+    for (const [c, v, r1, r2] of [['nasc', 'Nasce', /nasc/i, /registrad|^quem nasceu/i], ['morte', 'Morre', /morr|óbito|falec/i, /falecid|finad|^quem (?:já )?(?:morreu|faleceu)/i]]) {
       const z = p[c]; if (!z || !z.ano || tem(z.ano, r1) || temDoc(z.ano, r2)) continue;
       if (c === 'nasc' && /^batizad/i.test(z.texto || '') && (tem(z.ano, /batizad/i) || temDoc(z.ano, /batizad/i))) continue; // só se sabe o batismo, e ele já está na lista
       const limite = /^(?:(?:nasceu|morreu|(?:foi )?(?:batizad|registrad|sepultad|enterrad)[oa])\s+)?(?:entre|antes|depois)\b/i.test(z.texto || ''); // "antes de 12/11/1870" não é o dia
@@ -346,10 +360,10 @@ const pagTempo = PAGINAS.tempo = (() => {
     const novo = feito !== refeita || !$('.pg', sec); if (novo) { feito = refeita; todos = eventos(); } if (!todos.length) { sec.innerHTML = `<div class="pg">${pagina.cabeca('Ano a ano', 'Nenhum fato com ano anotado ainda.')}</div>`; return; }
     const ev = todos.filter(e => !filtro.tramo || e.gente.some(q => ramo(q) === filtro.tramo || outrosLugares(q).some(o => ramo(o) === filtro.tramo)));
     const noBrasil = BRASIL.filter(e => e.ano >= todos[0].ano && e.ano <= todos[todos.length - 1].ano), juntos = () => filtro.brasil ? [...ev, ...noBrasil].sort((a, b) => a.ano - b.ano || dataNum(a.data) - dataNum(b.data)) : ev;
-    if (novo) sec.innerHTML = `<div class="pg tpP">${pagina.cabeca('Ano a ano', `De ${todos[0].ano} a ${todos[todos.length - 1].ano}, ${plu(todos.length, 'acontecimento', 'acontecimentos')}. O ponto cheio tem papel. O vazado ainda não. Para ver uma vida ao lado da outra, <a href="#" class="lk" data-ir="datas">abra as Datas</a>.`)}
+    if (novo) sec.innerHTML = `<div class="pg tpP">${pagina.cabeca('Ano a ano', `De ${todos[0].ano} a ${todos[todos.length - 1].ano}, ${plu(todos.length, 'acontecimento', 'acontecimentos')}. O ponto cheio tem papel. O vazado ainda não. Para ver uma vida ao lado da outra, <a href="#" class="lk" data-ir="datas">abra as Datas</a>.`)}${suaData.html()}
       ${RAMOS_SIM.length > 1 || noBrasil.length ? `<div class="filtrosP" role="group" aria-label="O que mostrar"><div>${pagina.ramos(filtro.tramo, 'tramo')}${noBrasil.length ? `<button type="button" class="pil" data-brasil aria-pressed="${!!filtro.brasil}">No Brasil, nesses anos</button>` : ''}</div></div>` : ''}<div class="tpG"></div></div>`;
     const g = $('.tpG', sec), mexe = () => { g.innerHTML = `<ol class="tpL">${lista(juntos(), novo)}</ol>${regua(ev)}`; $('[data-brasil]', sec)?.setAttribute('aria-pressed', !!filtro.brasil); $$('[data-fr]', sec).forEach(b => b.setAttribute('aria-pressed', +b.dataset.fr === filtro.tramo)); if (novo) return; const y = g.offsetTop - ($('.filtrosP', sec)?.offsetHeight || 0) - 12; if (sec.scrollTop > y) sec.scrollTop = Math.max(0, y); };
-    if (novo) { mexe(); aosPoucos(); pagina.prende(sec); pagina.estreia(sec); } else { arruma(); pagina.rearruma(g, mexe); avisa(plu(ev.length, 'acontecimento', 'acontecimentos') + '.'); }
+    if (novo) { suaData.mostra(); mexe(); aosPoucos(); pagina.prende(sec); pagina.estreia(sec); } else { arruma(); pagina.rearruma(g, mexe); avisa(plu(ev.length, 'acontecimento', 'acontecimentos') + '.'); }
     pagina.olha(sec); pagina.segue(sec, '[id^=dec-]', e => { const k = e ? e.id.slice(4) : ''; for (const b of $$('.tpR button', sec)) b.dataset.dec === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
   };
 })();
@@ -392,12 +406,11 @@ PAGINAS.duvidas = (() => {
     const l = [...PES.keys()].filter(q => !oculto(q) && !acimaDePonteiro(q) && !FORA.has(q) && nivel(q) === 'certo' && passoDe(q).falta).sort((a, b) => a - b), g = new Map();
     for (const q of l) { const k = passoDe(q).falta; if (!g.has(k)) g.set(k, []); g.get(k).push(q); } return { l, g };
   }
-  /* O recado que se manda para um parente: diz a pergunta, o que já se acha e o que ajuda */
-  function recadoDe(x) {
-    const p = PES.get(x.f), a = oculto(x.f) ? '' : p.anos, q = perguntaCrua(x), l = x.ps.map(semTitulo);
-    return troca(`Oi! Estou juntando a história da nossa família e parei nesta pergunta:\n\n*${q}*${a ? `\n(${a})` : ''}\n\n${x.ps.length > 1 ? 'Podem ser' : 'Pode ser'} ${junta(l)}, mas ainda falta confirmar.\n\nVocê lembra de um nome, um apelido, uma cidade? Tem alguma foto, santinho ou certidão guardada? Qualquer pedaço já ajuda.`);
+  function notaDe(x) {
+    const p = PES.get(x.f), a = oculto(x.f) ? '' : p.anos;
+    return troca(`${perguntaCrua(x)}${a ? `\n(${a})` : ''}\n\nHipótese a conferir: ${junta(x.ps.map(semTitulo))}.`);
   }
-  const recadoPapel = l => troca(`Oi! Estou juntando os papéis da nossa família. Você tem guardada alguma certidão, foto ou carta destas pessoas?\n\n${l.slice(0, 14).map(q => `- ${semTitulo(q)}`).join('\n')}\n\nPode ser foto de celular mesmo. Obrigado!`);
+  const notaPapel = l => troca(`Vínculos com documentação pendente:\n\n${l.map(q => `- ${semTitulo(q)}`).join('\n')}`);
   const corpo = x => parte(x.ps, 'por_que', 'O que se sabe') + parte(x.ps, 'contra', 'O que pesa contra') + parte(x.ps, 'falta', 'O que falta e onde procurar');
   function abre(f, sim, andando) {
     const li = $('#duv-' + f), c = $('.dvX', li), b = $('[data-sabe]', li); if (!c || c.hidden !== sim) return; sim ? abertas.add(f) : abertas.delete(f);
@@ -405,17 +418,17 @@ PAGINAS.duvidas = (() => {
   }
   function pinta() {
     const it = listaDuvidas(), sp = semPapel();
-    sec.innerHTML = `<div class="pg dvP">${pagina.cabeca('Dúvidas', it.length ? `${it.length === 1 ? 'Uma pergunta que ainda não tem' : `${it.length} perguntas que ainda não têm`} resposta certa. ${it.length > 1 ? 'Primeiro, as que seguram mais gente na árvore. ' : ''}Um nome, uma foto ou uma lembrança de um parente pode resolver.` : 'Nenhuma pergunta aberta por enquanto.')}
+    sec.innerHTML = `<div class="pg dvP">${pagina.cabeca('Dúvidas', it.length ? `${it.length === 1 ? 'Uma pergunta que ainda não tem' : `${it.length} perguntas que ainda não têm`} resposta certa. ${it.length > 1 ? 'Primeiro, as que seguram mais gente na árvore. ' : ''}As fontes disponíveis orientam a próxima busca.` : 'Nenhuma pergunta aberta por enquanto.')}
       ${it.length ? `<ol class="dvL">${it.map(x => { const c = corpo(x), ab = abertas.has(x.f); return `<li id="duv-${x.f}" class="t${ramo(x.f)}${ab ? ' dvAb' : ''}" data-chave="${x.f}"><h3 tabindex="-1">${perguntaDe(x)}</h3><div class="dvQ"><span>${x.ps.length > 1 ? 'Podem ser' : 'Pode ser'}</span>${x.ps.map(q => pagina.pessoa(q, NIVEIS[nivel(q)].rot)).join('')}</div>
         <p class="dvN">${x.pista ? 'É só pista: ainda não entra na conta.' : x.dep > x.ps.length ? `${x.dep} pessoas da árvore dependem desta resposta.` : 'Ninguém mais da árvore depende desta resposta.'}</p>
-        <div class="dvB">${pagina.btCopia(`data-pergunta="${x.f}"`, 'Perguntar a um parente')}${c ? `<button type="button" class="bt liso" data-sabe="${x.f}" aria-expanded="${ab}" aria-controls="sab-${x.f}">O que já sabemos${icone('seta')}</button>` : ''}</div>${c ? `<div class="dvX" id="sab-${x.f}"${ab ? '' : ' hidden'}>${c}</div>` : ''}</li>`; }).join('')}</ol>` : ''}
-      ${sp.l.length ? `<section class="dvG"><h3>Falta só a foto do papel</h3><p>${sp.l.length === 1 ? 'Desta pessoa' : `Destas ${sp.l.length} pessoas`} a família tem certeza. O papel serve para guardar e para chegar na geração de cima.</p><div class="dvB">${pagina.btCopia('data-pergunta="papel"', 'Perguntar a um parente')}</div>${[...sp.g].map(([k, qs]) => `<div class="dvK"><div>${qs.map(q => pagina.pessoa(q)).join('')}</div><p>${T(k)}</p></div>`).join('')}</section>` : ''}
+        <div class="dvB">${pagina.btCopia(`data-pergunta="${x.f}"`, 'Copiar nota de pesquisa')}${c ? `<button type="button" class="bt liso" data-sabe="${x.f}" aria-expanded="${ab}" aria-controls="sab-${x.f}">O que já sabemos${icone('seta')}</button>` : ''}</div>${c ? `<div class="dvX" id="sab-${x.f}"${ab ? '' : ' hidden'}>${c}</div>` : ''}</li>`; }).join('')}</ol>` : ''}
+      ${sp.l.length ? `<section class="dvG"><h3>Documentação pendente</h3><p>${sp.l.length === 1 ? 'Desta pessoa' : `Destas ${sp.l.length} pessoas`} a família tem certeza. O papel serve para guardar e para chegar na geração de cima.</p><div class="dvB">${pagina.btCopia('data-pergunta="papel"', 'Copiar nota de pesquisa')}</div>${[...sp.g].map(([k, qs]) => `<div class="dvK"><div>${qs.map(q => pagina.pessoa(q)).join('')}</div><p>${T(k)}</p></div>`).join('')}</section>` : ''}
       ${it.length || sp.l.length ? `<footer class="pgF"><div><button type="button" class="bt impr" data-imprimir>${icone('imprimir')}Imprimir a lista</button></div></footer>` : ''}</div>`;
     pagina.estreia(sec);
   }
   sec.addEventListener('click', e => {
     const p = e.target.closest('[data-pergunta]'), s = e.target.closest('[data-sabe]');
-    if (p) pagina.copiaDe(p, () => p.dataset.pergunta === 'papel' ? recadoPapel(semPapel().l) : recadoDe(listaDuvidas().find(x => x.f === +p.dataset.pergunta)), 'Copiado! Agora é só mandar');
+    if (p) pagina.copiaDe(p, () => p.dataset.pergunta === 'papel' ? notaPapel(semPapel().l) : notaDe(listaDuvidas().find(x => x.f === +p.dataset.pergunta)), 'Nota copiada');
     else if (s) abre(+s.dataset.sabe, s.getAttribute('aria-expanded') !== 'true', !!e.detail);
   });
   pinta.vai = f => { aba('duvidas'); const li = $('#duv-' + f); if (!li) return; abre(f, true); li.scrollIntoView({ block: 'start' }); $('h3', li).focus({ preventScroll: true }); };

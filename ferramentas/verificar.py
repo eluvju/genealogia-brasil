@@ -29,6 +29,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
 import auditar  # noqa: E402
+import buscas  # noqa: E402
 import comparar  # noqa: E402
 import lancar  # noqa: E402
 import monta  # noqa: E402
@@ -39,6 +40,12 @@ import tabela_csv  # noqa: E402
 CASA = AQUI.parent / "minha-familia"
 COLUNAS = ["dia", "pessoa", "passo", "papel", "quem", "resultado", "marca"]
 BATE, NAO_HA = "bate", "não existe ficha"
+
+
+def sons(nome):
+    """O nome inteiro, palavra por palavra pelo som, sem tirar "Filho" nem "de Jesus"."""
+    # nomes.palavras larga o que vem em minúscula, e "Bento Tomé filho" passaria por "Bento Tomé"
+    return [buscas.som(x) for x in nomes.palavras(" ".join(x[:1].upper() + x[1:] for x in (nome or "").split()))]
 
 
 class Peneira:
@@ -121,7 +128,10 @@ class Peneira:
     def compara(self, pos, d, nome, filho, ano):
         """[o que não bateu]. Não diz o que a árvore tem, para a próxima leitura também ser às cegas."""
         r = []
-        if comparar.bate([comparar.chave(nome)], [comparar.chave(n) for n in self.a.nomes(pos)]) < 2:
+        # A chave de comparar.py tira o que pode não ser sobrenome: em "Bento Tomé" e "Maria de Jesus" não sobra nenhum.
+        # O nome inteiro igual, palavra por palavra pelo som, vale. "Bento Tomé Filho" não é "Bento Tomé".
+        inteiro = len(sons(nome)) > 1 and any(sons(nome) == sons(n) for n in self.a.nomes(pos))
+        if not inteiro and comparar.bate([comparar.chave(nome)], [comparar.chave(n) for n in self.a.nomes(pos)]) < 2:
             r.append("o nome da pessoa")
         c = self.filho(pos)
         if c and comparar.bate([comparar.chave(filho or "")], [comparar.chave(n) for n in self.a.nomes(c)]) < 1:

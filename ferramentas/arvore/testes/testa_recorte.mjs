@@ -201,10 +201,14 @@ test('o papel de onde sai um retrato fica no lado em que a pessoa está, e o ret
   const tem = r => r.documentos.some(x => x.slug === 'casal'); assert.ok(tem(recorta(d, 2))); assert.ok(!tem(recorta(d, 3))); // é o retrato do pai do pai
   const z = doIrmao(d, 2).pessoas.find(x => x.pos === 1); assert.deepEqual([z.nome, z.retrato], ['Davi Imbuia Cedro', r1]);
 });
-test('o retrato só aparece quando a foto pode aparecer, e nunca o de quem está vivo', () => {
+test('o retrato só aparece quando a foto pode aparecer, e o de quem está vivo exige --com-vivos', () => {
   const js = fs.readFileSync(new URL('../js/5a-retratos.js', import.meta.url), 'utf8'), pode = new Set(['casal', 'festa']), fichas = { morto: { retrato: { docs: ['casal'], corte: [0, 0, .5] } }, dois: { retrato: { docs: ['casal', 'festa'] } }, so: { retrato: { foto: 'retrato-1', por: 'A avó disse.' } }, viva: { retrato: { foto: 'retrato-1' } }, nada: {}, some: { retrato: { docs: ['outro'] } } };
-  const retratoDe = new Function('noDe', 'fichaDe', 'DOCS', 'D', 'foto', js + '; return retratoDe;')(id => ({ id, vivo: id === 'viva' }), id => fichas[id], new Map([['casal', { slug: 'casal' }], ['festa', { slug: 'festa' }]]), { fotos: { 'retrato-1': 'data:so' } }, d => d && pode.has(d.slug) ? 'data:' + d.slug : null);
+  const base = fs.readFileSync(new URL('../js/1-base.js', import.meta.url), 'utf8'), privacidade = base.match(/^const omite = .+$/m)[0];
+  const FAM = {}, estado = { esconder: false };
+  const retratoDe = new Function('noDe', 'fichaDe', 'DOCS', 'D', 'foto', 'FAM', 'estado', privacidade + '\n' + js + '; return retratoDe;')(id => ({ id, vivo: id === 'viva' }), id => fichas[id], new Map([['casal', { slug: 'casal' }], ['festa', { slug: 'festa' }]]), { fotos: { 'retrato-1': 'data:so' } }, d => d && pode.has(d.slug) ? 'data:' + d.slug : null, FAM, estado);
   const ve = () => Object.keys(fichas).filter(id => retratoDe(id)); assert.deepEqual(ve(), ['morto', 'dois', 'so']); assert.deepEqual([retratoDe('morto').src, retratoDe('morto').doc.slug, retratoDe('so').src, retratoDe('so').por], ['data:casal', 'casal', 'data:so', 'A avó disse.']);
+  FAM.com_vivos = true; assert.equal(retratoDe('viva')?.src, 'data:so');
+  estado.esconder = true; assert.equal(retratoDe('viva'), null);
   pode.delete('festa'); assert.deepEqual(ve(), ['morto', 'so']); pode.delete('casal'); assert.deepEqual(ve(), ['so']); // com os vivos escondidos, a foto que cita um deles sai, e o retrato sai junto
 });
 

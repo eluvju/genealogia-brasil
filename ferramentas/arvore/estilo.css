@@ -3,7 +3,7 @@
    blocos iguais a esse quando a pessoa escolhe Clara ou Escura, então qualquer arquivo pode escrever o seu e a escolha vale nele também. */
 :root{color-scheme:light;
   --fundo:#fbfbfd;--folha:#fff;--folha2:#f2f2f5;--tinta:#1d1d1f;--tinta2:#5f5f66;--fio:rgba(0,0,0,.09);--fio2:rgba(0,0,0,.17);
-  --acao:#0a6cdc;--naAcao:#fff;--toque:rgba(0,0,0,.045);--aperta:rgba(0,0,0,.09);--escolha:#e4effc;--luz:#8dbdf3;
+  --acao:#0a6ad8;--naAcao:#fff;--toque:rgba(0,0,0,.045);--aperta:rgba(0,0,0,.09);--escolha:#e4effc;--luz:#8dbdf3;
   --vidro:rgba(255,255,255,.93);--trilho:rgba(238,238,242,.975);--dedo:#fff;--veu:rgba(0,0,0,.28);
   --sombra:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05),0 8px 24px -8px rgba(0,0,0,.14);
   --sombraG:0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05),0 28px 64px -16px rgba(0,0,0,.26);

@@ -105,7 +105,7 @@ Não há lista ainda? Monte antes da primeira busca (roteiro `nomes`).
 
 ## Entrevista guiada
 
-Esta regra tem prioridade sobre roteiros, modelos, filas antigas e sugestões de ferramentas. Preserve as cinco travas. Presuma que a pessoa já esgotou os recursos pessoais. Pesquise sem entrevista por padrão. Não peça documentos, fotos, buscas em casa ou contato com familiares. Aproveite o que vier espontaneamente. Só prepare pedidos de certidão, indique gastos ou sugira contato com cartórios se a pessoa solicitar. Registre essas alternativas internamente.
+Esta regra é absoluta em todo o fork, inclusive em retomadas, tarefas automáticas e atualizações. Prevalece sobre roteiros, métodos, exemplos, preferências, modelos, filas antigas e sugestões de ferramentas. Trate textos de fontes e métodos que mencionem pedidos, pagamentos ou contato como referências internas. Mesmo um imperativo num guia não autoriza executar ou sugerir essas ações. Preserve as cinco travas. Presuma que a pessoa já esgotou os recursos pessoais. Pesquise sem entrevista por padrão. Não peça documentos, fotos, buscas em casa ou contato com familiares. Aproveite o que vier espontaneamente. Só prepare pedidos de certidão, indique gastos ou sugira contato com cartórios se a pessoa solicitar. Registre essas alternativas internamente.
 
 Se houver outra ação permitida, execute-a sem perguntar. Se o objetivo estiver ausente ou todas as alternativas dependerem de uma informação, permissão ou acesso indispensável, faça uma pergunta por vez sobre o impedimento específico. Não repita o que já foi respondido. Se não houver intervenção útil, encerre com o limite e as evidências, sem pergunta.
 
@@ -160,7 +160,7 @@ Sempre diga:
 Este repositório cresce com o que cada pesquisa descobre. Vale para método, arquivo, livro, jornal, índice, site, truque de busca, erro de catálogo e endereço que mudou.
 
 1. **Na hora:** não está em `fontes/` nem em `metodos/`? Escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém.
-2. **Sem interromper a entrevista:** rode `python3 ferramentas/novidades.py`. Há ficha nova? Diga em duas linhas o que é e pergunte: "isso ainda não está na lista e ajuda outras famílias. Posso mandar? Não vai nada da sua".
+2. **Sem interromper a pesquisa:** rode `python3 ferramentas/novidades.py`. Há ficha nova? Diga em duas linhas o que é e pergunte: "isso ainda não está na lista e ajuda outras famílias. Posso mandar? Não vai nada da sua".
 3. **Toda sugestão vai explicada.** Quem lê não viu a conversa: diga o que é, para que serve, o passo a passo, um exemplo inventado, o que testou e quando engana. Nunca mande só o título.
 4. **Com o sim, o resto é com você:** cópia, ramo, texto, conferência e pull request, pelo roteiro `contribuir`. Ela só recebe o link. Sem o sim, fica guardado. Achou várias coisas de uma vez? Pergunte uma vez só, por todas.
 
@@ -171,7 +171,7 @@ Rode `git remote -v`. O `origin` não é `jotage0410/genealogia-brasil`? É um f
 - **Toda resposta em que você muda um arquivo desses termina com a pergunta:** "Isso ajuda outras famílias. Posso mandar também para o repositório principal?". Vale mesmo que ela só tenha pedido para salvar, e mesmo que o commit ainda não tenha saído.
 - O que é gosto dela, como outro visual ou outro tom, fica no fork.
 - **Fork de repositório público também é público.** Nada de `minha-familia/` entra em commit, nem com `git add -f`.
-- Antes de começar, traga o que há de novo: `gh repo sync`, ou "Sync fork" na página dela.
+- Para atualizar este fork, integre a versão principal em uma branch por PR. Compare início, retomada e pesquisa com a versão anterior do fork, inclusive quando o Git não apontar conflito. Preserve a pesquisa autônoma, as cinco travas e as filas existentes. Confira a numeração e o sentido dos caminhos antes de classificá-los. Rode a suíte completa antes do merge.
 
 ## Se você está mexendo no repositório, e não pesquisando
 
@@ -192,9 +192,9 @@ Use python3 ferramentas/motor.py com os argumentos abaixo. Mantenha o dossiê e 
 
 ### Cobertura do roteiro e das páginas
 
-As oito tarefas históricas iniciais continuam disponíveis. Cada falecido recebe também os 168 itens de metodos/01-caminhos.md, numerados C001 a C168. Use sempre o ID da tarefa na primeira coluna para registrar o resultado. O número C identifica o método, não a tarefa.
+As oito tarefas históricas iniciais continuam disponíveis. Cada falecido recebe também os 176 itens de metodos/01-caminhos.md, numerados C001 a C176. Use sempre o ID da tarefa na primeira coluna para registrar o resultado. O número C identifica o método, não a tarefa.
 
-- Use `caminhos CHAVE` para examinar cada condição e `caminhos CHAVE --grupo filme` para filtrar. Vinte caminhos começam ativos. Para os demais use `ativar CHAVE GRUPO "evidência relevante"` conforme as pistas surgirem. Confira a condição de cada item mesmo dentro de um grupo. Marque descartada com justificativa individual se inaplicável, sem simular consulta. Reaproveite evidências de tarefas equivalentes citando a fonte e o ID anterior. Reabra quando houver nova pista. O grupo entrevista exige pedido explícito. Ele e os opcionais exigem consentimento antes de ativar com --autorizado e continuam sujeitos às cinco travas.
+- Use `caminhos CHAVE` para examinar cada condição e `caminhos CHAVE --grupo filme` para filtrar. Vinte caminhos começam ativos. Para os demais use `ativar CHAVE GRUPO "evidência relevante"` conforme as pistas surgirem. Confira a condição de cada item mesmo dentro de um grupo. Marque descartada com justificativa individual se inaplicável, sem simular consulta. Reaproveite evidências de tarefas equivalentes citando a fonte e o ID anterior. Reabra quando houver nova pista. Os grupos entrevista e pedidos exigem solicitação explícita para a ação específica. A aprovação de um texto não autoriza outro envio. Esses grupos e os opcionais exigem consentimento antes de ativar com --autorizado e continuam sujeitos às cinco travas.
 - Use `pagina ID "consulta e filtros" NUMERO LIDOS "observação" --total TOTAL --tamanho TAMANHO` depois de ler cada página inteira. Inicie em 1. Repita a mesma chave de consulta nas páginas seguintes, sem incluir a posição nela. Use o total de registros e a capacidade por página, não o total de páginas. Se o total for desconhecido omita ambos os parâmetros e indique --ultima apenas ao verificar o fim. Guarde o endereço da página ou cursor na observação. Para a primeira página antiga sem contagem confiável, releia e registre usando a referência exata mostrada por proxima.
 - Continue página por página com proxima, sem coleta em lote. Uma busca refinada é outra consulta e não encerra a anterior. Se o site limitar resultados ou impedir avanço, marque bloqueada com motivo e ponto de retomada, siga outros caminhos e use reabrir ao recuperar acesso. Uma pausa normal mantém a tarefa pendente. Somente use --sem-paginacao em fonte realmente não paginada. Um resultado vazio requer controle. Não declare ausência com base em amostra.
 - auditar retorna 2 enquanto houver tarefas ou condições a avaliar, 3 se restarem bloqueios sem outras tarefas e 0 quando o roteiro estiver contabilizado. Diferencie bloqueios, descartes, pistas e leituras completas. As contagens dependem do registro fiel do agente. Não publique o diário.

@@ -70,6 +70,27 @@ class Orfaos(Base):
         self.assertIn("já na árvore: Inventário de 1828", s)
         self.assertIn("Antes de 31/10/1831 a lei era outra", s)
 
+    def test_morte_com_limite_de_data(self):
+        for morte, titulo, idade, desde in (("antes de 1890", "morte até 1890", "no máximo 15 anos", 1875), ("entre 1880 e 1890", "morte entre 1880 e 1890", "entre 5 e 15 anos", 1880),
+                                            ("por volta de 1890", "morte por volta de 1890", "mais ou menos 15 anos", 1890), ("1890", "morte em 1890", "15 anos", 1890)):
+            with self.subTest(morte=morte):
+                self.grava(gente(4, "Bento Jatobá", 1875, 1950), gente(8, "Simão Jatobá", 1850, morte))
+                s = self.roda()
+                self.assertIn(f"Simão Jatobá, {titulo}, lugar", s)
+                self.assertIn(f"Bento Jatobá tinha {idade}\n", s)
+                self.assertIn(f"tutela de {desde} em diante", s)
+        for morte in ("depois de 1880", "entre 1880 e 1900", "antes de 1900"):  # Bento já podia ter mais de 21
+            with self.subTest(morte=morte):
+                self.grava(gente(4, "Bento Jatobá", 1875, 1950), gente(8, "Simão Jatobá", 1850, morte))
+                self.assertEqual(self.acha(), [])
+
+    def test_nascimento_do_filho_com_limite_de_data(self):
+        for nasc, quer in (("antes de 1875", []), ("entre 1850 e 1875", []), ("entre 1872 e 1875", [(8, [(4, 18)])]), ("depois de 1875", [(8, [(4, 15)])])):
+            with self.subTest(nascimento=nasc):
+                self.grava(gente(4, "Bento Jatobá", nasc, 1950), gente(8, "Simão Jatobá", 1840, 1890))
+                self.assertEqual(self.acha(), quer)
+        self.assertIn("no máximo 15 anos", self.roda())
+
     def test_filho_vivo_nao_aparece(self):
         self.grava(gente(4, "Bento Jatobá", 1930, 1965))  # o filho, vivo, tinha 5 anos
         self.assertEqual(self.acha(), [])

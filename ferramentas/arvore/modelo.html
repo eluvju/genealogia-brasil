@@ -75,6 +75,7 @@
   </section>
   <section id="aba-historias" class="pagina" hidden aria-label="Histórias"></section>
   <section id="aba-duvidas" class="pagina" hidden aria-label="Dúvidas"></section>
+  <section id="aba-pesquisa" class="pagina" hidden aria-label="Pesquisa"></section>
   <section id="aba-documentos" class="pagina" hidden aria-label="Documentos"></section>
   <section id="aba-tempo" class="pagina" hidden aria-label="Ano a ano"></section>
   <section id="aba-resumo" class="pagina" hidden aria-label="Resumo"></section>
@@ -100,6 +101,7 @@
     <button type="button" data-aba="documentos"><svg class="ic" aria-hidden="true"><use href="#i-documentos"/></svg><span>Documentos</span></button>
     <button type="button" data-aba="tempo" class="so-mesa"><span>Ano a ano</span></button>
     <button type="button" data-aba="duvidas" class="so-mesa"><span>Dúvidas</span></button>
+    <button type="button" data-aba="pesquisa" class="so-mesa"><span>Pesquisa</span></button>
     <button type="button" data-aba="resumo"><svg class="ic" aria-hidden="true"><use href="#i-resumo"/></svg><span>Resumo</span></button>
     <button type="button" id="bOutros" class="so-cel" aria-haspopup="dialog" aria-expanded="false" data-menu="menuOutros"><svg class="ic" aria-hidden="true"><use href="#i-outros"/></svg><span>Mais</span></button>
   </nav>
@@ -115,6 +117,7 @@
   <div class="ctl" id="ctlMenu" hidden></div>
   <button type="button" class="chave" id="bIrmaos" role="switch" aria-checked="true"><span>Irmãos</span><i aria-hidden="true"></i></button>
   <button type="button" class="chave" id="bPistas" role="switch" aria-checked="true"><span>Pistas<small>O que ainda é só possibilidade</small></span><i aria-hidden="true"></i></button>
+  <button type="button" class="chave" id="bJuntar" role="switch" aria-checked="false" hidden><span>Juntar repetidos<small>Quem vem por dois ramos aparece uma vez</small></span><i aria-hidden="true"></i></button>
   <button type="button" class="chave" id="bVivos" role="switch" aria-checked="false"><span>Esconder vivos<small>Tira os nomes da tela e das imagens</small></span><i aria-hidden="true"></i></button>
   <button type="button" class="chave" id="bLegenda" role="switch" aria-checked="false"><span>Legenda<small>O que cada desenho quer dizer</small></span><i aria-hidden="true"></i></button>
   <div class="linhaE" id="linhaOrigem"><span id="rotOrigem">Lugar de origem</span><div class="seg" role="group" aria-labelledby="rotOrigem"><button type="button" data-origem="bandeira">Bandeirinha</button><button type="button" data-origem="bolinha">Bolinha</button><button type="button" data-origem="nao">Desligada</button></div></div>
@@ -124,6 +127,7 @@
   <h2>Mais</h2>
   <button type="button" class="linhaM" data-ir="tempo"><svg class="ic" aria-hidden="true"><use href="#i-tempo"/></svg><span>Ano a ano</span></button>
   <button type="button" class="linhaM" data-ir="duvidas"><svg class="ic" aria-hidden="true"><use href="#i-duvidas"/></svg><span>Dúvidas</span></button>
+  <button type="button" class="linhaM" data-ir="pesquisa"><svg class="ic" aria-hidden="true"><use href="#i-busca"/></svg><span>Pesquisa</span></button>
   <button type="button" class="linhaM" data-aciona="bMais"><svg class="ic" aria-hidden="true"><use href="#i-mais"/></svg><span>Pôr parente</span></button>
   <button type="button" class="linhaM" id="bAnotados" hidden><svg class="ic" aria-hidden="true"><use href="#i-lapis"/></svg><span>Anotados aqui<small></small></span></button>
   <button type="button" class="linhaM" data-aciona="bEnviar"><svg class="ic" aria-hidden="true"><use href="#i-enviar"/></svg><span>Compartilhar</span></button>

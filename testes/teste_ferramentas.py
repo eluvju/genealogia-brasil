@@ -54,6 +54,23 @@ class Grafias(unittest.TestCase):
             self.assertIn(espera, grafias.variantes(nome)[:8], nome)
             self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
 
+    def test_mal_lido_troca_pelo_desenho_da_letra(self):
+        for nome, espera in (("Curió", "cuno"), ("Sabiá", "labia"), ("Bessa", "berra"), ("Nunes", "nnnes"), ("Jatobá", "jaloba"), ("Conceição", "conceicoo")):
+            self.assertIn(espera, grafias.mal_lidas(nome), nome)
+        self.assertIn("vaz euno", grafias.mal_lidas("Vaz Cuno"), "a maiúscula do segundo nome também")
+
+    def test_mal_lido_nao_repete_nem_devolve_o_nome(self):
+        for nome in ("Curió", "Bessa", "Annes", "Ó", "", "Vaz Curió", "D'Anta"):
+            l = grafias.mal_lidas(nome)
+            self.assertEqual(len(l), len(set(l)), nome)
+            self.assertNotIn(grafias.limpo(nome), l)
+
+    def test_mal_lido_na_linha_pronta(self):
+        s = grafias.linha_ou("Curió", com="Rita", quantas=4, lido=True)
+        self.assertTrue(s.startswith('"Rita Curió" OR "Rita '), s)
+        self.assertEqual(s.count(" OR "), 3)
+        self.assertNotEqual(s, grafias.linha_ou("Curió", com="Rita", quantas=4))
+
     def test_ou_vira_o_e_oi(self):
         for nome, espera in (("Lourenço", "lorenco"), ("Couto", "coito"), ("Sousa", "sosa"), ("Goulart", "gulart")):
             self.assertIn(espera, grafias.variantes(nome), nome)
@@ -305,6 +322,15 @@ class Indice(unittest.TestCase):
         for ruim in ("50", "1870-1850", "antes"):
             with self.assertRaises(SystemExit):
                 self.roda(self.PAGINA, "--anos", ruim)
+
+    def test_busca_com_acento_ou_minuscula(self):
+        for termo in ("JATOBA", "jatoba", "Jatobá", "JATOBÁ", r"jatob[áa]\b", r"\bbento\s+jatob."):
+            saida = self.roda(self.PAGINA, "--busca", termo)
+            self.assertIn("BENTO JATOBA", saida, termo)
+            self.assertNotIn("SIMAO IMBUIA", saida, termo)
+        saida = self.roda(self.PAGINA, "--busca", "vila", "--sem", "Curió")
+        self.assertIn("SIMAO IMBUIA", saida)
+        self.assertNotIn("BENTO JATOBA", saida, "o --sem também vale com acento e minúscula")
 
 
 class TabelaDeMunicipios(unittest.TestCase):

@@ -22,6 +22,7 @@ class Executor(unittest.TestCase):
     def rodar(self, acao, limite=3):
         def enviar(*args, **kwargs):
             self.assertIn("Não peça documentos nem contato com parentes", kwargs["input"])
+            self.assertIn("Não ative grupos restritos", kwargs["input"])
             self.n += 1
             acao()
             return SimpleNamespace(returncode=0)
@@ -34,6 +35,13 @@ class Executor(unittest.TestCase):
     def pagina(self):
         with self.db:
             motor.caminhos.pagina(self.db, 1, "Arquivo", self.n, 20, "Leitura", 992, 20)
+
+    def test_rodada_nao_pode_se_autorizar(self):
+        def tentar():
+            for grupo in motor.caminhos.RESTRITOS.intersection(motor.caminhos.GRUPOS):
+                with self.assertRaisesRegex(ValueError, 'Rodadas automáticas'):
+                    motor.caminhos.ativar(self.db, 'a', grupo, 'Teste', autorizado=True)
+        self.assertEqual(self.rodar(tentar), 'sem progresso')
 
     def test_paginas(self):
         self.assertEqual(self.rodar(self.pagina), "limite de rodadas")

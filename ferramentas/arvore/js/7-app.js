@@ -30,6 +30,7 @@ function botoes() {
   $('#gNum').textContent = plu(estado.geracoes, 'geração', 'gerações'); $('#gMenos').disabled = estado.geracoes <= 3; $('#gMais').disabled = estado.geracoes >= MAXG; $('#gTodas').disabled = estado.geracoes >= MAXG;
   $('#bPistas').setAttribute('aria-checked', estado.pistas);
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
+  $('#bJuntar').hidden = ![...PES.keys()].some(q => ePonteiro(q) && !acimaDePonteiro(q)); $('#bJuntar').setAttribute('aria-checked', estado.juntar);
   $('#bVivos').setAttribute('aria-checked', estado.esconder); $('#bLegenda').setAttribute('aria-checked', $('#legenda').open);
   $$('[data-tema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === estado.tema)); $$('[data-origem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.origem === estado.origem));
   if (!RECORTE && $('#bInicio span').textContent !== tituloFam()) { $('#bInicio span').textContent = document.title = tituloFam(); ajustaTitulo(); }
@@ -78,7 +79,7 @@ function aba(a) {
   if (a === estado.aba && a === 'arvore') return; if (estado.aba === 'arvore') atual().visto = retrato();
   estado.aba = a; escondeDica(); someRecado(); document.body.dataset.aba = a;
   $$('#abas [data-aba]').forEach(b => b.dataset.aba === a ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  $('#bOutros').toggleAttribute('aria-current', ['tempo', 'duvidas'].includes(a));
+  $('#bOutros').toggleAttribute('aria-current', ['tempo', 'duvidas', 'pesquisa'].includes(a));
   $$('main > section').forEach(s => { s.hidden = s.id !== 'aba-' + a; });
   $('#zoom').hidden = a !== 'arvore';
   if (a === 'arvore') { ajeitaCtl(); entra(); } else { if (!painel.hidden) fechaPainel(); if (!feitas.has(a)) { PAGINAS[a](); feitas.add(a); } }
@@ -185,6 +186,10 @@ $('#bIrmaos').addEventListener('click', () => {
   const t = arvore.vista.tocado; arvore.desenha('muda', t ? estado.sel || 1 : null); if (!t) arvore.cabe();
   avisa(estado.irmaos ? 'Os irmãos estão à mostra.' : 'Os irmãos foram escondidos.');
 });
+$('#bJuntar').addEventListener('click', () => {
+  estado.juntar = !estado.juntar; guarda.poe('juntar', estado.juntar ? 'sim' : 'nao'); refaz(); if (estado.aba === 'arvore' && !atual().vista.tocado) atual().cabe();
+  avisa(estado.juntar ? 'Quem vem por dois ramos aparece uma vez só.' : 'Cada ramo mostra todos os seus antepassados.');
+});
 $('#bVivos').addEventListener('click', () => {
   estado.esconder = !estado.esconder; guarda.poe('esconder', estado.esconder ? 'sim' : 'nao'); refaz(); if (!estado.esconder) { avisa('Os nomes de quem está vivo voltaram.'); return; }
   if (celular()) menu.fecha(false, false); // o aviso fica embaixo da folha
@@ -251,8 +256,8 @@ function abreBusca() { if (visor.open) visor.close(); menu.fecha(true, false); e
    Cada ficha: q (o que abre), n (nome), o (outros nomes), g (o parentesco), s (o que vai embaixo), t (ramo) e o selo ou a foto. */
 function fichas() {
   const f = (at, n, s, x = {}) => { const chaves = [n, ...(x.o || [])].map(chato); if (x.g) PARENTESCO.set(chaves, jeitosDeDizer(x.g)); return { at, n, s: s.filter(Boolean).join(', '), chaves, ...x }; };
-  const gente = [...PES.keys()].filter(q => !FORA.has(q)).sort((a, b) => a - b).map(pos => { const p = PES.get(pos), v = oculto(pos); return f(`data-pos="${pos}"`, nome(pos), [pos > 1 ? maiuscula(grau(pos)) : '', lado(pos), anos(p)], { o: v ? [] : p.vivo && estado.esconder ? [] : p.outros_nomes, g: grau(pos), t: ramo(pos), selo: pos > 1 && !v ? nivel(pos) : '' }); });
-  const par = [...GENTE.values()].filter(n => !n.pos && !n.mesmo).map(n => f(`data-gente="${esc(n.id)}"`, nomeDe(n.id), [maiuscula(relacaoCom(n.id)), anosDe(n.id)], { g: relacaoCom(n.id).split(' ')[0], t: n.ramo, selo: omite(n) ? '' : n.nivel }));
+  const gente = [...PES.keys()].filter(q => !FORA.has(q)).sort((a, b) => a - b).map(pos => { const p = PES.get(pos), v = oculto(pos); return f(`data-pos="${pos}"`, nome(pos), [pos > 1 ? maiuscula(grau(pos)) : '', lado(pos), anos(p)], { o: outrosDe('p' + pos), g: grau(pos), t: ramo(pos), selo: pos > 1 && !v ? nivel(pos) : '' }); });
+  const par = [...GENTE.values()].filter(n => !n.pos && !n.mesmo).map(n => f(`data-gente="${esc(n.id)}"`, nomeDe(n.id), [maiuscula(relacaoCom(n.id)), anosDe(n.id)], { o: outrosDe(n.id), g: relacaoCom(n.id).split(' ')[0], t: n.ramo, selo: omite(n) ? '' : n.nivel }));
   const lugs = [...LUG.values()].map(l => f(`data-lug="${esc(l.slug)}"`, l.nome, [l.regiao], { ic: 'lugar' })), hist = HIST.map(h => f(`data-hist="${esc(h.slug)}"`, troca(h.titulo), [h.anos], { o: [troca(h.resumo)], ic: 'historias' }));
   const docs = ordemDocs().map(d => f(`data-slug="${esc(d.slug)}"`, troca(d.titulo), [tipoNome(d.tipo), dataBonita(d.data) || d.ano], { ic: 'documentos', foto: foto(d) }));
   return [['Antepassados', gente, 40], ['Outros parentes', par, 24], ['Histórias', hist, 6], ['Lugares', lugs, 6], ['Documentos', docs, 14]];
@@ -389,6 +394,7 @@ addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimati
 /* ---------- Começo ---------- */
 document.body.dataset.aba = 'arvore';
 if (!HIST.length) $('[data-aba=historias]').hidden = true; // sem histórias, a aba não aparece
+$$('[data-aba=pesquisa],[data-ir=pesquisa]').forEach(b => { b.hidden = !PESQ; });
 /* A família inteira ou um lado só. A troca refaz a página: as posições e os endereços de todo mundo mudam. Ver recorta e doIrmao, em js/1-base.js */
 const recorte = (() => {
   const s = $('#sRecorte'), b = $('#bInteira'), diz = r => r[0] === 'i' ? troca(tituloDoIrmao(IRMAOS_R.find(q => 'i' + q.i === r).x)) : r === '2' ? 'Só o lado do pai' : 'Só o lado da mãe';

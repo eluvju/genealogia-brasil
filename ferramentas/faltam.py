@@ -44,9 +44,9 @@ UFS = dict(zip("ac al ap am ba ce df es go ma mt ms mg pa pb pr pe pi rj rn rs r
                "parana pernambuco piaui rio-de-janeiro rio-grande-do-norte rio-grande-do-sul rondonia roraima santa-catarina sao-paulo sergipe tocantins".split()))
 # De quem é o papel: "o batizado" e "a noiva" são; "pai do noivo" e "viúva" só aparecem nele
 FATOS = {
-    "nascimento": (re.compile(r"batis|batiz|nasc|certid", re.I), re.compile(r"^(?:[oa]s?\s+)?(?:filh[oa]\s+)?(?:registrad|batizad|nascid|rec[ée]m|beb[êe]|crian[çc]a)", re.I)),
+    "nascimento": (re.compile(r"batis|batiz|nasc|certid", re.I), re.compile(r"^(?:[oa]s?\s+|quem\s+(?:foi\s+)?)?(?:filh[oa]\s+)?(?:nasceu|registrad|batizad|nascid|rec[ée]m|beb[êe]|crian[çc]a)", re.I)),
     "casamento": (re.compile(r"casam|matrim|proclam|habilita|edital|certid", re.I), re.compile(r"^(?:[oa]s?\s+)?(?:noiv|nubent|contraent|espos|marid|c[ôo]njug)", re.I)),
-    "óbito": (re.compile(r"[óo]bito|falec|sepult|enterr|certid", re.I), re.compile(r"^(?:[oa]s?\s+)?(?:falecid|defunt|mort|enterrad|sepultad)", re.I)),
+    "óbito": (re.compile(r"[óo]bito|falec|sepult|enterr|certid", re.I), re.compile(r"^(?:[oa]s?\s+|quem\s+(?:foi\s+|j[áa]\s+)?)?(?:morreu|faleceu|falecid|finad|defunt|mort|enterrad|sepultad)", re.I)),
 }
 NO_DIARIO = {"nascimento": re.compile(r"batis|batiz|nasc"), "casamento": re.compile(r"casam|casou|matrim|noiv|proclam"), "óbito": re.compile(r"obito|morte|morreu|falec|sepult|enterr")}
 CASOU = re.compile(r"\bcas(?:a|ou|am|aram)(?:-se)? (?:\w+ )?com\b|^(?:se )?cas(?:ou|a-se|ou-se)\b", re.I)  # "testemunha no casamento da filha" não é o dela
@@ -61,6 +61,16 @@ def ano(bloco, texto="", morte=False):
     """(ano, é aproximado?) do bloco nasc ou morte da ficha, ou do resumo "1901 a 1980"."""
     a, aprox, _ = auditar._ano_e_aprox(bloco, texto, "morte" if morte else "nasc")
     return a, aprox
+
+
+def limites(bloco, texto="", morte=False):
+    """(ano, de, até, como sabe). "Antes de" vem sem o primeiro limite, e "depois de", sem o último. "Por volta de" tem folga de 5."""
+    a, aprox, _, de, ate = auditar._limites_data(bloco, texto, "morte" if morte else "nasc")
+    if not aprox:
+        return a, a, a, ""
+    if de and ate:
+        return a, de, ate, f"por volta de {a}" if (de, ate) == (a - 5, a + 5) else "pela data da ficha"
+    return a, de, ate, f"a ficha só diz {'desde' if de else 'até'} quando"
 
 
 class Arvore:
@@ -147,17 +157,18 @@ def fatos_da_ficha(p):
 def janela(a, pos, fato):
     """(de, até, como sabe, lugar). como: "" quando está na ficha, ou a conta que foi feita."""
     p, crias = a.p[pos], filhos(a, pos)
-    nasc, n_aprox = ano(p.get("nasc"), p.get("anos"))
+    nasc, n_de, n_ate, n_como = limites(p.get("nasc"), p.get("anos"))
     n_lugar = (p.get("nasc") or {}).get("lugar") if isinstance(p.get("nasc"), dict) else None
     if fato == "nascimento":
-        if nasc:
-            return (nasc - 5, nasc + 5, f"por volta de {nasc}", a.lugar(n_lugar)) if n_aprox else (nasc, nasc, "", a.lugar(n_lugar))
+        if nasc:  # o lado que a ficha deixou aberto sai da idade do filho mais velho. Sem filho, são 50 anos
+            cedo, tarde = (crias[0] - 50, crias[0] - 15) if crias else (nasc, nasc)
+            return n_de or (cedo if cedo < nasc else nasc - 50), n_ate or (tarde if tarde > nasc else min(nasc + 50, a.hoje)), n_como, a.lugar(n_lugar)
         return (crias[0] - 50, crias[0] - 15, "pela idade do filho", a.lugar(n_lugar)) if crias else (None, None, "", a.lugar(n_lugar))
     if fato == "óbito":
-        morte, m_aprox = ano(p.get("morte"), p.get("anos"), morte=True)
+        morte, m_de, m_ate, m_como = limites(p.get("morte"), p.get("anos"), morte=True)
         m_lugar = (p.get("morte") or {}).get("lugar") if isinstance(p.get("morte"), dict) else None
-        if morte:
-            return (morte - 5, morte + 5, f"por volta de {morte}", a.lugar(m_lugar)) if m_aprox else (morte, morte, "", a.lugar(m_lugar))
+        if morte:  # antes de: desde o último filho, ou o nascimento. Depois de: até os 100 anos
+            return m_de or max((x for x in (nasc, *crias) if x and x < morte), default=morte - 50), m_ate or max(morte, min((nasc or morte) + 100, a.hoje)), m_como, a.lugar(m_lugar)
         vivo_em = [x for x in [nasc, *crias, *(monta.ano_de(f.get("ano")) for f in fatos_da_ficha(p))] if x]
         return (max(vivo_em), min(min(vivo_em) + 100, a.hoje), "depois da última notícia", a.lugar(m_lugar)) if vivo_em else (None, None, "", a.lugar(m_lugar))
     par = a.p.get(pos ^ 1) or {}
@@ -170,7 +181,8 @@ def janela(a, pos, fato):
     lugar = {**perto_dela[0], "nome": "talvez em " + " ou ".join(palpites)} if palpites else None
     if not crias:
         return None, None, "", lugar
-    idade = [x + 14 for x in (nasc, ano(par.get("nasc"), par.get("anos"))[0]) if x]
+    # "antes de 1880" não diz a idade mínima, e em "entre 1860 e 1895" ela sai de 1860
+    idade = [(x if como.startswith("por volta") else de) + 14 for x, de, _, como in (limites(y.get("nasc"), y.get("anos")) for y in (p, par)) if de]
     return min(max([crias[0] - 20, *idade]), crias[0]), crias[0] + 1, "antes do primeiro filho que se conhece", lugar
 
 
@@ -273,19 +285,32 @@ def do_diario(fato, diario, de, ate):
     return r
 
 
-def situacao(tem, procuras):
+# "filho de Simão Jatobá" diz quem é a pessoa, e não mais uma que se procura
+NOME_INTEIRO = re.compile(r"(?!filh|pai|m[ãa]e|vi[úu]v|casad|espos|irm)(?:.*:\s*)?(?:\w+ d[aeo]s? )?[A-ZÀ-Þ][\w'-]+(?: (?:d[aeo]s? |e )?[A-ZÀ-Þ][\w'-]+)+")
+
+
+def e_dela(b, nomes_dela):
+    """Uma linha do diário pode juntar várias pessoas, como "batismos: Bento Jatobá; Rita Curió". Aí o achado só vale para quem o resultado diz."""
+    lista = [x for x in re.split(r"[;,|\n]", b["procurei"]) if NOME_INTEIRO.fullmatch(x.strip())]
+    return len(lista) < 2 or tem_nome(nomes_dela, b["resultado"])
+
+
+def situacao(tem, procuras, nomes_dela=()):
     """(estado, frase). estado: tem, indice, achado, metade, zero ou nunca."""
     if any(imagem for _, imagem, _ in tem):
         return "tem", next(t for t, imagem, _ in tem if imagem)
     if tem:
         return "indice", f"só o índice ou o resumo ({tem[0][0]}). Falta abrir a imagem"
     acertou = [b for b in procuras if not buscas.falhou(b) and not buscas.ZERO.match(nomes.limpo(b["resultado"])) and b["resultado"]]
-    if acertou:
-        return "achado", f"o diário diz que achou, em {acertou[0]['onde']}: \"{acertou[0]['resultado']}\". Falta guardar o papel"
+    dela = next((b for b in acertou if e_dela(b, nomes_dela)), None)
+    if dela:
+        return "achado", f"o diário diz que achou, em {dela['onde']}: \"{dela['resultado']}\". Falta guardar o papel"
     aberta = next((b for b in procuras if buscas.falhou(b) or b["falta"] or buscas.sem_teste(b)), None)
     if aberta:
         motivo = "o site falhou" if buscas.falhou(aberta) else f"falta ler {aberta['falta']}" if aberta["falta"] else "o zero não foi testado"
         return "metade", f"busca pela metade, em {aberta['onde']}: {motivo}"
+    if acertou:
+        return "metade", f"o diário tem uma busca de várias pessoas, em {acertou[0]['onde']}: \"{acertou[0]['resultado']}\". Confira se esta foi achada, e anote uma linha só dela"
     if procuras:
         return "zero", f"já procurado em {len(procuras)} {'lugar' if len(procuras) == 1 else 'lugares'}, sem achar: {'; '.join(b['onde'] for b in procuras[:3])}"
     return "nunca", "ninguém procurou ainda"
@@ -346,12 +371,13 @@ def da_arvore(pasta, indice=(), diario=(), hoje=HOJE):
                     continue
             de, ate, como, lugar = janela(a, pos, fato)
             tem = papeis(a, pos, fato, indice, de, ate) or (papeis(a, par, fato, indice, de, ate) if fato == "casamento" and par in a.p else [])
-            estado, frase = situacao(tem, do_diario(fato, procuras, de, ate))
+            dos_dois = [*a.nomes(pos), *(a.nomes(par) if fato == "casamento" and par in a.p else [])]
+            estado, frase = situacao(tem, do_diario(fato, procuras, de, ate), dos_dois)
             civil = no_brasil(lugar) is not None and (de or 0) >= CIVIL
             so_batismo = estado == "tem" and fato == "nascimento" and civil and all(b for _, _, b in tem)
             peso, porque = resolve(a, nomeados(a, pos, fato, de, ate, lugar, so_batismo))
             if so_batismo and peso:  # o batismo diz os pais; o registro civil diz também os quatro avós
-                extra = situacao([], [b for b in do_diario(fato, procuras, de, ate) if "cartorio" in nomes.limpo(b["onde"] + b["li"])])
+                extra = situacao([], [b for b in do_diario(fato, procuras, de, ate) if "cartorio" in nomes.limpo(b["onde"] + b["li"])], dos_dois)
                 estado_item, frase = extra[0], f"o batismo já está em casa. O do cartório traz também os avós: {extra[1]}"
             else:
                 estado_item = estado
@@ -385,7 +411,7 @@ def da_lista(linhas, indice=(), diario=(), hoje=HOJE):
         casais.add(casal)
         for fato, de in (("nascimento", nasc), *([("casamento", None)] if com_par else []), ("óbito", morte)):
             ate = de
-            estado, frase = situacao(do_indice(nomes_dela, fato, indice.de(nomes_dela), de, ate), do_diario(fato, procuras, de, ate))
+            estado, frase = situacao(do_indice(nomes_dela, fato, indice.de(nomes_dela), de, ate), do_diario(fato, procuras, de, ate), [*nomes_dela, *([x["conjuge"]] if fato == "casamento" else [])])
             dela["papeis"][fato] = estado
             if estado != "tem":
                 itens.append({"pos": None, "fato": fato, "titulo": {"nascimento": "Nascimento ou batismo de ", "casamento": "Casamento de ", "óbito": "Óbito de "}[fato] + x["nome"] + (f" com {x['conjuge']}" if fato == "casamento" else ""), "situacao": estado, "frase": frase, "de": de, "ate": ate, "como": "", "lugar": lugar,
@@ -448,7 +474,7 @@ def resumo(r):
         if s:
             linhas.append(f"  {fato:<11} {s.count('tem')} de {len(s)} em casa" + (f", {s.count('indice')} só no índice" if "indice" in s else ""))
     if r.get("sem_data"):
-        linhas.append(f"  {r['sem_data']} sem data nenhuma ficaram de fora: podem estar vivas. Pergunte à família.")
+        linhas.append(f"  {r['sem_data']} sem data nenhuma ficaram de fora: podem estar vivas. Mantenha esses dados privados.")
     return linhas
 
 

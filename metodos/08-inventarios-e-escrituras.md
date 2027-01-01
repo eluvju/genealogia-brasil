@@ -86,6 +86,18 @@ Exemplo inventado: Bento Jatobá casou com Rita Curió, órfã de mãe, e pede a
 
 *Engana* porque a transcrição troca letras e datas, e o título traz um ano só. "Inclua o sobrenome" não é zero: tente com menos palavras. Testado em 29/12/2026, em Minas: a certidão estava em dois inventários, e um casamento que o índice dizia de 1900 era de 1907. Dica de [gustoleao](https://github.com/gustoleao), na issue [627](https://github.com/jotage0410/genealogia-brasil/issues/627).
 
+### A margem da lista de filhos: quem morreu ou casou depois
+Um filho está no inventário do pai e some no da mãe, anos depois? A resposta pode estar na margem da primeira lista. O escrivão voltava ao papel e anotava ali o que tinha mudado.
+
+1. Abra a lista de herdeiros, logo no começo do inventário, e amplie a margem ao lado de cada nome.
+2. Procure letra ou tinta diferente. "Falid." ou "fal." quer dizer falecido, e "caz." quer dizer casado.
+3. Compare com a lista do inventário do outro cônjuge.
+4. Anote um intervalo, e não uma data: ele morreu depois da primeira lista e antes da segunda.
+
+Exemplo inventado: em 1812, a lista de Simão Jatobá traz nove filhos. Em 1829, a da viúva traz oito. Na margem da primeira, ao lado de Bento, está escrito "falid.". Ele morreu entre 1812 e 1829.
+
+*Engana* porque a nota não tem data e pode ter sido escrita bem depois. Margem vazia não prova que o filho estava vivo. E quem some sem nota pode só ter recebido a parte dele antes. Testado em 31/12/2026, em dois inventários de um mesmo casal, do século 18, na Bahia: as notas explicaram os nomes que faltavam no segundo.
+
 ### O tio que morreu solteiro
 Sem filhos e sem pais vivos, os herdeiros costumam ser os irmãos e os **sobrinhos**. O inventário lista cada um, diz de quem é filho e às vezes dá a idade, o lugar onde mora e com quem casou. Serve quando o registro do seu antepassado não diz os pais.
 
@@ -98,6 +110,15 @@ Exemplo inventado: Quirino Jatobá morreu solteiro. O inventário lista cinco so
 
 *Engana* porque o título e o ano no catálogo podem estar errados: uma divisão de terras de 1900 estava guardada como habilitação de casamento de 1881 a 1899. Testado em 27/12/2026, num inventário de 1913 do interior de Minas. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
 
+### Sem inventário na família? Leia o de quem emprestava dinheiro
+Padre e comerciante costumavam emprestar na vila. O inventário deles lista quem devia, e mostra quem vivia ali e quando.
+
+1. Procure os inventários da vila e escolha o de quem tinha loja ou emprestava.
+2. Vá direto às "dívidas ativas", que é o que deviam ao morto.
+3. Leia depois os recibos e as letras, que são promessas de pagamento. Passe todos os nomes pela sua lista.
+
+Exemplo inventado: Bento Jatobá aparece devendo 50$000 em 1867. Estava vivo e tinha negócio na vila. *Engana* porque a lista não diz os pais, e nome parecido pode ser outra pessoa. Testado em 31/12/2026: as 184 fotos de um inventário de 1868 traziam dezenas de moradores. Dica de [felipefjo](https://github.com/felipefjo), na issue [1128](https://github.com/jotage0410/genealogia-brasil/issues/1128).
+
 ## Portugal e Angola, o que veio junto com a herança
 
 Se a família tinha vínculos com Portugal, vale procurar um **processo de imposto sucessório** em Lisboa, mesmo que a morte tenha ocorrido em Angola. Para provar quem herdava, a família podia juntar traslados, cópias de assentos feitas a partir dos livros.
@@ -109,6 +130,62 @@ Se a família tinha vínculos com Portugal, vale procurar um **processo de impos
 Exemplo inventado. Bento Jatobá morreu em Angola. No processo de Lisboa, a cópia do batismo da filha Rita indica a freguesia da mãe. É por essa freguesia que começa a busca do casamento dos pais.
 
 Em pesquisa do século XX, encontramos traslados de Angola num processo de Lisboa 3. A [notícia do arquivo de 2015](https://publicacoes.sgmf.gov.pt/Arquivo/Newsletters/Newsletter_37_Jul-Set_15.htm) registra a digitalização de Lisboa 9A e Lisboa 13. A cobertura varia por serviço. Em 27/12/2026 o catálogo não respondeu ao novo teste. Se só achar a descrição, confira os [serviços e preços do arquivo](https://www.sgmf.gov.pt/conhecer-o-arquivo/) antes de pedir cópias. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 39](https://github.com/jotage0410/genealogia-brasil/pull/39).
+
+## Portugal: papéis de antes dos livros de igreja, no Minho
+Servem quando o livro de batismos ainda não existia, sumiu ou não está na internet. Os quatro abrem sem login e mostram a imagem. Em todos, abra uma página por vez, com pausa: os sites recusam pedidos seguidos.
+
+### Livro de notas do tabelião, séculos 17 e 18
+É onde o tabelião copiava as escrituras: venda, empréstimo, doação, procuração, testamento e patrimônio de padre. A escritura costuma dizer de quem a pessoa é filha, se os pais estão vivos, onde mora e que terra tem.
+
+1. No [Digitarq](https://digitarq.arquivos.pt), busque `Cartório Notarial` e o concelho. Cada ofício de tabelião é um fundo, com um código, como `PT/ADVCT/CNAVV06`.
+2. Busque esse código com limite de anos no endereço, do jeito explicado em [imigrantes](11-imigrantes.md#portugal-a-dispensa-de-primos-em-braga-e-o-inventário-em-viana). A ficha mostra se o livro tem imagem.
+3. Escolha o ano por um fato que você já conhece: ordenação do filho padre, morte, casamento.
+4. Leia só os títulos. No livro que abri, cada escritura começa com um: o tipo, o nome e a freguesia.
+5. Tem padre na família? Procure "patrimônio", os bens que davam ao rapaz para ele poder se ordenar.
+6. Leia também as testemunhas, no fim. Às vezes vêm com o pai e o lugar.
+
+Exemplo inventado: na "Escritura de patrimônio de Bento Jatobá, da freguesia do Ipê", um tio dá um campo ao sobrinho, "filho legítimo de Simão Jatobá, já defunto, e de sua mulher Rita Curió".
+
+*Engana* porque o catálogo não traz o nome das partes: buscar por nome dá zero. O livro que abri não tinha índice, e o alto rasgado de algumas páginas leva o título junto. A família também podia ir ao tabelião de outro concelho. Testado em 31/12/2026: em Arcos de Valdevez, o catálogo mostrou 54 livros de 1673 a 1769, 52 com imagem. Folheei cerca de 50 páginas de um deles.
+
+### Matrículas de ordens de Braga, 1505 a 1648
+São as listas de quem recebia ordens da Igreja, com pai, mãe e freguesia. Irmãos às vezes aparecem no mesmo dia.
+
+1. No [Arquivo Distrital de Braga](https://pesquisa.adb.uminho.pt), abra a ficha pelo número: `https://pesquisa.adb.uminho.pt/viewer?id=1741240`. É o livro de 1541 a 1549, bom para começar, porque a letra é melhor em boa parte dele.
+2. Os outros: 1741234 (1505 a 1513), 1741236 (1514 a 1522), 1741237 (1523 a 1528), 1741238 (1529 a 1533) e 1741239 (1534 a 1541).
+3. Leia a abertura do caderno, com a data e a cidade. Há cerimônia feita longe, só com gente de lá.
+4. Em cada item, olhe três coisas: o pai, a mãe e a freguesia.
+5. Achou um? Leia o resto do caderno e os anos seguintes, atrás dos irmãos. A mesma pessoa pode voltar meses depois, num grau acima.
+
+Exemplo inventado: "Bento, filho de Simão Jatobá e de Rita Curió sua mulher, da freguesia de Santa Maria do Ipê".
+
+*Engana* de vários jeitos. Só entram homens que receberam ordens. O ordenado costuma vir só com o primeiro nome, e a idade em geral não aparece. "dº" costuma ser Diogo: compare com um nome por extenso do mesmo escrivão. "De conjugato genitus et conjugata" quer dizer filho de homem casado e mulher casada, fora do casamento, e aí os pais podem ficar sem nome. No livro de 1514 a 1522, parte do Alto Minho ia numa lista à parte, e só achei uma. Testado em 31/12/2026: li os livros de 1523 a 1533 numa passada só, quase todo o de 1541 a 1549 e boa parte do de 1534 a 1541. Achei irmãos ordenados no mesmo dia.
+
+### Tombo de igreja, por volta de 1510 a 1560
+É a lista das terras de uma igreja ou de um mosteiro, com os vizinhos de cada lado. Mostra quem tinha casa e terra ali, e se um sobrenome já existia na freguesia.
+
+1. No [Arquivo Distrital de Braga](https://pesquisa.adb.uminho.pt), busque `tombo` com o nome da freguesia, e depois com o do concelho. Há freguesias que hoje são do distrito de Viana.
+2. Leia os vizinhos: "do norte com herdade de Fulano".
+3. Há dois tombos da mesma igreja? Ache a mesma terra nos dois. O segundo diz "herdeiros de Fulano" quando ele já morreu.
+4. Veja também o das freguesias vizinhas e o dos mosteiros, que podiam ter terra na sua.
+
+Exemplo inventado: o tombo de 1520 traz o "casal de João Jatobá", e o de 1545 diz que a mesma terra é "dos herdeiros de João Jatobá". Ele morreu entre os dois.
+
+*Engana* porque muita gente levava o nome de onde morava: "Bento da Ribeira" pode não ser sobrenome. Terra com o mesmo nome não prova parentesco. Testado em 31/12/2026, em quatro cadernos, com a imagem inteira.
+
+### Escritura guardada no arquivo do nobre ou do mosteiro
+A escritura podia ficar com quem recebeu a terra ou o direito, e não num fundo com o nome da freguesia. Um tipo comum é a cedência do **padroado**, o direito de escolher o padre de uma igreja.
+
+1. Descubra quem mandava na região: visconde, conde, mosteiro ou comenda. A Corografia Portugueza, de 1706, costuma dizer.
+2. No [Digitarq](https://digitarq.arquivos.pt), procure o arquivo dessa família ou desse mosteiro, e não o seu sobrenome.
+3. Olhe as margens: no livro que abri, alguém anotou o nome da igreja ao lado de várias escrituras.
+4. Leia o começo de cada uma, onde estão os nomes, a morada e o parentesco.
+
+Para o Alto Minho, um começo é o "Livro das confirmações dos padroados do Visconde", dos viscondes de Vila Nova de Cerveira, código `PT/TT/VNC/C/1501`, na Torre do Tombo.
+
+Exemplo inventado: "Simão Jatobá, sapateiro, e Rita Curió, sua mulher, moradores na aldeia do Ipê", cedem ao mosteiro o que tinham numa igreja, em 1538.
+
+*Engana* porque a descrição do catálogo não traz quem assinou: busca vazia não prova nada. Há escritura que para no meio, e letra de 1500 pede leitura ampliada. Testado em 31/12/2026: as escrituras que li nesse livro são das décadas de 1520 e 1530. Não li o livro inteiro. Dica de [fornalhacriativa](https://github.com/fornalhacriativa).
 
 ## Testamento
 O índice costuma dar livro e folha. A data final é, muitas vezes, a da morte: separa homônimos. Leia quem é testamenteiro e quem ganha lembrança. Afilhado e sobrinho aparecem ali.
@@ -194,6 +271,8 @@ Exemplo inventado: não há batismo de Bento Jatobá. Na divisão da Fazenda Boa
 *Engana* a mulher citada, que pode ser a segunda, e não a mãe dos filhos. Só aparece quem tinha parte na terra: filho que falta ali pode ser filho assim mesmo. A transcrição erra sobrenome, então confira na imagem.
 
 Testado em 30/12/2026 em um processo só, do século 19, da Zona da Mata de Minas: a petição e o mandado, lidos na imagem, deram o pai de vários irmãos. As escrituras, lidas na transcrição, deram o nome da primeira mulher. Dica de [nicolasbicalho](https://github.com/nicolasbicalho), na issue [783](https://github.com/jotage0410/genealogia-brasil/issues/783).
+
+**O edital também saía no jornal.** Ele chamava os donos ausentes e pode dar os pais de uma mulher casada. Quem inscrevia a terra no Registro Torrens, de 1890 em diante, dava os nomes dos vizinhos e dos moradores. [Como achar no jornal de Minas](../fontes/minas-gerais.md#jornal-minas-gerais-os-editais-de-terra-com-herdeiros-vizinhos-e-moradores). Em outros estados, não testamos: tente o diário oficial de lá.
 
 ### Como o dono adquiriu a terra
 Registro de terras não é só nome de sítio. A frase "havida por..." muitas vezes diz o parentesco: "herança de seu falecido pai", "meação por morte do marido", "por cabeça de sua mulher, no inventário do sogro".

@@ -43,7 +43,7 @@ Com teto, a ordem da fila decide o que a rodada rende. Em 25 e 26/12/2026 contam
 | Caminho | Tentativas | Acharam algo novo que ficou de pé |
 |---|---|---|
 | Reler papel que a família já tinha | 6 | 6 |
-| Perguntar a um parente | 4 | 4 |
+| Entrevista familiar (somente a pedido) | 4 | 4 |
 | Abrir a imagem a partir da ficha do índice | 9 | 7 |
 | Diário Oficial e Diário da Justiça | 7 | 3 |
 | Fichas do FamilySearch, pelos pais ou pelo cônjuge | 14 | 3 |
@@ -69,9 +69,17 @@ O gasto maior não está na busca, está em reler. Três hábitos cortam a conta
 
 **Não reabra o que já foi lido.** Se um livro ou uma lista já passou pela conferência de nomes, o resultado está anotado. Voltar nele só com motivo novo, por exemplo um sobrenome que entrou na lista depois.
 
-**Mire antes de varrer.** Nome comum sem data nem cidade é o jeito mais caro de procurar. Uma certidão em casa, um ano aproximado ou a cidade certa transformam uma varredura de centenas de páginas em uma busca de minutos. Quando faltar mira, mapeie onde procurar e faça uma pergunta por vez ao aluno, se necessário.
+**Mire antes de varrer.** Nome comum sem data nem cidade é o jeito mais caro de procurar. Uma certidão em casa, um ano aproximado ou a cidade certa transformam uma varredura de centenas de páginas em uma busca de minutos. Mapeie e consulte primeiro as fontes disponíveis. Só faça uma pergunta se faltar o alvo ou todas as alternativas dependerem da resposta.
 
 **Guarde o zero.** "Não achei" com o caminho anotado vale tanto quanto um achado, porque ninguém paga para descobrir o mesmo vazio duas vezes. Isso vale para busca na internet, livro folheado e cartório que respondeu que não tem.
+
+**Junte os cliques da pessoa num pedido só.** Opcional, para quando há muitas portas que só ela abre: código, login, imagem fechada. Em vez de chamar a cada uma, anote e siga em outra fonte.
+1. Uma linha por porta: endereço, o que ela faz ali, o que será lido depois e que antepassado ganha com isso. Cabe em "Portas que a pessoa abre", na proposta do ramo. Há portas em vários ramos? Junte todas em `minha-familia/PORTAS.md`.
+2. Agrupe por site e ponha no alto a que ajuda mais gente da árvore.
+3. Mantenha a lista privada enquanto houver alternativa permitida. Só diante de um impedimento geral, peça o acesso prioritário, uma pergunta por vez.
+4. Depois do clique, leia o livro dos anos certos antes de sair, uma página por vez, e não só o resultado de uma busca.
+
+Exemplo inventado: um livro de batismos de Vila do Ipê, um jornal e uma ficha de cemitério. A pessoa resolve os três depois do almoço. *Engana* com código que vence em minutos: esse fica para quando ela está por perto. Visto numa pesquisa de dois dias, em dezembro de 2026: eram dezenas de pedidos soltos, e ler o livro a cada clique rendeu mais do que voltar a cada busca. O arquivo `PORTAS.md`, ainda não testamos. Dica de [leoporto15](https://github.com/leoporto15), na issue [1174](https://github.com/jotage0410/genealogia-brasil/issues/1174).
 
 ## Exemplo inventado
 

@@ -16,7 +16,7 @@ Muita gente começa a árvore por causa disso. A pesquisa é a mesma, com três 
 3. **Anote toda diferença de grafia**, de nome, data e lugar, no dia em que ler o papel. Não corrija para ficar igual: copie como está.
 4. **Procure a vila de origem cedo.** É o que mais demora. O casamento e o óbito de quem veio, e o batismo dos filhos, costumam dizer. Veja [imigrantes](11-imigrantes.md).
 5. **Veja se a pessoa se naturalizou, e quando.** A data pode importar. Os processos estão no [SIAN](https://sian.an.gov.br), do Arquivo Nacional.
-6. **Pergunte na família se alguém já fez.** O primo que pediu antes pode ter a certidão de fora. Às vezes o [verso da certidão](11-imigrantes.md#o-verso-da-certidão-pode-mostrar-que-um-primo-já-juntou-os-papéis) conta.
+6. **Confira apenas relatos já recebidos sobre pedidos anteriores.** O primo que pediu antes pode ter a certidão de fora. Às vezes o [verso da certidão](11-imigrantes.md#o-verso-da-certidão-pode-mostrar-que-um-primo-já-juntou-os-papéis) conta.
 7. **Gaste por último.** Primeiro ache todos os registros e confira a linha. Depois leia a regra e só então pague certidão, tradução e apostila.
 
 Um exemplo de por que a grafia importa: o [roteiro de 2026 do consulado italiano em Curitiba](https://conscuritiba.esteri.it/wp-content/uploads/2026/03/ROTEIRO-PARA-O-RECONHECIMENTO-DA-CIDADANIA-ITALIANA-POR-DESCENDENCIA-2026.pdf), lido em 30/12/2026, pede em inteiro teor as certidões de todos, do italiano até quem pede, e quer na certidão negativa de naturalização todas as variações do nome dele que aparecem nas certidões brasileiras. Outro consulado pode pedir diferente.

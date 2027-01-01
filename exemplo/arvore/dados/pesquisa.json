@@ -1,0 +1,99 @@
+{
+  "passos": [
+    {
+      "titulo": "Casamento de Manuel Jequitibá e Firmina Bem-te-vi",
+      "texto": "Deve dizer os pais dos dois.",
+      "onde": "Livros de Juiz de Fora e de Ouro Preto, por volta de 1895"
+    },
+    {
+      "titulo": "Batismo de Benedita Jatobá",
+      "texto": "Confirma quem era a mãe dela.",
+      "onde": "Livro de 1904, em Campinas"
+    }
+  ],
+  "hipoteses": [
+    {
+      "titulo": "Domingos Jatobá é o pai de Gaspar",
+      "texto": "O nome, a época e o lugar combinam.",
+      "contra": "O nome Gaspar era comum, e a freguesia não combina.",
+      "falta": "O batismo de Gaspar, de 1870, em Guimarães.",
+      "grau": "pode"
+    },
+    {
+      "titulo": "Olívia Imbuia é a mãe de Nestor",
+      "texto": "O batismo dele, de 1928, traz o nome dela.",
+      "contra": "Outra Olívia Imbuia aparece em Manaus na mesma época.",
+      "falta": "O óbito dela, de 1975, que deve dizer os nomes dos filhos.",
+      "grau": "provavel"
+    },
+    {
+      "titulo": "Manuel veio de Portugal",
+      "texto": "Era lembrança da família.",
+      "contra": "O batismo de 1868 é de Ouro Preto.",
+      "grau": "caiu"
+    }
+  ],
+  "registros": [
+    {
+      "titulo": "Batismo de Manuel Jequitibá",
+      "texto": "Diz o nome do pai, Inácio. O da mãe não aparece.",
+      "ano": "1868",
+      "lugar": "Ouro Preto",
+      "tipo": "batismo",
+      "situacao": "usado",
+      "lido": "imagem"
+    },
+    {
+      "titulo": "Batismo de outro Manuel",
+      "texto": "Os pais têm outros nomes.",
+      "ano": "1871",
+      "lugar": "Mariana",
+      "tipo": "batismo",
+      "situacao": "descartado",
+      "lido": "imagem"
+    },
+    {
+      "titulo": "Inventário de Lucas Aroeira",
+      "texto": "Traz a lista de herdeiros.",
+      "ano": "1966",
+      "lugar": "Caxias do Sul",
+      "tipo": "inventário",
+      "situacao": "usado",
+      "lido": "imagem"
+    }
+  ],
+  "buscas": [
+    {
+      "dia": "2026-11-02",
+      "procurei": "Justino Sabiá",
+      "onde": "índice de batismos",
+      "lugar": "Recife",
+      "anos": "1890-1899",
+      "resultado": "nada com esse nome",
+      "falta": "ler as imagens de 1896"
+    },
+    {
+      "dia": "2026-11-09",
+      "procurei": "Evaristo Sabiá",
+      "onde": "jornais",
+      "lugar": "Manaus",
+      "anos": "1920-1929",
+      "resultado": "a nomeação de 1925"
+    }
+  ],
+  "mudancas": [
+    {
+      "quando": "2026-11-09",
+      "itens": [
+        "Novo papel: a nomeação de Evaristo Sabiá",
+        "Hipótese que caiu: Manuel não veio de Portugal"
+      ]
+    },
+    {
+      "quando": "2026-11-02",
+      "itens": [
+        "Primeira lista do que falta procurar"
+      ]
+    }
+  ]
+}

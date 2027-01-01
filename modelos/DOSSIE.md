@@ -7,6 +7,7 @@ Começado em:
 - Liberado sem perguntar: (ex.: fontes, eventos e histórias em fichas que já existem)
 - Fora por escolha da família: 
 - Vivos (não pesquisar): 
+- Preferências, nas palavras da pessoa e com o dia: (ex.: perguntar antes de qualquer gasto; primeiro o lado da mãe)
 
 ## O que a família contou
 | Dia | Quem disse | O que disse, com o "acho" |

@@ -33,6 +33,17 @@ Testado em 30/12/2026: uma busca montada sobre 2.738 jornais de um estado respon
 
 **Meça a cobertura antes de acreditar num zero.** No mesmo acervo, procure o nome do **município** onde a pessoa viveu, na mesma época, e confira se as ocorrências falam daquele lugar. Muitas ocorrências dizem que o acervo cobre a região, e aí o zero do nome pesa mais. Mesmo assim ele pode esconder uma edição que falta ou um nome mal lido pela máquina. Pouco ou nada quer dizer que o zero do nome pesa bem pouco.
 
+**Espere o "carregando" sumir antes de anotar um zero.** Na busca por local, a lista de jornais aparece na tela com 0 em todos enquanto o site ainda procura. O número certo entra depois. Serve para não registrar zero falso, principalmente quando quem lê a tela é um programa.
+1. Fez a busca? Espere o aviso de carregando desaparecer. No código da página, é o elemento `div.updateprogressdiv`. Num teste levou de 3 a 80 segundos.
+2. Só então olhe o total, no alto. Há ocorrências? Aparece o número ("Matchs", com o site em inglês). Não há? Esse campo nem aparece.
+3. Repita uma palavra que você sabe que existe ali, como o nome de uma cidade. Ela tem de voltar com o mesmo número de antes.
+4. Dentro de um jornal, o zero de verdade costuma abrir uma janela: "Sem ocorrências", ou "No match" se o site estiver em inglês. Alguns títulos não mostram a frase: veja [o zero da contagem](#o-zero-da-contagem-espere-e-use-dois-controles).
+5. Faça uma busca por vez. Com várias ao mesmo tempo, o site ficou lento e deu erro 500.
+
+**Exemplo inventado:** "Bento Jatobá" mostra 0 em todos os jornais do estado logo que a lista abre. Dez segundos depois o aviso some, e o jornal *Gazeta de Curió* passa a marcar 2.
+
+**O que foi testado** (31/12/2026, 367 jornais da Bahia e 99 do Espírito Santo): três nomes anotados como zero viraram 1 ou 2 depois de esperar, e o nome de uma cidade foi de 0 para 1.478. Nos mesmos testes, a busca entre aspas ignorou "de" e "do" e deu o mesmo resultado para "Sant'Ana" e "Santana", mas "Sant'Anna" deu outro. **Quando engana:** as palavras podem estar em colunas vizinhas, e não no mesmo nome: abra a página antes de anotar um achado. E a lista montada expira: a mensagem "This temporary list is no longer on the server" pede para refazer a busca no formulário, e não é zero. Dica de [armand1m](https://github.com/armand1m).
+
 **Teste a grafia de época do nome da pessoa, não só a do lugar.** Jornal do século XIX e começo do XX escrevia Ignacio, Jeronymo, Anna, Luiz, Thereza. A troca muda o resultado de verdade: numa varredura de 29/12/2026, um nome de batismo com *I* voltou 2 ocorrências, e o mesmo nome com *Ig*, no mesmo acervo e na mesma hora, voltou 7.
 
 **Cortar o sobrenome alarga, e às vezes é a diferença entre zero e achado.** Na mesma varredura, um nome completo de quatro palavras deu zero, e as duas primeiras palavras dele deram cinco ocorrências em cinco jornais. Vale sempre que o primeiro nome for raro. Em compensação traz homônimo: confira a cidade do jornal antes de comemorar, porque uma folha do outro lado do estado quase sempre é outra pessoa.
@@ -50,6 +61,8 @@ Testado em 30/12/2026: uma busca montada sobre 2.738 jornais de um estado respon
 O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bib=CODIGO&pesq=FRASE`.
 
 **Leitura:** passe o mouse em cima da página e aparece a barra de ampliar. Use "ajustar à largura": a letra fica legível e a marca verde fica no lugar certo. "100%" às vezes centra no lugar errado.
+
+**Guardar a página:** aí o "100%" ajuda. Clique nele, espere carregar, clique na página com o botão direito e escolha "Salvar imagem como". Abra o arquivo e confira a letra miúda. Numa página testada em 28 e 29/12/2026, no Chrome do Windows, a imagem passou de 474 × 596 para 4.302 × 5.414 pixels. O [guia da Biblioteca](https://www.gov.br/bn/pt-br/atuacao/colecoes-e-servicos-aos-leitores/publicacoes-seriadas/tutorial-basico_hdb_v5.pdf), na página 8, ensina esse caminho.
 
 ### Confira se faltam edições no período
 Um jornal digitalizado na Hemeroteca pode ter buracos de semanas inteiras. Se a busca der zero para uma data certa, como a semana de uma morte, verifique os números de edição no visualizador antes de descartar o jornal.
@@ -101,13 +114,13 @@ Enquanto o site soma, a tabela das décadas aparece com **0** em todas as linhas
 
 **Quando engana:** o zero de verdade também existe. Alguns títulos mostram a frase "Sem ocorrências", e outros deixam só a tabela zerada, que é exatamente o que aparece enquanto carrega. Com a tabela zerada e sem a frase, o controle negativo não separa uma coisa da outra: a frase inventada dá zero nos dois casos. O positivo mostra que a soma funciona, mas não que a busca do seu nome terminou. Espere e repita a busca do nome antes de anotar o zero. Correção de [pjfpl-prog](https://github.com/pjfpl-prog), no [PR 648](https://github.com/jotage0410/genealogia-brasil/pull/648).
 
-### A página também existe em PDF, por endereço
+### A edição também existe em PDF, por endereço
 
-Cada página digitalizada tem um PDF em `hemeroteca-pdf.bn.gov.br/CODIGO/perCODIGO_ANO_EDICAO.pdf`, com o texto lido por máquina dentro. Buscadores indexam esses arquivos, então procurar a frase com `site:hemeroteca-pdf.bn.gov.br` às vezes mostra o trecho do texto automático e leva direto à edição.
+Há edições em PDF em `hemeroteca-pdf.bn.gov.br/CODIGO/perCODIGO_ANO_EDICAO.pdf`, com o texto lido por máquina dentro. Cada arquivo traz a edição toda, e não uma página. É um recurso oficial: o [guia da Biblioteca](https://www.gov.br/bn/pt-br/atuacao/colecoes-e-servicos-aos-leitores/publicacoes-seriadas/tutorial-basico_hdb_v5.pdf), nas páginas 5 e 6, ensina a chegar ao PDF pelo ícone de calendário do menu da esquerda, diz que dá para procurar palavras nele com Ctrl+F e avisa que jornal com restrição de direitos autorais não tem PDF. Buscadores indexam esses arquivos, então procurar a frase com `site:hemeroteca-pdf.bn.gov.br` às vezes mostra o trecho do texto automático e leva direto à edição.
 
 **Exemplo inventado:** `"Jatobá Curió" site:hemeroteca-pdf.bn.gov.br` devolve `hemeroteca-pdf.bn.gov.br/128066/per128066_1901_00252.pdf`, e no resumo aparece uma linha de processo com o nome. É a edição 252 de 1901.
 
-**O que testamos:** em 23 e 29/12/2026, a busca por buscador devolveu endereços nesse formato, com trecho de texto automático citando um sobrenome e um município na mesma página. **Baixar o PDF não funcionou**: as tentativas caíram antes de o arquivo chegar, e não sabemos se a causa é o servidor ou a rede de quem tentou. Abrir no navegador, não testamos.
+**O que testamos:** em 23 e 29/12/2026, a busca por buscador devolveu endereços nesse formato, com trecho de texto automático citando um sobrenome e um município na mesma página. **Baixar o PDF não funcionou**: as tentativas caíram antes de o arquivo chegar, e não sabemos se a causa é o servidor ou a rede de quem tentou. No navegador, em 29/12/2026, no Chrome, abriram uma edição de 1875 da *Gazeta de Noticias*, pelo calendário, e a 193 de 1921, pelo endereço direto, com seis páginas. No endereço, o código foi sem o final da década: `103730`, e não `103730_05`.
 
 **Quando engana:** o resumo do buscador junta linhas distantes da mesma página, então o nome e o lugar podem não ter relação nenhuma; e o índice do buscador cobre só parte do acervo. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 294](https://github.com/jotage0410/genealogia-brasil/pull/294).
 
@@ -146,6 +159,35 @@ Exemplo inventado: o convite para a missa de Bento Jatobá é assinado pela viú
 *Engana* porque a ordem dos nomes não diz o parentesco, nota paga sai mais para quem tinha dinheiro, e quem estava brigado ou longe pode faltar. Recente, a lista traz gente viva: essa não se guarda nem se pesquisa.
 
 **Não testei** o passo a passo inteiro. O que já foi usado neste guia é que agradecimentos, missas e convites rendem mais que notícia. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 112](https://github.com/jotage0410/genealogia-brasil/pull/112).
+
+## Aviso de falecimento em jornal alemão
+Serve para achar a aldeia de origem, o ano da viagem, o nome de solteira e os irmãos de quem morreu numa colônia alemã. A família mandava o aviso (*Todesanzeige und Danksagung*) ao jornal, e ele costuma dizer mais que o óbito. Para o Rio Grande do Sul, comece pelo Acervo Benno Lermen, grátis: o endereço está em [Rio Grande do Sul](../fontes/rio-grande-do-sul.md).
+
+1. O acervo é uma lista em ordem alfabética: abra a letra do sobrenome. A mulher está pelo nome de **casada**, com o de solteira depois: "Jatobá, Anna, geb. Curió". Tente as grafias alemãs do prenome: João é Johann, Pedro é Peter, Isabel é Elisabeth.
+2. Leia na imagem e copie: dia da morte, nascimento, aldeia, ano da viagem, ano do casamento, a conta de filhos, netos e irmãos, e quem assina.
+3. Desconfie da conta de anos. *Im 81. Lebensjahre* é no 81º ano de vida: tinha **80** anos.
+4. **Faça a conta dos irmãos.** O aviso diz "deixa 1 irmão e 3 irmãs". Com avisos de dois ou três irmãos, de anos diferentes, veja se a sua lista dá o mesmo número de vivos em cada data.
+5. Abra também os avisos dos irmãos, do marido e dos genros. A aldeia que falta num pode estar no outro.
+
+| No aviso | Quer dizer |
+|---|---|
+| geb. antes de sobrenome (*geborene*) | nascida: é o sobrenome de solteira |
+| geb. antes de data (*geboren*) | nasceu em |
+| verw., Wwe. | viúvo ou viúva; viúva |
+| d. M., ds. Mts. | deste mês |
+| ds. Js., lf. J. | deste ano |
+| hinterläßt | deixa |
+| gingen im Tode voraus | morreram antes |
+| Geschwister | irmãos, homens e mulheres |
+| Enkel, Urenkel | netos, bisnetos |
+| Schwiegersohn | genro |
+| Vetter | primo, e às vezes qualquer parente |
+
+Exemplo inventado: Rosa Jatobá, morta em 1914, "deixa 6 irmãos". Bento Jatobá, em outubro de 1926, "deixa 1 irmão e 3 irmãs". A lista da família tem sete filhos, e um dos filhos homens morreu em 1925. Em 1914, sem Rosa, sobram seis. Em 1926, sem Rosa, sem o de 1925 e sem Bento, sobram quatro. As duas contas fecham.
+
+*Engana* porque quem dá as datas é a família, de memória. Comparados com registros e com o trabalho de um genealogista, alguns avisos tinham um dia de diferença na morte ou um ano no nascimento, e num deles o ano da viagem estava errado por oito. A aldeia pode vir escrita de ouvido. Alguns recortes não trazem o jornal nem a data: anote isso ao lado da citação. Há homônimo até da mesma aldeia: confira o nome da mulher. A conta de irmãos **reforça o grupo, não prova os pais**, e pode deixar de fora quem ficou na Europa. Recente, o aviso cita gente viva: essa não se guarda nem se pesquisa.
+
+Testado em 31/12/2026: cerca de 180 recortes lidos na imagem, de 1883 a 1941. A conta de irmãos foi testada numa família só, de sete irmãos: três avisos, um de 1914 e dois de 1926, deram o número certo.
 
 ## Lista de votantes: a idade e o pai, nos anos 1870
 Serve para achar o pai de um homem adulto e para ver se havia outro com o mesmo nome na paróquia. A [lei de 20 de outubro de 1875](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2675-20-outubro-1875-549763-publicacaooriginal-65281-pl.html) mandava pôr na lista idade, estado civil, profissão, se sabia ler, **filiação**, domicílio e renda, e publicar no jornal, se houvesse no município.
@@ -226,6 +268,22 @@ Alguns tribunais e estados têm o acervo com busca por palavra. Procure:
 Boletim Eleitoral, 1946 a 1952: lista de eleitores excluídos por morte, com a data.
 
 Edital recente cita gente viva. Guarde só a parte dos pais.
+
+### Contrato social: o antepassado que teve negócio
+O homem que a família lembra como "tinha uma loja", "mexia com gado" ou "tinha serraria" pode não estar em livro de igreja nem de cartório, mas estar no diário oficial. Antes de a empresa existir, o contrato social era arquivado na Junta Comercial, e o pedido saía publicado na seção de atos do comércio, com o **nome inteiro de cada sócio**, o capital, o ramo e a **cidade da sede**.
+
+Serve para achar alguém que some entre o nascimento e o óbito, e para saber que posição social ele tinha.
+
+1. Busque o nome entre aspas no acervo do diário oficial do estado. Nome raro vale mais: o sobrenome sozinho traz lixo demais.
+2. A busca costuma devolver o **volume**, que é o mês inteiro, e não a página. Baixe o PDF e procure o nome dentro dele com `python3 ferramentas/pdf_texto.py volume.pdf volume.txt` e depois `python3 ferramentas/buscar_texto.py volume.txt "NOME" --grafias`.
+3. Anote os **outros sócios**. Em empresa de interior, sócio costuma ser irmão, cunhado, sogro ou primo. Cada nome vira uma busca.
+4. Veja na Junta Comercial do estado como pedir a **cópia do contrato social** arquivado e quanto custa. Quem decide pedir e pagar é você. Diferente da publicação, o contrato traz a qualificação completa de cada sócio: estado civil, profissão, endereço, documento e, muitas vezes, a **filiação**. Se ela vier, a notícia leva à prova de quem são os pais.
+
+Exemplo inventado: ninguém acha Bento Jatobá entre 1930 e 1970. O diário oficial de 1955 publica o arquivamento do contrato social de uma madeireira na cidade de Cedro, com os sócios Bento Jatobá, Simão Curió e Lauro Curió. Os dois Curió são irmãos da mulher dele. O contrato na Junta Comercial diz que Bento é filho de Zeca Jatobá e Rita Sabiá.
+
+*Engana* porque a publicação não traz data de nascimento nem filiação: **nome igual não é a mesma pessoa**, e quem amarra é a cidade e a época. O texto do diário é lido por máquina e erra sobrenome, então sócio de nome parecido pode ser outro. E só aparece quem teve empresa registrada, que é a minoria. Sócio dos anos 1950 pode estar vivo: esse não se pesquisa, e endereço e documento não se copiam.
+
+Testado em 31/12/2026, num volume de outubro de 1955 do Diário Oficial do Estado da Bahia, com 961 páginas e 109 MB, baixado do acervo do Tribunal de Justiça. Um nome raro deu uma ocorrência: arquivamento de contrato social, com quatro sócios, capital, ramo e cidade da sede. O pedido do contrato à Junta Comercial **ainda não foi feito**, então a parte da filiação é o que a regra permite esperar, e não o que foi visto. Dica de [ferrazrafael2003-art](https://github.com/ferrazrafael2003-art).
 
 ## Processo antigo pelo número
 O número velho vira o novo (`NNNNNNN-DD.AAAA.J.TR.OOOO`) e o dígito se calcula:

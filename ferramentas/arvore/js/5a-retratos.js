@@ -3,12 +3,12 @@
      foto   ou um arquivo só dele
      corte  [x, y, largura], de 0 a 1. A altura sai sozinha, no formato 3 por 4
      por    quem diz que é aquela pessoa
-   De quem está vivo não há retrato, em nenhuma versão. */
+   Quem está vivo só mostra retrato com --com-vivos e "Esconder vivos" desligado. */
 const { retratoDe, retratoNo, retratoSVG, retratoFicha } = (() => {
   const prontos = new Map(); // chave -> o recorte. Vazio enquanto não fica pronto
   /* O retrato que pode aparecer agora, ou null */
   function retratoDe(id) {
-    const n = noDe(id), r = n && !n.vivo && fichaDe(n.id).retrato; if (!r) return null;
+    const n = noDe(id), r = n && !omite(n) && fichaDe(n.id).retrato; if (!r) return null;
     const ds = (r.docs || []).map(k => DOCS.get(k)), src = r.docs ? ds.length > 0 && ds.every(foto) && foto(ds[0]) : D.fotos[r.foto]; if (!src) return null;
     return { chave: [r.docs ? r.docs[0] : r.foto, ...(r.corte || [])].join('|'), src, corte: r.corte, por: r.por, doc: ds[0] || null };
   }

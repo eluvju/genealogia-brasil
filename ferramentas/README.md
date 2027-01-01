@@ -2,12 +2,15 @@
 
 Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py`. O Claude roda sozinho quando precisa.
 
+**Windows, se não houver Python ainda.** O `python` que já vem no menu Iniciar costuma ser só um atalho para a Microsoft Store, e não roda nada. Instale de verdade com `winget install --id Python.Python.3.13 --source winget --scope user`. O `--source winget` não é enfeite: em alguns computadores a loja da Microsoft falha com `0x8a15005e: O certificado do servidor não correspondeu a nenhum dos valores esperados`, por causa de antivírus ou proxy, e o comando morre antes de instalar. Com `--source winget` ele passa. O `--scope user` instala sem pedir administrador. Testado em 31/12/2026, num Windows 11 Home. Dica de [ferrazrafael2003-art](https://github.com/ferrazrafael2003-art).
+
 | Script | Para quê |
 |---|---|
-| `grafias.py` | Lista as grafias antigas de um sobrenome, buscas com curinga e a expressão para achar todas |
+| `grafias.py` | Lista as grafias antigas de um sobrenome, buscas com curinga e a expressão para achar todas. Com `--mal-lido`, o que a **máquina pode ter lido errado**: Curió vira "Cuno", Sabiá vira "Labia" |
 | `caminhos.py` | Procura nos guias com as suas palavras: "morte sem data" acha o que está escrito como "óbito". Mostra o caminho, o arquivo e a linha. Serve também para ver se uma ideia nova já está aqui |
 | `pdf_texto.py` | Tira o texto de um PDF (todo ou com `--de`/`--ate`) ou de uma foto avulsa. Com `--ocr`, lê PDF que é foto (e `--sem-cortar` evita partir páginas largas ao meio) |
 | `abreviaturas.py` | Escreve por extenso as abreviaturas do escrivão: "M.el f.o leg.mo" vira "M[anu]el f[ilh]o leg[íti]mo", com o completado entre colchetes |
+| `desinclinar.html` | Põe em pé a letra muito inclinada. Abra no navegador, escolha a foto e mexa até dar para ler. Salva uma cópia, sem internet |
 | `nomes.py` | A lista de nomes da família: monta, anota formas novas e diz **quem dela aparece** em um papel, livro ou índice |
 | `circulo.py` | **Quem anda em volta da família**: padrinho, testemunha e vizinho que se repetem nos papéis, mesmo com outra grafia ou só na transcrição, e ainda não têm lugar na árvore. Costumam ser tios e cunhados |
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
@@ -56,7 +59,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `confere.py` | Procura dado pessoal, link ou âncora quebrada e roteiro sem descrição antes de publicar aqui |
 | `planilha.py` | Começa a árvore por uma planilha do Excel ou `.csv`, uma linha por pessoa. Também cria o modelo em branco |
 | `verificar_links.py` | Confere se os links externos em `fontes/` e `metodos/` ainda abrem, separando erro real de bloqueio a robôs |
-| `livro.py` | Faz da árvore um livro em A4 para imprimir ou salvar em PDF: capa, gerações, histórias, papéis e índice de nomes |
+| `livro.py` | Faz da árvore um livro em A4 para imprimir ou salvar em PDF: capa, gerações, histórias, papéis e índice de nomes. Ficou pesado para mandar? `--fotos-max 1100` põe fotos menores |
 
 ## Um livro em PDF, do começo ao fim
 
@@ -83,6 +86,14 @@ python3 ferramentas/buscar_texto.py minha-familia/livros/livro.txt "Vila do Ipê
 ```
 
 O `--ocr` usa o leitor do próprio Mac (precisa das ferramentas de desenvolvedor da Apple). Com `--rapido` sai em segundos, mas erra mais; com `--sem-cortar` não divide páginas deitadas ao meio. No Windows 10 e 11, usa o leitor do próprio Windows, também sem instalar nada: se os acentos saírem errados, adicione Português (Brasil) em Configurações, Hora e idioma, Idioma. No Linux, instale o [OCRmyPDF](https://ocrmypdf.readthedocs.io) (para PDF) ou o `tesseract` (para fotos avulsas) com o idioma português. Para PDFs grandes, use `--de` e `--ate` para ler só o trecho que interessa.
+
+**No Windows, PDF que já tem texto pede um programa a mais.** Para PDF que já tem texto, o `pdf_texto.py` chama o `pdftotext`, do pacote poppler. No Linux e no Mac ele se instala com um comando; **no Windows não vem nada**, e a saída sugerida é baixar um zip solto, descompactar e mexer no PATH na mão. Enquanto isso não muda no script, o caminho curto é a biblioteca `pypdf`:
+
+```bash
+py -m pip install pypdf
+```
+
+Depois, o Claude lê o PDF com ela. Funciona em qualquer sistema, sem programa de fora, e dá conta de volume grande: testado em 31/12/2026 com um diário oficial de 1955, de 961 páginas e 109 MB. Ela só lê PDF que **já tem texto**; PDF que é foto pura continua precisando do `--ocr`. Dica de [ferrazrafael2003-art](https://github.com/ferrazrafael2003-art).
 
 Achou? Abra a imagem da página. A leitura automática troca letra e data.
 
