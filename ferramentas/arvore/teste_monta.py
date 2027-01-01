@@ -62,6 +62,12 @@ class Pesquisa(Base):
         self.assertNotIn('pesquisa', self.monta()[1])
         self.assertEqual(self.com(passos=[]), (None, []))
 
+    def test_pesquisa_sem_tarefas_da_familia(self):
+        antigos = [{'titulo': 'Tarefa antiga', 'quem': quem} for quem in ('familia', ' Família ')]
+        self.assertEqual(self.com(passos=antigos), (None, []))
+        aberto = {'titulo': 'Consultar índice'}
+        self.assertEqual(self.com(passos=antigos + [aberto]), ({'passos': [aberto]}, []))
+
     def test_link_estranho_e_item_sem_titulo_saem(self):
         d, avisos = self.com(passos=[{'titulo': 'Batismo', 'link': 'javascript:alert(1)'}, {'texto': 'sem título'}], hipoteses=[{'titulo': 'Irmãos', 'grau': 'xis'}])
         self.assertEqual(d, {'passos': [{'titulo': 'Batismo'}], 'hipoteses': [{'titulo': 'Irmãos', 'grau': 'pode'}]})

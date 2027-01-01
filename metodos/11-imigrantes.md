@@ -1,6 +1,6 @@
 # Imigrantes
 
-O que destrava é o **nome na forma original** e a **aldeia ou comune**. Quase nunca estão na lista do navio. Procure em casa, no casamento e no óbito dos primeiros que chegaram, e no batismo dos filhos ("natural de tal lugar").
+O que destrava é o **nome na forma original** e a **aldeia ou comune**. Quase nunca estão na lista do navio. Procure nos documentos já disponíveis, no casamento e no óbito dos primeiros que chegaram, e no batismo dos filhos ("natural de tal lugar").
 
 O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista das duas línguas. Para o nome de batismo, `python3 ferramentas/traduz.py "João"` dá a forma em italiano, alemão, polonês, ucraniano, espanhol, francês e no latim da igreja, e faz também o caminho de volta.
 
@@ -63,7 +63,7 @@ O decreto autoriza a carta, mas não prova que ela foi entregue. Também não d�
 
 **Carteira de estrangeiro: "20 de agosto de 1938" não é a chegada.** Na carteira de identidade para estrangeiro dos anos 1940, essa data vem impressa. É a do [Decreto 3.010](https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-3010-20-agosto-1938-348850-publicacaooriginal-1-pe.html), que regulou a entrada de estrangeiros. Para achar a chegada:
 1. Na mesma carteira, veja a linha do desembarque. Pode estar riscada ou vazia.
-2. Procure em casa a **carteira profissional** do Ministério do Trabalho e abra a página "Estrangeiros". Ela pergunta "Chegado ao Brasil em", com quem a pessoa casou e quando.
+2. Se já tiver a **carteira profissional** do Ministério do Trabalho, abra a página "Estrangeiros". Ela pergunta "Chegado ao Brasil em", com quem a pessoa casou e quando.
 3. Na página ao lado, veja os pais, o endereço e quem ela sustentava.
 4. Compare com o passaporte ou a lista do navio.
 
@@ -221,9 +221,9 @@ Exemplo inventado: o batismo de 1915 diz que a mãe, Rita Curió, era "de Napoli
 ### O verso da certidão pode mostrar que um primo já juntou os papéis
 Serve antes de gastar com certidão. Uma correção mandada por juiz, anotada na certidão do imigrante, quer dizer que alguém da família já pediu o acerto, muitas vezes para a cidadania. Esse parente pode ter a certidão de fora, a negativa de naturalização e a árvore montada.
 
-1. Peça a certidão de **inteiro teor**. As anotações costumam vir no verso.
+1. Se já houver certidão de **inteiro teor**, examine-a. As anotações costumam vir no verso.
 2. Leia todas, no nascimento, no casamento e no óbito. A correção às vezes já traz o nome original, a data e a cidade de nascimento.
-3. Veja a data da sentença e **pergunte na família quem foi**.
+3. Anote a data da sentença. Use apenas relatos espontâneos sobre a autoria do pedido.
 4. Use o que o juiz corrigiu como pista, e confira no registro de origem.
 
 Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2018 com o nome "Benedetto" e o comune. Uma prima já tinha a certidão italiana.
@@ -791,7 +791,7 @@ Testado em 29/12/2026: a busca do passo 2 deu 7 resultados. Cinco eram batismos,
 ### Espanha: por onde começar
 Serve quando você já sabe a **vila** de onde a pessoa saiu e procura os pais dela. Não sabe a vila? Volte aos papéis do Brasil.
 
-1. **Nasceu de 1871 em diante? Registro civil.** Começou em 1º de janeiro de 1871, e cada município tem o seu. Peça a certidão *literal* de nascimento, que traz pais e avós. Ela é [grátis, segundo o Ministério da Justiça](https://www.mjusticia.gob.es/es/ciudadania/estado-civil/registro-civil): site que cobra é intermediário. Em vila pequena, quem atende é o *juzgado de paz*, que [desde 2025](https://www.boe.es/eli/es/rd/2025/06/24/530/con) passou a se chamar *Oficina de Justicia*. Papel antigo pode não sair pela internet: escreva para a vila. Na [página do pedido](https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento), a certidão eletrônica imediata só vale para quem nasceu de 1950 em diante. Antes disso ela vem pelo correio, e dá para pedir sem a senha *Cl@ve*, que é só de lá. O endereço, o telefone e o e-mail de cada registro civil estão no [diretório do Ministério](https://www.mjusticia.gob.es/BUSCADIR/ServletControlador). Lido em 30/12/2026.
+1. **Nasceu de 1871 em diante? Registro civil.** Começou em 1º de janeiro de 1871, e cada município tem o seu. A certidão *literal* de nascimento traz pais e avós. Ela é [grátis, segundo o Ministério da Justiça](https://www.mjusticia.gob.es/es/ciudadania/estado-civil/registro-civil): site que cobra é intermediário. Em vila pequena, quem atende é o *juzgado de paz*, que [desde 2025](https://www.boe.es/eli/es/rd/2025/06/24/530/con) passou a se chamar *Oficina de Justicia*. Papel antigo pode não sair pela internet: escreva para a vila. Na [página do pedido](https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento), a certidão eletrônica imediata só vale para quem nasceu de 1950 em diante. Antes disso ela vem pelo correio, e dá para pedir sem a senha *Cl@ve*, que é só de lá. O endereço, o telefone e o e-mail de cada registro civil estão no [diretório do Ministério](https://www.mjusticia.gob.es/BUSCADIR/ServletControlador). Lido em 30/12/2026.
 2. **Nasceu antes? Igreja.** O livro pode estar na paróquia ou no arquivo da diocese. Pergunte aos dois onde está o livro daquele ano, e peça preço e prazo antes de mandar pesquisar.
 3. **Arquivo municipal.** Procure o *padrón de habitantes*, que lista os moradores casa por casa, e os *expedientes de quintas*, o alistamento dos rapazes, com o nome dos pais. A lista do que cada arquivo guarda costuma estar em PDF no site da *diputación provincial*.
 4. **FamilySearch.** Tem coleções por província, muitas só com imagem. Veja quais cidades entram antes de acreditar no zero: a [de Cádiz](https://www.familysearch.org/pt/search/collection/2015325) cita 14 lugares, não a província toda.
@@ -911,7 +911,7 @@ Serve quando o papel só dá os dois sobrenomes da pessoa, e não os pais.
 3. Procure os irmãos: gente com os mesmos dois sobrenomes, na mesma vila. No [texto completo](https://www.familysearch.org/pt/search/full-text), escreva `+Jatobá +Curió`, sem primeiro nome.
 4. Leia os papéis militares dos irmãos. A *filiación* diz "hijo de... y de...", com o dia e o lugar do nascimento.
 5. Procure um irmão que casou no fim do século 19 em "Casamentos da Espanha, 1565-1950". Alguns registros dessa época trazem os pais e os quatro avós de cada noivo.
-6. Achou os pais pelo irmão? Peça a certidão literal de um filho da pessoa. Ela traz os avós e fecha a prova.
+6. Achou os pais pelo irmão? Confira a certidão literal de um filho da pessoa se já estiver disponível. Ela traz os avós e fecha a prova.
 
 **Exemplo inventado:** o índice tem um só casal Jatobá e Curió, de 1820. Bento Jatobá Curió, da mesma vila, tem processo militar: "hijo de Simão y de Ana". Rita entra como filha **provável** de Simão e Ana, até chegar a certidão.
 
@@ -945,10 +945,10 @@ Serve para achar gente comum, que não era nobre, em anos em que o livro da igre
 ### Espanha: a caderneta do emigrante, guardada em casa
 A *Cartera de identidad del emigrante* era uma caderneta pequena da Dirección General de Emigración, que a família pode chamar de "passaporte do avô". Num papel só, ela dá as datas e as cidades para pedir as certidões na Espanha.
 
-1. A família veio da Espanha nos anos 1920? Pergunte por "o passaporte" ou por "uma caderneta com foto".
-2. Peça foto de **todas** as páginas, também das que parecem vazias ou só têm carimbo.
+1. A família veio da Espanha nos anos 1920? Confira se o material já disponível inclui a caderneta.
+2. Examine **todas** as páginas disponíveis, também das que parecem vazias ou só têm carimbo.
 3. Procure, no começo, o retrato, a profissão, onde a pessoa morava, o dia e a cidade do nascimento e o primeiro nome dos pais. Mais para o fim podem vir a mulher, o dia e a cidade do casamento e os filhos, com cidade e data.
-4. Com essas datas, peça a certidão literal ao registro civil de cada cidade.
+4. Anote essas datas e cidades como pistas para localizar o registro civil.
 
 **Exemplo inventado:** a caderneta de Bento Jatobá diz que ele casou na Vila do Ipê em 1910 e lista dois filhos, cada um nascido numa cidade.
 

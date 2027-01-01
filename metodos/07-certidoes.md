@@ -84,7 +84,7 @@ Exemplo inventado: Bento Jatobá morreu em 1936, em Cedro. O óbito cita o casam
 
 *Engana* porque a lei mandava, mas quem falava era o declarante: vizinho não sabe os avós, e o escrivão deixava em branco ou punha "ignorado". O pai de filho nascido fora do casamento civil podia ficar de fora. E a certidão comum corta quase tudo isso: peça o **inteiro teor**. Lemos as leis nos sites oficiais em 29/12/2026 e comparamos com papéis de uma pesquisa: num nascimento e num óbito do século 20 estavam lá os avós, os filhos e a cidade do casamento; noutro óbito, a certidão comum dizia só "deixou filhos". Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 306](https://github.com/jotage0410/genealogia-brasil/pull/306).
 
-**Enquanto a certidão não vem, veja se há um passaporte guardado em casa.** O passaporte brasileiro traz data de nascimento, cidade e **filiação**, com o nome dos pais. Serve para saber em que cartório pedir a certidão. Compare a data com a do rodapé, que vem como ano, mês e dia: 700203 é 3 de fevereiro de 1970. Exemplo inventado: o passaporte antigo de Rita Curió diz que ela nasceu em Goiânia, filha de Simão Curió e Clara Sabiá. Peça a certidão em Goiânia. *Engana* porque repete os erros da certidão de onde foi copiado, e não diz os avós. Não mande a foto a ninguém: o número e o rodapé servem para fraude. Documento de gente viva fica só na pasta da família. Usado em um caso, em 12/2026. Dica de [armand1m](https://github.com/armand1m).
+**Se o passaporte já estiver disponível, confira a filiação.** O passaporte brasileiro traz data de nascimento, cidade e **filiação**, com o nome dos pais. Serve para saber em que cartório pedir a certidão. Compare a data com a do rodapé, que vem como ano, mês e dia: 700203 é 3 de fevereiro de 1970. Exemplo inventado: o passaporte antigo de Rita Curió diz que ela nasceu em Goiânia, filha de Simão Curió e Clara Sabiá. Peça a certidão em Goiânia. *Engana* porque repete os erros da certidão de onde foi copiado, e não diz os avós. Não mande a foto a ninguém: o número e o rodapé servem para fraude. Documento de gente viva fica só na pasta da família. Usado em um caso, em 12/2026. Dica de [armand1m](https://github.com/armand1m).
 
 ## Quem pode pedir
 Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026, e artigos 120 e 121, em 29/12/2026.
@@ -151,10 +151,10 @@ Cuidado: matrícula de pessoa viva é dado pessoal. Não ponha em lugar público
 ## A carteira de identidade também diz o livro e a folha
 Serve para pedir a certidão certa sem pagar busca, e para descobrir em que cidade a pessoa casou quando a família não lembra. A [Lei 7.116, de 1983](https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7116.htm), art. 3º, manda a identidade trazer o cartório, o livro, a folha e o número do registro de nascimento. Quem a tirou com a certidão de casamento pode ter ali os dados do casamento.
 
-1. Peça à família uma foto do lado da identidade que tem o nome e a filiação. Cubra o CPF antes de guardar.
+1. Só examine uma identidade já fornecida espontaneamente. Mantenha dados de vivos no dossiê privado, sem copiar a identidade inteira ou o CPF.
 2. Leia o campo "Doc. origem". "C.Cas." é certidão de casamento, e "C.Nasc.", de nascimento. Depois vêm o número, "Fls." (folha), "Liv." (livro) e a cidade.
 3. É de casamento? Então o nome da identidade já é o de depois de casar, e o de solteira pode ser outro.
-4. Peça a certidão a esse cartório, com os três números.
+4. Guarde os três números e o cartório no dossiê privado. Continue pelas fontes abertas.
 
 **Exemplo inventado:** a identidade de Rita Curió Jatobá diz "C.Cas. Nº 1500, Fls. 90, Liv. B-7, Vila do Ipê". A família achava que ela tinha casado na capital. A certidão está na Vila do Ipê.
 

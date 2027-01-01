@@ -69,7 +69,7 @@ O gasto maior não está na busca, está em reler. Três hábitos cortam a conta
 
 **Não reabra o que já foi lido.** Se um livro ou uma lista já passou pela conferência de nomes, o resultado está anotado. Voltar nele só com motivo novo, por exemplo um sobrenome que entrou na lista depois.
 
-**Mire antes de varrer.** Nome comum sem data nem cidade é o jeito mais caro de procurar. Uma certidão em casa, um ano aproximado ou a cidade certa transformam uma varredura de centenas de páginas em uma busca de minutos. Quando faltar mira, mapeie onde procurar e faça uma pergunta por vez ao aluno, se necessário.
+**Mire antes de varrer.** Nome comum sem data nem cidade é o jeito mais caro de procurar. Uma certidão em casa, um ano aproximado ou a cidade certa transformam uma varredura de centenas de páginas em uma busca de minutos. Mapeie e consulte primeiro as fontes disponíveis. Só faça uma pergunta se faltar o alvo ou todas as alternativas dependerem da resposta.
 
 **Guarde o zero.** "Não achei" com o caminho anotado vale tanto quanto um achado, porque ninguém paga para descobrir o mesmo vazio duas vezes. Isso vale para busca na internet, livro folheado e cartório que respondeu que não tem.
 

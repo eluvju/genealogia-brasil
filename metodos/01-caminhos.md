@@ -38,7 +38,7 @@ Os caminhos de 72 em diante estão na ordem em que chegaram. Esta tabela junta t
 | Nome de **rua**, homenagem | 49, 120 |
 | **Ficha da árvore coletiva**: repetida, errada, filho que falta | 3, 19, 58, 70, 77, 78, 118, 134 |
 | Árvore ou **site de outra pessoa** | 28, 135 |
-| **Pedir** a cartório, cúria ou arquivo | 33, 69, 79, 90, 106, 152 |
+| **Referências internas** de cartório, cúria ou arquivo | 33, 69, 79, 90, 106, 152 |
 | **Já tentei tudo** | 72, 92, 93, 94, 124 |
 
 Tem uma ideia nova? Leia antes os caminhos da linha dela: o mesmo pode estar escrito com outras palavras. Ideia de [almeidafb](https://github.com/almeidafb), na [issue 676](https://github.com/jotage0410/genealogia-brasil/issues/676).

@@ -421,7 +421,7 @@ Opcional. Sem ele, a aba **Pesquisa** não aparece. É o acompanhamento do traba
 
 ```json
 {
-  "passos": [{"titulo": "Batismo de Bento Jatobá", "texto": "Diz o nome dos avós.", "onde": "Livro de 1880, em Vila do Ipê", "quem": "familia"}],
+  "passos": [{"titulo": "Batismo de Bento Jatobá", "texto": "Diz o nome dos avós.", "onde": "Livro de 1880, em Vila do Ipê"}],
   "hipoteses": [{"titulo": "Bento é irmão de Rita Curió", "texto": "Mesmos pais em dois papéis.", "contra": "As idades não batem.", "falta": "O batismo dos dois.", "grau": "provavel"}],
   "registros": [{"titulo": "Casamento de Bento", "texto": "Cita os pais dele.", "ano": 1902, "lugar": "Vila do Ipê", "tipo": "casamento", "situacao": "usado", "lido": "imagem", "link": "https://..."}],
   "buscas": true,
@@ -431,7 +431,7 @@ Opcional. Sem ele, a aba **Pesquisa** não aparece. É o acompanhamento do traba
 ```
 
 - Toda parte é opcional. O que não tem `titulo` fica de fora, com aviso.
-- `passos`: com `"quem": "familia"`, vai para **Só a família consegue**.
+- `passos`: registre somente buscas do agente. Tarefas antigas marcadas com `"quem": "familia"` ficam fora do HTML.
 - `hipoteses`: o `grau` é `quase`, `provavel`, `pode` ou `caiu`. Guarde também as que caíram: evitam que alguém siga o mesmo engano.
 - `registros`: a `situacao` é `usado`, `descartado`, `aberto` ou `pista`.
 - `buscas`: com `true`, a página lê o diário do `ferramentas/buscas.py`, que fica em `minha-familia/buscas.csv`. Quem procurou não vai para a página. Também aceita uma lista, com os mesmos nomes de coluna.
@@ -510,7 +510,7 @@ python3 ferramentas/arvore/monta.py minha-familia/arvore/dados-de-sangue minha-f
 
 Exemplo inventado: Rita Curió nasceu de Serafina Imbuia e foi criada por Bento e Joana Jatobá. Uma página sobe pelos Jatobá, a outra pelos Imbuia.
 
-Com `--sem-vivos`, o botão procura o arquivo com `-sem-vivos` no fim, como `arvore-de-sangue-sem-vivos.html`. Assim a página sem os nomes nunca leva para a que tem. Para o botão funcionar, mande os dois arquivos juntos. Antes de mostrar a alguém, pergunte à família: essa história pode ainda não ter sido contada.
+Com `--sem-vivos`, o botão procura o arquivo com `-sem-vivos` no fim, como `arvore-de-sangue-sem-vivos.html`. Assim a página sem os nomes nunca leva para a que tem. Para o botão funcionar, mande os dois arquivos juntos. Não compartilhe sem autorização específica da família, pois essa história pode ainda não ter sido contada.
 
 Ideia de [rodrigoleonessa](https://github.com/rodrigoleonessa), na [issue 68](https://github.com/jotage0410/genealogia-brasil/issues/68).
 

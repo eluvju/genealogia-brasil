@@ -436,6 +436,9 @@ def pesquisa(dados, nomes_vivos, avisos):
         return y
     for parte, campos in PARTES_DA_PESQUISA.items():
         todos = fichas(b, parte, 'pesquisa.json', avisos)
+        if parte == 'passos':
+            # Arquivos antigos podem atribuir buscas à família. Não as inclua no HTML.
+            todos = [x for x in todos if texto(x, 'quem').casefold() not in ('familia', 'família')]
         r[parte] = [y for y in (limpa(x, campos) for x in todos) if y.get(campos[0])]
         if len(r[parte]) < len(todos):
             avisos.append(f'pesquisa.json: {parte}: sem "{campos[0]}", ficaram de fora: {len(todos) - len(r[parte])}')

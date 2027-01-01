@@ -9,10 +9,9 @@ PAGINAS.pesquisa = (() => {
   const porTipo = l => { const g = new Map(); for (const x of l) { const k = maiuscula(x.tipo || 'outros'); if (!g.has(k)) g.set(k, []); g.get(k).push(x); } return [...g].sort((a, b) => b[1].length - a[1].length); };
   const passo = x => linha(x.titulo, [['', x.texto], ['Onde:', x.onde]], x.link);
   const partes = () => {
-    const { passos = [], hipoteses = [], registros = [], buscas = [], mudancas = [], listas = [] } = PESQ, da = x => x.quem === 'familia', meus = passos.filter(x => !da(x)), deles = passos.filter(da);
+    const { passos = [], hipoteses = [], registros = [], buscas = [], mudancas = [], listas = [] } = PESQ;
     return [
-      ['passos', 'Próximos passos', 'O que ainda dá para procurar.', meus.length && lista(meus.map(passo))],
-      ['familia', 'Só a família consegue', 'O papel guardado em casa, o pedido no cartório, a pergunta para quem lembra.', deles.length && lista(deles.map(passo))],
+      ['passos', 'Próximos passos', 'O que ainda dá para procurar.', passos.length && lista(passos.map(passo))],
       ['hipoteses', 'Hipóteses', 'O que se acha, mas ainda não está provado, e o papel que resolveria.', GRAUS.map(([g, t]) => grupo(t, hipoteses.filter(x => x.grau === g).map(x => linha(x.titulo, [['', x.texto], ['Contra:', x.contra], ['O que resolve:', x.falta]], x.link)))).join('')],
       ['registros', 'Registros', 'Os papéis que já foram abertos, também os que eram de outra pessoa.', porTipo(registros).map(([t, l]) => grupo(t, l.map(x => linha(x.titulo, [['', x.texto], ['', frase([x.ano, x.lugar])], ['', frase([SITUACOES[x.situacao], x.lido && `lido em ${x.lido}`])]], x.link)))).join('')],
       ['buscas', 'Diário de buscas', 'Onde já se procurou, também quando não achou, para ninguém repetir.', grupo('Todas as buscas', [...buscas].reverse().map(x => linha(x.procurei, [['', x.resultado], ['', frase([dia(x.dia), x.onde, x.lugar, x.anos])], ['Falta:', x.falta]], x.link)))],
