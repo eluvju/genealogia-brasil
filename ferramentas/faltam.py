@@ -474,7 +474,7 @@ def resumo(r):
         if s:
             linhas.append(f"  {fato:<11} {s.count('tem')} de {len(s)} em casa" + (f", {s.count('indice')} só no índice" if "indice" in s else ""))
     if r.get("sem_data"):
-        linhas.append(f"  {r['sem_data']} sem data nenhuma ficaram de fora: podem estar vivas. Pergunte à família.")
+        linhas.append(f"  {r['sem_data']} sem data nenhuma ficaram de fora: podem estar vivas. Mantenha esses dados privados.")
     return linhas
 
 

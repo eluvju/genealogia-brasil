@@ -406,12 +406,11 @@ PAGINAS.duvidas = (() => {
     const l = [...PES.keys()].filter(q => !oculto(q) && !acimaDePonteiro(q) && !FORA.has(q) && nivel(q) === 'certo' && passoDe(q).falta).sort((a, b) => a - b), g = new Map();
     for (const q of l) { const k = passoDe(q).falta; if (!g.has(k)) g.set(k, []); g.get(k).push(q); } return { l, g };
   }
-  /* O recado que se manda para um parente: diz a pergunta, o que já se acha e o que ajuda */
-  function recadoDe(x) {
-    const p = PES.get(x.f), a = oculto(x.f) ? '' : p.anos, q = perguntaCrua(x), l = x.ps.map(semTitulo);
-    return troca(`Oi! Estou juntando a história da nossa família e parei nesta pergunta:\n\n*${q}*${a ? `\n(${a})` : ''}\n\n${x.ps.length > 1 ? 'Podem ser' : 'Pode ser'} ${junta(l)}, mas ainda falta confirmar.\n\nVocê lembra de um nome, um apelido, uma cidade? Tem alguma foto, santinho ou certidão guardada? Qualquer pedaço já ajuda.`);
+  function notaDe(x) {
+    const p = PES.get(x.f), a = oculto(x.f) ? '' : p.anos;
+    return troca(`${perguntaCrua(x)}${a ? `\n(${a})` : ''}\n\nHipótese a conferir: ${junta(x.ps.map(semTitulo))}.`);
   }
-  const recadoPapel = l => troca(`Oi! Estou juntando os papéis da nossa família. Você tem guardada alguma certidão, foto ou carta destas pessoas?\n\n${l.slice(0, 14).map(q => `- ${semTitulo(q)}`).join('\n')}\n\nPode ser foto de celular mesmo. Obrigado!`);
+  const notaPapel = l => troca(`Vínculos com documentação pendente:\n\n${l.map(q => `- ${semTitulo(q)}`).join('\n')}`);
   const corpo = x => parte(x.ps, 'por_que', 'O que se sabe') + parte(x.ps, 'contra', 'O que pesa contra') + parte(x.ps, 'falta', 'O que falta e onde procurar');
   function abre(f, sim, andando) {
     const li = $('#duv-' + f), c = $('.dvX', li), b = $('[data-sabe]', li); if (!c || c.hidden !== sim) return; sim ? abertas.add(f) : abertas.delete(f);
@@ -419,17 +418,17 @@ PAGINAS.duvidas = (() => {
   }
   function pinta() {
     const it = listaDuvidas(), sp = semPapel();
-    sec.innerHTML = `<div class="pg dvP">${pagina.cabeca('Dúvidas', it.length ? `${it.length === 1 ? 'Uma pergunta que ainda não tem' : `${it.length} perguntas que ainda não têm`} resposta certa. ${it.length > 1 ? 'Primeiro, as que seguram mais gente na árvore. ' : ''}Um nome, uma foto ou uma lembrança de um parente pode resolver.` : 'Nenhuma pergunta aberta por enquanto.')}
+    sec.innerHTML = `<div class="pg dvP">${pagina.cabeca('Dúvidas', it.length ? `${it.length === 1 ? 'Uma pergunta que ainda não tem' : `${it.length} perguntas que ainda não têm`} resposta certa. ${it.length > 1 ? 'Primeiro, as que seguram mais gente na árvore. ' : ''}As fontes disponíveis orientam a próxima busca.` : 'Nenhuma pergunta aberta por enquanto.')}
       ${it.length ? `<ol class="dvL">${it.map(x => { const c = corpo(x), ab = abertas.has(x.f); return `<li id="duv-${x.f}" class="t${ramo(x.f)}${ab ? ' dvAb' : ''}" data-chave="${x.f}"><h3 tabindex="-1">${perguntaDe(x)}</h3><div class="dvQ"><span>${x.ps.length > 1 ? 'Podem ser' : 'Pode ser'}</span>${x.ps.map(q => pagina.pessoa(q, NIVEIS[nivel(q)].rot)).join('')}</div>
         <p class="dvN">${x.pista ? 'É só pista: ainda não entra na conta.' : x.dep > x.ps.length ? `${x.dep} pessoas da árvore dependem desta resposta.` : 'Ninguém mais da árvore depende desta resposta.'}</p>
-        <div class="dvB">${pagina.btCopia(`data-pergunta="${x.f}"`, 'Perguntar a um parente')}${c ? `<button type="button" class="bt liso" data-sabe="${x.f}" aria-expanded="${ab}" aria-controls="sab-${x.f}">O que já sabemos${icone('seta')}</button>` : ''}</div>${c ? `<div class="dvX" id="sab-${x.f}"${ab ? '' : ' hidden'}>${c}</div>` : ''}</li>`; }).join('')}</ol>` : ''}
-      ${sp.l.length ? `<section class="dvG"><h3>Falta só a foto do papel</h3><p>${sp.l.length === 1 ? 'Desta pessoa' : `Destas ${sp.l.length} pessoas`} a família tem certeza. O papel serve para guardar e para chegar na geração de cima.</p><div class="dvB">${pagina.btCopia('data-pergunta="papel"', 'Perguntar a um parente')}</div>${[...sp.g].map(([k, qs]) => `<div class="dvK"><div>${qs.map(q => pagina.pessoa(q)).join('')}</div><p>${T(k)}</p></div>`).join('')}</section>` : ''}
+        <div class="dvB">${pagina.btCopia(`data-pergunta="${x.f}"`, 'Copiar nota de pesquisa')}${c ? `<button type="button" class="bt liso" data-sabe="${x.f}" aria-expanded="${ab}" aria-controls="sab-${x.f}">O que já sabemos${icone('seta')}</button>` : ''}</div>${c ? `<div class="dvX" id="sab-${x.f}"${ab ? '' : ' hidden'}>${c}</div>` : ''}</li>`; }).join('')}</ol>` : ''}
+      ${sp.l.length ? `<section class="dvG"><h3>Documentação pendente</h3><p>${sp.l.length === 1 ? 'Desta pessoa' : `Destas ${sp.l.length} pessoas`} a família tem certeza. O papel serve para guardar e para chegar na geração de cima.</p><div class="dvB">${pagina.btCopia('data-pergunta="papel"', 'Copiar nota de pesquisa')}</div>${[...sp.g].map(([k, qs]) => `<div class="dvK"><div>${qs.map(q => pagina.pessoa(q)).join('')}</div><p>${T(k)}</p></div>`).join('')}</section>` : ''}
       ${it.length || sp.l.length ? `<footer class="pgF"><div><button type="button" class="bt impr" data-imprimir>${icone('imprimir')}Imprimir a lista</button></div></footer>` : ''}</div>`;
     pagina.estreia(sec);
   }
   sec.addEventListener('click', e => {
     const p = e.target.closest('[data-pergunta]'), s = e.target.closest('[data-sabe]');
-    if (p) pagina.copiaDe(p, () => p.dataset.pergunta === 'papel' ? recadoPapel(semPapel().l) : recadoDe(listaDuvidas().find(x => x.f === +p.dataset.pergunta)), 'Copiado! Agora é só mandar');
+    if (p) pagina.copiaDe(p, () => p.dataset.pergunta === 'papel' ? notaPapel(semPapel().l) : notaDe(listaDuvidas().find(x => x.f === +p.dataset.pergunta)), 'Nota copiada');
     else if (s) abre(+s.dataset.sabe, s.getAttribute('aria-expanded') !== 'true', !!e.detail);
   });
   pinta.vai = f => { aba('duvidas'); const li = $('#duv-' + f); if (!li) return; abre(f, true); li.scrollIntoView({ block: 'start' }); $('h3', li).focus({ preventScroll: true }); };

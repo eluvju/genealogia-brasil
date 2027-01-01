@@ -30,7 +30,7 @@ A resposta muda o cartório, o ano ou o sobrenome da busca. Quem sabe pode não 
 2. **"Alguém foi criado por outra família?"** Os pais que a família conta podem não ser os do papel. Pergunte com jeito, e só sobre quem já morreu.
 3. **"Alguém mudou de nome ou de sobrenome?"** Por casamento, por erro do cartório, por apelido que virou nome, para juntar com o do irmão.
 
-Pergunte antes da primeira busca, ou assim que ela der zero no lugar e no ano em que devia achar. Se a resposta for "não sei", anote também: assim ninguém pergunta de novo.
+Use essas perguntas somente se a pessoa solicitar um roteiro de entrevista. Se a resposta for "não sei", anote também: assim ninguém pergunta de novo.
 
 Exemplo inventado: ninguém achava o nascimento de Simão Jatobá na Vila do Ipê, em 1907. A sobrinha contou que ele "se registrou para casar". O casamento foi em Cedro, em 1939. O nascimento pode estar em Cedro, nesse ano ou um pouco antes. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 328](https://github.com/jotage0410/genealogia-brasil/pull/328).
 

@@ -43,7 +43,7 @@ Com teto, a ordem da fila decide o que a rodada rende. Em 25 e 26/12/2026 contam
 | Caminho | Tentativas | Acharam algo novo que ficou de pé |
 |---|---|---|
 | Reler papel que a família já tinha | 6 | 6 |
-| Perguntar a um parente | 4 | 4 |
+| Entrevista familiar (somente a pedido) | 4 | 4 |
 | Abrir a imagem a partir da ficha do índice | 9 | 7 |
 | Diário Oficial e Diário da Justiça | 7 | 3 |
 | Fichas do FamilySearch, pelos pais ou pelo cônjuge | 14 | 3 |

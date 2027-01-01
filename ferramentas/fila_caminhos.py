@@ -138,11 +138,16 @@ def instalar(db):
                        (f"C004 [entrevista] {CAMINHOS[4]}", OFFSET + 4))
         # Filas antigas guardam o texto anterior, inclusive ao reabrir uma tarefa.
         if db.execute("INSERT OR IGNORE INTO versoes VALUES('autonomia-176')").rowcount:
-            for n in (4, 33, 69, 79, 90, 93, 94, 99, 103, 106, 152, 158, 164, 167, 168, 174):
+            for n in (33, 69, 79, 90, 94, 99, 103, 106, 152, 158, 164, 167, 168):
                 db.execute("UPDATE tarefas SET acao=? WHERE ordem=?",
                            (f"C{n:03} [{GRUPO[n]}] {CAMINHOS[n]}", OFFSET + n))
             db.executemany("UPDATE tarefas SET estado='avaliar' WHERE ordem=? AND estado='pendente'",
                            [(OFFSET + n,) for n in GRUPOS["pedidos"]])
+        # A primeira versão de autonomia-176 já circulou sem estes três textos.
+        if db.execute("INSERT OR IGNORE INTO versoes VALUES('leitura-176')").rowcount:
+            for n in (4, 93, 174):
+                db.execute("UPDATE tarefas SET acao=? WHERE ordem=?",
+                           (f"C{n:03} [{GRUPO[n]}] {CAMINHOS[n]}", OFFSET + n))
         versao = f"roteiro{len(CAMINHOS)}"
         if not db.execute(
             "INSERT OR IGNORE INTO versoes VALUES(?)", (versao,)

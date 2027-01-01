@@ -121,9 +121,14 @@ class Motor(unittest.TestCase):
 
     def test_entrevista_legada_encerrada(self):
         with self.db:
-            self.db.execute("DELETE FROM versoes WHERE nome='autonomia-176'")
+            self.assertIsNotNone(self.db.execute("SELECT 1 FROM versoes WHERE nome='autonomia-176'").fetchone())
+            self.db.execute("DELETE FROM versoes WHERE nome='leitura-176'")
+            self.db.execute("UPDATE tarefas SET acao='Texto anterior' WHERE ordem IN (1093,1174)")
             self.db.execute("UPDATE tarefas SET estado='descartada', acao='Texto antigo' WHERE ordem=1004")
         motor.caminhos.instalar(self.db)
+        for n in (93, 174):
+            acao = self.db.execute("SELECT acao FROM tarefas WHERE ordem=?", (1000+n,)).fetchone()[0]
+            self.assertIn('Somente leitura', acao)
         t = self.db.execute("SELECT id, estado, acao FROM tarefas WHERE ordem=1004").fetchone()
         self.assertEqual(t['estado'], 'descartada')
         self.assertIn('pedido explícito', t['acao'])

@@ -28,10 +28,12 @@ class Entrevista(unittest.TestCase):
     def test_sem_delegar_pesquisa(self):
         for arquivo in [*RAIZ.glob(".claude/skills/*/SKILL.md"), *RAIZ.glob("metodos/*.md"),
                         *(RAIZ / "fontes").rglob("*.md"), RAIZ / "ferramentas/arvore/README.md",
+                        RAIZ / "ferramentas/faltam.py", RAIZ / "ferramentas/arvore/js/6-paginas.js",
                         RAIZ / "exemplo/arvore/dados/pesquisa.json", RAIZ / "ferramentas/arvore/js/6e-pesquisa.js"]:
             with self.subTest(arquivo=arquivo):
                 texto = arquivo.read_text(encoding="utf8").lower()
                 self.assertNotRegex(texto, r"peça (à família|ao parente|foto)|pergunte (na|à) família|procure em casa\b|"
+                                    r"perguntar a um parente|pode ser foto de celular|pergunte antes da primeira busca|"
                                     r"só a família consegue|uma foto de celular serve|perguntar na família|peça para exportar|"
                                     r"peça à pessoa que digite|chame a pessoa uma vez|"
                                     r"que papéis há em casa|a primeira resposta já é pergunta|"
